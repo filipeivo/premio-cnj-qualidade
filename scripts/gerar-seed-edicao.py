@@ -1,12 +1,14 @@
 """Gera, a partir de supabase/data/premio_<ano>.json:
    - supabase/migrations/<nn>_seed_<ano>.sql (certame granular + selos por categoria + vínculo com a edição seguinte)
+     2027: 010_detalha_2027.sql, que converte o certame 2027 já existente (004, um critério por requisito) no registro
+     por item, atualizando no lugar o que tem o mesmo código e desativando/removendo o que deixou de existir
    - supabase/data/premio_<ano>.xlsx         (planilha no formato da planilha-base, estendida a todos os ramos)
-Uso: python3 scripts/gerar-seed-edicao.py 2026   |   python3 scripts/gerar-seed-edicao.py 2025
+Uso: python3 scripts/gerar-seed-edicao.py 2027 | 2026 | 2025
 """
 import json, pathlib, datetime, sys
 
 ANO = int(sys.argv[1]) if len(sys.argv) > 1 else 2026
-MIGRACAO = {2026: '006_seed_2026.sql', 2025: '007_seed_2025.sql'}[ANO]
+MIGRACAO = {2027: '010_detalha_2027.sql', 2026: '006_seed_2026.sql', 2025: '007_seed_2025.sql'}[ANO]
 raiz = pathlib.Path(__file__).resolve().parent.parent
 d = json.loads((raiz / f'supabase/data/premio_{ANO}.json').read_text(encoding='utf-8'))
 RAMOS = ['estadual', 'federal', 'trabalho', 'eleitoral', 'militar', 'superiores']
@@ -22,82 +24,174 @@ def n(v):
 
 
 c = d['certame']
-L = [f'-- Gerado por scripts/gerar-seed-edicao.py {ANO} a partir de supabase/data/premio_{ANO}.json — NÃO EDITAR À MÃO',
-     f"-- {c['nome']} · {c['portaria']}",
-     'do $$', 'declare v_cert uuid; v_req uuid; v_k uuid; v_selo uuid;', 'begin',
-     f'if exists (select 1 from certames where ano = {ANO}) then return; end if;',
-     'insert into certames (ano, nome, portaria, url_regulamento, data_inicio, data_fim, ativo, observacoes) values '
-     f"({ANO}, {q(c['nome'])}, {q(c['portaria'] + ' · ' + c['publicacao'] + ' · SEI ' + c['sei'])}, {q(c['url_regulamento'])}, "
-     f"{q(c['data_inicio'])}, {q(c['data_fim'])}, false, {q(chr(10).join(d['regras_gerais'] + [c['nota_periodo'], 'Envio de documentos: ' + c['envio_documentos'], 'Resultados: ' + c['resultados']]))}) returning id into v_cert;"]
-
-for s in d['selos']:
-    L.append(f"insert into selos (certame_id, nome, percentual_minimo, ordem) values (v_cert, {q(s['nome'])}, {n(s['percentual_minimo_padrao'])}, {s['ordem']});")
 
 
-def faixas_sql(cert_var):
+def sql_itens(r, eixo):
+    """Comandos que gravam (inserindo ou atualizando no lugar) os itens de um requisito; v_req já aponta para ele."""
     out = []
-    for f in d['selo_faixas']:
-        out.append(f"insert into selo_faixas (selo_id, ramo, porte, acima_de, colocacao, piso, dispositivo) select id, {q(f['ramo'])}, {q(f['porte'])}, "
-                   f"{n(f['acima_de'])}, {n(f['colocacao'])}, {n(f['piso'])}, {q(f['dispositivo'])} from selos where certame_id = {cert_var} and nome = {q(f['selo'])} on conflict do nothing;")
+    for i in r['itens']:
+        vals = {'codigo_anterior': q(i['codigo_anterior']), 'referencia': q(i['referencia']), 'item': q(i['item']), 'apelido': q(i['apelido']),
+                'titulo': q(i['titulo']), 'descricao': q(i['descricao']), 'regras': q(i['regras']), 'comprovacao': q(i['comprovacao']),
+                'periodo_inicio': q(i['periodo_inicio']), 'periodo_fim': q(i['periodo_fim']), 'periodo_texto': q(i['periodo_texto']), 'nota': q(i['nota']),
+                'temporalidade': q(i['temporalidade']), 'unidade_medida': q(i['unidade_medida']), 'preenchimento': q(i['preenchimento']),
+                'ordem': str(i['ordem']), 'ativo': 'true' if i.get('ativo', True) else 'false'}
+        out.append(f"v_k := null; select id into v_k from criterios where certame_id = v_cert and codigo = {q(i['codigo'])} order by subpremio_id nulls first limit 1;")
+        out.append('if v_k is null then insert into criterios (certame_id, eixo_id, requisito_id, codigo, ' + ', '.join(vals) +
+                   f') values (v_cert, {eixo}, v_req, {q(i["codigo"])}, ' + ', '.join(vals.values()) + ') returning id into v_k;')
+        out.append(f'else update criterios set eixo_id = {eixo}, requisito_id = v_req, subpremio_id = null, ' +
+                   ', '.join(f'{k} = {v}' for k, v in vals.items()) + ' where id = v_k; end if;')
+        out.append('delete from criterio_ramos where criterio_id = v_k; delete from criterio_tribunais where criterio_id = v_k;')
+        for ramo in RAMOS:
+            if ramo in i['pontos']:
+                out.append(f"insert into criterio_ramos (criterio_id, ramo, pontuacao_maxima, parametros) values (v_k, {q(ramo)}, {n(i['pontos'][ramo])}, {q(i['parametros'].get(ramo))});")
+        for sigla, v in i['excecoes'].items():
+            motivo = 'Não se aplica a este tribunal.' if v is None else 'Pontuação máxima específica do tribunal.'
+            out.append(f"insert into criterio_tribunais (criterio_id, tribunal_sigla, pontuacao_maxima, motivo) values (v_k, {q(sigla)}, {n(v)}, {q(motivo)});")
+        if r['fonte_apuracao'] and len(r['itens']) == 1:
+            out.append(f"update subpremios set criterio_id = v_k where certame_id = v_cert and nome = {q(r['fonte_apuracao'])};")
+    if r['fonte_apuracao'] and len(r['itens']) > 1:
+        out.append(f"update subpremios set criterio_id = null where certame_id = v_cert and nome = {q(r['fonte_apuracao'])};")
     return out
 
 
-L += faixas_sql('v_cert')
-
-EIXOS = [('Governança', 'Art. 9º · Anexo I', 1), ('Produtividade', 'Art. 10 · Anexo II', 2), ('Transparência', 'Art. 11 · Anexo III', 3), ('Dados e Tecnologia', 'Art. 12 · Anexo IV', 4)]
-for nome, desc, o in EIXOS:
-    L.append(f"insert into eixos (certame_id, nome, descricao, ordem) values (v_cert, {q(nome)}, {q(desc)}, {o});")
-
-fontes = sorted({r['fonte_apuracao'] for r in d['requisitos'] if r['fonte_apuracao']})
-for f in fontes:
-    L.append(f"insert into subpremios (certame_id, nome, descricao) values (v_cert, {q(f)}, 'Prêmio/índice/ranking do CNJ com regulamento próprio por meio do qual o requisito é apurado.');")
-
-for ro, r in enumerate(d['requisitos'], 1):
-    eixo = f"(select id from eixos where certame_id = v_cert and nome = {q(r['eixo'])})"
-    L.append(f"insert into requisitos (certame_id, eixo_id, codigo, codigo_anterior, referencia, artigo, inciso, titulo, normas, tribunais_texto, fonte_apuracao, anexo, pagina, teto, ordem) "
-             f"values (v_cert, {eixo}, {q(r['codigo'])}, {q(r['codigo_anterior'])}, {q(r['referencia'])}, {q(r['artigo'])}, {q(r['inciso'])}, {q(r['titulo'])}, "
-             f"{q(r['normas'])}, {q(r['tribunais_texto'])}, {q(r['fonte_apuracao'])}, {q(r['anexo'])}, {r['pagina_pdf']}, {n(r['teto'])}, {ro * 10}) returning id into v_req;")
-    for i in r['itens']:
-        L.append("insert into criterios (certame_id, eixo_id, requisito_id, codigo, codigo_anterior, referencia, item, apelido, titulo, descricao, regras, comprovacao, "
-                 "periodo_inicio, periodo_fim, periodo_texto, nota, temporalidade, unidade_medida, preenchimento, ordem, ativo) "
-                 f"values (v_cert, {eixo}, v_req, {q(i['codigo'])}, {q(i['codigo_anterior'])}, {q(i['referencia'])}, {q(i['item'])}, {q(i['apelido'])}, {q(i['titulo'])}, "
-                 f"{q(i['descricao'])}, {q(i['regras'])}, {q(i['comprovacao'])}, {q(i['periodo_inicio'])}, {q(i['periodo_fim'])}, {q(i['periodo_texto'])}, {q(i['nota'])}, "
-                 f"{q(i['temporalidade'])}, {q(i['unidade_medida'])}, {q(i['preenchimento'])}, {i['ordem']}, {'true' if i.get('ativo', True) else 'false'}) returning id into v_k;")
-        for ramo in RAMOS:
-            if ramo in i['pontos']:
-                L.append(f"insert into criterio_ramos (criterio_id, ramo, pontuacao_maxima, parametros) values (v_k, {q(ramo)}, {n(i['pontos'][ramo])}, {q(i['parametros'].get(ramo))});")
-        for sigla, v in i['excecoes'].items():
-            motivo = 'Não se aplica a este tribunal.' if v is None else 'Pontuação máxima específica do tribunal.'
-            L.append(f"insert into criterio_tribunais (criterio_id, tribunal_sigla, pontuacao_maxima, motivo) values (v_k, {q(sigla)}, {n(v)}, {q(motivo)});")
-        if r['fonte_apuracao'] and len(r['itens']) == 1:
-            L.append(f"update subpremios set criterio_id = v_k where certame_id = v_cert and nome = {q(r['fonte_apuracao'])};")
-L.append('end $$;')
-
-# vínculo com a edição seguinte
-if ANO == 2026:
-    # 2027: mesmas faixas de selo do Art. 14 (corpo comum da Portaria 471/2025) e vínculo histórico com 2026
-    L += ['', '-- Edição 2027: faixas do Art. 14 (mesmo regulamento) e vínculo com os IDs de 2026', 'do $$', 'declare v_c27 uuid;', 'begin',
-          'select id into v_c27 from certames where ano = 2027;', 'if v_c27 is null then return; end if;',
-          "update certames set observacoes = coalesce(observacoes, 'Faixas de selo conforme o Art. 14 da Portaria 471/2025 (corpo comum às edições 2026 e 2027).') where id = v_c27;"]
-    L += faixas_sql('v_c27')
-    L += ["update requisitos r set codigo_anterior = '2026.' || substr(r.codigo, 6)",
-          "  where r.certame_id = v_c27 and r.codigo like '2027.%' and r.codigo_anterior is null",
-          "    and exists (select 1 from requisitos a join certames ca on ca.id = a.certame_id where ca.ano = 2026 and a.codigo = '2026.' || substr(r.codigo, 6));",
-          "update criterios k set codigo_anterior = '2026.' || substr(k.codigo, 6)",
-          "  where k.certame_id = v_c27 and k.codigo like '2027.%' and k.codigo_anterior is null",
-          "    and exists (select 1 from criterios a join certames ca on ca.id = a.certame_id where ca.ano = 2026 and a.codigo = '2026.' || substr(k.codigo, 6));",
+if ANO == 2027:
+    anexo = {}
+    for r in d['requisitos']:
+        anexo.setdefault(r['eixo'], r['anexo'])
+    obs = chr(10).join(d['regras_gerais'] + [c['nota_periodo'], 'Envio de documentos: ' + c['envio_documentos'], 'Resultados: ' + c['resultados'],
+                                             'Faixas de selo conforme o Art. 14 da Portaria 471/2025 (corpo comum às edições 2026 e 2027).'])
+    codigos = [i['codigo'] for r in d['requisitos'] for i in r['itens']]
+    L = [f'-- Gerado por scripts/gerar-seed-edicao.py {ANO} a partir de supabase/data/premio_{ANO}.json — NÃO EDITAR À MÃO',
+         f"-- {c['nome']} · {c['portaria']}",
+         '-- Converte o certame 2027 (criado em 004 com um critério por requisito) no registro por item, para todos os ramos.',
+         '-- Itens com o mesmo código são atualizados no lugar (mantêm o id); critérios que deixaram de existir são removidos,',
+         '-- ou só desativados se já tiverem medições, acompanhamentos ou resultados. Idempotente.',
+         'do $$', 'declare v_cert uuid; v_req uuid; v_k uuid;', 'begin',
+         f'select id into v_cert from certames where ano = {ANO};',
+         'if v_cert is null then',
+         f"  insert into certames (ano, nome, portaria, url_regulamento, data_inicio, data_fim, ativo) values ({ANO}, {q(c['nome'])}, '-', null, "
+         f"{q(c['data_inicio'])}, {q(c['data_fim'])}, false) returning id into v_cert;",
+         'end if;',
+         f"update certames set nome = {q(c['nome'])}, portaria = {q(c['portaria'] + ' · ' + c['publicacao'] + ' · SEI ' + c['sei'])}, "
+         f"url_regulamento = {q(c['url_regulamento'])}, observacoes = {q(obs)} where id = v_cert;"]
+    for s_ in d['selos']:
+        L.append(f"insert into selos (certame_id, nome, percentual_minimo, ordem) values (v_cert, {q(s_['nome'])}, {n(s_['percentual_minimo_padrao'])}, {s_['ordem']}) on conflict do nothing;")
+    for f in d['selo_faixas']:
+        L.append(f"insert into selo_faixas (selo_id, ramo, porte, acima_de, colocacao, piso, dispositivo) select id, {q(f['ramo'])}, {q(f['porte'])}, "
+                 f"{n(f['acima_de'])}, {n(f['colocacao'])}, {n(f['piso'])}, {q(f['dispositivo'])} from selos where certame_id = v_cert and nome = {q(f['selo'])} on conflict do nothing;")
+    for o, (nome, art) in enumerate([('Governança', 'Art. 9º'), ('Produtividade', 'Art. 10'), ('Transparência', 'Art. 11'), ('Dados e Tecnologia', 'Art. 12')], 1):
+        L.append(f"insert into eixos (certame_id, nome, descricao, ordem) values (v_cert, {q(nome)}, {q(art + ' · ' + anexo[nome])}, {o}) "
+                 f"on conflict (certame_id, nome) do update set descricao = excluded.descricao, ordem = excluded.ordem;")
+    for f in sorted({r['fonte_apuracao'] for r in d['requisitos'] if r['fonte_apuracao']}):
+        L.append(f"insert into subpremios (certame_id, nome, descricao) values (v_cert, {q(f)}, 'Prêmio/índice/ranking do CNJ com regulamento próprio por meio do qual o requisito é apurado.') on conflict do nothing;")
+    for ro, r in enumerate(d['requisitos'], 1):
+        eixo = f"(select id from eixos where certame_id = v_cert and nome = {q(r['eixo'])})"
+        L.append(f"insert into requisitos (certame_id, eixo_id, codigo, codigo_anterior, referencia, artigo, inciso, titulo, normas, tribunais_texto, fonte_apuracao, anexo, pagina, teto, ordem) "
+                 f"values (v_cert, {eixo}, {q(r['codigo'])}, {q(r['codigo_anterior'])}, {q(r['referencia'])}, {q(r['artigo'])}, {q(r['inciso'])}, {q(r['titulo'])}, "
+                 f"{q(r['normas'])}, {q(r['tribunais_texto'])}, {q(r['fonte_apuracao'])}, {q(r['anexo'])}, {n(r['pagina_pdf'])}, {n(r['teto'])}, {ro * 10}) "
+                 "on conflict (certame_id, codigo) do update set eixo_id = excluded.eixo_id, codigo_anterior = excluded.codigo_anterior, referencia = excluded.referencia, "
+                 "artigo = excluded.artigo, inciso = excluded.inciso, titulo = excluded.titulo, normas = excluded.normas, tribunais_texto = excluded.tribunais_texto, "
+                 "fonte_apuracao = excluded.fonte_apuracao, anexo = excluded.anexo, pagina = excluded.pagina, teto = excluded.teto, ordem = excluded.ordem returning id into v_req;")
+        L += sql_itens(r, eixo)
+    lista = 'array[' + ', '.join(q(x) for x in codigos) + ']'
+    uso = ('(exists (select 1 from medicoes m where m.criterio_id = k.id) or exists (select 1 from acompanhamentos a where a.criterio_id = k.id) '
+           'or exists (select 1 from resultados_oficiais_itens o where o.criterio_id = k.id) or exists (select 1 from resultados_oficiais o where k.id = any(o.criterios)))')
+    L += ['-- unidades responsáveis já atribuídas aos critérios substituídos passam para os novos itens do mesmo requisito',
+          '-- (critério do requisito inteiro -> todos os itens; item desdobrado, ex.: b -> b1, b2), sem sobrescrever atribuições existentes',
+          'insert into acompanhamentos (tribunal_id, criterio_id, unidade_criterio_id, unidade_informacao_id)',
+          'select distinct on (novo.id, a.tribunal_id) a.tribunal_id, novo.id, a.unidade_criterio_id, a.unidade_informacao_id',
+          '  from acompanhamentos a join criterios velho on velho.id = a.criterio_id',
+          '  join criterios novo on novo.requisito_id = velho.requisito_id and novo.id <> velho.id',
+          f' where velho.certame_id = v_cert and velho.codigo <> all({lista}) and novo.codigo = any({lista})',
+          "   and (velho.item is null or novo.item like velho.item || '%')",
+          '   and (a.unidade_criterio_id is not null or a.unidade_informacao_id is not null)',
+          '   and not exists (select 1 from acompanhamentos x where x.criterio_id = novo.id and x.tribunal_id = a.tribunal_id)',
+          ' order by novo.id, a.tribunal_id, (velho.item is null), velho.codigo;',
+          '-- critérios do registro anterior (um por requisito) que não existem no registro por item',
+          f"update criterios k set ativo = false, nota = 'Registro anterior (um critério por requisito), substituído pelos itens em 010_detalha_2027.' "
+          f"where k.certame_id = v_cert and k.codigo <> all({lista}) and {uso};",
+          f"delete from criterios k where k.certame_id = v_cert and k.codigo <> all({lista}) and not {uso};",
+          "delete from requisitos r where r.certame_id = v_cert and r.codigo <> all(array[" + ', '.join(q(r['codigo']) for r in d['requisitos']) +
+          "]) and not exists (select 1 from criterios k where k.requisito_id = r.id);",
           'end $$;']
 else:
-    prox = raiz / f'supabase/data/premio_{ANO + 1}.json'
-    if prox.exists():
-        dp = json.loads(prox.read_text(encoding='utf-8'))
-        reqs = [(r['codigo'], r['codigo_anterior']) for r in dp['requisitos'] if r['codigo_anterior']]
-        its = [(i['codigo'], i['codigo_anterior'], i['nota']) for r in dp['requisitos'] for i in r['itens'] if i['codigo_anterior']]
-        L += ['', f'-- Edição {ANO + 1}: grava o ID {ANO} (codigo_anterior) nos requisitos e itens equivalentes (bancos onde {ANO + 1} já existia)']
-        L.append('update requisitos r set codigo_anterior = v.ant from (values ' + ', '.join(f'({q(a)}, {q(b)})' for a, b in reqs) +
-                 ') as v(cod, ant) where r.codigo = v.cod and r.codigo_anterior is distinct from v.ant;')
-        L.append('update criterios k set codigo_anterior = v.ant, nota = v.nota from (values ' + ', '.join(f'({q(a)}, {q(b)}, {q(c)})' for a, b, c in its) +
-                 ') as v(cod, ant, nota) where k.codigo = v.cod and (k.codigo_anterior is distinct from v.ant or k.nota is distinct from v.nota);')
+    c = d['certame']
+    L = [f'-- Gerado por scripts/gerar-seed-edicao.py {ANO} a partir de supabase/data/premio_{ANO}.json — NÃO EDITAR À MÃO',
+         f"-- {c['nome']} · {c['portaria']}",
+         'do $$', 'declare v_cert uuid; v_req uuid; v_k uuid; v_selo uuid;', 'begin',
+         f'if exists (select 1 from certames where ano = {ANO}) then return; end if;',
+         'insert into certames (ano, nome, portaria, url_regulamento, data_inicio, data_fim, ativo, observacoes) values '
+         f"({ANO}, {q(c['nome'])}, {q(c['portaria'] + ' · ' + c['publicacao'] + ' · SEI ' + c['sei'])}, {q(c['url_regulamento'])}, "
+         f"{q(c['data_inicio'])}, {q(c['data_fim'])}, false, {q(chr(10).join(d['regras_gerais'] + [c['nota_periodo'], 'Envio de documentos: ' + c['envio_documentos'], 'Resultados: ' + c['resultados']]))}) returning id into v_cert;"]
+
+    for s in d['selos']:
+        L.append(f"insert into selos (certame_id, nome, percentual_minimo, ordem) values (v_cert, {q(s['nome'])}, {n(s['percentual_minimo_padrao'])}, {s['ordem']});")
+
+
+    def faixas_sql(cert_var):
+        out = []
+        for f in d['selo_faixas']:
+            out.append(f"insert into selo_faixas (selo_id, ramo, porte, acima_de, colocacao, piso, dispositivo) select id, {q(f['ramo'])}, {q(f['porte'])}, "
+                       f"{n(f['acima_de'])}, {n(f['colocacao'])}, {n(f['piso'])}, {q(f['dispositivo'])} from selos where certame_id = {cert_var} and nome = {q(f['selo'])} on conflict do nothing;")
+        return out
+
+
+    L += faixas_sql('v_cert')
+
+    EIXOS = [('Governança', 'Art. 9º · Anexo I', 1), ('Produtividade', 'Art. 10 · Anexo II', 2), ('Transparência', 'Art. 11 · Anexo III', 3), ('Dados e Tecnologia', 'Art. 12 · Anexo IV', 4)]
+    for nome, desc, o in EIXOS:
+        L.append(f"insert into eixos (certame_id, nome, descricao, ordem) values (v_cert, {q(nome)}, {q(desc)}, {o});")
+
+    fontes = sorted({r['fonte_apuracao'] for r in d['requisitos'] if r['fonte_apuracao']})
+    for f in fontes:
+        L.append(f"insert into subpremios (certame_id, nome, descricao) values (v_cert, {q(f)}, 'Prêmio/índice/ranking do CNJ com regulamento próprio por meio do qual o requisito é apurado.');")
+
+    for ro, r in enumerate(d['requisitos'], 1):
+        eixo = f"(select id from eixos where certame_id = v_cert and nome = {q(r['eixo'])})"
+        L.append(f"insert into requisitos (certame_id, eixo_id, codigo, codigo_anterior, referencia, artigo, inciso, titulo, normas, tribunais_texto, fonte_apuracao, anexo, pagina, teto, ordem) "
+                 f"values (v_cert, {eixo}, {q(r['codigo'])}, {q(r['codigo_anterior'])}, {q(r['referencia'])}, {q(r['artigo'])}, {q(r['inciso'])}, {q(r['titulo'])}, "
+                 f"{q(r['normas'])}, {q(r['tribunais_texto'])}, {q(r['fonte_apuracao'])}, {q(r['anexo'])}, {r['pagina_pdf']}, {n(r['teto'])}, {ro * 10}) returning id into v_req;")
+        for i in r['itens']:
+            L.append("insert into criterios (certame_id, eixo_id, requisito_id, codigo, codigo_anterior, referencia, item, apelido, titulo, descricao, regras, comprovacao, "
+                     "periodo_inicio, periodo_fim, periodo_texto, nota, temporalidade, unidade_medida, preenchimento, ordem, ativo) "
+                     f"values (v_cert, {eixo}, v_req, {q(i['codigo'])}, {q(i['codigo_anterior'])}, {q(i['referencia'])}, {q(i['item'])}, {q(i['apelido'])}, {q(i['titulo'])}, "
+                     f"{q(i['descricao'])}, {q(i['regras'])}, {q(i['comprovacao'])}, {q(i['periodo_inicio'])}, {q(i['periodo_fim'])}, {q(i['periodo_texto'])}, {q(i['nota'])}, "
+                     f"{q(i['temporalidade'])}, {q(i['unidade_medida'])}, {q(i['preenchimento'])}, {i['ordem']}, {'true' if i.get('ativo', True) else 'false'}) returning id into v_k;")
+            for ramo in RAMOS:
+                if ramo in i['pontos']:
+                    L.append(f"insert into criterio_ramos (criterio_id, ramo, pontuacao_maxima, parametros) values (v_k, {q(ramo)}, {n(i['pontos'][ramo])}, {q(i['parametros'].get(ramo))});")
+            for sigla, v in i['excecoes'].items():
+                motivo = 'Não se aplica a este tribunal.' if v is None else 'Pontuação máxima específica do tribunal.'
+                L.append(f"insert into criterio_tribunais (criterio_id, tribunal_sigla, pontuacao_maxima, motivo) values (v_k, {q(sigla)}, {n(v)}, {q(motivo)});")
+            if r['fonte_apuracao'] and len(r['itens']) == 1:
+                L.append(f"update subpremios set criterio_id = v_k where certame_id = v_cert and nome = {q(r['fonte_apuracao'])};")
+    L.append('end $$;')
+
+    # vínculo com a edição seguinte
+    if ANO == 2026:
+        # 2027: mesmas faixas de selo do Art. 14 (corpo comum da Portaria 471/2025) e vínculo histórico com 2026
+        L += ['', '-- Edição 2027: faixas do Art. 14 (mesmo regulamento) e vínculo com os IDs de 2026', 'do $$', 'declare v_c27 uuid;', 'begin',
+              'select id into v_c27 from certames where ano = 2027;', 'if v_c27 is null then return; end if;',
+              "update certames set observacoes = coalesce(observacoes, 'Faixas de selo conforme o Art. 14 da Portaria 471/2025 (corpo comum às edições 2026 e 2027).') where id = v_c27;"]
+        L += faixas_sql('v_c27')
+        L += ["update requisitos r set codigo_anterior = '2026.' || substr(r.codigo, 6)",
+              "  where r.certame_id = v_c27 and r.codigo like '2027.%' and r.codigo_anterior is null",
+              "    and exists (select 1 from requisitos a join certames ca on ca.id = a.certame_id where ca.ano = 2026 and a.codigo = '2026.' || substr(r.codigo, 6));",
+              "update criterios k set codigo_anterior = '2026.' || substr(k.codigo, 6)",
+              "  where k.certame_id = v_c27 and k.codigo like '2027.%' and k.codigo_anterior is null",
+              "    and exists (select 1 from criterios a join certames ca on ca.id = a.certame_id where ca.ano = 2026 and a.codigo = '2026.' || substr(k.codigo, 6));",
+              'end $$;']
+    else:
+        prox = raiz / f'supabase/data/premio_{ANO + 1}.json'
+        if prox.exists():
+            dp = json.loads(prox.read_text(encoding='utf-8'))
+            reqs = [(r['codigo'], r['codigo_anterior']) for r in dp['requisitos'] if r['codigo_anterior']]
+            its = [(i['codigo'], i['codigo_anterior'], i['nota']) for r in dp['requisitos'] for i in r['itens'] if i['codigo_anterior']]
+            L += ['', f'-- Edição {ANO + 1}: grava o ID {ANO} (codigo_anterior) nos requisitos e itens equivalentes (bancos onde {ANO + 1} já existia)']
+            L.append('update requisitos r set codigo_anterior = v.ant from (values ' + ', '.join(f'({q(a)}, {q(b)})' for a, b in reqs) +
+                     ') as v(cod, ant) where r.codigo = v.cod and r.codigo_anterior is distinct from v.ant;')
+            L.append('update criterios k set codigo_anterior = v.ant, nota = v.nota from (values ' + ', '.join(f'({q(a)}, {q(b)}, {q(c)})' for a, b, c in its) +
+                     ') as v(cod, ant, nota) where k.codigo = v.cod and (k.codigo_anterior is distinct from v.ant or k.nota is distinct from v.nota);')
 (raiz / 'supabase/migrations' / MIGRACAO).write_text('\n'.join(L) + '\n', encoding='utf-8')
 print(MIGRACAO + ':', len(L), 'linhas')
 
