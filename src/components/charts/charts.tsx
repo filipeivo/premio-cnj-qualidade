@@ -1,9 +1,12 @@
 import { useState } from 'preact/hooks';
 import { useWidth, useTip, Tip, TipLinha, ticks, compacto, corSerie, colPath, barPath, Legenda } from './base';
-import { mesCurto, mesLongo, num, pct, SITUACAO } from '../../lib/format';
+import { mesCurto, mesLongo, nomeCurtoCriterio, num, pct, rotuloCriterio, SITUACAO } from '../../lib/format';
 import type { PontoSerie, ResultadoCriterio, ResultadoEixo } from '../../lib/score';
 import type { Selo, Situacao } from '../../lib/types';
 import { corSelo, corSituacao } from '../ui';
+
+/** Corta o texto em n caracteres, com reticências. */
+const curto = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
 
 // =====================================================================
 // 1) Medidor de selo — anéis concêntricos (atual × projeção) com faixas de selo
@@ -233,7 +236,8 @@ export function RadialCriterios({ eixos, onSelect }: { eixos: ResultadoEixo[]; o
               onMouseMove={(ev) => {
                 const box = (ref.current as HTMLDivElement).getBoundingClientRect();
                 mostrar(ev.clientX - box.left, ev.clientY - box.top, (
-                  <><b>{r.criterio.codigo} · {r.criterio.titulo}</b>
+                  <><b>{rotuloCriterio(r.criterio)}</b>
+                    <div class="small muted" style={{ marginBottom: 4 }}>{r.criterio.titulo}</div>
                     <TipLinha cor={cor} rotulo={eixo} valor={`${num(r.atual)} / ${num(r.max)} pts`} />
                     <TipLinha rotulo="Alcance" valor={pct(p * 100)} />
                     <TipLinha rotulo="Expectativa" valor={`${num(r.expectativa)} pts`} /></>
@@ -284,7 +288,7 @@ export function MapaCalor({ eixos, meses, onSelect }: { eixos: ResultadoEixo[]; 
             <g key={r.criterio.id} style={{ cursor: onSelect ? 'pointer' : 'default' }} onClick={() => onSelect?.(r.criterio.id)}>
               <rect x="0" y={yy} width="3" height={cellH} rx="1.5" fill={corSerie(ei)} />
               <text x="9" y={yy + cellH / 2} dominant-baseline="middle" style={{ fontSize: '11px', fill: 'var(--text)' }}>
-                {r.criterio.codigo.replace('Art. ', '').slice(0, w < 520 ? 10 : 16)}
+                {curto(nomeCurtoCriterio(r.criterio).replace('Art. ', ''), w < 520 ? 11 : 17)}
               </text>
               {meses.map((mes, j) => {
                 const med = r.medicoes.find((m) => m.competencia === mes);
@@ -294,7 +298,7 @@ export function MapaCalor({ eixos, meses, onSelect }: { eixos: ResultadoEixo[]; 
                   <rect key={mes} x={labW + j * cw + 1} y={yy} width={cw - gap} height={cellH} rx="3"
                     fill={p == null ? 'transparent' : nivel(p)} stroke={p == null ? 'var(--grid)' : 'none'}
                     onMouseMove={() => mostrar(labW + j * cw + cw / 2, yy, (
-                      <><b>{r.criterio.codigo} · {mesLongo(mes)}</b>
+                      <><b>{rotuloCriterio(r.criterio)} · {mesLongo(mes)}</b>
                         <div class="small muted" style={{ marginBottom: 4 }}>{r.criterio.titulo}</div>
                         {med ? <>
                           <TipLinha rotulo="Pontuação" valor={`${num(med.pontuacao)} / ${num(r.max)}`} />

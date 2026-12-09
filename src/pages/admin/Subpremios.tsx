@@ -2,9 +2,9 @@ import { useState } from 'preact/hooks';
 import { useApp, useAsync } from '../../lib/app';
 import { sb, msgErro } from '../../lib/supabase';
 import { getEstrutura, invalidar } from '../../lib/data';
-import { num } from '../../lib/format';
+import { nomeCurtoCriterio, num, rotuloCriterio } from '../../lib/format';
 import type { Estrutura, SubPremio } from '../../lib/types';
-import { Btn, Empty, Erro, Field, Loading, Modal, toast } from '../../components/ui';
+import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, toast } from '../../components/ui';
 import { Icon } from '../../components/icons';
 
 export default function AdminSubpremios() {
@@ -46,11 +46,11 @@ export default function AdminSubpremios() {
                   </div>
                 </div>
                 <p class="small muted">{s.descricao || '—'}</p>
-                <div class="small"><span class="muted">Critério do Prêmio que mede: </span>{pai ? <b>{pai.codigo} · {pai.titulo}</b> : <span class="faint">não vinculado</span>}</div>
+                <div class="small"><span class="muted">Critério do Prêmio que mede: </span>{pai ? <><NomeCriterio c={pai} /> · {pai.titulo}</> : <span class="faint">não vinculado</span>}</div>
                 {s.regras && <p class="small prose">{s.regras}</p>}
                 <div class="small">
                   <span class="muted">Critérios próprios ({internos.length}): </span>
-                  {internos.length ? internos.map((c) => `${c.codigo} (${num(Number(c.criterio_ramos[0]?.pontuacao_maxima ?? 0))} pts)`).join(' · ') : <span class="faint">nenhum — cadastre em Critérios do certame escolhendo este sub-prêmio</span>}
+                  {internos.length ? internos.map((c) => `${nomeCurtoCriterio(c)} (${num(Number(c.criterio_ramos[0]?.pontuacao_maxima ?? 0))} pts)`).join(' · ') : <span class="faint">nenhum — cadastre em Critérios do certame escolhendo este sub-prêmio</span>}
                 </div>
                 {s.url && <a class="small" href={s.url} target="_blank" rel="noopener">Regulamento do sub-prêmio</a>}
               </div>
@@ -86,7 +86,7 @@ function FormSub({ s, est, onClose, onSaved }: { s: Partial<SubPremio>; est: Est
         <Field label="Critério do Prêmio CNJ de Qualidade aferido por este sub-prêmio">
           <select class="select" value={f.criterio_id} onChange={set('criterio_id')}>
             <option value="">— nenhum —</option>
-            {est.criterios.filter((c) => !c.subpremio_id).map((c) => <option value={c.id}>{c.codigo} · {c.titulo}</option>)}
+            {est.criterios.filter((c) => !c.subpremio_id).map((c) => <option value={c.id}>{rotuloCriterio(c)} · {c.titulo}</option>)}
           </select>
         </Field>
         <Field label="Descrição"><textarea class="textarea" rows={2} value={f.descricao} onInput={set('descricao')} /></Field>

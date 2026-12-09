@@ -2,10 +2,10 @@ import { useState } from 'preact/hooks';
 import { useApp, useAsync } from '../../lib/app';
 import { sb, msgErro } from '../../lib/supabase';
 import { getEstrutura, getRamos, invalidar } from '../../lib/data';
-import { num, TEMPORALIDADE } from '../../lib/format';
+import { num, rotuloCriterio, TEMPORALIDADE } from '../../lib/format';
 import { baixarCSV, lerArquivo, mapearCabecalho, normNumero, type Celula } from '../../lib/planilha';
 import type { Criterio, Estrutura, Preenchimento, Ramo, Temporalidade } from '../../lib/types';
-import { Btn, Empty, Erro, Field, Loading, Modal, toast } from '../../components/ui';
+import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, toast } from '../../components/ui';
 import { corSerie } from '../../components/charts/base';
 import { Icon } from '../../components/icons';
 
@@ -28,12 +28,12 @@ export default function AdminCriterios() {
   const atualizar = () => { invalidar(); st.recarregar(); };
   const eixoIdx = new Map(est.eixos.map((e, i) => [e.id, i]));
   const subNome = new Map(est.subpremios.map((s) => [s.id, s.nome]));
-  const lista = est.criterios.filter((c) => !filtro || (c.codigo + c.titulo).toLowerCase().includes(filtro.toLowerCase()));
+  const lista = est.criterios.filter((c) => !filtro || [c.codigo, c.apelido, c.titulo].join(' ').toLowerCase().includes(filtro.toLowerCase()));
   const totais = ramos.map((r) => ({ r, t: est.criterios.filter((c) => !c.subpremio_id && c.ativo).reduce((a, c) => a + Number(c.criterio_ramos.find((x) => x.ramo === r.codigo)?.pontuacao_maxima ?? 0), 0) }));
 
   const exportar = () => baixarCSV(`criterios-${certame.ano}.csv`, [
-    ['codigo', 'titulo', 'eixo', 'subpremio', 'descricao', 'regras', 'temporalidade', 'unidade_medida', 'preenchimento', ...ramos.map((r) => r.codigo)],
-    ...est.criterios.map((c) => [c.codigo, c.titulo, est.eixos.find((e) => e.id === c.eixo_id)?.nome ?? '', c.subpremio_id ? subNome.get(c.subpremio_id) ?? '' : '',
+    ['codigo', 'apelido', 'titulo', 'eixo', 'subpremio', 'descricao', 'regras', 'temporalidade', 'unidade_medida', 'preenchimento', ...ramos.map((r) => r.codigo)],
+    ...est.criterios.map((c) => [c.codigo, c.apelido ?? '', c.titulo, est.eixos.find((e) => e.id === c.eixo_id)?.nome ?? '', c.subpremio_id ? subNome.get(c.subpremio_id) ?? '' : '',
       c.descricao ?? '', c.regras ?? '', c.temporalidade, c.unidade_medida, c.preenchimento,
       ...ramos.map((r) => c.criterio_ramos.find((x) => x.ramo === r.codigo)?.pontuacao_maxima ?? '')]),
   ]);
@@ -71,7 +71,7 @@ export default function AdminCriterios() {
               const ei = c.eixo_id ? eixoIdx.get(c.eixo_id) ?? -1 : -1;
               return (
                 <tr key={c.id} style={{ opacity: c.ativo ? 1 : 0.55 }}>
-                  <td style={{ minWidth: 280 }}><b>{c.codigo}</b>{c.subpremio_id && <span class="badge" style={{ marginLeft: 6 }}>{subNome.get(c.subpremio_id)}</span>}<span class="sub">{c.titulo}</span></td>
+                  <td style={{ minWidth: 280 }}><NomeCriterio c={c} />{c.subpremio_id && <span class="badge" style={{ marginLeft: 6 }}>{subNome.get(c.subpremio_id)}</span>}<span class="sub">{c.titulo}</span></td>
                   <td class="nowrap"><span class="status"><i style={{ width: 8, height: 8, borderRadius: 2, background: ei >= 0 ? corSerie(ei) : 'var(--neutral)' }} />{ei >= 0 ? est.eixos[ei].nome : '—'}</span></td>
                   <td>{TEMPORALIDADE[c.temporalidade]}</td>
                   <td>{c.preenchimento === 'importacao' ? 'Importação' : 'Manual'}</td>
@@ -90,7 +90,7 @@ export default function AdminCriterios() {
           </table></div>
         ) : <Empty icone="regua">Nenhum critério. Cadastre manualmente, importe uma planilha ou copie a estrutura de outro certame.</Empty>}
       </div>
-      <p class="small faint">Importação: colunas codigo, titulo, eixo, subpremio, descricao, regras, temporalidade, unidade_medida, preenchimento e uma coluna por ramo ({ramos.map((r) => r.codigo).join(', ')}) com a pontuação máxima. Critérios com o mesmo código são atualizados.</p>
+      <p class="small faint">Importação: colunas codigo, apelido (opcional), titulo, eixo, subpremio, descricao, regras, temporalidade, unidade_medida, preenchimento e uma coluna por ramo ({ramos.map((r) => r.codigo).join(', ')}) com a pontuação máxima. Critérios com o mesmo código são atualizados.</p>
       {edit && <FormCriterio c={edit} est={est} ramos={ramos} onClose={() => setEdit(null)} onSaved={() => { setEdit(null); atualizar(); }} />}
     </>
   );
@@ -112,7 +112,8 @@ async function importarCriterios(dados: Celula[][], est: Estrutura, ramos: Ramo[
     const sub = est.subpremios.find((s) => s.nome.toLowerCase() === v('subpremio').toLowerCase());
     const temporalidade = TEMP.includes(v('temporalidade').toLowerCase()) ? v('temporalidade').toLowerCase() : 'anual';
     const dados = {
-      certame_id: est.certame.id, codigo, titulo: v('titulo') || codigo, eixo_id: eixo?.id ?? null, subpremio_id: sub?.id ?? null,
+      certame_id: est.certame.id, codigo, titulo: v('titulo') || codigo,
+      ...(col('apelido') >= 0 ? { apelido: v('apelido') || null } : {}), eixo_id: eixo?.id ?? null, subpremio_id: sub?.id ?? null,
       descricao: v('descricao') || null, regras: v('regras') || null, temporalidade,
       unidade_medida: v('unidade_medida') || 'pontos', preenchimento: v('preenchimento').toLowerCase().startsWith('import') ? 'importacao' : 'manual',
     };
@@ -135,7 +136,7 @@ async function importarCriterios(dados: Celula[][], est: Estrutura, ramos: Ramo[
 
 function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio>; est: Estrutura; ramos: Ramo[]; onClose: () => void; onSaved: () => void }) {
   const [f, setF] = useState({
-    codigo: c.codigo ?? '', titulo: c.titulo ?? '', eixo_id: c.eixo_id ?? est.eixos[0]?.id ?? '', subpremio_id: c.subpremio_id ?? '',
+    codigo: c.codigo ?? '', apelido: c.apelido ?? '', titulo: c.titulo ?? '', eixo_id: c.eixo_id ?? est.eixos[0]?.id ?? '', subpremio_id: c.subpremio_id ?? '',
     descricao: c.descricao ?? '', regras: c.regras ?? '', temporalidade: (c.temporalidade ?? 'anual') as Temporalidade,
     unidade_medida: c.unidade_medida ?? 'pontos', preenchimento: (c.preenchimento ?? 'manual') as Preenchimento,
     ordem: String(c.ordem ?? (est.criterios.length + 1) * 10), ativo: c.ativo ?? true,
@@ -150,7 +151,7 @@ function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio
     if (!f.codigo.trim() || !f.titulo.trim()) { setErro('Código e título são obrigatórios.'); return; }
     setSalvando(true);
     const dados = {
-      certame_id: est.certame.id, codigo: f.codigo.trim(), titulo: f.titulo.trim(), eixo_id: f.eixo_id || null, subpremio_id: f.subpremio_id || null,
+      certame_id: est.certame.id, codigo: f.codigo.trim(), apelido: f.apelido.trim() || null, titulo: f.titulo.trim(), eixo_id: f.eixo_id || null, subpremio_id: f.subpremio_id || null,
       descricao: f.descricao.trim() || null, regras: f.regras.trim() || null, temporalidade: f.temporalidade, unidade_medida: f.unidade_medida.trim() || 'pontos',
       preenchimento: f.preenchimento, ordem: Number(f.ordem) || 0, ativo: f.ativo,
     };
@@ -165,13 +166,13 @@ function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio
   };
 
   return (
-    <Modal titulo={c.id ? `Editar ${c.codigo}` : 'Novo critério'} onClose={onClose} largo
+    <Modal titulo={c.id ? `Editar ${rotuloCriterio({ codigo: c.codigo ?? '', apelido: c.apelido })}` : 'Novo critério'} onClose={onClose} largo
       rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={salvar}>Salvar</Btn></>}>
       <form onSubmit={salvar} class="stack">
         {erro && <div class="alert error">{erro}</div>}
         <div class="grid g3">
           <Field label="Código (ID)"><input class="input" value={f.codigo} onInput={set('codigo')} placeholder="Art. 9º, I" /></Field>
-          <div class="span2"><Field label="Título"><input class="input" value={f.titulo} onInput={set('titulo')} /></Field></div>
+          <Field label="Apelido" dica="Nome curto, de preferência até 3 palavras"><input class="input" value={f.apelido} onInput={set('apelido')} placeholder="Priorização 1G" /></Field>
           <Field label="Eixo"><select class="select" value={f.eixo_id} onChange={set('eixo_id')}><option value="">— sem eixo —</option>{est.eixos.map((e) => <option value={e.id}>{e.nome}</option>)}</select></Field>
           <Field label="Sub-prêmio (se for critério interno dele)"><select class="select" value={f.subpremio_id} onChange={set('subpremio_id')}><option value="">— Prêmio CNJ de Qualidade —</option>{est.subpremios.map((s) => <option value={s.id}>{s.nome}</option>)}</select></Field>
           <Field label="Temporalidade"><select class="select" value={f.temporalidade} onChange={set('temporalidade')}>{Object.entries(TEMPORALIDADE).map(([k, v]) => <option value={k}>{v}</option>)}</select></Field>
@@ -179,6 +180,7 @@ function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio
           <Field label="Preenchimento"><select class="select" value={f.preenchimento} onChange={set('preenchimento')}><option value="manual">Manual</option><option value="importacao">Importação de tabela</option></select></Field>
           <Field label="Ordem"><input class="input" type="number" value={f.ordem} onInput={set('ordem')} /></Field>
         </div>
+        <Field label="Título"><input class="input" value={f.titulo} onInput={set('titulo')} /></Field>
         <Field label="Descrição"><textarea class="textarea" rows={3} value={f.descricao} onInput={set('descricao')} /></Field>
         <Field label="Regras de medição e pontuação"><textarea class="textarea" rows={4} value={f.regras} onInput={set('regras')} /></Field>
         <div>

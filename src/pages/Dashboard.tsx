@@ -3,7 +3,7 @@ import { useApp } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { dataBR, mesLongo, num, pct } from '../lib/format';
 import { percentual } from '../lib/score';
-import { Empty, Erro, Loading, SeloChip, StatusSituacao, ProgressCell } from '../components/ui';
+import { Empty, Erro, Loading, NomeCriterio, SeloChip, StatusSituacao, ProgressCell } from '../components/ui';
 import { MedidorSelo, Trajetoria, EixosBullet, RadialCriterios, MapaCalor, BarraSituacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 
@@ -103,7 +103,7 @@ export default function Dashboard() {
             <tbody>
               {atencao.map((r) => (
                 <tr class="click" onClick={() => abrir(r.criterio.id)}>
-                  <td><b>{r.criterio.codigo}</b><span class="sub">{r.criterio.titulo}</span></td>
+                  <td><NomeCriterio c={r.criterio} /><span class="sub">{r.criterio.titulo}</span></td>
                   <td><StatusSituacao s={r.situacao} /></td>
                   <td class="n num nowrap">{num(r.expectativa)} / {num(r.meta ?? r.max)}</td>
                 </tr>
@@ -165,7 +165,7 @@ export function TabelaResumo({ itens, abrir }: { itens: import('../lib/score').R
       <tbody>
         {itens.map((r) => (
           <tr class="click" onClick={() => abrir(r.criterio.id)}>
-            <td><b>{r.criterio.codigo}</b><span class="sub">{r.criterio.titulo}</span></td>
+            <td><NomeCriterio c={r.criterio} /><span class="sub">{r.criterio.titulo}</span></td>
             <td><StatusSituacao s={r.situacao} /></td>
             <td><ProgressCell valor={r.atual} max={r.max} /></td>
             <td class="n num">{num(r.atual)} / {num(r.max)}</td>

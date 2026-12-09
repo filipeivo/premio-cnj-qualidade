@@ -4,7 +4,7 @@ import { useApp } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { dataBR, mesCurto, num, SITUACAO, TEMPORALIDADE } from '../lib/format';
 import type { ResultadoCriterio } from '../lib/score';
-import { Empty, Erro, Loading, ProgressCell, Seg, StatusSituacao } from '../components/ui';
+import { Empty, Erro, Loading, NomeCriterio, ProgressCell, Seg, StatusSituacao } from '../components/ui';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
 
@@ -31,7 +31,7 @@ export default function Criterios() {
     if (sit) l = l.filter((r) => r.situacao === sit);
     if (uni) l = l.filter((r) => (uni === '-' ? !r.unidadeCriterio : r.unidadeCriterio === uni || r.unidadeInformacao === uni));
     const b = busca.trim().toLowerCase();
-    if (b) l = l.filter((r) => (r.criterio.codigo + ' ' + r.criterio.titulo + ' ' + (r.criterio.descricao ?? '')).toLowerCase().includes(b));
+    if (b) l = l.filter((r) => [r.criterio.codigo, r.criterio.apelido, r.criterio.titulo, r.criterio.descricao].join(' ').toLowerCase().includes(b));
     return l;
   }, [res, aba, escopo, eixo, sit, uni, busca, perfil?.unidade_id]);
 
@@ -88,7 +88,7 @@ export default function Criterios() {
                 return (
                   <tr class="click" key={r.criterio.id} onClick={() => route('/criterios/' + r.criterio.id)}>
                     <td style={{ minWidth: 210 }}>
-                      <b>{r.criterio.codigo}</b>
+                      <NomeCriterio c={r.criterio} />
                       {r.criterio.subpremio_id && <span class="badge" style={{ marginLeft: 6 }}>{sub.get(r.criterio.subpremio_id)}</span>}
                       <span class="sub">{r.criterio.titulo}</span>
                       <span class="sub faint">{TEMPORALIDADE[r.criterio.temporalidade]} · {r.criterio.unidade_medida} · {r.criterio.preenchimento === 'importacao' ? 'importação' : 'manual'}</span>

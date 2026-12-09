@@ -2,7 +2,13 @@ import type { ComponentChildren, ButtonHTMLAttributes } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { Icon } from './icons';
 import { SITUACAO } from '../lib/format';
-import type { Selo, Situacao } from '../lib/types';
+import type { Criterio, Selo, Situacao } from '../lib/types';
+
+// ---------- Nome do critério: apelido em negrito e o código entre parênteses ----------
+export function NomeCriterio({ c }: { c: Pick<Criterio, 'codigo'> & { apelido?: string | null } }) {
+  const apelido = c.apelido?.trim();
+  return apelido ? <><b>{apelido}</b> <span class="muted nowrap">({c.codigo})</span></> : <b>{c.codigo}</b>;
+}
 
 // ---------- Toasts ----------
 type T = { id: number; msg: string; tipo: 'ok' | 'error' };

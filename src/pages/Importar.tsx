@@ -6,7 +6,7 @@ import { invalidar } from '../lib/data';
 import { competenciaAtual, mesLongo, num } from '../lib/format';
 import { baixarCSV, lerArquivo, mapearCabecalho, normCompetencia, normNumero, parseCSV, type Celula } from '../lib/planilha';
 import type { ResultadoCriterio } from '../lib/score';
-import { Btn, Erro, Loading, toast } from '../components/ui';
+import { Btn, Erro, Loading, NomeCriterio, toast } from '../components/ui';
 import { Icon } from '../components/icons';
 
 interface Linha {
@@ -135,7 +135,7 @@ export default function Importar() {
           <h3>Critérios importáveis</h3>
           <p class="small muted">{importaveis.length} critério(s) com preenchimento por importação {isGestor ? 'neste tribunal' : 'na sua unidade'}.</p>
           <div style={{ maxHeight: 260, overflowY: 'auto' }} class="stack">
-            {importaveis.map((r) => <div key={r.criterio.id} class="small"><b>{r.criterio.codigo}</b> <span class="muted">· máx. {num(r.max)}</span><div class="faint">{r.criterio.titulo}</div></div>)}
+            {importaveis.map((r) => <div key={r.criterio.id} class="small"><NomeCriterio c={r.criterio} /> <span class="muted">· máx. {num(r.max)}</span><div class="faint">{r.criterio.titulo}</div></div>)}
           </div>
         </div>
       </div>
@@ -152,7 +152,7 @@ export default function Importar() {
               {linhas.map((l) => (
                 <tr key={l.n}>
                   <td class="faint">{l.n}</td>
-                  <td><b>{l.codigo || '—'}</b>{l.r && <span class="sub">{l.r.criterio.titulo}</span>}</td>
+                  <td>{l.r ? <NomeCriterio c={l.r.criterio} /> : <b>{l.codigo || '—'}</b>}{l.r && <span class="sub">{l.r.criterio.titulo}</span>}</td>
                   <td class="nowrap">{l.competencia ? mesLongo(l.competencia) : '—'}</td>
                   <td class="n num">{num(l.pontuacao)}</td>
                   <td class="n num">{num(l.expectativa)}</td>

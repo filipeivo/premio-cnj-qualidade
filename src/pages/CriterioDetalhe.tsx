@@ -6,7 +6,7 @@ import { sb, msgErro } from '../lib/supabase';
 import { q, invalidar } from '../lib/data';
 import { competenciaAtual, dataHoraBR, mesLongo, num, pct, SITUACAO, TEMPORALIDADE } from '../lib/format';
 import type { Acompanhamento, Medicao, Situacao } from '../lib/types';
-import { Btn, Empty, Erro, Field, Loading, Modal, ProgressCell, StatusSituacao, toast } from '../components/ui';
+import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, toast } from '../components/ui';
 import { CriterioMensal } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
@@ -76,7 +76,8 @@ export default function CriterioDetalhe() {
             <span class="badge">{TEMPORALIDADE[c.temporalidade]}</span>
             <span class="badge">{c.preenchimento === 'importacao' ? 'Preenchimento por importação' : 'Preenchimento manual'}</span>
           </div>
-          <h1>{c.codigo} · {c.titulo}</h1>
+          <h1>{c.apelido?.trim() || c.codigo}{c.apelido?.trim() && <span class="muted" style={{ fontWeight: 400 }}> ({c.codigo})</span>}</h1>
+          <p>{c.titulo}</p>
         </div>
         <StatusSituacao s={r.situacao} />
       </div>
@@ -136,7 +137,7 @@ export default function CriterioDetalhe() {
             <thead><tr><th>Indicador</th><th>Alcance</th><th class="n">Atual</th><th class="n">Expectativa</th></tr></thead>
             <tbody>{indicadoresSub.criterios.map((s) => (
               <tr class="click" onClick={() => { location.href = '/criterios/' + s.criterio.id; }}>
-                <td><b>{s.criterio.codigo}</b><span class="sub">{s.criterio.titulo}</span></td>
+                <td><NomeCriterio c={s.criterio} /><span class="sub">{s.criterio.titulo}</span></td>
                 <td><ProgressCell valor={s.atual} max={s.max} /></td>
                 <td class="n num">{num(s.atual)} / {num(s.max)}</td><td class="n num">{num(s.expectativa)}</td>
               </tr>))}</tbody>

@@ -1,0 +1,367 @@
+ano;codigo;subpremio;apelido
+2025;2025.GOV.09.I.a;;Priorização 1G - Servidores
+2025;2025.GOV.09.I.b;;Priorização 1G - FC
+2025;2025.GOV.09.I.c;;Priorização 1G - CJ
+2025;2025.GOV.09.I.d;;Apoio indireto - Servidores
+2025;2025.GOV.09.I.e;;Apoio indireto - FC
+2025;2025.GOV.09.I.f;;Apoio indireto - CJ
+2025;2025.GOV.09.I.g;;Priorização 1G - Orçamento
+2025;2025.GOV.09.II.a1;;Gestão Participativa - Consulta
+2025;2025.GOV.09.II.a2;;Gestão Participativa - Audiência
+2025;2025.GOV.09.II.b;;Gestão Participativa - Reuniões
+2025;2025.GOV.09.III;;Socioambiental - IDS
+2025;2025.GOV.09.IV.a;;Saúde - NatJus
+2025;2025.GOV.09.IV.b;;Saúde - Plano estadual
+2025;2025.GOV.09.IV.c;;Saúde - Cooperação
+2025;2025.GOV.09.IV.d;;Saúde - Cursos
+2025;2025.GOV.09.IV.e;;Saúde - Unidade especializada
+2025;2025.GOV.09.V;;Centro de Inteligência
+2025;2025.GOV.09.VI.a;;Assédio - Campanha
+2025;2025.GOV.09.VI.b;;Assédio - Capacitação chefias
+2025;2025.GOV.09.VI.c;;Assédio - Semana
+2025;2025.GOV.09.VI.d;;Assédio - Pesquisa
+2025;2025.GOV.09.VII.a;;Memória - Eliminação documental
+2025;2025.GOV.09.VII.b1;;Memória - Ambiente físico
+2025;2025.GOV.09.VII.b2;;Memória - Ambiente virtual
+2025;2025.GOV.09.VIII.a;;JR - Núcleo
+2025;2025.GOV.09.VIII.b1;;JR - Formação inicial
+2025;2025.GOV.09.VIII.b2;;JR - Formação continuada
+2025;2025.GOV.09.VIII.c;;JR - Casos
+2025;2025.GOV.09.IX.a;;GMF - Estrutura
+2025;2025.GOV.09.IX.b;;GMF - Equipe
+2025;2025.GOV.09.X;;Inspeções - Estabelecimentos penais
+2025;2025.GOV.09.XI.a;;Socioeducativo - Meio fechado
+2025;2025.GOV.09.XI.b;;Socioeducativo - Meio aberto
+2025;2025.GOV.09.XII.a;;Paridade - Promoções
+2025;2025.GOV.09.XII.b;;Paridade - Bancas
+2025;2025.GOV.09.XII.c;;Paridade - Alta administração
+2025;2025.GOV.09.XII.d;;Paridade - Cortes eleitorais
+2025;2025.GOV.09.XII.e;;Paridade - Chefias
+2025;2025.GOV.09.XIII;;CEAV
+2025;2025.GOV.09.XIV.a1;;Acessibilidade - Eventos
+2025;2025.GOV.09.XIV.a2;;Acessibilidade - Tecnologia assistiva
+2025;2025.GOV.09.XIV.a31;;Acessibilidade - Capacitação
+2025;2025.GOV.09.XIV.a32;;Acessibilidade - Servidores
+2025;2025.GOV.09.XIV.a33;;Acessibilidade - Magistrados
+2025;2025.GOV.09.XIV.b;;Linguagem simples
+2025;2025.GOV.09.XV.a;;Inovação - Laboratório
+2025;2025.GOV.09.XV.b;;Inovação - Design thinking
+2025;2025.GOV.09.XVI.a;;Cooperação Judiciária - Núcleo
+2025;2025.GOV.09.XVI.b;;Cooperação Judiciária - Magistrados
+2025;2025.GOV.09.XVII.a;;Capacitação - Temas sensíveis
+2025;2025.GOV.09.XVII.b;;Capacitação - Depoimento especial
+2025;2025.GOV.09.XVIII;;VD - Facilitadores
+2025;2025.GOV.09.XIX;;Juizados VD - Equipe
+2025;2025.GOV.09.XX;;Inclusão - Vagas VD
+2025;2025.GOV.09.XXI;;Aposentadoria - PPA
+2025;2025.GOV.09.XXII.a;;Protocolo VD - Programa
+2025;2025.GOV.09.XXII.b;;Protocolo VD - Campanha
+2025;2025.GOV.09.XXII.c;;Protocolo VD - Evento
+2025;2025.GOV.09.XXIII;;Eleitores PcD
+2025;2025.GOV.09.XXIV;;Material de eleições
+2025;2025.GOV.09.XXV.a;;Primeira Infância - Comitê
+2025;2025.GOV.09.XXV.b;;Primeira Infância - Unidade
+2025;2025.GOV.09.XXVI;;Equidade Racial - Iper
+2025;2025.PRO.10.I;;IPC-Jus
+2025;2025.PRO.10.II;;Taxa de Congestionamento
+2025;2025.PRO.10.III;;Processos pendentes
+2025;2025.PRO.10.IV.a;;Conciliação - 1º grau
+2025;2025.PRO.10.IV.b;;Conciliação - Juizados
+2025;2025.PRO.10.IV.c;;Conciliação - 2º grau
+2025;2025.PRO.10.IV.d;;Conciliação - Títulos extrajudiciais
+2025;2025.PRO.10.IV.e;;Conciliação - Execução judicial
+2025;2025.PRO.10.V.m1;;Meta 1
+2025;2025.PRO.10.V.m2;;Meta 2
+2025;2025.PRO.10.V.m3;;Meta 3
+2025;2025.PRO.10.V.m4;;Meta 4
+2025;2025.PRO.10.V.m5;;Meta 5
+2025;2025.PRO.10.V.m6;;Meta 6
+2025;2025.PRO.10.V.m7;;Meta 7
+2025;2025.PRO.10.V.m8;;Meta 8
+2025;2025.PRO.10.V.m9;;Meta 9
+2025;2025.PRO.10.V.m10;;Meta 10
+2025;2025.PRO.10.V.m11;;Meta 11
+2025;2025.PRO.10.VI;;Processos antigos
+2025;2025.PRO.10.VII.a;;Celeridade - VD
+2025;2025.PRO.10.VII.b;;Celeridade - Feminicídio
+2025;2025.PRO.10.VII.c;;Celeridade - Medidas protetivas
+2025;2025.PRO.10.VIII;;Celeridade - Saúde
+2025;2025.PRO.10.IX;;Celeridade - Assistencial
+2025;2025.PRO.10.X.a;;Adoção - Reavaliação acolhimentos
+2025;2025.PRO.10.X.b1;;Adoção - Prazo adoção
+2025;2025.PRO.10.X.b2;;Adoção - Prazo destituição
+2025;2025.PRO.10.X.c;;Adoção - CPF acolhidos
+2025;2025.PRO.10.XI.a;;Celeridade - Ações penais
+2025;2025.PRO.10.XI.b;;Celeridade - Júri
+2025;2025.PRO.10.XII;;IRDR/IAC
+2025;2025.PRO.10.XIII.a;;IAD - 1º grau
+2025;2025.PRO.10.XIII.b;;IAD - 2º grau
+2025;2025.PRO.10.XIV.a;;Ambiental - IAD
+2025;2025.PRO.10.XIV.b;;Ambiental - Estoque antigo
+2025;2025.PRO.10.XV;;SEEU - Progressão
+2025;2025.PRO.10.XVI.a;;Audiências concentradas - Regulamentação
+2025;2025.PRO.10.XVI.b;;Audiências concentradas - Realização
+2025;2025.PRO.10.XVII;;Celeridade - Atos infracionais
+2025;2025.TRA.11.I;;Ranking da Transparência
+2025;2025.TRA.11.II;;Atendimento ao Cidadão
+2025;2025.DAT.12.I.a1;;DataJud - Assuntos
+2025;2025.DAT.12.I.a2;;DataJud - Movimentos
+2025;2025.DAT.12.I.a3;;DataJud - Complementos
+2025;2025.DAT.12.I.b1;;DataJud - Polo ativo
+2025;2025.DAT.12.I.b2;;DataJud - Polo passivo
+2025;2025.DAT.12.I.b3;;DataJud - Representante
+2025;2025.DAT.12.I.b4;;DataJud - OAB
+2025;2025.DAT.12.I.c1;;DataJud - Audiência
+2025;2025.DAT.12.I.c2;;DataJud - Remessa
+2025;2025.DAT.12.I.c3;;DataJud - Classe
+2025;2025.DAT.12.I.c4;;DataJud - Suspensão
+2025;2025.DAT.12.I.c5;;DataJud - Medidas protetivas
+2025;2025.DAT.12.I.c6;;DataJud - Assuntos júri
+2025;2025.DAT.12.I.c7;;DataJud - Sessão júri
+2025;2025.DAT.12.I.c8;;DataJud - Polo júri
+2025;2025.DAT.12.I.c9;;DataJud - CPF magistrado
+2025;2025.DAT.12.I.d1;;MTD - Classe
+2025;2025.DAT.12.I.d2;;MTD - Órgão julgador
+2025;2025.DAT.12.I.d3;;MTD - Colegiado
+2025;2025.DAT.12.I.d4;;MTD - Juízo Digital
+2025;2025.DAT.12.I.d5;;MTD - Custas
+2025;2025.DAT.12.I.d6;;MTD - Prioridade
+2025;2025.DAT.12.II.a;;MPM - Serventias
+2025;2025.DAT.12.II.b;;MPM - Magistrados
+2025;2025.DAT.12.II.c;;MPM - Servidores
+2025;2025.DAT.12.III.a;;Saneamento - Classes
+2025;2025.DAT.12.III.b;;Saneamento - Assuntos
+2025;2025.DAT.12.III.c1;;Saneamento - Polo ativo
+2025;2025.DAT.12.III.c2;;Saneamento - Polo passivo
+2025;2025.DAT.12.IV;;Processo eletrônico
+2025;2025.DAT.12.V.a;;iGov-TIC-JUD
+2025;2025.DAT.12.V.b;;iGov-TIC-JUD - Servidores
+2025;2025.DAT.12.VI.a;;PDPJ-Br - Acessos
+2025;2025.DAT.12.VI.b;;PDPJ-Br - Peticionamento
+2025;2025.DAT.12.VII.a;;Codex - Casos novos
+2025;2025.DAT.12.VII.b;;Codex - Casos baixados
+2025;2025.DAT.12.VII.c;;Codex - SCA/MPM
+2025;2025.DAT.12.VII.d;;Codex - Classes
+2025;2025.DAT.12.VII.e;;Codex - Assuntos
+2025;2025.DAT.12.VII.f;;Codex - Latência
+2025;2025.DAT.12.VIII.a;;PID - Nível 1
+2025;2025.DAT.12.VIII.b;;PID - Níveis 2-4
+2025;2025.DAT.12.IX;;BNMP - Divergência
+2025;2025.DAT.12.X;;Domicílio Eletrônico
+2025;2025.DAT.12.XI;;DJEN
+2026;2026.GOV.09.I.a;;Priorização 1G - Servidores
+2026;2026.GOV.09.I.b;;Priorização 1G - FC/CJ
+2026;2026.GOV.09.I.c;;Apoio indireto - Servidores
+2026;2026.GOV.09.I.d;;Apoio indireto - FC/CJ
+2026;2026.GOV.09.I.e;;Priorização 1G - Orçamento
+2026;2026.GOV.09.II.a1;;Gestão Participativa - Consulta
+2026;2026.GOV.09.II.a2;;Gestão Participativa - Audiência
+2026;2026.GOV.09.II.b;;Gestão Participativa - Reuniões
+2026;2026.GOV.09.III;;Socioambiental - IDS
+2026;2026.GOV.09.IV.a;;Saúde - NatJus
+2026;2026.GOV.09.IV.b;;Saúde - Cursos
+2026;2026.GOV.09.IV.c;;Saúde - Unidade especializada
+2026;2026.GOV.09.IV.d;;Saúde - Semana Nacional
+2026;2026.GOV.09.V.a;;Assédio - Campanha
+2026;2026.GOV.09.V.b;;Assédio - Semana
+2026;2026.GOV.09.V.c;;Assédio - Capacitação chefias
+2026;2026.GOV.09.V.d;;Assédio - Capacitação magistrados
+2026;2026.GOV.09.VI.a;;Memória - Eliminação documental
+2026;2026.GOV.09.VI.b1;;Memória - Ambiente físico
+2026;2026.GOV.09.VI.b2;;Memória - Ambiente virtual
+2026;2026.GOV.09.VII.a;;JR - Núcleo
+2026;2026.GOV.09.VII.b;;JR - Casos
+2026;2026.GOV.09.VIII.a;;GMF - Estrutura
+2026;2026.GOV.09.VIII.b;;GMF - Equipe
+2026;2026.GOV.09.IX.a;;Socioeducativo - Meio fechado
+2026;2026.GOV.09.IX.b;;Socioeducativo - Meio aberto
+2026;2026.GOV.09.X.a;;Paridade - Promoções
+2026;2026.GOV.09.X.b;;Paridade - Bancas
+2026;2026.GOV.09.X.c;;Paridade - Alta administração
+2026;2026.GOV.09.X.d;;Paridade - Cortes eleitorais
+2026;2026.GOV.09.X.e;;Paridade - Chefias
+2026;2026.GOV.09.XI;;CEAV
+2026;2026.GOV.09.XII.a;;Acessibilidade - Capacitação
+2026;2026.GOV.09.XII.b;;Acessibilidade - Servidores
+2026;2026.GOV.09.XII.c;;Acessibilidade - Magistrados
+2026;2026.GOV.09.XIII;;Capacitação - Temas sensíveis
+2026;2026.GOV.09.XIV;;VD - Facilitadores
+2026;2026.GOV.09.XV;;Juizados VD - Equipe
+2026;2026.GOV.09.XVI;;Inclusão - Vagas VD
+2026;2026.GOV.09.XVII;;Aposentadoria - PPA
+2026;2026.GOV.09.XVIII.a;;Protocolo VD - Programa
+2026;2026.GOV.09.XVIII.b;;Protocolo VD - Campanha
+2026;2026.GOV.09.XVIII.c;;Protocolo VD - Evento
+2026;2026.GOV.09.XIX.a;;Equipes técnicas - Instrumentalidade
+2026;2026.GOV.09.XIX.b;;Equipes técnicas - Atuação
+2026;2026.GOV.09.XX;;Equidade Racial - Iper
+2026;2026.GOV.09.XXI.a;;Adoção - Reavaliação acolhimentos
+2026;2026.GOV.09.XXI.b1;;Adoção - Prazo adoção
+2026;2026.GOV.09.XXI.b2;;Adoção - Prazo destituição
+2026;2026.GOV.09.XXI.c;;Adoção - Etnia SNA
+2026;2026.GOV.09.XXI.d1;;Família Acolhedora - GTI
+2026;2026.GOV.09.XXI.d2;;Família Acolhedora - Ações
+2026;2026.GOV.09.XXII;;Pessoa Idosa
+2026;2026.GOV.09.XXIII;;PopRuaJud
+2026;2026.GOV.09.XXIV.a;;SIDH - Links
+2026;2026.GOV.09.XXIV.b;;SIDH - Cursos
+2026;2026.GOV.09.XXV.a;;Pena Justa - Inspeções
+2026;2026.GOV.09.XXV.b1;;Pena Justa - Tortura
+2026;2026.GOV.09.XXV.b2;;Pena Justa - Óbitos
+2026;2026.GOV.09.XXV.c;;Pena Justa - Antimanicomial
+2026;2026.GOV.09.XXV.d1;;Pena Justa - Formação
+2026;2026.GOV.09.XXV.d2;;Pena Justa - Cursos regulares
+2026;2026.PRO.10.I;;IPC-Jus
+2026;2026.PRO.10.II;;Processos pendentes
+2026;2026.PRO.10.III.a;;Conciliação - 1º grau
+2026;2026.PRO.10.III.b;;Conciliação - Juizados
+2026;2026.PRO.10.III.c;;Conciliação - 2º grau
+2026;2026.PRO.10.III.d;;Conciliação - Títulos extrajudiciais
+2026;2026.PRO.10.III.e;;Conciliação - Execução fiscal
+2026;2026.PRO.10.III.f;;Conciliação - Execução judicial
+2026;2026.PRO.10.IV.m1;;Meta 1
+2026;2026.PRO.10.IV.m2;;Meta 2
+2026;2026.PRO.10.IV.m3;;Meta 3
+2026;2026.PRO.10.IV.m4;;Meta 4
+2026;2026.PRO.10.IV.m5;;Meta 5
+2026;2026.PRO.10.IV.m6;;Meta 6
+2026;2026.PRO.10.IV.m7;;Meta 7
+2026;2026.PRO.10.IV.m8;;Meta 8
+2026;2026.PRO.10.IV.m9;;Meta 9
+2026;2026.PRO.10.IV.m10;;Meta 10
+2026;2026.PRO.10.V;;Processos antigos
+2026;2026.PRO.10.VI.a;;Celeridade - VD
+2026;2026.PRO.10.VI.b;;Celeridade - Feminicídio
+2026;2026.PRO.10.VI.c;;Celeridade - Medidas protetivas
+2026;2026.PRO.10.VII.a;;Celeridade - Saúde
+2026;2026.PRO.10.VII.b1;;Conciliação - Saúde pública
+2026;2026.PRO.10.VII.b2;;Conciliação - Saúde suplementar
+2026;2026.PRO.10.VIII;;Celeridade - Assistencial
+2026;2026.PRO.10.IX.a;;Celeridade - Ações penais
+2026;2026.PRO.10.IX.b;;Celeridade - Júri
+2026;2026.PRO.10.X;;IRDR/IAC
+2026;2026.PRO.10.XI.a;;IAD - 1º grau
+2026;2026.PRO.10.XI.b;;IAD - 2º grau
+2026;2026.PRO.10.XII.a;;Ambiental - IAD
+2026;2026.PRO.10.XII.b;;Ambiental - Estoque antigo
+2026;2026.PRO.10.XIII.a;;SEEU - Progressão
+2026;2026.PRO.10.XIII.b;;SEEU - Término pena
+2026;2026.PRO.10.XIV.a;;Audiências concentradas - Regulamentação
+2026;2026.PRO.10.XIV.b;;Audiências concentradas - Realização
+2026;2026.PRO.10.XV;;Celeridade - Atos infracionais
+2026;2026.TRA.11.I;;Ranking da Transparência
+2026;2026.TRA.11.II;;Atendimento ao Cidadão
+2026;2026.DAT.12.I.a1;;DataJud - Assuntos
+2026;2026.DAT.12.I.a2;;DataJud - Movimentos
+2026;2026.DAT.12.I.a3;;DataJud - Complementos
+2026;2026.DAT.12.I.b1;;DataJud - Polo ativo
+2026;2026.DAT.12.I.b2;;DataJud - Polo passivo
+2026;2026.DAT.12.I.b3;;DataJud - Representante
+2026;2026.DAT.12.I.b4;;DataJud - OAB
+2026;2026.DAT.12.I.b5;;DataJud - Raça/cor
+2026;2026.DAT.12.I.c1;;DataJud - Remessa
+2026;2026.DAT.12.I.c2;;DataJud - Classe
+2026;2026.DAT.12.I.c3;;DataJud - Suspensão
+2026;2026.DAT.12.I.c4;;DataJud - Medidas protetivas
+2026;2026.DAT.12.I.c5;;DataJud - Sessão júri
+2026;2026.DAT.12.I.c6;;DataJud - CPF magistrado
+2026;2026.DAT.12.I.c7;;DataJud - Geoespacial
+2026;2026.DAT.12.I.d1;;MTD - Classe
+2026;2026.DAT.12.I.d2;;MTD - Órgão julgador
+2026;2026.DAT.12.I.d3;;MTD - Prioridade
+2026;2026.DAT.12.II.a;;MPM - Serventias
+2026;2026.DAT.12.II.b;;MPM - Magistrados
+2026;2026.DAT.12.II.c;;MPM - Servidores
+2026;2026.DAT.12.II.d;;MPM - Força auxiliar
+2026;2026.DAT.12.III.a;;Saneamento - Classes
+2026;2026.DAT.12.III.b;;Saneamento - Assuntos
+2026;2026.DAT.12.III.c1;;Saneamento - Polo ativo
+2026;2026.DAT.12.III.c2;;Saneamento - Polo passivo
+2026;2026.DAT.12.IV;;Processo eletrônico
+2026;2026.DAT.12.V.a;;iGov-TIC-JUD
+2026;2026.DAT.12.V.b;;iGov-TIC-JUD - Servidores
+2026;2026.DAT.12.VI.a;;PDPJ-Br - Peticionamento
+2026;2026.DAT.12.VI.b;;PDPJ-Br - Remessas
+2026;2026.DAT.12.VII.a;;Codex - Casos novos
+2026;2026.DAT.12.VII.b;;Codex - Casos baixados
+2026;2026.DAT.12.VII.c;;Codex - SCA/MPM
+2026;2026.DAT.12.VII.d;;Codex - Classes
+2026;2026.DAT.12.VII.e;;Codex - Assuntos
+2026;2026.DAT.12.VII.f;;Codex - Latência
+2026;2026.DAT.12.VII.g;;Codex - Download
+2026;2026.DAT.12.VIII.a;;PID - Nível 1
+2026;2026.DAT.12.VIII.b;;PID - Níveis 2-4
+2026;2026.DAT.12.IX.a;;BNMP - CPF
+2026;2026.DAT.12.IX.b1;;BNMP - Raça/cor
+2026;2026.DAT.12.IX.b2;;BNMP - Gênero
+2026;2026.DAT.12.IX.b3;;BNMP - Orientação sexual
+2026;2026.DAT.12.IX.b4;;BNMP - Escolaridade
+2026;2026.DAT.12.IX.b5;;BNMP - Moradia
+2026;2026.DAT.12.X;;Domicílio Eletrônico
+2026;2026.DAT.12.XI;;DJEN
+2027;2027.GOV.09.I;;Priorização 1G
+2027;2027.GOV.09.II;;Gestão Participativa
+2027;2027.GOV.09.III;;Socioambiental - IDS
+2027;2027.GOV.09.IV;;Judicialização da Saúde
+2027;2027.GOV.09.V;;Assédio e Discriminação
+2027;2027.GOV.09.VI;;Memória e Documentação
+2027;2027.GOV.09.VII;;Justiça Restaurativa
+2027;2027.GOV.09.VIII;;Estrutura do GMF
+2027;2027.GOV.09.IX;;Inspeções socioeducativas
+2027;2027.GOV.09.X;;Paridade de gênero
+2027;2027.GOV.09.XI;;CEAV
+2027;2027.GOV.09.XII;;Acessibilidade - Capacitação
+2027;2027.GOV.09.XIII;;Capacitação - Temas sensíveis
+2027;2027.GOV.09.XIV;;VD - Facilitadores
+2027;2027.GOV.09.XV;;Juizados VD - Equipe
+2027;2027.GOV.09.XVI;;Inclusão - Vagas VD
+2027;2027.GOV.09.XVII;;Aposentadoria - PPA
+2027;2027.GOV.09.XVIII;;Protocolo VD
+2027;2027.GOV.09.XIX;;Equipes técnicas - Capacitação
+2027;2027.GOV.09.XX;;Equidade Racial - Iper
+2027;2027.GOV.09.XXI;;Adoção e Acolhimento
+2027;2027.GOV.09.XXII;;Pessoa Idosa
+2027;2027.GOV.09.XXIII;;PopRuaJud
+2027;2027.GOV.09.XXIV;;SIDH
+2027;2027.GOV.09.XXV.a;;Pena Justa - Inspeções
+2027;2027.GOV.09.XXV.b;;Pena Justa - Fluxos
+2027;2027.GOV.09.XXV.c;;Pena Justa - Antimanicomial
+2027;2027.GOV.09.XXV.d;;Pena Justa - Formação
+2027;2027.PRO.10.I;;IPC-Jus
+2027;2027.PRO.10.II;;Processos pendentes
+2027;2027.PRO.10.III;;Conciliação
+2027;2027.PRO.10.IV;;Metas Nacionais
+2027;2027.PRO.10.V;;Processos antigos
+2027;2027.PRO.10.VI;;Celeridade - VD
+2027;2027.PRO.10.VII;;Celeridade - Saúde
+2027;2027.PRO.10.VIII;;Celeridade - Assistencial
+2027;2027.PRO.10.IX;;Celeridade - Ações penais
+2027;2027.PRO.10.X;;IRDR/IAC
+2027;2027.PRO.10.XI;;IAD - Unidades
+2027;2027.PRO.10.XII;;Ações ambientais
+2027;2027.PRO.10.XIII;;SEEU - Incidentes
+2027;2027.PRO.10.XIV;;Audiências concentradas
+2027;2027.PRO.10.XV;;Celeridade - Atos infracionais
+2027;2027.TRA.11.I;;Ranking da Transparência
+2027;2027.TRA.11.II;;Atendimento ao Cidadão
+2027;2027.DAT.12.I;;DataJud - Qualidade
+2027;2027.DAT.12.II;;MPM
+2027;2027.DAT.12.III;;Saneamento DataJud
+2027;2027.DAT.12.IV;;Processo eletrônico
+2027;2027.DAT.12.V;;iGov-TIC-JUD
+2027;2027.DAT.12.VI;;PDPJ-Br
+2027;2027.DAT.12.VII;;Codex
+2027;2027.DAT.12.VIII;;PID
+2027;2027.DAT.12.IX;;BNMP - Dados sociais
+2027;2027.DAT.12.X;;Domicílio Eletrônico
+2027;2027.DAT.12.XI;;DJEN
+2027;2027.PRO.10.III.a;Prêmio Conciliar é Legal;Conciliação - 1º grau
+2027;2027.PRO.10.III.b;Prêmio Conciliar é Legal;Conciliação - Juizados
+2027;2027.PRO.10.III.c;Prêmio Conciliar é Legal;Conciliação - 2º grau
+2027;2027.PRO.10.III.d;Prêmio Conciliar é Legal;Conciliação - Títulos extrajudiciais
+2027;2027.PRO.10.III.e;Prêmio Conciliar é Legal;Conciliação - Execução judicial
+2027;Ind. I;Prêmio Conciliar é Legal;Conciliação - 1º grau
+2027;Ind. II;Prêmio Conciliar é Legal;Conciliação - Juizados
+2027;Ind. IV;Prêmio Conciliar é Legal;Conciliação - 2º grau
+2027;Ind. V;Prêmio Conciliar é Legal;Conciliação - Títulos extrajudiciais
+2027;Ind. VI;Prêmio Conciliar é Legal;Conciliação - Execução judicial

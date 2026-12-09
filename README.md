@@ -29,6 +29,7 @@ Nenhum gestor/usuário acessa dados de outro tribunal (testado em `supabase/test
 3. `003_seed_base.sql` – ramos da Justiça e os 27 TJs
 4. `004_seed_2027.sql` – certame 2027 (Portaria CNJ 471/2025 + Anexos V–VIII da Portaria 554/2026): 4 eixos, 56 critérios, 2.405 pts na Justiça Estadual. Gerado por `scripts/gerar-seed.py` a partir de `supabase/data/premio_2027.json`.
 5. `005_alternar_perfil.sql` – admin vinculado a um tribunal pode alternar para o perfil de gestor (`alternar_perfil`)
+6. `010_apelido_criterios.sql` – coluna `apelido` e apelido curto (até 3 palavras) de cada critério de 2025, 2026 e 2027, exibido como **Apelido (código)**. Gerado por `scripts/gerar-apelidos.py` a partir de `supabase/data/apelidos_criterios.csv` (base: coluna APELIDO das matrizes do TJSC). Numerada 010 para não colidir com as migrações 006–009 de outra branch.
 
 > As faixas de selo (Diamante 85%, Ouro 80%, Prata 75%) vieram de fontes secundárias e devem ser conferidas no Art. 14 da Portaria 471/2025 — editáveis em **Administração › Certames**.
 

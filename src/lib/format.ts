@@ -3,6 +3,12 @@ const nf1 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1, minimumFr
 export const num = (v: number | null | undefined) => (v == null || Number.isNaN(v) ? '—' : nf.format(v));
 export const pct = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? '—' : nf1.format(v) + '%');
 
+/** Rótulo do critério em texto: "Apelido (código)"; sem apelido, só o código. */
+export const rotuloCriterio = (c: { apelido?: string | null; codigo: string }) =>
+  c.apelido?.trim() ? `${c.apelido.trim()} (${c.codigo})` : c.codigo;
+/** Nome curto do critério: apelido ou, na falta dele, o código. */
+export const nomeCurtoCriterio = (c: { apelido?: string | null; codigo: string }) => c.apelido?.trim() || c.codigo;
+
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const MESES_LONGOS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 

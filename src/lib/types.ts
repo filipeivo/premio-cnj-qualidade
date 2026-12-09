@@ -23,6 +23,8 @@ export interface CriterioRamo { criterio_id: string; ramo: string; pontuacao_max
 export interface Criterio {
   id: string; certame_id: string; eixo_id: string | null; subpremio_id: string | null;
   codigo: string; titulo: string; descricao: string | null; regras: string | null;
+  /** nome curto exibido no lugar do código: "Apelido (código)" */
+  apelido: string | null;
   temporalidade: Temporalidade; unidade_medida: string; preenchimento: Preenchimento;
   ordem: number; ativo: boolean; criterio_ramos: CriterioRamo[];
 }
