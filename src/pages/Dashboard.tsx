@@ -79,10 +79,16 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div class="grid g2">
-        <div class="card">
-          <div class="card-head"><div><h3>Desempenho por eixo</h3><p>Pontos obtidos, expectativa e meta sobre o máximo de cada eixo</p></div></div>
-          <EixosBullet eixos={res.eixos} />
+      <div class="grid g2 topo">
+        <div class="stack" style={{ gap: 16 }}>
+          <div class="card">
+            <div class="card-head"><div><h3>Desempenho por eixo</h3><p>Pontos obtidos, expectativa e meta sobre o máximo de cada eixo</p></div></div>
+            <EixosBullet eixos={res.eixos} />
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h3>Situação dos planos de ação</h3><p>Distribuição dos critérios por situação</p></div></div>
+            <BarraSituacao situacoes={res.situacoes} />
+          </div>
         </div>
         <div class="card">
           <div class="card-head"><div><h3>Mapa radial dos critérios</h3><p>Clique em uma fatia para abrir o critério</p></div></div>
@@ -90,32 +96,26 @@ export default function Dashboard() {
         </div>
       </div>
 
+      <div class="card flush">
+        <div class="card-head"><div><h3>Pontos de atenção</h3><p>Em risco ou com expectativa abaixo da meta</p></div></div>
+        {atencao.length ? (
+          <div class="table-wrap"><table class="t">
+            <tbody>
+              {atencao.map((r) => (
+                <tr class="click" onClick={() => abrir(r.criterio.id)}>
+                  <td><b>{r.criterio.codigo}</b><span class="sub">{r.criterio.titulo}</span></td>
+                  <td><StatusSituacao s={r.situacao} /></td>
+                  <td class="n num nowrap">{num(r.expectativa)} / {num(r.meta ?? r.max)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+        ) : <Empty icone="checkc">Nenhum critério em risco no momento.</Empty>}
+      </div>
+
       <div class="card">
         <div class="card-head"><div><h3>Evolução mensal por critério</h3><p>Percentual da pontuação máxima registrado em cada competência</p></div></div>
         <MapaCalor eixos={res.eixos} meses={mesesCertame} onSelect={abrir} />
-      </div>
-
-      <div class="grid g2">
-        <div class="card">
-          <div class="card-head"><div><h3>Situação dos planos de ação</h3><p>Distribuição dos critérios por situação</p></div></div>
-          <BarraSituacao situacoes={res.situacoes} />
-        </div>
-        <div class="card flush">
-          <div class="card-head"><div><h3>Pontos de atenção</h3><p>Em risco ou com expectativa abaixo da meta</p></div></div>
-          {atencao.length ? (
-            <div class="table-wrap"><table class="t">
-              <tbody>
-                {atencao.map((r) => (
-                  <tr class="click" onClick={() => abrir(r.criterio.id)}>
-                    <td><b>{r.criterio.codigo}</b><span class="sub">{r.criterio.titulo}</span></td>
-                    <td><StatusSituacao s={r.situacao} /></td>
-                    <td class="n num nowrap">{num(r.expectativa)} / {num(r.meta ?? r.max)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table></div>
-          ) : <Empty icone="checkc">Nenhum critério em risco no momento.</Empty>}
-        </div>
       </div>
 
       {meus.length > 0 && (

@@ -27,7 +27,7 @@ export function MedidorSelo({ atual, expectativa, max, selos }: { atual: number;
   const ord = [...selos].sort((a, b) => a.percentual_minimo - b.percentual_minimo);
   return (
     <div class="chart" role="img" aria-label={`Pontuação atual ${pct(pA)} e projeção ${pct(pE)} do máximo de ${num(max)} pontos`}>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: 360, margin: '0 auto' }}>
+      <svg viewBox={`-56 0 ${W + 112} ${H}`} style={{ maxWidth: 440, margin: '0 auto' }}>
         {/* trilhos */}
         <path d={arco(cx, cy, R1, A0, A1)} stroke="var(--surface-3)" stroke-width="12" fill="none" stroke-linecap="round" />
         <path d={arco(cx, cy, R2, A0, A1)} stroke="var(--surface-3)" stroke-width="16" fill="none" stroke-linecap="round" />
@@ -220,7 +220,7 @@ export function RadialCriterios({ eixos, onSelect }: { eixos: ResultadoEixo[]; o
   const tot = eixos.reduce((s, e) => ({ a: s.a + e.atual, m: s.m + e.max }), { a: 0, m: 0 });
   return (
     <div class="chart" ref={ref} onMouseLeave={esconder} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <svg width={S} height={S} role="img" aria-label="Mapa radial de alcance por critério">
+      <svg viewBox={`0 0 ${S} ${S}`} style={{ width: S, maxWidth: '100%' }} role="img" aria-label="Mapa radial de alcance por critério">
         {[0.25, 0.5, 0.75, 1].map((f) => <circle key={f} cx={c} cy={c} r={r0 + (R - r0) * f} fill="none" stroke="var(--grid)" />)}
         {itens.map(({ r, cor, eixo }) => {
           const d0 = a + gap / 2, d1 = a + (r.max / total) * 360 - gap / 2;

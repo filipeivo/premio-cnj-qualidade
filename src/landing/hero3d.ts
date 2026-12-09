@@ -183,7 +183,7 @@ export function iniciarHero(canvas: HTMLCanvasElement, opts: HeroOpts = {}): Her
   scene.add(new AmbientLight(0xffffff, 0.55));
   const dl = new DirectionalLight(0xffffff, 2.2); dl.position.set(3, 4, 5); scene.add(dl);
   const pl = new PointLight(0x8052ff, 30, 12); pl.position.set(2.5, 1, 3); scene.add(pl);
-  const pl2 = new PointLight(0xffb829, 18, 10); pl2.position.set(-2, -2, 3); scene.add(pl2);
+  const pl2 = new PointLight(0xffb829, 10, 8); pl2.position.set(3.5, -2.2, 2.5); scene.add(pl2);
 
   const simbolos = new Group();
   scene.add(simbolos);
@@ -203,7 +203,9 @@ export function iniciarHero(canvas: HTMLCanvasElement, opts: HeroOpts = {}): Her
     return g;
   };
   const ouro = medalha(0xffb829, 0x3a2400);
-  const prata = medalha(0xd5d9e3, 0x22242c);
+  const prata = medalha(0xe4e8f0, 0x2a2e38);
+  // a prata não deve refletir a luz âmbar: ajusta a cor percebida
+  prata.traverse((o) => { const m = (o as Mesh).material as MeshStandardMaterial | undefined; if (m) { m.metalness = 0.55; m.roughness = 0.35; } });
   simbolos.add(diamante, ouro, prata);
 
   // ---- layout responsivo ----
@@ -215,15 +217,21 @@ export function iniciarHero(canvas: HTMLCanvasElement, opts: HeroOpts = {}): Her
     largo = w / h > 1.15;
     camera.fov = largo ? 38 : 52;
     camera.updateProjectionMatrix();
-    const dx = largo ? 1.55 : 0;
-    mapa.position.set(dx, largo ? 0.05 : 1.1, 0);
-    mapa.scale.setScalar(largo ? 1 : 0.82);
-    diamante.position.set(dx + 2.15, largo ? 1.45 : 2.9, 0.9);
-    ouro.position.set(dx + 2.35, largo ? -0.95 : -0.2, 0.6);
-    prata.position.set(dx - 2.25, largo ? -1.45 : 0.1, 0.4);
-    diamante.scale.setScalar(largo ? 1 : 0.7);
-    ouro.scale.setScalar(largo ? 1 : 0.75);
-    prata.scale.setScalar(largo ? 0.85 : 0.65);
+    // largura visível no plano z=0, para posicionar o mapa na metade direita
+    const meiaLarg = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z * camera.aspect;
+    const dx = largo ? Math.min(2.3, meiaLarg * 0.42) : 0;
+    if (largo) {
+      mapa.position.set(dx, 0.1, 0); mapa.scale.setScalar(1.05);
+      diamante.position.set(dx + 1.3, 1.45, 0.6); diamante.scale.setScalar(0.62);
+      ouro.position.set(dx + 1.45, -1.25, 0.5); ouro.scale.setScalar(0.75);
+      prata.position.set(dx - 1.55, -1.5, 0.5); prata.scale.setScalar(0.7);
+    } else {
+      // retrato: mapa compacto no topo, conteúdo abaixo
+      mapa.position.set(0, 1.55, 0); mapa.scale.setScalar(0.8);
+      diamante.position.set(1.6, 2.4, 0.5); diamante.scale.setScalar(0.38);
+      ouro.position.set(1.72, 0.45, 0.4); ouro.scale.setScalar(0.42);
+      prata.position.set(-1.72, 0.7, 0.4); prata.scale.setScalar(0.4);
+    }
   };
   layout();
   window.addEventListener('resize', layout);

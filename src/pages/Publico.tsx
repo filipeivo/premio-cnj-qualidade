@@ -84,7 +84,7 @@ export default function Publico() {
                       <div class="kpi"><span class="label">Atual</span><span class="value">{pct(pa)}</span><span class="sub">{num(t.atual)} de {num(t.maximo)} pts</span></div>
                       <div class="kpi" style={{ textAlign: 'right' }}><span class="label">Projeção</span><span class="value" style={{ fontSize: 22 }}>{pct(pe)}</span></div>
                     </div>
-                    <SeloChip selo={seloPara(st.data!.est.selos, pe)} vazio="Sem selo projetado" />
+                    <div class="row"><span class="small muted">Selo projetado:</span><SeloChip selo={seloPara(st.data!.est.selos, pe)} vazio="nenhum" /></div>
                     <div class="stack" style={{ gap: 6 }}>
                       {st.data!.est.eixos.map((e, i) => {
                         const x = t.eixos.find((y) => y.eixo_id === e.id);

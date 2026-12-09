@@ -110,7 +110,7 @@ export default function Importar() {
         <button class="btn" onClick={modelo}><Icon n="download" />Baixar modelo</button>
       </div>
 
-      <div class="grid g3">
+      <div class="grid g3 topo">
         <div class="card span2 stack">
           <h3>1. Selecione a tabela</h3>
           <label class="card" style={{ borderStyle: 'dashed', textAlign: 'center', cursor: 'pointer', padding: 28, background: 'var(--surface-2)' }}>

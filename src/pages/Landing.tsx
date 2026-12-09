@@ -28,7 +28,10 @@ export default function Landing() {
         el.innerHTML = `<b>${c[0]}</b><span>${c[2]} · ${c[1]}</span>`;
         el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
       }
-      el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      // mantém o rótulo dentro da tela
+      const px = Math.max(8, Math.min(x, window.innerWidth - el.offsetWidth - 22));
+      const py = Math.max(64, y);
+      el.style.transform = `translate(${Math.round(px)}px, ${Math.round(py)}px)`;
     };
     (async () => {
       const el = canvas.current!;
@@ -53,14 +56,9 @@ export default function Landing() {
           <p class="landing-eyebrow">27 Tribunais de Justiça · um só painel</p>
           <h1>Qualidade que se mede <em>mês a mês</em>.</h1>
           <p class="landing-lead">
-            Registre resultados, diagnósticos e planos de ação de cada critério do Prêmio CNJ de Qualidade,
-            acompanhe a pontuação do seu tribunal e a perspectiva de <span class="hl-d">Diamante</span>, <span class="hl-o">Ouro</span> ou <span class="hl-p">Prata</span>.
+            Registre resultados, diagnósticos e planos de ação de cada critério do Prêmio CNJ de Qualidade e acompanhe
+            a perspectiva de <span class="hl-d">Diamante</span>, <span class="hl-o">Ouro</span> ou <span class="hl-p">Prata</span> do seu tribunal.
           </p>
-          <ul class="landing-pontos">
-            <li><i style={{ background: '#8052ff' }} />Critérios oficiais do certame, por eixo e ramo da Justiça</li>
-            <li><i style={{ background: '#ffb829' }} />Importação mensal de tabelas ou preenchimento manual</li>
-            <li><i style={{ background: '#15846e' }} />Dados isolados por tribunal, com perfis de gestor e unidade</li>
-          </ul>
         </section>
         <section class="landing-card" aria-label="Acesso">
           <div class="landing-tabs" role="tablist">

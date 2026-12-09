@@ -35,7 +35,7 @@ sp = "(select id from subpremios where certame_id = v_cert and nome = 'Prêmio C
 for j, (cod, tit, pts) in enumerate(ind, 1):
     L.append(f"insert into criterios (certame_id, eixo_id, subpremio_id, codigo, titulo, descricao, temporalidade, unidade_medida, preenchimento, ordem) "
              f"select v_cert, (select id from eixos where certame_id = v_cert and nome = 'Produtividade'), {sp}, {q(cod)}, {q(tit)}, "
-             f"'Indicador do Prêmio Conciliar é Legal que compõe o Art. 10, III do Prêmio CNJ de Qualidade.', 'mensal', '%', 'manual', {j} where {sp} is not null;")
+             f"'Indicador do Prêmio Conciliar é Legal que compõe o Art. 10, III do Prêmio CNJ de Qualidade.', 'mensal', '%', 'manual', {1000 + j * 10} where {sp} is not null;")
     L.append(f"insert into criterio_ramos (criterio_id, ramo, pontuacao_maxima) select id, 'estadual', {pts} from criterios where certame_id = v_cert and subpremio_id = {sp} and codigo = {q(cod)};")
 L += ["end $$;"]
 (raiz / 'supabase/migrations/004_seed_2027.sql').write_text('\n'.join(L) + '\n', encoding='utf-8')
