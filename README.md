@@ -32,6 +32,12 @@ Nenhum gestor/usuário acessa dados de outro tribunal (testado em `supabase/test
 
 > As faixas de selo (Diamante 85%, Ouro 80%, Prata 75%) vieram de fontes secundárias e devem ser conferidas no Art. 14 da Portaria 471/2025 — editáveis em **Administração › Certames**.
 
+## E-mails de autenticação
+Os links de confirmação de cadastro e de redefinição de senha apontam para `/confirmar?token_hash=…&type=…`
+(modelos em Supabase › Authentication › Emails). A página só valida o link quando a pessoa clica no botão —
+os filtros de segurança de e-mail dos tribunais abrem os links automaticamente e, com o link padrão do Supabase
+(`{{ .ConfirmationURL }}`), gastariam o link de uso único antes da pessoa.
+
 ## Rodando localmente
 ```bash
 cp .env.example .env.local   # preencha URL e chave anon do Supabase

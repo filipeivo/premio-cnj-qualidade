@@ -13,6 +13,7 @@ import Dashboard from './pages/Dashboard';
 
 const Landing = lazy(() => import('./pages/Landing'));
 const Publico = lazy(() => import('./pages/Publico'));
+const Confirmar = lazy(() => import('./pages/Confirmar'));
 const Criterios = lazy(() => import('./pages/Criterios'));
 const CriterioDetalhe = lazy(() => import('./pages/CriterioDetalhe'));
 const Importar = lazy(() => import('./pages/Importar'));
@@ -59,6 +60,8 @@ function Rotas() {
 
   if (!configurado) return <TelaStatus titulo="Configuração pendente" texto="Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY para conectar a plataforma ao banco de dados." />;
   if (path === '/publico') return <Router>{[<Route path="/publico" component={Publico} />]}</Router>;
+  // links dos e-mails: funciona com ou sem sessão; valida o link só quando a pessoa clica
+  if (path === '/confirmar') return <Router>{[<Route path="/confirmar" component={Confirmar} />]}</Router>;
   if (!pronto) return <Loading texto="Carregando plataforma…" />;
   if (!session) return path === '/entrar' ? <Router>{[<Route path="/entrar" component={Landing} />]}</Router> : <Redirecionar para="/entrar" />;
   if (path === '/entrar') return <Redirecionar para="/" />;
