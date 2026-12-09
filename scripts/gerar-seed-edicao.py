@@ -193,10 +193,12 @@ else:
             reqs = [(r['codigo'], r['codigo_anterior']) for r in dp['requisitos'] if r['codigo_anterior']]
             its = [(i['codigo'], i['codigo_anterior'], i['nota']) for r in dp['requisitos'] for i in r['itens'] if i['codigo_anterior']]
             L += ['', f'-- Edição {ANO + 1}: grava o ID {ANO} (codigo_anterior) nos requisitos e itens equivalentes (bancos onde {ANO + 1} já existia)']
-            L.append('update requisitos r set codigo_anterior = v.ant from (values ' + ', '.join(f'({q(a)}, {q(b)})' for a, b in reqs) +
-                     ') as v(cod, ant) where r.codigo = v.cod and r.codigo_anterior is distinct from v.ant;')
-            L.append('update criterios k set codigo_anterior = v.ant, nota = v.nota from (values ' + ', '.join(f'({q(a)}, {q(b)}, {q(c)})' for a, b, c in its) +
-                     ') as v(cod, ant, nota) where k.codigo = v.cod and (k.codigo_anterior is distinct from v.ant or k.nota is distinct from v.nota);')
+            if reqs:
+                L.append('update requisitos r set codigo_anterior = v.ant from (values ' + ', '.join(f'({q(a)}, {q(b)})' for a, b in reqs) +
+                         ') as v(cod, ant) where r.codigo = v.cod and r.codigo_anterior is distinct from v.ant;')
+            if its:
+                L.append('update criterios k set codigo_anterior = v.ant, nota = v.nota from (values ' + ', '.join(f'({q(a)}, {q(b)}, {q(c)})' for a, b, c in its) +
+                         ') as v(cod, ant, nota) where k.codigo = v.cod and (k.codigo_anterior is distinct from v.ant or k.nota is distinct from v.nota);')
 (raiz / 'supabase/migrations' / MIGRACAO).write_text('\n'.join(L) + '\n', encoding='utf-8')
 print(MIGRACAO + ':', len(L), 'linhas')
 
