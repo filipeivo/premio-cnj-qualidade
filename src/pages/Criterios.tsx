@@ -1,0 +1,117 @@
+import { useMemo, useState } from 'preact/hooks';
+import { useLocation } from 'preact-iso';
+import { useApp } from '../lib/app';
+import { usePainel } from '../lib/usePainel';
+import { dataBR, mesCurto, num, SITUACAO, TEMPORALIDADE } from '../lib/format';
+import type { ResultadoCriterio } from '../lib/score';
+import { Empty, Erro, Loading, ProgressCell, Seg, StatusSituacao } from '../components/ui';
+import { corSerie } from '../components/charts/base';
+import { Icon } from '../components/icons';
+
+export default function Criterios() {
+  const { perfil, isGestor, certame } = useApp();
+  const { est, res, painel, carregando, erro } = usePainel();
+  const { route } = useLocation();
+  const souUsuario = perfil?.papel === 'usuario';
+  const [escopo, setEscopo] = useState<'meus' | 'todos'>(souUsuario ? 'meus' : 'todos');
+  const [aba, setAba] = useState<'premio' | 'sub'>('premio');
+  const [busca, setBusca] = useState('');
+  const [eixo, setEixo] = useState('');
+  const [sit, setSit] = useState('');
+  const [uni, setUni] = useState('');
+
+  const unidades = new Map((painel?.unidades ?? []).map((u) => [u.id, u]));
+  const eixoIdx = new Map((est?.eixos ?? []).map((e, i) => [e.id, i]));
+
+  const lista = useMemo(() => {
+    if (!res) return [];
+    let l: ResultadoCriterio[] = aba === 'premio' ? res.criterios : res.subpremios.flatMap((s) => s.criterios);
+    if (escopo === 'meus' && perfil?.unidade_id) l = l.filter((r) => r.unidadeCriterio === perfil.unidade_id || r.unidadeInformacao === perfil.unidade_id);
+    if (eixo) l = l.filter((r) => r.criterio.eixo_id === eixo);
+    if (sit) l = l.filter((r) => r.situacao === sit);
+    if (uni) l = l.filter((r) => (uni === '-' ? !r.unidadeCriterio : r.unidadeCriterio === uni || r.unidadeInformacao === uni));
+    const b = busca.trim().toLowerCase();
+    if (b) l = l.filter((r) => (r.criterio.codigo + ' ' + r.criterio.titulo + ' ' + (r.criterio.descricao ?? '')).toLowerCase().includes(b));
+    return l;
+  }, [res, aba, escopo, eixo, sit, uni, busca, perfil?.unidade_id]);
+
+  if (erro) return <Erro msg={erro} />;
+  if (carregando || !res || !est) return <Loading />;
+  const sub = new Map(est.subpremios.map((s) => [s.id, s.nome]));
+
+  return (
+    <>
+      <div class="page-head">
+        <div>
+          <h1>{isGestor ? 'Critérios' : 'Meus critérios'}</h1>
+          <p>{certame?.nome} · clique em um critério para ver o painel completo, registrar medições e o plano de ação</p>
+        </div>
+        {souUsuario && <Seg label="Escopo" valor={escopo} onChange={setEscopo} opcoes={[['meus', 'Da minha unidade'], ['todos', 'Todos']]} />}
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected={aba === 'premio'} onClick={() => setAba('premio')}>Prêmio CNJ de Qualidade ({res.criterios.length})</button>
+        <button role="tab" aria-selected={aba === 'sub'} onClick={() => setAba('sub')}>Sub-prêmios ({res.subpremios.reduce((a, s) => a + s.criterios.length, 0)})</button>
+      </div>
+
+      <div class="row wrap">
+        <div style={{ position: 'relative', flex: '1 1 220px', maxWidth: 340 }}>
+          <Icon n="busca" style={{ position: 'absolute', left: 11, top: 8, width: 15, color: 'var(--text-3)' }} />
+          <input class="input sm" style={{ paddingLeft: 32 }} placeholder="Buscar por código ou título" value={busca} onInput={(e) => setBusca((e.target as HTMLInputElement).value)} aria-label="Buscar" />
+        </div>
+        <select class="select sm" style={{ width: 'auto' }} value={eixo} onChange={(e) => setEixo((e.target as HTMLSelectElement).value)} aria-label="Eixo">
+          <option value="">Todos os eixos</option>
+          {est.eixos.map((e) => <option value={e.id}>{e.nome}</option>)}
+        </select>
+        <select class="select sm" style={{ width: 'auto' }} value={sit} onChange={(e) => setSit((e.target as HTMLSelectElement).value)} aria-label="Situação">
+          <option value="">Todas as situações</option>
+          {Object.entries(SITUACAO).map(([k, v]) => <option value={k}>{v}</option>)}
+        </select>
+        <select class="select sm" style={{ width: 'auto' }} value={uni} onChange={(e) => setUni((e.target as HTMLSelectElement).value)} aria-label="Unidade">
+          <option value="">Todas as unidades</option>
+          <option value="-">Sem unidade responsável</option>
+          {[...unidades.values()].map((u) => <option value={u.id}>{u.sigla}</option>)}
+        </select>
+        <span class="small muted">{lista.length} critério(s)</span>
+      </div>
+
+      <div class="card flush">
+        {lista.length ? (
+          <div class="table-wrap"><table class="t">
+            <thead><tr>
+              <th>Critério</th><th>Eixo</th><th>Responsável</th><th>Situação</th><th>Alcance</th>
+              <th class="n">Atual</th><th class="n">Expectativa</th><th>Última</th>
+            </tr></thead>
+            <tbody>
+              {lista.map((r) => {
+                const ei = r.criterio.eixo_id ? eixoIdx.get(r.criterio.eixo_id) ?? -1 : -1;
+                return (
+                  <tr class="click" key={r.criterio.id} onClick={() => route('/criterios/' + r.criterio.id)}>
+                    <td style={{ minWidth: 260 }}>
+                      <b>{r.criterio.codigo}</b>
+                      {r.criterio.subpremio_id && <span class="badge" style={{ marginLeft: 6 }}>{sub.get(r.criterio.subpremio_id)}</span>}
+                      <span class="sub">{r.criterio.titulo}</span>
+                      <span class="sub faint">{TEMPORALIDADE[r.criterio.temporalidade]} · {r.criterio.unidade_medida} · {r.criterio.preenchimento === 'importacao' ? 'importação' : 'manual'}</span>
+                    </td>
+                    <td class="nowrap"><span class="status"><i style={{ width: 8, height: 8, borderRadius: 2, background: ei >= 0 ? corSerie(ei) : 'var(--neutral)' }} />{ei >= 0 ? est.eixos[ei].nome : '—'}</span></td>
+                    <td class="nowrap">{r.unidadeCriterio ? unidades.get(r.unidadeCriterio)?.sigla ?? '—' : <span class="faint">definir</span>}</td>
+                    <td><StatusSituacao s={r.situacao} /></td>
+                    <td><ProgressCell valor={r.atual} max={r.max} cor={ei >= 0 ? corSerie(ei) : undefined} /></td>
+                    <td class="n num nowrap">{num(r.atual)} / {num(r.max)}</td>
+                    <td class="n num">{num(r.expectativa)}{r.meta != null && <span class="sub">meta {num(r.meta)}</span>}</td>
+                    <td class="nowrap small muted">{r.ultima ? mesCurto(r.ultima, true) : '—'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table></div>
+        ) : (
+          <Empty icone="lista">
+            {escopo === 'meus' ? 'Nenhum critério atribuído à sua unidade. O gestor do Prêmio define as unidades responsáveis em cada critério.' : 'Nenhum critério encontrado com esses filtros.'}
+          </Empty>
+        )}
+      </div>
+      <p class="small faint">Período do certame: {certame ? `${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}` : '—'}</p>
+    </>
+  );
+}

@@ -1,0 +1,109 @@
+import { render } from 'preact';
+import { useEffect } from 'preact/hooks';
+import { LocationProvider, Router, Route, lazy, ErrorBoundary, useLocation } from 'preact-iso';
+import '@fontsource-variable/inter/wght.css';
+import './styles/global.css';
+import { AppProvider, useApp } from './lib/app';
+import { configurado } from './lib/supabase';
+import { Shell, TemaToggle } from './components/Shell';
+import { Loading, Toasts } from './components/ui';
+import { Marca } from './components/icons';
+import Dashboard from './pages/Dashboard';
+
+const Landing = lazy(() => import('./pages/Landing'));
+const Publico = lazy(() => import('./pages/Publico'));
+const Criterios = lazy(() => import('./pages/Criterios'));
+const CriterioDetalhe = lazy(() => import('./pages/CriterioDetalhe'));
+const Importar = lazy(() => import('./pages/Importar'));
+const Unidades = lazy(() => import('./pages/Unidades'));
+const Usuarios = lazy(() => import('./pages/Usuarios'));
+const TribunalConfig = lazy(() => import('./pages/TribunalConfig'));
+const Perfil = lazy(() => import('./pages/Perfil'));
+const AdminCertames = lazy(() => import('./pages/admin/Certames'));
+const AdminCriterios = lazy(() => import('./pages/admin/Criterios'));
+const AdminSubpremios = lazy(() => import('./pages/admin/Subpremios'));
+const AdminTribunais = lazy(() => import('./pages/admin/Tribunais'));
+
+function Redirecionar({ para }: { para: string }) {
+  const { route } = useLocation();
+  useEffect(() => route(para, true), [para]);
+  return null;
+}
+
+function NaoEncontrado() {
+  return <div class="empty"><h2>Página não encontrada</h2><p style={{ marginTop: 8 }}><a href="/">Voltar ao painel</a></p></div>;
+}
+
+function TelaStatus({ titulo, texto }: { titulo: string; texto: string }) {
+  const { sair, recarregarPerfil } = useApp();
+  return (
+    <div class="center-screen">
+      <div class="center-card card" style={{ padding: 32 }}>
+        <Marca size={44} />
+        <h1>{titulo}</h1>
+        <p class="muted">{texto}</p>
+        <div class="row" style={{ marginTop: 8 }}>
+          <button class="btn" onClick={() => recarregarPerfil()}>Verificar novamente</button>
+          <button class="btn ghost" onClick={sair}>Sair</button>
+          <TemaToggle />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Rotas() {
+  const { pronto, session, perfil, isAdmin } = useApp();
+  const { path } = useLocation();
+
+  if (!configurado) return <TelaStatus titulo="Configuração pendente" texto="Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY para conectar a plataforma ao banco de dados." />;
+  if (path === '/publico') return <Router>{[<Route path="/publico" component={Publico} />]}</Router>;
+  if (!pronto) return <Loading texto="Carregando plataforma…" />;
+  if (!session) return path === '/entrar' ? <Router>{[<Route path="/entrar" component={Landing} />]}</Router> : <Redirecionar para="/entrar" />;
+  if (path === '/entrar') return <Redirecionar para="/" />;
+  if (!perfil) return <Loading texto="Carregando perfil…" />;
+  if (perfil.status === 'pendente') {
+    return <TelaStatus titulo="Cadastro em análise"
+      texto={perfil.papel === 'gestor'
+        ? 'Seu cadastro como gestor do Prêmio foi recebido e aguarda aprovação da administração do sistema.'
+        : 'Seu cadastro foi recebido e aguarda a aprovação do gestor do Prêmio do seu tribunal, que também vinculará sua unidade.'} />;
+  }
+  if (perfil.status === 'inativo') return <TelaStatus titulo="Acesso inativo" texto="Seu acesso foi desativado. Procure o gestor do Prêmio do seu tribunal." />;
+
+  const rotas = [
+    <Route path="/" component={Dashboard} />,
+    <Route path="/criterios" component={Criterios} />,
+    <Route path="/criterios/:id" component={CriterioDetalhe} />,
+    <Route path="/importar" component={Importar} />,
+    <Route path="/unidades" component={Unidades} />,
+    <Route path="/usuarios" component={Usuarios} />,
+    <Route path="/tribunal" component={TribunalConfig} />,
+    <Route path="/perfil" component={Perfil} />,
+  ];
+  if (isAdmin) {
+    rotas.push(
+      <Route path="/admin/certames" component={AdminCertames} />,
+      <Route path="/admin/criterios" component={AdminCriterios} />,
+      <Route path="/admin/subpremios" component={AdminSubpremios} />,
+      <Route path="/admin/tribunais" component={AdminTribunais} />,
+      <Route path="/admin/usuarios" component={Usuarios} />,
+    );
+  }
+  rotas.push(<Route default component={NaoEncontrado} />);
+  return <Shell><Router>{rotas}</Router></Shell>;
+}
+
+function App() {
+  return (
+    <LocationProvider>
+      <ErrorBoundary>
+        <AppProvider>
+          <Rotas />
+          <Toasts />
+        </AppProvider>
+      </ErrorBoundary>
+    </LocationProvider>
+  );
+}
+
+render(<App />, document.getElementById('app')!);

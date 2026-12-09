@@ -1,0 +1,51 @@
+const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+const nf1 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+export const num = (v: number | null | undefined) => (v == null || Number.isNaN(v) ? '—' : nf.format(v));
+export const pct = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? '—' : nf1.format(v) + '%');
+
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MESES_LONGOS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+/** '2026-03-01' -> 'mar' / 'mar/26' */
+export const mesCurto = (iso: string, comAno = false) => {
+  const [a, m] = iso.split('-');
+  return MESES[+m - 1] + (comAno ? '/' + a.slice(2) : '');
+};
+export const mesLongo = (iso: string) => {
+  const [a, m] = iso.split('-');
+  return MESES_LONGOS[+m - 1] + ' de ' + a;
+};
+export const dataBR = (iso: string | null | undefined) => {
+  if (!iso) return '—';
+  const [a, m, d] = iso.slice(0, 10).split('-');
+  return `${d}/${m}/${a}`;
+};
+export const dataHoraBR = (iso: string | null | undefined) =>
+  iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+
+/** Lista de competências (YYYY-MM-01) entre duas datas, inclusive. */
+export function mesesEntre(inicio: string, fim: string): string[] {
+  const out: string[] = [];
+  let [a, m] = inicio.split('-').map(Number);
+  const [af, mf] = fim.split('-').map(Number);
+  while (a < af || (a === af && m <= mf)) {
+    out.push(`${a}-${String(m).padStart(2, '0')}-01`);
+    m++; if (m > 12) { m = 1; a++; }
+  }
+  return out;
+}
+export const hojeISO = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+export const competenciaAtual = () => hojeISO().slice(0, 8) + '01';
+
+export const TEMPORALIDADE: Record<string, string> = {
+  mensal: 'Mensal', bimestral: 'Bimestral', trimestral: 'Trimestral',
+  semestral: 'Semestral', anual: 'Anual', unica: 'Aferição única',
+};
+export const SITUACAO: Record<string, string> = {
+  nao_iniciado: 'Não iniciado', em_andamento: 'Em andamento', em_risco: 'Em risco',
+  concluido: 'Concluído', nao_se_aplica: 'Não se aplica',
+};
+export const PAPEL: Record<string, string> = { admin: 'Administrador', gestor: 'Gestor do Prêmio', usuario: 'Usuário de unidade' };

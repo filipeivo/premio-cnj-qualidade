@@ -1,0 +1,137 @@
+import { createContext } from 'preact';
+import type { ComponentChildren } from 'preact';
+import { useContext, useEffect, useMemo, useState, useCallback } from 'preact/hooks';
+import type { Session } from '@supabase/supabase-js';
+import { sb, configurado } from './supabase';
+import { getCertames, getTribunais, invalidar } from './data';
+import type { Certame, Perfil, Tribunal } from './types';
+
+interface AppCtx {
+  pronto: boolean;
+  session: Session | null;
+  perfil: Perfil | null;
+  tribunais: Tribunal[];
+  certames: Certame[];
+  certame: Certame | null;
+  setCertameId: (id: string) => void;
+  tribunal: Tribunal | null;        // tribunal em foco (admin escolhe; demais = o próprio)
+  setTribunalId: (id: string) => void;
+  isAdmin: boolean;
+  isGestor: boolean;                // gestor do tribunal em foco (ou admin)
+  recarregarPerfil: () => Promise<void>;
+  recarregarBase: () => Promise<void>;
+  sair: () => Promise<void>;
+}
+const Ctx = createContext<AppCtx>(null as unknown as AppCtx);
+export const useApp = () => useContext(Ctx);
+
+const ls = {
+  get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* */ } },
+};
+
+export function AppProvider({ children }: { children: ComponentChildren }) {
+  const [pronto, setPronto] = useState(false);
+  const [session, setSession] = useState<Session | null>(null);
+  const [perfil, setPerfil] = useState<Perfil | null>(null);
+  const [tribunais, setTribunais] = useState<Tribunal[]>([]);
+  const [certames, setCertames] = useState<Certame[]>([]);
+  const [certameId, setCertameIdState] = useState<string | null>(ls.get('certame'));
+  const [tribunalSel, setTribunalSel] = useState<string | null>(ls.get('tribunal'));
+
+  const carregarPerfil = useCallback(async (s: Session | null) => {
+    if (!s) { setPerfil(null); return; }
+    const { data } = await sb.from('perfis').select('*').eq('id', s.user.id).maybeSingle();
+    setPerfil((data as Perfil) ?? null);
+  }, []);
+
+  const recarregarBase = useCallback(async () => {
+    invalidar('tribunais'); invalidar('certames');
+    const [t, c] = await Promise.all([getTribunais(), getCertames()]);
+    setTribunais(t); setCertames(c);
+  }, []);
+
+  useEffect(() => {
+    if (!configurado) { setPronto(true); return; }
+    let vivo = true;
+    (async () => {
+      const { data } = await sb.auth.getSession();
+      if (!vivo) return;
+      setSession(data.session);
+      await Promise.all([carregarPerfil(data.session), recarregarBase().catch(() => {})]);
+      if (vivo) setPronto(true);
+    })();
+    const { data: sub } = sb.auth.onAuthStateChange((ev, s) => {
+      setSession(s);
+      if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'USER_UPDATED') {
+        invalidar();
+        // evita deadlock do cliente: executa fora do callback
+        setTimeout(() => { carregarPerfil(s); recarregarBase().catch(() => {}); }, 0);
+      }
+    });
+    return () => { vivo = false; sub.subscription.unsubscribe(); };
+  }, []);
+
+  const isAdmin = perfil?.status === 'ativo' && perfil.papel === 'admin';
+  const certame = useMemo(
+    () => certames.find((c) => c.id === certameId) ?? certames.find((c) => c.ativo) ?? certames[0] ?? null,
+    [certames, certameId]);
+  const tribunal = useMemo(() => {
+    if (!perfil) return null;
+    if (isAdmin) return tribunais.find((t) => t.id === tribunalSel) ?? tribunais[0] ?? null;
+    return tribunais.find((t) => t.id === perfil.tribunal_id) ?? null;
+  }, [perfil, tribunais, tribunalSel, isAdmin]);
+  const isGestor = isAdmin || (perfil?.status === 'ativo' && perfil.papel === 'gestor' && perfil.tribunal_id === tribunal?.id);
+
+  const value: AppCtx = {
+    pronto, session, perfil, tribunais, certames, certame, tribunal, isAdmin, isGestor: !!isGestor,
+    setCertameId: (id) => { ls.set('certame', id); setCertameIdState(id); },
+    setTribunalId: (id) => { ls.set('tribunal', id); setTribunalSel(id); },
+    recarregarPerfil: () => carregarPerfil(session),
+    recarregarBase,
+    sair: async () => { await sb.auth.signOut(); setPerfil(null); },
+  };
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+// ---------- Tema (claro / escuro / automático) ----------
+export type Tema = 'auto' | 'light' | 'dark';
+export function getTema(): Tema { return (ls.get('tema') as Tema) || 'auto'; }
+export function setTema(t: Tema) {
+  ls.set('tema', t);
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+  window.dispatchEvent(new Event('tema'));
+}
+/** true se o tema efetivo é escuro (para gráficos/3D). */
+export function useEscuro(): boolean {
+  const calc = () => {
+    const t = getTema();
+    return t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  };
+  const [e, setE] = useState(calc);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const f = () => setE(calc());
+    mq.addEventListener?.('change', f);
+    window.addEventListener('tema', f);
+    return () => { mq.removeEventListener?.('change', f); window.removeEventListener('tema', f); };
+  }, []);
+  return e;
+}
+
+/** Hook genérico de carregamento assíncrono. */
+export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]): { data: T | null; erro: string | null; carregando: boolean; recarregar: () => void } {
+  const [data, setData] = useState<T | null>(null);
+  const [erro, setErro] = useState<string | null>(null);
+  const [carregando, setCarregando] = useState(true);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    let vivo = true;
+    setCarregando(true); setErro(null);
+    fn().then((d) => { if (vivo) { setData(d); setCarregando(false); } })
+      .catch((e) => { if (vivo) { setErro(e?.message || String(e)); setCarregando(false); } });
+    return () => { vivo = false; };
+  }, [...deps, n]);
+  return { data, erro, carregando, recarregar: () => setN((x) => x + 1) };
+}
