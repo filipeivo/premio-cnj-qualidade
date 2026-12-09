@@ -20,5 +20,17 @@ export function msgErro(e: unknown): string {
   if (/duplicate key/i.test(m)) return 'Registro já existente (duplicado).';
   if (/Database error saving new user/i.test(m)) return 'Não foi possível concluir o cadastro. Verifique o tribunal selecionado.';
   if (/Failed to fetch|NetworkError/i.test(m)) return 'Falha de conexão. Verifique sua internet.';
+  // Mensagens do Supabase Auth (chegam em inglês)
+  if (/Error sending .*email/i.test(m)) return 'Não foi possível enviar o e-mail agora. Tente novamente em alguns minutos; se persistir, avise o administrador.';
+  const espera = m.match(/only request this after (\d+) seconds?/i);
+  if (espera) return `Por segurança, aguarde ${espera[1]} segundos antes de pedir novamente.`;
+  if (/rate limit|too many requests/i.test(m)) return 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.';
+  if (/Email not confirmed/i.test(m)) return 'Confirme seu e-mail antes de entrar: abra o link enviado para sua caixa de entrada (veja também o spam).';
+  if (/Unable to validate email address|invalid format/i.test(m)) return 'E-mail inválido.';
+  if (/should be different from the old password/i.test(m)) return 'A nova senha deve ser diferente da atual.';
+  if (/Token has expired|link is invalid|has expired/i.test(m)) return 'O link expirou ou já foi usado. Peça um novo.';
+  if (/Auth session missing|JWT expired/i.test(m)) return 'Sua sessão expirou. Entre novamente.';
+  if (/Signups not allowed/i.test(m)) return 'Novos cadastros estão desativados no momento.';
+  if (/weak password|Password should contain/i.test(m)) return 'Senha fraca. Use uma senha mais longa, com letras e números.';
   return m;
 }

@@ -166,18 +166,21 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
 function FormRecuperar({ irPara }: { irPara: (a: Aba) => void }) {
   const [email, setEmail] = useState('');
   const [msg, setMsg] = useState('');
+  const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
   const enviar = async (e: Event) => {
-    e.preventDefault(); setCarregando(true);
+    e.preventDefault(); setMsg(''); setErro(''); setCarregando(true);
     const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: location.origin + '/perfil' });
     setCarregando(false);
-    setMsg(error ? msgErro(error) : 'Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.');
+    if (error) setErro(msgErro(error));
+    else setMsg('Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.');
   };
   return (
     <form class="landing-form" onSubmit={enviar}>
       <p class="landing-nota">Informe seu e-mail para receber o link de redefinição de senha.</p>
       <label><span>E-mail</span><input type="email" required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></label>
-      {msg && <div class="landing-ok">{msg}</div>}
+      {msg && <div class="landing-ok" role="status">{msg}</div>}
+      {erro && <div class="landing-erro" role="alert">{erro}</div>}
       <Btn class="landing-btn" type="submit" carregando={carregando}>Enviar link</Btn>
       <button type="button" class="landing-mini" onClick={() => irPara('entrar')}>Voltar ao login</button>
     </form>
