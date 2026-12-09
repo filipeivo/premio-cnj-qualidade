@@ -1,12 +1,14 @@
-"""Gera, a partir de supabase/data/premio_2026.json:
-   - supabase/migrations/006_seed_2026.sql  (certame 2026 granular + selos por categoria + vínculo 2027 → 2026)
-   - supabase/data/premio_2026.xlsx         (planilha no formato da planilha-base, estendida a todos os ramos)
-Uso: python3 scripts/gerar-seed-2026.py
+"""Gera, a partir de supabase/data/premio_<ano>.json:
+   - supabase/migrations/<nn>_seed_<ano>.sql (certame granular + selos por categoria + vínculo com a edição seguinte)
+   - supabase/data/premio_<ano>.xlsx         (planilha no formato da planilha-base, estendida a todos os ramos)
+Uso: python3 scripts/gerar-seed-edicao.py 2026   |   python3 scripts/gerar-seed-edicao.py 2025
 """
-import json, pathlib, datetime
+import json, pathlib, datetime, sys
 
+ANO = int(sys.argv[1]) if len(sys.argv) > 1 else 2026
+MIGRACAO = {2026: '006_seed_2026.sql', 2025: '007_seed_2025.sql'}[ANO]
 raiz = pathlib.Path(__file__).resolve().parent.parent
-d = json.loads((raiz / 'supabase/data/premio_2026.json').read_text(encoding='utf-8'))
+d = json.loads((raiz / f'supabase/data/premio_{ANO}.json').read_text(encoding='utf-8'))
 RAMOS = ['estadual', 'federal', 'trabalho', 'eleitoral', 'militar', 'superiores']
 NOME_RAMO = {'estadual': 'Estadual', 'federal': 'Federal', 'trabalho': 'Trabalho', 'eleitoral': 'Eleitoral', 'militar': 'Militar', 'superiores': 'Superiores'}
 
@@ -20,12 +22,12 @@ def n(v):
 
 
 c = d['certame']
-L = ['-- Gerado por scripts/gerar-seed-2026.py a partir de supabase/data/premio_2026.json — NÃO EDITAR À MÃO',
-     '-- Prêmio CNJ de Qualidade 2026 · Portaria Presidência CNJ nº 471/2025, Anexos I a IV',
+L = [f'-- Gerado por scripts/gerar-seed-edicao.py {ANO} a partir de supabase/data/premio_{ANO}.json — NÃO EDITAR À MÃO',
+     f"-- {c['nome']} · {c['portaria']}",
      'do $$', 'declare v_cert uuid; v_req uuid; v_k uuid; v_selo uuid;', 'begin',
-     'if exists (select 1 from certames where ano = 2026) then return; end if;',
+     f'if exists (select 1 from certames where ano = {ANO}) then return; end if;',
      'insert into certames (ano, nome, portaria, url_regulamento, data_inicio, data_fim, ativo, observacoes) values '
-     f"(2026, {q(c['nome'])}, {q(c['portaria'] + ' · ' + c['publicacao'] + ' · SEI ' + c['sei'])}, {q(c['url_regulamento'])}, "
+     f"({ANO}, {q(c['nome'])}, {q(c['portaria'] + ' · ' + c['publicacao'] + ' · SEI ' + c['sei'])}, {q(c['url_regulamento'])}, "
      f"{q(c['data_inicio'])}, {q(c['data_fim'])}, false, {q(chr(10).join(d['regras_gerais'] + [c['nota_periodo'], 'Envio de documentos: ' + c['envio_documentos'], 'Resultados: ' + c['resultados']]))}) returning id into v_cert;"]
 
 for s in d['selos']:
@@ -57,10 +59,10 @@ for ro, r in enumerate(d['requisitos'], 1):
              f"{q(r['normas'])}, {q(r['tribunais_texto'])}, {q(r['fonte_apuracao'])}, {q(r['anexo'])}, {r['pagina_pdf']}, {n(r['teto'])}, {ro * 10}) returning id into v_req;")
     for i in r['itens']:
         L.append("insert into criterios (certame_id, eixo_id, requisito_id, codigo, codigo_anterior, referencia, item, apelido, titulo, descricao, regras, comprovacao, "
-                 "periodo_inicio, periodo_fim, periodo_texto, nota, temporalidade, unidade_medida, preenchimento, ordem) "
+                 "periodo_inicio, periodo_fim, periodo_texto, nota, temporalidade, unidade_medida, preenchimento, ordem, ativo) "
                  f"values (v_cert, {eixo}, v_req, {q(i['codigo'])}, {q(i['codigo_anterior'])}, {q(i['referencia'])}, {q(i['item'])}, {q(i['apelido'])}, {q(i['titulo'])}, "
                  f"{q(i['descricao'])}, {q(i['regras'])}, {q(i['comprovacao'])}, {q(i['periodo_inicio'])}, {q(i['periodo_fim'])}, {q(i['periodo_texto'])}, {q(i['nota'])}, "
-                 f"{q(i['temporalidade'])}, {q(i['unidade_medida'])}, {q(i['preenchimento'])}, {i['ordem']}) returning id into v_k;")
+                 f"{q(i['temporalidade'])}, {q(i['unidade_medida'])}, {q(i['preenchimento'])}, {i['ordem']}, {'true' if i.get('ativo', True) else 'false'}) returning id into v_k;")
         for ramo in RAMOS:
             if ramo in i['pontos']:
                 L.append(f"insert into criterio_ramos (criterio_id, ramo, pontuacao_maxima, parametros) values (v_k, {q(ramo)}, {n(i['pontos'][ramo])}, {q(i['parametros'].get(ramo))});")
@@ -71,20 +73,33 @@ for ro, r in enumerate(d['requisitos'], 1):
             L.append(f"update subpremios set criterio_id = v_k where certame_id = v_cert and nome = {q(r['fonte_apuracao'])};")
 L.append('end $$;')
 
-# 2027: mesmas faixas de selo do Art. 14 (corpo comum da Portaria 471/2025) e vínculo histórico com 2026
-L += ['', '-- Edição 2027: faixas do Art. 14 (mesmo regulamento) e vínculo com os IDs de 2026', 'do $$', 'declare v_c27 uuid;', 'begin',
-      'select id into v_c27 from certames where ano = 2027;', 'if v_c27 is null then return; end if;',
-      "update certames set observacoes = coalesce(observacoes, 'Faixas de selo conforme o Art. 14 da Portaria 471/2025 (corpo comum às edições 2026 e 2027).') where id = v_c27;"]
-L += faixas_sql('v_c27')
-L += ["update requisitos r set codigo_anterior = '2026.' || substr(r.codigo, 6)",
-      "  where r.certame_id = v_c27 and r.codigo like '2027.%' and r.codigo_anterior is null",
-      "    and exists (select 1 from requisitos a join certames ca on ca.id = a.certame_id where ca.ano = 2026 and a.codigo = '2026.' || substr(r.codigo, 6));",
-      "update criterios k set codigo_anterior = '2026.' || substr(k.codigo, 6)",
-      "  where k.certame_id = v_c27 and k.codigo like '2027.%' and k.codigo_anterior is null",
-      "    and exists (select 1 from criterios a join certames ca on ca.id = a.certame_id where ca.ano = 2026 and a.codigo = '2026.' || substr(k.codigo, 6));",
-      'end $$;']
-(raiz / 'supabase/migrations/006_seed_2026.sql').write_text('\n'.join(L) + '\n', encoding='utf-8')
-print('006_seed_2026.sql:', len(L), 'linhas')
+# vínculo com a edição seguinte
+if ANO == 2026:
+    # 2027: mesmas faixas de selo do Art. 14 (corpo comum da Portaria 471/2025) e vínculo histórico com 2026
+    L += ['', '-- Edição 2027: faixas do Art. 14 (mesmo regulamento) e vínculo com os IDs de 2026', 'do $$', 'declare v_c27 uuid;', 'begin',
+          'select id into v_c27 from certames where ano = 2027;', 'if v_c27 is null then return; end if;',
+          "update certames set observacoes = coalesce(observacoes, 'Faixas de selo conforme o Art. 14 da Portaria 471/2025 (corpo comum às edições 2026 e 2027).') where id = v_c27;"]
+    L += faixas_sql('v_c27')
+    L += ["update requisitos r set codigo_anterior = '2026.' || substr(r.codigo, 6)",
+          "  where r.certame_id = v_c27 and r.codigo like '2027.%' and r.codigo_anterior is null",
+          "    and exists (select 1 from requisitos a join certames ca on ca.id = a.certame_id where ca.ano = 2026 and a.codigo = '2026.' || substr(r.codigo, 6));",
+          "update criterios k set codigo_anterior = '2026.' || substr(k.codigo, 6)",
+          "  where k.certame_id = v_c27 and k.codigo like '2027.%' and k.codigo_anterior is null",
+          "    and exists (select 1 from criterios a join certames ca on ca.id = a.certame_id where ca.ano = 2026 and a.codigo = '2026.' || substr(k.codigo, 6));",
+          'end $$;']
+else:
+    prox = raiz / f'supabase/data/premio_{ANO + 1}.json'
+    if prox.exists():
+        dp = json.loads(prox.read_text(encoding='utf-8'))
+        reqs = [(r['codigo'], r['codigo_anterior']) for r in dp['requisitos'] if r['codigo_anterior']]
+        its = [(i['codigo'], i['codigo_anterior'], i['nota']) for r in dp['requisitos'] for i in r['itens'] if i['codigo_anterior']]
+        L += ['', f'-- Edição {ANO + 1}: grava o ID {ANO} (codigo_anterior) nos requisitos e itens equivalentes (bancos onde {ANO + 1} já existia)']
+        L.append('update requisitos r set codigo_anterior = v.ant from (values ' + ', '.join(f'({q(a)}, {q(b)})' for a, b in reqs) +
+                 ') as v(cod, ant) where r.codigo = v.cod and r.codigo_anterior is distinct from v.ant;')
+        L.append('update criterios k set codigo_anterior = v.ant, nota = v.nota from (values ' + ', '.join(f'({q(a)}, {q(b)}, {q(c)})' for a, b, c in its) +
+                 ') as v(cod, ant, nota) where k.codigo = v.cod and (k.codigo_anterior is distinct from v.ant or k.nota is distinct from v.nota);')
+(raiz / 'supabase/migrations' / MIGRACAO).write_text('\n'.join(L) + '\n', encoding='utf-8')
+print(MIGRACAO + ':', len(L), 'linhas')
 
 # ------------------------------------------------------------------ planilha
 try:
@@ -121,7 +136,7 @@ def aba(ws, cabecalho, linhas, larguras):
 
 SUP = ['STJ', 'TST', 'STM', 'TSE']
 ws = wb.active
-ws.title = 'Itens 2026'
+ws.title = f'Itens {ANO}'
 linhas = []
 for r in d['requisitos']:
     for i in r['itens']:
@@ -134,11 +149,12 @@ for r in d['requisitos']:
             i['referencia'], r['codigo'], i['titulo'], i['periodo_texto'], i['temporalidade'], i['unidade_medida'], i['preenchimento'],
             pts.get('federal'), pts.get('trabalho'), pts.get('eleitoral'), pts.get('militar'), sup['STJ'], sup['TST'], sup['STM'], sup['TSE'],
             '\n'.join(f"{NOME_RAMO[k]}: {v}" for k, v in i['parametros'].items()) or None,
-            r['tribunais_texto'], r['fonte_apuracao'], r['teto'], i['nota'], i['serie'] if 'serie' in i else i['codigo']])
-aba(ws, ['ID', 'ID2025', 'Eixo', 'Art', 'Inciso', 'APELIDO', 'Título', 'Descrição', 'Comprovação', 'Data Início', 'Data Fim', 'Item', 'Detalhamento',
-         'Pontuação 2026 (Estadual)', 'Referência legal', 'ID do requisito', 'Título do item', 'Período de referência', 'Temporalidade', 'Unidade', 'Preenchimento',
+            r['tribunais_texto'], r['fonte_apuracao'], r['teto'], ('INATIVO NESTA EDIÇÃO. ' if not i.get('ativo', True) else '') + (i['nota'] or ''),
+            i['codigo_anterior'] or i['codigo']])
+aba(ws, ['ID', f'ID{ANO - 1}', 'Eixo', 'Art', 'Inciso', 'APELIDO', 'Título', 'Descrição', 'Comprovação', 'Data Início', 'Data Fim', 'Item', 'Detalhamento',
+         f'Pontuação {ANO} (Estadual)', 'Referência legal', 'ID do requisito', 'Título do item', 'Período de referência', 'Temporalidade', 'Unidade', 'Preenchimento',
          'Pts Federal', 'Pts Trabalho', 'Pts Eleitoral', 'Pts Militar', 'Pts STJ', 'Pts TST', 'Pts STM', 'Pts TSE', 'Parâmetros por ramo',
-         'Tribunais (texto da portaria)', 'Fonte de apuração', 'Teto do requisito', 'Nota', 'Série histórica'],
+         'Tribunais (texto da portaria)', 'Fonte de apuração', 'Teto do requisito', 'Nota', 'Série histórica (início conhecido)'],
     linhas, [22, 16, 14, 8, 7, 26, 30, 45, 45, 11, 11, 6, 55, 10, 20, 18, 34, 30, 11, 10, 11, 8, 8, 8, 8, 7, 7, 7, 7, 40, 40, 24, 8, 40, 22])
 
 ws2 = wb.create_sheet('Requisitos')
@@ -147,13 +163,15 @@ for r in d['requisitos']:
     def soma(ramo, sigla=None):
         s = 0
         for i in r['itens']:
+            if not i.get('ativo', True):
+                continue
             v = i['excecoes'][sigla] if sigla and sigla in i['excecoes'] else i['pontos'].get(ramo)
             s += v or 0
         return min(s, r['teto']) if r['teto'] is not None else s
     lin2.append([r['codigo'], r['codigo_anterior'], r['eixo'], r['referencia'], r['titulo'], r['normas'], r['tribunais_texto'], len(r['itens']),
                  soma('estadual'), soma('federal'), soma('trabalho'), soma('eleitoral'), soma('militar'), *[soma('superiores', s) for s in SUP],
                  r['teto'], r['fonte_apuracao'], r['anexo'], r['pagina_pdf']])
-aba(ws2, ['ID do requisito', 'ID2025', 'Eixo', 'Referência', 'Título', 'Normas', 'Tribunais (portaria)', 'Nº de itens', 'Estadual', 'Federal', 'Trabalho',
+aba(ws2, ['ID do requisito', f'ID{ANO - 1}', 'Eixo', 'Referência', 'Título', 'Normas', 'Tribunais (portaria)', 'Nº de itens', 'Estadual', 'Federal', 'Trabalho',
           'Eleitoral', 'Militar', 'STJ', 'TST', 'STM', 'TSE', 'Teto', 'Fonte de apuração', 'Anexo', 'Página do PDF'],
     lin2, [18, 14, 14, 14, 40, 34, 40, 8, 9, 9, 9, 9, 9, 7, 7, 7, 7, 7, 26, 10, 8])
 
@@ -178,5 +196,5 @@ ws6 = wb.create_sheet('Divergências e notas')
 aba(ws6, ['Tipo', 'Descrição'], [['Divergência da planilha-base', x] for x in d['divergencias_planilha']] + [['Observação', x] for x in d['observacoes']]
     + [['Regra geral', x] for x in d['regras_gerais']], [26, 140])
 
-wb.save(raiz / 'supabase/data/premio_2026.xlsx')
-print('premio_2026.xlsx:', len(linhas), 'itens')
+wb.save(raiz / f'supabase/data/premio_{ANO}.xlsx')
+print(f'premio_{ANO}.xlsx:', len(linhas), 'itens')

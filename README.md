@@ -27,7 +27,10 @@ Nenhum gestor/usuário acessa dados de outro tribunal (testado em `supabase/test
 3. `003_seed_base.sql` – ramos da Justiça e os 27 TJs
 4. `004_seed_2027.sql` – certame 2027 (Portaria CNJ 471/2025 + Anexos V–VIII da Portaria 554/2026): 4 eixos, 56 critérios, 2.405 pts na Justiça Estadual. Gerado por `scripts/gerar-seed.py` a partir de `supabase/data/premio_2027.json`.
 5. `005_historico_granularidade.sql` – requisitos (incisos) × itens pontuáveis, vínculo histórico entre edições (`codigo_anterior` → `serie`), exceções por tribunal (`criterio_tribunais`), parâmetros por ramo, teto por requisito, faixas de selo por categoria do Art. 14 (`selo_faixas`), RPC `historico_criterio`, visão `vw_estrutura_historica` e os tribunais dos demais ramos (TRFs, TRTs, TREs, TJMs e Superiores). Recodifica 2027 no novo padrão de ID.
-6. `006_seed_2026.sql` – certame 2026 (Portaria CNJ 471/2025, Anexos I–IV) na menor granularidade: 53 requisitos, 151 itens, pontuação de todos os ramos; liga 2027 → 2026. Gerado por `scripts/gerar-seed-2026.py` a partir de `supabase/data/premio_2026.json` (o mesmo script gera `supabase/data/premio_2026.xlsx`).
+6. `006_seed_2026.sql` – certame 2026 (Portaria CNJ 471/2025, Anexos I–IV) na menor granularidade: 53 requisitos, 151 itens, pontuação de todos os ramos, `codigo_anterior` apontando para 2025; liga 2027 → 2026.
+7. `007_seed_2025.sql` – certame 2025 (Portaria CNJ 411/2024 com a Portaria 422/2024): 56 requisitos, 149 itens, 4 selos (inclui Excelência); grava o ID 2025 nos itens equivalentes de 2026 (bancos já existentes).
+
+Os seeds 006 e 007 são gerados por `scripts/gerar-seed-edicao.py <ano>` a partir de `supabase/data/premio_<ano>.json`; o mesmo script gera `supabase/data/premio_<ano>.xlsx` no formato da planilha-base.
 
 ## Padrão de ID e análise histórica
 | Nível | Formato | Exemplo |
@@ -36,7 +39,8 @@ Nenhum gestor/usuário acessa dados de outro tribunal (testado em `supabase/test
 | Item | `AAAA.EIXO.AA.INCISO.ITEM` | `2026.GOV.09.I.a`, `2026.GOV.09.II.a1`, `2026.DAT.12.I.c7`, `2026.PRO.10.IV.m3` |
 
 `EIXO` = GOV (art. 9º) · PRO (art. 10) · TRA (art. 11) · DAT (art. 12); `ITEM` = alínea, subitens sem ponto (a.1 → `a1`), Metas Nacionais `m1…m10`.
-Cada requisito/item guarda `codigo_anterior` (o “ID2025” da planilha); o banco resolve a FK e calcula `serie` = ID mais antigo da cadeia.
+Cada requisito/item guarda `codigo_anterior` (a coluna “ID2025” da planilha); o banco resolve a FK e calcula `serie` = ID mais antigo da cadeia
+(ex.: `2027.GOV.09.V → 2026.GOV.09.V → 2025.GOV.09.VI`, série `2025.GOV.09.VI`). Hoje: 2026 → 2025 em 48 de 53 requisitos e 117 itens; 2027 → 2026 em 53 requisitos.
 Para comparar edições, agrupe por `serie` (item) ou por `requisitos.serie` quando a granularidade mudar entre anos — ver `vw_estrutura_historica`
 e a RPC `historico_criterio`. `copiar_certame` já cria a próxima edição com IDs do novo ano e `codigo_anterior` preenchido.
 
@@ -48,6 +52,15 @@ e a RPC `historico_criterio`. `copiar_certame` já cria a próxima edição com 
 | Justiça Eleitoral | 335 | 270 | 140 | 520 | **1.265** |
 | Justiça Militar Estadual | 405 | 280 | 140 | 575 | **1.400** |
 | STJ / TST / STM / TSE | 295 / 295 / 295 / 285 | 260 / 220 / 230 / 160 | 140 | 485 / 480 / 480 / 480 | **1.180 / 1.135 / 1.145 / 1.065** |
+
+| Pontuação máxima 2025 | Gov. | Prod. | Transp. | Dados | Total |
+|---|---:|---:|---:|---:|---:|
+| Justiça Estadual | 780 | 795 | 140 | 609 | **2.324** |
+| Justiça Federal | 640 | 625 | 140 | 589 | **1.994** |
+| Justiça do Trabalho | 505 | 425 | 140 | 589 | **1.659** |
+| Justiça Eleitoral | 415 | 280 | 140 | 472 | **1.307** |
+| Justiça Militar Estadual | 495 | 290 | 140 | 507 | **1.432** |
+| STJ / TST / STM / TSE | 335 / 335 / 335 / 325 | 280 / 240 / 240 / 170 | 140 | 479 / 479 / 477 / 477 | **1.234 / 1.194 / 1.192 / 1.112** |
 
 Selos: faixas por ramo e porte do Art. 14 da Portaria 471/2025 (comuns a 2026 e 2027) em `selo_faixas`; o painel usa o limiar da categoria do tribunal (“acima de”).
 Itens marcados como “não se aplica” no acompanhamento saem da pontuação máxima (art. 7º e art. 14, § 1º).

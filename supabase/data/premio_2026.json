@@ -410,12 +410,12 @@
   "Art. 12, I, c.7: a coluna 'Tribunais' está cortada no PDF ('TJs, TRFs e ST…'); registrado para STJ, com nota de conferência.",
   "Itens com regra 'sem pontuação parcial' (art. 9º, VI, a; art. 9º, VIII) mantêm a granularidade, com a regra anotada.",
   "Itens condicionais (ex.: art. 9º, X, a/b/d; art. 12, VIII; art. 12, IX) devem ser marcados como 'não se aplica' no acompanhamento do tribunal quando a condição ocorrer: o sistema retira o item da pontuação máxima (art. 7º e art. 14, § 1º).",
-  "ID2025 (codigo_anterior) ficou vazio: o regulamento de 2025 (Portarias CNJ 411 e 422/2024) não foi fornecido. O campo e o mecanismo de vínculo estão prontos; basta preencher a coluna ID2025 (ou cadastrar o certame 2025) para a série histórica se formar."
+  "ID2025 (codigo_anterior) preenchido com as equivalências verificadas entre a Portaria 471/2025 e a Portaria 411/2024 (+422/2024): 48 de 53 requisitos e 117 itens. Itens novos em 2026 ficam sem ID anterior; fusões apontam para o item principal (ver nota do item)."
  ],
  "requisitos": [
   {
    "codigo": "2026.GOV.09.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.I",
    "referencia": "Art. 9º, I",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -431,7 +431,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.I.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.I.a",
      "referencia": "Art. 9º, I, a",
      "ordem": 10,
      "item": "a",
@@ -458,7 +458,7 @@
     },
     {
      "codigo": "2026.GOV.09.I.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.I.b",
      "referencia": "Art. 9º, I, b",
      "ordem": 20,
      "item": "b",
@@ -481,11 +481,11 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null
+     "nota": "Vínculo com 2025: Em 2025 FC e CJ eram itens separados (b e c); em 2026 foram fundidos."
     },
     {
      "codigo": "2026.GOV.09.I.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.I.d",
      "referencia": "Art. 9º, I, c",
      "ordem": 30,
      "item": "c",
@@ -512,7 +512,7 @@
     },
     {
      "codigo": "2026.GOV.09.I.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.I.e",
      "referencia": "Art. 9º, I, d",
      "ordem": 40,
      "item": "d",
@@ -535,11 +535,11 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null
+     "nota": "Vínculo com 2025: Em 2025 apoio indireto de FC e de CJ eram itens separados (e e f)."
     },
     {
      "codigo": "2026.GOV.09.I.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.I.g",
      "referencia": "Art. 9º, I, e",
      "ordem": 50,
      "item": "e",
@@ -568,7 +568,7 @@
   },
   {
    "codigo": "2026.GOV.09.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.II",
    "referencia": "Art. 9º, II",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -584,7 +584,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.II.a1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.II.a1",
      "referencia": "Art. 9º, II, a.1",
      "ordem": 60,
      "item": "a1",
@@ -613,7 +613,7 @@
     },
     {
      "codigo": "2026.GOV.09.II.a2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.II.a2",
      "referencia": "Art. 9º, II, a.2",
      "ordem": 70,
      "item": "a2",
@@ -642,7 +642,7 @@
     },
     {
      "codigo": "2026.GOV.09.II.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.II.b",
      "referencia": "Art. 9º, II, b",
      "ordem": 80,
      "item": "b",
@@ -680,7 +680,7 @@
   },
   {
    "codigo": "2026.GOV.09.III",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.III",
    "referencia": "Art. 9º, III",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -696,7 +696,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.III",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.III",
      "referencia": "Art. 9º, III",
      "ordem": 90,
      "item": null,
@@ -727,7 +727,7 @@
   },
   {
    "codigo": "2026.GOV.09.IV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.IV",
    "referencia": "Art. 9º, IV",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -743,7 +743,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.IV.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.IV.a",
      "referencia": "Art. 9º, IV, a",
      "ordem": 100,
      "item": "a",
@@ -767,7 +767,7 @@
     },
     {
      "codigo": "2026.GOV.09.IV.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.IV.d",
      "referencia": "Art. 9º, IV, b",
      "ordem": 110,
      "item": "b",
@@ -792,7 +792,7 @@
     },
     {
      "codigo": "2026.GOV.09.IV.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.IV.e",
      "referencia": "Art. 9º, IV, c",
      "ordem": 120,
      "item": "c",
@@ -843,7 +843,7 @@
   },
   {
    "codigo": "2026.GOV.09.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.VI",
    "referencia": "Art. 9º, V",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -859,7 +859,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.V.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.VI.a",
      "referencia": "Art. 9º, V, a",
      "ordem": 140,
      "item": "a",
@@ -888,7 +888,7 @@
     },
     {
      "codigo": "2026.GOV.09.V.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.VI.c",
      "referencia": "Art. 9º, V, b",
      "ordem": 150,
      "item": "b",
@@ -917,7 +917,7 @@
     },
     {
      "codigo": "2026.GOV.09.V.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.VI.b",
      "referencia": "Art. 9º, V, c",
      "ordem": 160,
      "item": "c",
@@ -977,7 +977,7 @@
   },
   {
    "codigo": "2026.GOV.09.VI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.VII",
    "referencia": "Art. 9º, VI",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -993,7 +993,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.VI.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.VII.a",
      "referencia": "Art. 9º, VI, a",
      "ordem": 180,
      "item": "a",
@@ -1022,7 +1022,7 @@
     },
     {
      "codigo": "2026.GOV.09.VI.b1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.VII.b1",
      "referencia": "Art. 9º, VI, b.1",
      "ordem": 190,
      "item": "b1",
@@ -1051,7 +1051,7 @@
     },
     {
      "codigo": "2026.GOV.09.VI.b2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.VII.b2",
      "referencia": "Art. 9º, VI, b.2",
      "ordem": 200,
      "item": "b2",
@@ -1082,7 +1082,7 @@
   },
   {
    "codigo": "2026.GOV.09.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.VIII",
    "referencia": "Art. 9º, VII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1098,7 +1098,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.VII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.VIII.a",
      "referencia": "Art. 9º, VII, a",
      "ordem": 210,
      "item": "a",
@@ -1123,7 +1123,7 @@
     },
     {
      "codigo": "2026.GOV.09.VII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.VIII.c",
      "referencia": "Art. 9º, VII, b",
      "ordem": 220,
      "item": "b",
@@ -1150,7 +1150,7 @@
   },
   {
    "codigo": "2026.GOV.09.VIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.IX",
    "referencia": "Art. 9º, VIII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1166,7 +1166,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.VIII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.IX.a",
      "referencia": "Art. 9º, VIII, a",
      "ordem": 230,
      "item": "a",
@@ -1191,7 +1191,7 @@
     },
     {
      "codigo": "2026.GOV.09.VIII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.IX.b",
      "referencia": "Art. 9º, VIII, b",
      "ordem": 240,
      "item": "b",
@@ -1218,7 +1218,7 @@
   },
   {
    "codigo": "2026.GOV.09.IX",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.XI",
    "referencia": "Art. 9º, IX",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1234,7 +1234,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.IX.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XI.a",
      "referencia": "Art. 9º, IX, a",
      "ordem": 250,
      "item": "a",
@@ -1258,7 +1258,7 @@
     },
     {
      "codigo": "2026.GOV.09.IX.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XI.b",
      "referencia": "Art. 9º, IX, b",
      "ordem": 260,
      "item": "b",
@@ -1284,7 +1284,7 @@
   },
   {
    "codigo": "2026.GOV.09.X",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.XII",
    "referencia": "Art. 9º, X",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1300,7 +1300,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.X.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XII.a",
      "referencia": "Art. 9º, X, a",
      "ordem": 270,
      "item": "a",
@@ -1326,7 +1326,7 @@
     },
     {
      "codigo": "2026.GOV.09.X.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XII.b",
      "referencia": "Art. 9º, X, b",
      "ordem": 280,
      "item": "b",
@@ -1352,7 +1352,7 @@
     },
     {
      "codigo": "2026.GOV.09.X.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XII.c",
      "referencia": "Art. 9º, X, c",
      "ordem": 290,
      "item": "c",
@@ -1381,7 +1381,7 @@
     },
     {
      "codigo": "2026.GOV.09.X.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XII.d",
      "referencia": "Art. 9º, X, d",
      "ordem": 300,
      "item": "d",
@@ -1406,7 +1406,7 @@
     },
     {
      "codigo": "2026.GOV.09.X.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XII.e",
      "referencia": "Art. 9º, X, e",
      "ordem": 310,
      "item": "e",
@@ -1437,7 +1437,7 @@
   },
   {
    "codigo": "2026.GOV.09.XI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.XIII",
    "referencia": "Art. 9º, XI",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1453,7 +1453,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.XI",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XIII",
      "referencia": "Art. 9º, XI",
      "ordem": 320,
      "item": null,
@@ -1480,7 +1480,7 @@
   },
   {
    "codigo": "2026.GOV.09.XII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.XIV",
    "referencia": "Art. 9º, XII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1496,7 +1496,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.XII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XIV.a31",
      "referencia": "Art. 9º, XII, a",
      "ordem": 330,
      "item": "a",
@@ -1525,7 +1525,7 @@
     },
     {
      "codigo": "2026.GOV.09.XII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XIV.a32",
      "referencia": "Art. 9º, XII, b",
      "ordem": 340,
      "item": "b",
@@ -1554,7 +1554,7 @@
     },
     {
      "codigo": "2026.GOV.09.XII.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XIV.a33",
      "referencia": "Art. 9º, XII, c",
      "ordem": 350,
      "item": "c",
@@ -1585,7 +1585,7 @@
   },
   {
    "codigo": "2026.GOV.09.XIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.XVII",
    "referencia": "Art. 9º, XIII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1601,7 +1601,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.XIII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XVII.a",
      "referencia": "Art. 9º, XIII",
      "ordem": 360,
      "item": null,
@@ -1625,13 +1625,13 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null
+     "nota": "Vínculo com 2025: Em 2025 o requisito (XVII) também pontuava depoimento especial (b)."
     }
    ]
   },
   {
    "codigo": "2026.GOV.09.XIV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.XVIII",
    "referencia": "Art. 9º, XIV",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1647,7 +1647,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.XIV",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XVIII",
      "referencia": "Art. 9º, XIV",
      "ordem": 370,
      "item": null,
@@ -1673,7 +1673,7 @@
   },
   {
    "codigo": "2026.GOV.09.XV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.XIX",
    "referencia": "Art. 9º, XV",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1689,7 +1689,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.XV",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XIX",
      "referencia": "Art. 9º, XV",
      "ordem": 380,
      "item": null,
@@ -1715,7 +1715,7 @@
   },
   {
    "codigo": "2026.GOV.09.XVI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.XX",
    "referencia": "Art. 9º, XVI",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1731,7 +1731,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.XVI",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XX",
      "referencia": "Art. 9º, XVI",
      "ordem": 390,
      "item": null,
@@ -1762,7 +1762,7 @@
   },
   {
    "codigo": "2026.GOV.09.XVII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.XXI",
    "referencia": "Art. 9º, XVII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1778,7 +1778,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.XVII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XXI",
      "referencia": "Art. 9º, XVII",
      "ordem": 400,
      "item": null,
@@ -1810,7 +1810,7 @@
   },
   {
    "codigo": "2026.GOV.09.XVIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.XXII",
    "referencia": "Art. 9º, XVIII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1826,7 +1826,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.XVIII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XXII.a",
      "referencia": "Art. 9º, XVIII, a",
      "ordem": 410,
      "item": "a",
@@ -1855,7 +1855,7 @@
     },
     {
      "codigo": "2026.GOV.09.XVIII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XXII.b",
      "referencia": "Art. 9º, XVIII, b",
      "ordem": 420,
      "item": "b",
@@ -1884,7 +1884,7 @@
     },
     {
      "codigo": "2026.GOV.09.XVIII.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XXII.c",
      "referencia": "Art. 9º, XVIII, c",
      "ordem": 430,
      "item": "c",
@@ -1981,7 +1981,7 @@
   },
   {
    "codigo": "2026.GOV.09.XX",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.GOV.09.XXVI",
    "referencia": "Art. 9º, XX",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1997,7 +1997,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.XX",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.XXVI",
      "referencia": "Art. 9º, XX",
      "ordem": 460,
      "item": null,
@@ -2028,7 +2028,7 @@
   },
   {
    "codigo": "2026.GOV.09.XXI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.X",
    "referencia": "Art. 9º, XXI",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -2044,7 +2044,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.XXI.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.X.a",
      "referencia": "Art. 9º, XXI, a",
      "ordem": 470,
      "item": "a",
@@ -2068,7 +2068,7 @@
     },
     {
      "codigo": "2026.GOV.09.XXI.b1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.X.b1",
      "referencia": "Art. 9º, XXI, b.1",
      "ordem": 480,
      "item": "b1",
@@ -2092,7 +2092,7 @@
     },
     {
      "codigo": "2026.GOV.09.XXI.b2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.X.b2",
      "referencia": "Art. 9º, XXI, b.2",
      "ordem": 490,
      "item": "b2",
@@ -2366,7 +2366,7 @@
    "itens": [
     {
      "codigo": "2026.GOV.09.XXV.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.GOV.09.X",
      "referencia": "Art. 9º, XXV, a",
      "ordem": 570,
      "item": "a",
@@ -2386,7 +2386,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null
+     "nota": "Vínculo com 2025: Em 2025 era requisito próprio (art. 9º, X), com fórmula de 100% das inspeções."
     },
     {
      "codigo": "2026.GOV.09.XXV.b1",
@@ -2517,7 +2517,7 @@
   },
   {
    "codigo": "2026.PRO.10.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.I",
    "referencia": "Art. 10, I",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2533,7 +2533,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.I",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.I",
      "referencia": "Art. 10, I",
      "ordem": 630,
      "item": null,
@@ -2561,7 +2561,7 @@
   },
   {
    "codigo": "2026.PRO.10.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.III",
    "referencia": "Art. 10, II",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2577,7 +2577,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.II",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.III",
      "referencia": "Art. 10, II",
      "ordem": 640,
      "item": null,
@@ -2615,7 +2615,7 @@
   },
   {
    "codigo": "2026.PRO.10.III",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.IV",
    "referencia": "Art. 10, III",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2631,7 +2631,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.III.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.IV.a",
      "referencia": "Art. 10, III, a",
      "ordem": 650,
      "item": "a",
@@ -2661,7 +2661,7 @@
     },
     {
      "codigo": "2026.PRO.10.III.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.IV.b",
      "referencia": "Art. 10, III, b",
      "ordem": 660,
      "item": "b",
@@ -2689,7 +2689,7 @@
     },
     {
      "codigo": "2026.PRO.10.III.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.IV.c",
      "referencia": "Art. 10, III, c",
      "ordem": 670,
      "item": "c",
@@ -2715,11 +2715,11 @@
       "trabalho": "a partir de 2,5%"
      },
      "excecoes": {},
-     "nota": null
+     "nota": "Vínculo com 2025: Em 2025 chamado Indicador III; em 2026 Indicador IV (mesmo recorte: 2º grau)."
     },
     {
      "codigo": "2026.PRO.10.III.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.IV.d",
      "referencia": "Art. 10, III, d",
      "ordem": 680,
      "item": "d",
@@ -2743,7 +2743,7 @@
       "federal": "a partir de 10,0%"
      },
      "excecoes": {},
-     "nota": null
+     "nota": "Vínculo com 2025: Em 2025 Indicador IV; em 2026 Indicador V."
     },
     {
      "codigo": "2026.PRO.10.III.e",
@@ -2775,7 +2775,7 @@
     },
     {
      "codigo": "2026.PRO.10.III.f",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.IV.e",
      "referencia": "Art. 10, III, f",
      "ordem": 700,
      "item": "f",
@@ -2801,13 +2801,13 @@
       "trabalho": "a partir de 11,0%"
      },
      "excecoes": {},
-     "nota": null
+     "nota": "Vínculo com 2025: Em 2025 Indicador V; em 2026 Indicador VII."
     }
    ]
   },
   {
    "codigo": "2026.PRO.10.IV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.V",
    "referencia": "Art. 10, IV",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2823,7 +2823,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.IV.m1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.V.m1",
      "referencia": "Art. 10, IV, Meta 1",
      "ordem": 710,
      "item": "m1",
@@ -2854,7 +2854,7 @@
     },
     {
      "codigo": "2026.PRO.10.IV.m2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.V.m2",
      "referencia": "Art. 10, IV, Meta 2",
      "ordem": 720,
      "item": "m2",
@@ -2885,7 +2885,7 @@
     },
     {
      "codigo": "2026.PRO.10.IV.m3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.V.m3",
      "referencia": "Art. 10, IV, Meta 3",
      "ordem": 730,
      "item": "m3",
@@ -2909,7 +2909,7 @@
     },
     {
      "codigo": "2026.PRO.10.IV.m4",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.V.m4",
      "referencia": "Art. 10, IV, Meta 4",
      "ordem": 740,
      "item": "m4",
@@ -2933,7 +2933,7 @@
     },
     {
      "codigo": "2026.PRO.10.IV.m5",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.V.m5",
      "referencia": "Art. 10, IV, Meta 5",
      "ordem": 750,
      "item": "m5",
@@ -3005,7 +3005,7 @@
     },
     {
      "codigo": "2026.PRO.10.IV.m8",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.V.m8",
      "referencia": "Art. 10, IV, Meta 8",
      "ordem": 780,
      "item": "m8",
@@ -3029,7 +3029,7 @@
     },
     {
      "codigo": "2026.PRO.10.IV.m9",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.V.m9",
      "referencia": "Art. 10, IV, Meta 9",
      "ordem": 790,
      "item": "m9",
@@ -3077,7 +3077,7 @@
     },
     {
      "codigo": "2026.PRO.10.IV.mx",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.V.mx",
      "referencia": "Art. 10, IV, Metas 3 a 10",
      "ordem": 810,
      "item": "mx",
@@ -3111,7 +3111,7 @@
   },
   {
    "codigo": "2026.PRO.10.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.VI",
    "referencia": "Art. 10, V",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3127,7 +3127,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.V",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.VI",
      "referencia": "Art. 10, V",
      "ordem": 820,
      "item": null,
@@ -3165,7 +3165,7 @@
   },
   {
    "codigo": "2026.PRO.10.VI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.VII",
    "referencia": "Art. 10, VI",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3181,7 +3181,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.VI.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.VII.a",
      "referencia": "Art. 10, VI, a",
      "ordem": 830,
      "item": "a",
@@ -3205,7 +3205,7 @@
     },
     {
      "codigo": "2026.PRO.10.VI.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.VII.b",
      "referencia": "Art. 10, VI, b",
      "ordem": 840,
      "item": "b",
@@ -3229,7 +3229,7 @@
     },
     {
      "codigo": "2026.PRO.10.VI.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.VII.c",
      "referencia": "Art. 10, VI, c",
      "ordem": 850,
      "item": "c",
@@ -3255,7 +3255,7 @@
   },
   {
    "codigo": "2026.PRO.10.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.VIII",
    "referencia": "Art. 10, VII",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3271,7 +3271,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.VII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.VIII",
      "referencia": "Art. 10, VII, a",
      "ordem": 860,
      "item": "a",
@@ -3292,7 +3292,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null
+     "nota": "Vínculo com 2025: Em 2025 requisito próprio (art. 10, VIII), só tempo médio."
     },
     {
      "codigo": "2026.PRO.10.VII.b1",
@@ -3347,7 +3347,7 @@
   },
   {
    "codigo": "2026.PRO.10.VIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.IX",
    "referencia": "Art. 10, VIII",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3363,7 +3363,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.VIII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.IX",
      "referencia": "Art. 10, VIII",
      "ordem": 890,
      "item": null,
@@ -3389,7 +3389,7 @@
   },
   {
    "codigo": "2026.PRO.10.IX",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.XI",
    "referencia": "Art. 10, IX",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3405,7 +3405,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.IX.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.XI.a",
      "referencia": "Art. 10, IX, a",
      "ordem": 900,
      "item": "a",
@@ -3437,7 +3437,7 @@
     },
     {
      "codigo": "2026.PRO.10.IX.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.XI.b",
      "referencia": "Art. 10, IX, b",
      "ordem": 910,
      "item": "b",
@@ -3463,7 +3463,7 @@
   },
   {
    "codigo": "2026.PRO.10.X",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.XII",
    "referencia": "Art. 10, X",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3479,7 +3479,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.X",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.XII",
      "referencia": "Art. 10, X",
      "ordem": 920,
      "item": null,
@@ -3507,7 +3507,7 @@
   },
   {
    "codigo": "2026.PRO.10.XI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.XIII",
    "referencia": "Art. 10, XI",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3523,7 +3523,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.XI.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.XIII.a",
      "referencia": "Art. 10, XI, a",
      "ordem": 930,
      "item": "a",
@@ -3551,7 +3551,7 @@
     },
     {
      "codigo": "2026.PRO.10.XI.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.XIII.b",
      "referencia": "Art. 10, XI, b",
      "ordem": 940,
      "item": "b",
@@ -3582,7 +3582,7 @@
   },
   {
    "codigo": "2026.PRO.10.XII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.XIV",
    "referencia": "Art. 10, XII",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3598,7 +3598,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.XII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.XIV.a",
      "referencia": "Art. 10, XII, a",
      "ordem": 950,
      "item": "a",
@@ -3623,7 +3623,7 @@
     },
     {
      "codigo": "2026.PRO.10.XII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.XIV.b",
      "referencia": "Art. 10, XII, b",
      "ordem": 960,
      "item": "b",
@@ -3650,7 +3650,7 @@
   },
   {
    "codigo": "2026.PRO.10.XIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.XV",
    "referencia": "Art. 10, XIII",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3666,7 +3666,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.XIII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.XV",
      "referencia": "Art. 10, XIII, a",
      "ordem": 970,
      "item": "a",
@@ -3687,7 +3687,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null
+     "nota": "Vínculo com 2025: Em 2025 o requisito (XV) media só progressão de regime, com 60 pts."
     },
     {
      "codigo": "2026.PRO.10.XIII.b",
@@ -3718,7 +3718,7 @@
   },
   {
    "codigo": "2026.PRO.10.XIV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.XVI",
    "referencia": "Art. 10, XIV",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3734,7 +3734,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.XIV.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.XVI.a",
      "referencia": "Art. 10, XIV, a",
      "ordem": 990,
      "item": "a",
@@ -3758,7 +3758,7 @@
     },
     {
      "codigo": "2026.PRO.10.XIV.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.XVI.b",
      "referencia": "Art. 10, XIV, b",
      "ordem": 1000,
      "item": "b",
@@ -3784,7 +3784,7 @@
   },
   {
    "codigo": "2026.PRO.10.XV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.PRO.10.XVII",
    "referencia": "Art. 10, XV",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3800,7 +3800,7 @@
    "itens": [
     {
      "codigo": "2026.PRO.10.XV",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.XVII",
      "referencia": "Art. 10, XV",
      "ordem": 1010,
      "item": null,
@@ -3826,7 +3826,7 @@
   },
   {
    "codigo": "2026.TRA.11.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.TRA.11.I",
    "referencia": "Art. 11, I",
    "eixo": "Transparência",
    "eixo_codigo": "TRA",
@@ -3842,7 +3842,7 @@
    "itens": [
     {
      "codigo": "2026.TRA.11.I",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.TRA.11.I",
      "referencia": "Art. 11, I",
      "ordem": 1020,
      "item": null,
@@ -3873,7 +3873,7 @@
   },
   {
    "codigo": "2026.TRA.11.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.TRA.11.II",
    "referencia": "Art. 11, II",
    "eixo": "Transparência",
    "eixo_codigo": "TRA",
@@ -3889,7 +3889,7 @@
    "itens": [
     {
      "codigo": "2026.TRA.11.II",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.TRA.11.II",
      "referencia": "Art. 11, II",
      "ordem": 1030,
      "item": null,
@@ -3920,7 +3920,7 @@
   },
   {
    "codigo": "2026.DAT.12.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.DAT.12.I",
    "referencia": "Art. 12, I",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -3936,7 +3936,7 @@
    "itens": [
     {
      "codigo": "2026.DAT.12.I.a1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.a1",
      "referencia": "Art. 12, I, a.1",
      "ordem": 1040,
      "item": "a1",
@@ -3965,7 +3965,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.a2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.a2",
      "referencia": "Art. 12, I, a.2",
      "ordem": 1050,
      "item": "a2",
@@ -3994,7 +3994,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.a3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.a3",
      "referencia": "Art. 12, I, a.3",
      "ordem": 1060,
      "item": "a3",
@@ -4023,7 +4023,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.b1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.b1",
      "referencia": "Art. 12, I, b.1",
      "ordem": 1070,
      "item": "b1",
@@ -4052,7 +4052,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.b2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.b2",
      "referencia": "Art. 12, I, b.2",
      "ordem": 1080,
      "item": "b2",
@@ -4081,7 +4081,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.b3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.b3",
      "referencia": "Art. 12, I, b.3",
      "ordem": 1090,
      "item": "b3",
@@ -4110,7 +4110,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.b4",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.b4",
      "referencia": "Art. 12, I, b.4",
      "ordem": 1100,
      "item": "b4",
@@ -4167,7 +4167,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.c1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.c2",
      "referencia": "Art. 12, I, c.1",
      "ordem": 1120,
      "item": "c1",
@@ -4196,7 +4196,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.c2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.c3",
      "referencia": "Art. 12, I, c.2",
      "ordem": 1130,
      "item": "c2",
@@ -4225,7 +4225,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.c3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.c4",
      "referencia": "Art. 12, I, c.3",
      "ordem": 1140,
      "item": "c3",
@@ -4251,7 +4251,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.c4",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.c5",
      "referencia": "Art. 12, I, c.4",
      "ordem": 1150,
      "item": "c4",
@@ -4275,7 +4275,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.c5",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.c7",
      "referencia": "Art. 12, I, c.5",
      "ordem": 1160,
      "item": "c5",
@@ -4299,7 +4299,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.c6",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.c9",
      "referencia": "Art. 12, I, c.6",
      "ordem": 1170,
      "item": "c6",
@@ -4358,7 +4358,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.d1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.d1",
      "referencia": "Art. 12, I, d.1",
      "ordem": 1190,
      "item": "d1",
@@ -4387,7 +4387,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.d2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.d2",
      "referencia": "Art. 12, I, d.2",
      "ordem": 1200,
      "item": "d2",
@@ -4416,7 +4416,7 @@
     },
     {
      "codigo": "2026.DAT.12.I.d3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.I.d6",
      "referencia": "Art. 12, I, d.3",
      "ordem": 1210,
      "item": "d3",
@@ -4447,7 +4447,7 @@
   },
   {
    "codigo": "2026.DAT.12.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.DAT.12.II",
    "referencia": "Art. 12, II",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4463,7 +4463,7 @@
    "itens": [
     {
      "codigo": "2026.DAT.12.II.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.II.a",
      "referencia": "Art. 12, II, a",
      "ordem": 1220,
      "item": "a",
@@ -4492,7 +4492,7 @@
     },
     {
      "codigo": "2026.DAT.12.II.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.II.b",
      "referencia": "Art. 12, II, b",
      "ordem": 1230,
      "item": "b",
@@ -4521,7 +4521,7 @@
     },
     {
      "codigo": "2026.DAT.12.II.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.II.c",
      "referencia": "Art. 12, II, c",
      "ordem": 1240,
      "item": "c",
@@ -4581,7 +4581,7 @@
   },
   {
    "codigo": "2026.DAT.12.III",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.DAT.12.III",
    "referencia": "Art. 12, III",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4597,7 +4597,7 @@
    "itens": [
     {
      "codigo": "2026.DAT.12.III.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.III.a",
      "referencia": "Art. 12, III, a",
      "ordem": 1260,
      "item": "a",
@@ -4626,7 +4626,7 @@
     },
     {
      "codigo": "2026.DAT.12.III.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.III.b",
      "referencia": "Art. 12, III, b",
      "ordem": 1270,
      "item": "b",
@@ -4655,7 +4655,7 @@
     },
     {
      "codigo": "2026.DAT.12.III.c1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.III.c1",
      "referencia": "Art. 12, III, c.1",
      "ordem": 1280,
      "item": "c1",
@@ -4684,7 +4684,7 @@
     },
     {
      "codigo": "2026.DAT.12.III.c2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.III.c2",
      "referencia": "Art. 12, III, c.2",
      "ordem": 1290,
      "item": "c2",
@@ -4715,7 +4715,7 @@
   },
   {
    "codigo": "2026.DAT.12.IV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.DAT.12.IV",
    "referencia": "Art. 12, IV",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4731,7 +4731,7 @@
    "itens": [
     {
      "codigo": "2026.DAT.12.IV",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.IV",
      "referencia": "Art. 12, IV",
      "ordem": 1300,
      "item": null,
@@ -4762,7 +4762,7 @@
   },
   {
    "codigo": "2026.DAT.12.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.DAT.12.V",
    "referencia": "Art. 12, V",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4778,7 +4778,7 @@
    "itens": [
     {
      "codigo": "2026.DAT.12.V.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.V.a",
      "referencia": "Art. 12, V, a",
      "ordem": 1310,
      "item": "a",
@@ -4807,7 +4807,7 @@
     },
     {
      "codigo": "2026.DAT.12.V.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.V.b",
      "referencia": "Art. 12, V, b",
      "ordem": 1320,
      "item": "b",
@@ -4838,7 +4838,7 @@
   },
   {
    "codigo": "2026.DAT.12.VI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.DAT.12.VI",
    "referencia": "Art. 12, VI",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4854,7 +4854,7 @@
    "itens": [
     {
      "codigo": "2026.DAT.12.VI.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.VI.b",
      "referencia": "Art. 12, VI, a",
      "ordem": 1330,
      "item": "a",
@@ -4876,7 +4876,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null
+     "nota": "Vínculo com 2025: Em 2025 o peticionamento intercorrente era o item (b)."
     },
     {
      "codigo": "2026.DAT.12.VI.b",
@@ -4910,7 +4910,7 @@
   },
   {
    "codigo": "2026.DAT.12.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.DAT.12.VII",
    "referencia": "Art. 12, VII",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4926,7 +4926,7 @@
    "itens": [
     {
      "codigo": "2026.DAT.12.VII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.VII.a",
      "referencia": "Art. 12, VII, a",
      "ordem": 1350,
      "item": "a",
@@ -4955,7 +4955,7 @@
     },
     {
      "codigo": "2026.DAT.12.VII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.VII.b",
      "referencia": "Art. 12, VII, b",
      "ordem": 1360,
      "item": "b",
@@ -4984,7 +4984,7 @@
     },
     {
      "codigo": "2026.DAT.12.VII.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.VII.c",
      "referencia": "Art. 12, VII, c",
      "ordem": 1370,
      "item": "c",
@@ -5013,7 +5013,7 @@
     },
     {
      "codigo": "2026.DAT.12.VII.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.VII.d",
      "referencia": "Art. 12, VII, d",
      "ordem": 1380,
      "item": "d",
@@ -5042,7 +5042,7 @@
     },
     {
      "codigo": "2026.DAT.12.VII.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.VII.e",
      "referencia": "Art. 12, VII, e",
      "ordem": 1390,
      "item": "e",
@@ -5071,7 +5071,7 @@
     },
     {
      "codigo": "2026.DAT.12.VII.f",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.VII.f",
      "referencia": "Art. 12, VII, f",
      "ordem": 1400,
      "item": "f",
@@ -5129,7 +5129,7 @@
   },
   {
    "codigo": "2026.DAT.12.VIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.DAT.12.VIII",
    "referencia": "Art. 12, VIII",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -5145,7 +5145,7 @@
    "itens": [
     {
      "codigo": "2026.DAT.12.VIII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.VIII.a",
      "referencia": "Art. 12, VIII, a",
      "ordem": 1420,
      "item": "a",
@@ -5173,7 +5173,7 @@
     },
     {
      "codigo": "2026.DAT.12.VIII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.VIII.b",
      "referencia": "Art. 12, VIII, b",
      "ordem": 1430,
      "item": "b",
@@ -5203,7 +5203,7 @@
   },
   {
    "codigo": "2026.DAT.12.IX",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.DAT.12.IX",
    "referencia": "Art. 12, IX",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -5383,7 +5383,7 @@
   },
   {
    "codigo": "2026.DAT.12.X",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.DAT.12.X",
    "referencia": "Art. 12, X",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -5399,7 +5399,7 @@
    "itens": [
     {
      "codigo": "2026.DAT.12.X",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.X",
      "referencia": "Art. 12, X",
      "ordem": 1500,
      "item": null,
@@ -5427,7 +5427,7 @@
   },
   {
    "codigo": "2026.DAT.12.XI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2025.DAT.12.XI",
    "referencia": "Art. 12, XI",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -5443,7 +5443,7 @@
    "itens": [
     {
      "codigo": "2026.DAT.12.XI",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.DAT.12.XI",
      "referencia": "Art. 12, XI",
      "ordem": 1510,
      "item": null,
