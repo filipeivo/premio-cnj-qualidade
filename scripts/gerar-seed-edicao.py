@@ -8,7 +8,8 @@ Uso: python3 scripts/gerar-seed-edicao.py 2027 | 2026 | 2025
 import json, pathlib, datetime, sys
 
 ANO = int(sys.argv[1]) if len(sys.argv) > 1 else 2026
-MIGRACAO = {2027: '010_detalha_2027.sql', 2026: '006_seed_2026.sql', 2025: '007_seed_2025.sql'}[ANO]
+MIGRACAO = {2027: '010_detalha_2027.sql', 2026: '006_seed_2026.sql', 2025: '007_seed_2025.sql',
+            2024: '011_seed_2024.sql', 2023: '012_seed_2023.sql', 2022: '013_seed_2022.sql'}[ANO]
 raiz = pathlib.Path(__file__).resolve().parent.parent
 d = json.loads((raiz / f'supabase/data/premio_{ANO}.json').read_text(encoding='utf-8'))
 RAMOS = ['estadual', 'federal', 'trabalho', 'eleitoral', 'militar', 'superiores']
@@ -138,7 +139,11 @@ else:
 
     L += faixas_sql('v_cert')
 
-    EIXOS = [('Governança', 'Art. 9º · Anexo I', 1), ('Produtividade', 'Art. 10 · Anexo II', 2), ('Transparência', 'Art. 11 · Anexo III', 3), ('Dados e Tecnologia', 'Art. 12 · Anexo IV', 4)]
+    def desc_eixo(nome):
+        r0 = next(r for r in d['requisitos'] if r['eixo'] == nome)
+        art = int(r0['artigo'])
+        return f"Art. {art}{'º' if art < 10 else ''} · {r0['anexo']}"
+    EIXOS = [(nome, desc_eixo(nome), o) for o, nome in enumerate(['Governança', 'Produtividade', 'Transparência', 'Dados e Tecnologia'], 1)]
     for nome, desc, o in EIXOS:
         L.append(f"insert into eixos (certame_id, nome, descricao, ordem) values (v_cert, {q(nome)}, {q(desc)}, {o});")
 
@@ -287,7 +292,7 @@ aba(ws5, ['Tema', 'Definição'], [['Formato do requisito', p['formato_requisito
     [24, 120])
 
 ws6 = wb.create_sheet('Divergências e notas')
-aba(ws6, ['Tipo', 'Descrição'], [['Divergência da planilha-base', x] for x in d['divergencias_planilha']] + [['Observação', x] for x in d['observacoes']]
+aba(ws6, ['Tipo', 'Descrição'], [[d.get('rotulo_divergencias', 'Divergência da planilha-base'), x] for x in d['divergencias_planilha']] + [['Observação', x] for x in d['observacoes']]
     + [['Regra geral', x] for x in d['regras_gerais']], [26, 140])
 
 wb.save(raiz / f'supabase/data/premio_{ANO}.xlsx')
