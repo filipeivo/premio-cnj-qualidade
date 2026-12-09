@@ -35,7 +35,7 @@ export default function Perfil() {
     <>
       <div class="page-head"><div><h1>Meu perfil</h1><p>{perfil.email} · {PAPEL[papelAtivo ?? perfil.papel]}{tribunal && papelAtivo !== 'admin' ? ` · ${tribunal.sigla}` : ''}</p></div></div>
       {perfil.papel === 'admin' && perfil.status === 'ativo' && (
-        <div class="card stack" style={{ marginBottom: '16px' }}>
+        <div class="card stack" style={{ maxWidth: 900, marginBottom: 16 }}>
           <h3>Perfil de acesso</h3>
           {podeAlternar ? (
             <>

@@ -1,4 +1,5 @@
 import { render } from 'preact';
+import './lib/estilos-px';
 import { useEffect } from 'preact/hooks';
 import { LocationProvider, Router, Route, lazy, ErrorBoundary, useLocation } from 'preact-iso';
 import '@fontsource-variable/inter/wght.css';

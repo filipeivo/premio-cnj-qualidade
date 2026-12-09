@@ -87,7 +87,7 @@ export default function Criterios() {
                 const ei = r.criterio.eixo_id ? eixoIdx.get(r.criterio.eixo_id) ?? -1 : -1;
                 return (
                   <tr class="click" key={r.criterio.id} onClick={() => route('/criterios/' + r.criterio.id)}>
-                    <td style={{ minWidth: 260 }}>
+                    <td style={{ minWidth: 210 }}>
                       <b>{r.criterio.codigo}</b>
                       {r.criterio.subpremio_id && <span class="badge" style={{ marginLeft: 6 }}>{sub.get(r.criterio.subpremio_id)}</span>}
                       <span class="sub">{r.criterio.titulo}</span>
