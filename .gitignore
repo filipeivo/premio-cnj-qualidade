@@ -4,3 +4,6 @@ dist
 .env.local
 .vercel
 *.log
+
+# resultados oficiais importados das fichas do CNJ (dados de terceiros: não versionar)
+supabase/data/resultados_oficiais/

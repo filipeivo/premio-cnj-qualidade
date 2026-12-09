@@ -3,7 +3,7 @@ import { useLocation } from 'preact-iso';
 import { useApp } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { dataBR, mesCurto, num, SITUACAO, TEMPORALIDADE } from '../lib/format';
-import type { ResultadoCriterio } from '../lib/score';
+import { rotuloPontuacao, type ResultadoCriterio } from '../lib/score';
 import { Empty, Erro, Loading, ProgressCell, Seg, StatusSituacao } from '../components/ui';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
@@ -97,9 +97,9 @@ export default function Criterios() {
                     <td class="nowrap"><span class="status"><i style={{ width: 8, height: 8, borderRadius: 2, background: ei >= 0 ? corSerie(ei) : 'var(--neutral)' }} />{ei >= 0 ? est.eixos[ei].nome : '—'}</span></td>
                     <td class="nowrap">{r.unidadeCriterio ? unidades.get(r.unidadeCriterio)?.sigla ?? '—' : <span class="faint">definir</span>}</td>
                     <td><StatusSituacao s={r.situacao} /></td>
-                    <td><ProgressCell valor={r.atual} max={r.max} cor={ei >= 0 ? corSerie(ei) : undefined} /></td>
-                    <td class="n num nowrap">{num(r.atual)} / {num(r.max)}</td>
-                    <td class="n num">{num(r.expectativa)}{r.meta != null && <span class="sub">meta {num(r.meta)}</span>}</td>
+                    <td><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} cor={ei >= 0 ? corSerie(ei) : undefined} /></td>
+                    <td class="n num nowrap">{(() => { const rot = rotuloPontuacao(r, num); return <>{rot.valor}{rot.sub && <span class="sub">{rot.sub}</span>}</>; })()}</td>
+                    <td class="n num">{r.oficial ? <span class="badge">final CNJ</span> : num(r.expectativa)}{r.meta != null && <span class="sub">meta {num(r.meta)}</span>}</td>
                     <td class="nowrap small muted">{r.ultima ? mesCurto(r.ultima, true) : '—'}</td>
                   </tr>
                 );

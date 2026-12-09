@@ -11,7 +11,7 @@ import { Sparkline } from '../components/charts/charts';
 import { corSerie, useWidth, useTip, Tip, TipLinha, barPath } from '../components/charts/base';
 
 interface Pub {
-  id: string; sigla: string; nome: string; ramo: string; uf: string; porte?: string | null; maximo: number; atual: number; expectativa: number;
+  id: string; sigla: string; nome: string; ramo: string; uf: string; porte?: string | null; final?: boolean; maximo: number; atual: number; expectativa: number;
   eixos: { eixo_id: string; maximo: number; atual: number; expectativa: number }[];
   serie: { mes: string; atual: number }[];
 }
@@ -77,7 +77,7 @@ export default function Publico() {
                 return (
                   <div class="card stack" key={t.id}>
                     <div class="row between">
-                      <div><h3>{t.sigla}</h3><p class="small muted">{t.nome}</p></div>
+                      <div><h3>{t.sigla}{t.final && <span class="badge accent" style={{ marginLeft: 6 }}>resultado final CNJ</span>}</h3><p class="small muted">{t.nome}</p></div>
                       <Sparkline valores={t.serie.map((s) => Number(s.atual))} max={t.maximo} />
                     </div>
                     <div class="row between" style={{ alignItems: 'flex-end' }}>

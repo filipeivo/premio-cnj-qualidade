@@ -76,9 +76,16 @@ export interface PainelAcomp {
   unidade_criterio_id: string | null; unidade_informacao_id: string | null;
 }
 export interface PainelMed { criterio_id: string; competencia: string; pontuacao: number; expectativa_final: number | null }
+/** Linha da ficha avaliativa oficial do CNJ (resultado final), com o desdobramento por item quando inequívoco. */
+export interface PainelOficial {
+  id: string; requisito_id: string | null; inciso: string; alinea: string; descricao: string | null;
+  maximo: number; pontuacao: number; comentario: string | null; criterios: string[];
+  itens: { criterio_id: string; pontuacao: number; maximo: number; origem: 'ficha' | 'comentario' | 'inferencia' }[];
+}
 export interface Painel {
   acompanhamentos: PainelAcomp[]; medicoes: PainelMed[];
   unidades: { id: string; sigla: string; nome: string }[];
+  oficiais?: PainelOficial[];
 }
 export interface Estrutura {
   certame: Certame; eixos: Eixo[]; selos: Selo[]; selo_faixas: SeloFaixa[]; subpremios: SubPremio[];
@@ -87,5 +94,6 @@ export interface Estrutura {
 export interface HistoricoLinha {
   ano: number; codigo: string; referencia: string | null; titulo: string;
   maximo: number | null; pontuacao: number | null; expectativa?: number | null; itens?: number;
+  oficial?: boolean; comentario?: string | null;
 }
 export interface Historico { itens: HistoricoLinha[]; requisitos: HistoricoLinha[] }

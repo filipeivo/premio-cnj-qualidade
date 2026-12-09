@@ -76,12 +76,14 @@ export default function CriterioDetalhe() {
         <StatusSituacao s={r.situacao} />
       </div>
 
-      <div class="grid g4">
-        <div class="card kpi"><span class="label">Pontuação atual</span><span class="value">{num(r.atual)}</span><span class="sub">{r.ultima ? mesLongo(r.ultima) : 'sem medição'}</span></div>
-        <div class="card kpi"><span class="label">Expectativa final</span><span class="value">{num(r.expectativa)}</span><span class="sub">{pct((r.expectativa / r.max) * 100)} do máximo</span></div>
-        <div class="card kpi"><span class="label">Meta do tribunal</span><span class="value">{num(r.meta)}</span><span class="sub">{r.meta != null ? (r.expectativa >= r.meta ? 'expectativa atinge a meta' : `faltam ${num(r.meta - r.expectativa)} pts na expectativa`) : 'meta não definida'}</span></div>
-        <div class="card kpi"><span class="label">Pontuação máxima</span><span class="value">{num(r.max)}</span><span class="sub"><ProgressCell valor={r.atual} max={r.max} /></span></div>
-      </div>
+      {r.oficial ? <CartaoOficial r={r} /> : (
+        <div class="grid g4">
+          <div class="card kpi"><span class="label">Pontuação atual</span><span class="value">{num(r.atual)}</span><span class="sub">{r.ultima ? mesLongo(r.ultima) : 'sem medição'}</span></div>
+          <div class="card kpi"><span class="label">Expectativa final</span><span class="value">{num(r.expectativa)}</span><span class="sub">{pct((r.expectativa / r.max) * 100)} do máximo</span></div>
+          <div class="card kpi"><span class="label">Meta do tribunal</span><span class="value">{num(r.meta)}</span><span class="sub">{r.meta != null ? (r.expectativa >= r.meta ? 'expectativa atinge a meta' : `faltam ${num(r.meta - r.expectativa)} pts na expectativa`) : 'meta não definida'}</span></div>
+          <div class="card kpi"><span class="label">Pontuação máxima</span><span class="value">{num(r.max)}</span><span class="sub"><ProgressCell valor={r.atual} max={r.max} /></span></div>
+        </div>
+      )}
 
       <div class="grid g3">
         <div class="card span2">
@@ -96,8 +98,8 @@ export default function CriterioDetalhe() {
             <dt>Unidade de medida</dt><dd>{c.unidade_medida}</dd>
             <dt>Ano anterior (informado)</dt><dd>{acomp?.pontuacao_ano_anterior != null ? num(acomp.pontuacao_ano_anterior) + ' pts' : <span class="faint">—</span>}</dd>
             {c.codigo_anterior && <><dt>ID no ano anterior</dt><dd class="num">{c.codigo_anterior}</dd></>}
-            {(hist.data?.itens ?? []).map((h) => <><dt>Item · {h.ano}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo}</span></dd></>)}
-            {(hist.data?.requisitos ?? []).filter((h) => h.codigo !== r.requisito?.codigo).map((h) => <><dt>Requisito · {h.ano}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo} · {h.itens} item(ns)</span></dd></>)}
+            {(hist.data?.itens ?? []).map((h) => <><dt>Item · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo}</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
+            {(hist.data?.requisitos ?? []).filter((h) => h.codigo !== r.requisito?.codigo).map((h) => <><dt>Requisito · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo} · {h.itens} item(ns)</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
             {acomp && <><dt>Atualizado em</dt><dd>{dataHoraBR(acomp.updated_at)}</dd></>}
           </dl>
         </div>
@@ -191,6 +193,42 @@ export default function CriterioDetalhe() {
           onClose={() => setEditMed(null)} onSaved={() => { setEditMed(null); aposSalvar(); }} />
       )}
     </>
+  );
+}
+
+const ORIGEM: Record<string, string> = {
+  ficha: 'nota própria do item na ficha',
+  comentario: 'nota do item extraída do comentário da ficha (soma conferida)',
+  inferencia: 'deduzida: o requisito obteve nota zero ou máxima',
+};
+
+/** Resultado final oficial do CNJ para o item (ficha avaliativa), com o comentário publicado. */
+function CartaoOficial({ r }: { r: import('../lib/score').ResultadoCriterio }) {
+  const o = r.oficial!;
+  const grupo = o.alinea !== '-' ? `${o.inciso}, ${o.alinea}` : o.inciso;
+  return (
+    <div class="card">
+      <div class="card-head">
+        <div><h3>Resultado final oficial (CNJ)</h3><p>Ficha avaliativa · {grupo}{o.descricao ? ` · ${o.descricao}` : ''}</p></div>
+        <span class="badge accent">final</span>
+      </div>
+      <div class="grid g3">
+        {o.conjunto ? (
+          <div class="kpi"><span class="label">Nota publicada para o conjunto</span><span class="value">{num(o.linhaPontuacao)} / {num(o.linhaMaximo)}</span>
+            <span class="sub">a ficha não separa a nota deste item ({o.itensNaLinha} itens no conjunto)</span></div>
+        ) : (
+          <div class="kpi"><span class="label">Pontuação final do item</span><span class="value">{num(o.pontuacao)} / {num(o.maximo)}</span>
+            <span class="sub">{o.origem ? ORIGEM[o.origem] : ''}{o.maximo === 0 ? ' · fora da base (máximo 0)' : ''}</span></div>
+        )}
+        {!o.conjunto && o.itensNaLinha > 1 && (
+          <div class="kpi"><span class="label">Linha da ficha</span><span class="value">{num(o.linhaPontuacao)} / {num(o.linhaMaximo)}</span><span class="sub">{o.itensNaLinha} itens</span></div>
+        )}
+        <div class="kpi"><span class="label">Alcance</span><span class="value">{pct(o.conjunto ? (o.linhaMaximo ? (o.linhaPontuacao / o.linhaMaximo) * 100 : 0) : (o.maximo ? (o.pontuacao / o.maximo) * 100 : 0))}</span>
+          <span class="sub"><ProgressCell valor={o.conjunto ? o.linhaPontuacao : o.pontuacao} max={o.conjunto ? o.linhaMaximo : o.maximo} /></span></div>
+      </div>
+      <h4 class="muted" style={{ margin: '12px 0 4px' }}>Comentário do CNJ</h4>
+      <p class="prose" style={{ whiteSpace: 'pre-wrap' }}>{o.comentario || <span class="faint">Sem comentário.</span>}</p>
+    </div>
   );
 }
 

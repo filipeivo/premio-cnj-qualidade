@@ -406,11 +406,11 @@
  ],
  "observacoes": [
   "Ramos: estadual = TJs; federal = TRFs; trabalho = TRTs; eleitoral = TREs; militar = TJMs estaduais; superiores = STJ, TST, STM e TSE. Diferenças entre tribunais superiores ficam em 'excecoes' (pontuação específica por sigla; null = não se aplica).",
-  "Art. 10, IV (Metas Nacionais 2025): Justiça Estadual detalhada meta a meta (130 = 3×20 + 7×10). Para os demais segmentos a portaria fixa só o total (TRF 120, TRT 90, TRE 60, TJM 70, STJ 100, TST 60, STM 70); Metas 1 e 2 foram registradas para todos e as Metas 3–10 ficaram agrupadas no item 'mx' até a confirmação, por segmento, no documento das Metas Nacionais 2025 (cnj.jus.br inacessível nesta sessão).",
   "Art. 12, I, c.7: a coluna 'Tribunais' está cortada no PDF ('TJs, TRFs e ST…'); registrado para STJ, com nota de conferência.",
   "Itens com regra 'sem pontuação parcial' (art. 9º, VI, a; art. 9º, VIII) mantêm a granularidade, com a regra anotada.",
   "Itens condicionais (ex.: art. 9º, X, a/b/d; art. 12, VIII; art. 12, IX) devem ser marcados como 'não se aplica' no acompanhamento do tribunal quando a condição ocorrer: o sistema retira o item da pontuação máxima (art. 7º e art. 14, § 1º).",
-  "ID2025 (codigo_anterior) preenchido com as equivalências verificadas entre a Portaria 471/2025 e a Portaria 411/2024 (+422/2024): 48 de 53 requisitos e 117 itens. Itens novos em 2026 ficam sem ID anterior; fusões apontam para o item principal (ver nota do item)."
+  "ID2025 (codigo_anterior) preenchido com as equivalências verificadas entre a Portaria 471/2025 e a Portaria 411/2024 (+422/2024): 48 de 53 requisitos e 117 itens. Itens novos em 2026 ficam sem ID anterior; fusões apontam para o item principal (ver nota do item).",
+  "Metas Nacionais (Art. 10, IV): composição por segmento confirmada nas fichas avaliativas do CNJ e registrada meta a meta (o agrupamento provisório “mx” foi eliminado)."
  ],
  "requisitos": [
   {
@@ -2817,7 +2817,7 @@
    "pagina_pdf": 42,
    "titulo": "Metas Nacionais do Poder Judiciário",
    "normas": "Metas Nacionais 2025",
-   "tribunais_texto": "Todos, exceto TSE. Máximo: TJ 130; TRT 90; TRF 120; TRE 60; TJM 70; STJ 100; TST 60; STM 70.",
+   "tribunais_texto": "Todos, exceto TSE. Composição: estadual: Metas 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; federal: Metas 1, 2, 3, 4, 5, 6, 7, 9, 10; trabalho: Metas 1, 2, 3, 5, 9, 10; eleitoral: Metas 1, 2, 4, 9; militar: Metas 1, 2, 4, 5, 9; STJ: Metas 1, 2, 4, 5, 6, 7, 8, 10; STM: Metas 1, 2, 4, 5, 9; TST: Metas 1, 2, 5, 9.",
    "teto": null,
    "fonte_apuracao": null,
    "itens": [
@@ -2850,7 +2850,7 @@
      "excecoes": {
       "TSE": null
      },
-     "nota": null
+     "nota": "Aplica-se a: Justiça Estadual, Justiça Federal, Justiça do Trabalho, Justiça Eleitoral, Justiça Militar Estadual, STJ, STM, TST. Composição por segmento confirmada nas fichas avaliativas oficiais do CNJ (comentários meta a meta). O tema de uma mesma meta pode variar entre segmentos (glossário de cada segmento)."
     },
     {
      "codigo": "2026.PRO.10.IV.m2",
@@ -2881,7 +2881,7 @@
      "excecoes": {
       "TSE": null
      },
-     "nota": null
+     "nota": "Aplica-se a: Justiça Estadual, Justiça Federal, Justiça do Trabalho, Justiça Eleitoral, Justiça Militar Estadual, STJ, STM, TST. Composição por segmento confirmada nas fichas avaliativas oficiais do CNJ (comentários meta a meta). O tema de uma mesma meta pode variar entre segmentos (glossário de cada segmento)."
     },
     {
      "codigo": "2026.PRO.10.IV.m3",
@@ -2901,11 +2901,13 @@
      "unidade_medida": "%",
      "preenchimento": "importacao",
      "pontos": {
-      "estadual": 20
+      "estadual": 20,
+      "federal": 20,
+      "trabalho": 20
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Título resumido conforme a planilha-base; conferir o texto das Metas Nacionais 2025."
+     "nota": "Aplica-se a: Justiça Estadual, Justiça Federal, Justiça do Trabalho. Composição por segmento confirmada nas fichas avaliativas oficiais do CNJ (comentários meta a meta). O tema de uma mesma meta pode variar entre segmentos (glossário de cada segmento)."
     },
     {
      "codigo": "2026.PRO.10.IV.m4",
@@ -2925,11 +2927,18 @@
      "unidade_medida": "%",
      "preenchimento": "importacao",
      "pontos": {
-      "estadual": 10
+      "estadual": 10,
+      "federal": 10,
+      "eleitoral": 10,
+      "militar": 10,
+      "superiores": 10
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": "Título resumido conforme a planilha-base; conferir o texto das Metas Nacionais 2025."
+     "excecoes": {
+      "TST": null,
+      "TSE": null
+     },
+     "nota": "Aplica-se a: Justiça Estadual, Justiça Federal, Justiça Eleitoral, Justiça Militar Estadual, STJ, STM. Composição por segmento confirmada nas fichas avaliativas oficiais do CNJ (comentários meta a meta). O tema de uma mesma meta pode variar entre segmentos (glossário de cada segmento)."
     },
     {
      "codigo": "2026.PRO.10.IV.m5",
@@ -2949,11 +2958,17 @@
      "unidade_medida": "%",
      "preenchimento": "importacao",
      "pontos": {
-      "estadual": 10
+      "estadual": 10,
+      "federal": 10,
+      "trabalho": 10,
+      "militar": 10,
+      "superiores": 10
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": "Título resumido conforme a planilha-base; conferir o texto das Metas Nacionais 2025."
+     "excecoes": {
+      "TSE": null
+     },
+     "nota": "Aplica-se a: Justiça Estadual, Justiça Federal, Justiça do Trabalho, Justiça Militar Estadual, STJ, STM, TST. Composição por segmento confirmada nas fichas avaliativas oficiais do CNJ (comentários meta a meta). O tema de uma mesma meta pode variar entre segmentos (glossário de cada segmento)."
     },
     {
      "codigo": "2026.PRO.10.IV.m6",
@@ -2973,11 +2988,17 @@
      "unidade_medida": "%",
      "preenchimento": "importacao",
      "pontos": {
-      "estadual": 10
+      "estadual": 10,
+      "federal": 10,
+      "superiores": 10
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": "Título resumido conforme a planilha-base; conferir o texto das Metas Nacionais 2025."
+     "excecoes": {
+      "TST": null,
+      "STM": null,
+      "TSE": null
+     },
+     "nota": "Aplica-se a: Justiça Estadual, Justiça Federal, STJ. Composição por segmento confirmada nas fichas avaliativas oficiais do CNJ (comentários meta a meta). O tema de uma mesma meta pode variar entre segmentos (glossário de cada segmento)."
     },
     {
      "codigo": "2026.PRO.10.IV.m7",
@@ -2997,11 +3018,17 @@
      "unidade_medida": "%",
      "preenchimento": "importacao",
      "pontos": {
-      "estadual": 10
+      "estadual": 10,
+      "federal": 10,
+      "superiores": 10
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": "Título resumido conforme a planilha-base; conferir o texto das Metas Nacionais 2025."
+     "excecoes": {
+      "TST": null,
+      "STM": null,
+      "TSE": null
+     },
+     "nota": "Aplica-se a: Justiça Estadual, Justiça Federal, STJ. Composição por segmento confirmada nas fichas avaliativas oficiais do CNJ (comentários meta a meta). O tema de uma mesma meta pode variar entre segmentos (glossário de cada segmento)."
     },
     {
      "codigo": "2026.PRO.10.IV.m8",
@@ -3021,11 +3048,16 @@
      "unidade_medida": "%",
      "preenchimento": "importacao",
      "pontos": {
-      "estadual": 10
+      "estadual": 10,
+      "superiores": 10
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": "Título resumido conforme a planilha-base; conferir o texto das Metas Nacionais 2025."
+     "excecoes": {
+      "TST": null,
+      "STM": null,
+      "TSE": null
+     },
+     "nota": "Aplica-se a: Justiça Estadual, STJ. Composição por segmento confirmada nas fichas avaliativas oficiais do CNJ (comentários meta a meta). O tema de uma mesma meta pode variar entre segmentos (glossário de cada segmento)."
     },
     {
      "codigo": "2026.PRO.10.IV.m9",
@@ -3045,11 +3077,19 @@
      "unidade_medida": "%",
      "preenchimento": "importacao",
      "pontos": {
-      "estadual": 10
+      "estadual": 10,
+      "federal": 10,
+      "trabalho": 10,
+      "eleitoral": 10,
+      "militar": 10,
+      "superiores": 10
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": "Título resumido conforme a planilha-base; conferir o texto das Metas Nacionais 2025."
+     "excecoes": {
+      "STJ": null,
+      "TSE": null
+     },
+     "nota": "Aplica-se a: Justiça Estadual, Justiça Federal, Justiça do Trabalho, Justiça Eleitoral, Justiça Militar Estadual, STM, TST. Composição por segmento confirmada nas fichas avaliativas oficiais do CNJ (comentários meta a meta). O tema de uma mesma meta pode variar entre segmentos (glossário de cada segmento)."
     },
     {
      "codigo": "2026.PRO.10.IV.m10",
@@ -3069,43 +3109,18 @@
      "unidade_medida": "%",
      "preenchimento": "importacao",
      "pontos": {
-      "estadual": 10
-     },
-     "parametros": {},
-     "excecoes": {},
-     "nota": "Título resumido conforme a planilha-base; conferir o texto das Metas Nacionais 2025."
-    },
-    {
-     "codigo": "2026.PRO.10.IV.mx",
-     "codigo_anterior": "2025.PRO.10.V.mx",
-     "referencia": "Art. 10, IV, Metas 3 a 10",
-     "ordem": 810,
-     "item": "mx",
-     "apelido": "Metas 3 a 10 (demais segmentos)",
-     "titulo": "Metas Nacionais 3 a 10 aplicáveis ao segmento (detalhamento a confirmar)",
-     "descricao": "Agrupa as Metas Nacionais 2025 de nº 3 a 10 aplicáveis aos segmentos não estaduais, cuja composição por meta depende do glossário das Metas 2025 de cada segmento.",
-     "regras": "Meta 3 = 20 pts; Metas 4 a 10 = 10 pts cada, se cumprimento ≥100,00%. Máximo do art. 10, IV: TRF 120; TRT 90; TRE 60; TJM 70; STJ 100; TST 60; STM 70 (já descontadas as Metas 1 e 2).",
-     "comprovacao": "Pelo CNJ, com os dados de cumprimento das Metas Nacionais de 2025 (atualizados com o DataJud enviado no prazo do art. 12, I); havendo mais de um recorte (grau, ano de referência), usa-se ponderação pelo valor da meta e pelo quantitativo de processos.",
-     "periodo_inicio": "2025-01-01",
-     "periodo_fim": "2025-12-31",
-     "periodo_texto": "Aferição das Metas Nacionais referentes a 2025",
-     "temporalidade": "anual",
-     "unidade_medida": "%",
-     "preenchimento": "importacao",
-     "pontos": {
-      "federal": 80,
-      "trabalho": 50,
-      "eleitoral": 20,
-      "militar": 30,
-      "superiores": 60
+      "estadual": 10,
+      "federal": 10,
+      "trabalho": 10,
+      "superiores": 10
      },
      "parametros": {},
      "excecoes": {
-      "TST": 20,
-      "STM": 30,
+      "TST": null,
+      "STM": null,
       "TSE": null
      },
-     "nota": "A portaria fixa apenas o total por tipo de tribunal; o desdobramento por meta exige o documento das Metas Nacionais 2025 por segmento (não acessível nesta sessão). Desdobrar quando confirmado."
+     "nota": "Aplica-se a: Justiça Estadual, Justiça Federal, Justiça do Trabalho, STJ. Composição por segmento confirmada nas fichas avaliativas oficiais do CNJ (comentários meta a meta). O tema de uma mesma meta pode variar entre segmentos (glossário de cada segmento)."
     }
    ]
   },
@@ -4904,7 +4919,7 @@
       "trabalho": "Na Justiça do Trabalho, verificado apenas o serviço de remessa por declínio de competência."
      },
      "excecoes": {},
-     "nota": null
+     "nota": "Resultado oficial 2026: por decisão da Comissão Avaliadora, o item (b) não foi avaliado na Justiça do Trabalho (fora da base)."
     }
    ]
   },
@@ -5269,7 +5284,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null
+     "nota": "Resultado oficial 2026: nos TREs os dados sociais (b) não se aplicaram por inexistência de eventos de audiência de custódia."
     },
     {
      "codigo": "2026.DAT.12.IX.b2",
@@ -5468,7 +5483,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null
+     "nota": "Resultado oficial 2026: a Comissão Avaliadora desconsiderou este requisito para a Justiça Eleitoral (retirado da base de todos os TREs)."
     }
    ]
   }

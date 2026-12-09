@@ -30,6 +30,9 @@ Nenhum gestor/usuário acessa dados de outro tribunal (testado em `supabase/test
 6. `006_seed_2026.sql` – certame 2026 (Portaria CNJ 471/2025, Anexos I–IV) na menor granularidade: 53 requisitos, 151 itens, pontuação de todos os ramos, `codigo_anterior` apontando para 2025; liga 2027 → 2026.
 7. `007_seed_2025.sql` – certame 2025 (Portaria CNJ 411/2024 com a Portaria 422/2024): 56 requisitos, 149 itens, 4 selos (inclui Excelência); grava o ID 2025 nos itens equivalentes de 2026 (bancos já existentes).
 
+8. `008_metas_por_segmento.sql` – Metas Nacionais meta a meta em todos os segmentos (composição confirmada nas fichas avaliativas do CNJ), substituindo o agrupamento provisório. Gerado por `scripts/gerar-sync-metas.py`.
+9. `009_resultados_oficiais.sql` – resultado final oficial: `resultados_oficiais` (cada linha da ficha: máximo, pontuação e comentário) e `resultados_oficiais_itens` (desdobramento por item quando inequívoco); `painel`, `historico_criterio` e `resultados_publicos` passam a usar o resultado oficial quando existir; visão `vw_resultados_oficiais_totais`. Leitura restrita aos membros do tribunal.
+
 Os seeds 006 e 007 são gerados por `scripts/gerar-seed-edicao.py <ano>` a partir de `supabase/data/premio_<ano>.json`; o mesmo script gera `supabase/data/premio_<ano>.xlsx` no formato da planilha-base.
 
 ## Padrão de ID e análise histórica
@@ -64,6 +67,16 @@ e a RPC `historico_criterio`. `copiar_certame` já cria a próxima edição com 
 
 Selos: faixas por ramo e porte do Art. 14 da Portaria 471/2025 (comuns a 2026 e 2027) em `selo_faixas`; o painel usa o limiar da categoria do tribunal (“acima de”).
 Itens marcados como “não se aplica” no acompanhamento saem da pontuação máxima (art. 7º e art. 14, § 1º).
+
+## Resultados finais oficiais (fichas avaliativas do CNJ)
+As edições já apuradas não têm medição mensal: o resultado final é importado das fichas (CSV por tribunal) com
+```bash
+python3 scripts/importar-fichas.py 2026 Ficha_CSV_PremioCNJ_2026.zip
+```
+O script gera SQL idempotente em `supabase/data/resultados_oficiais/` (fora do controle de versão: são dados de terceiros) e um relatório.
+O desdobramento por item só é gravado sem ambiguidade (nota própria na ficha; dedução quando o requisito teve nota zero ou máxima;
+ou nota de cada item no comentário com soma conferida). O restante fica no nível publicado, e o painel usa a nota do conjunto.
+Carregado: 2025 (90 tribunais, 6.035 linhas) e 2026 (89 tribunais, 5.956 linhas); TSE não consta das fichas e o TRT16 não consta em 2026.
 
 ## Rodando localmente
 ```bash

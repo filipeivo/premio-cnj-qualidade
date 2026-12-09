@@ -14,13 +14,21 @@ export interface ResultadoCriterio {
   unidadeInformacao: string | null;
   requisito: Requisito | null;
   parametros: string | null;          // regra específica do ramo do tribunal
-  foraDaBase: boolean;                // marcado como "não se aplica": sai da pontuação máxima (Art. 7º e 14, § 1º)
+  foraDaBase: boolean;                // "não se aplica" (ou não avaliado no resultado oficial): sai da pontuação máxima
+  oficial: OficialCriterio | null;     // resultado final oficial do CNJ, quando o certame já foi apurado
+}
+/** Resultado oficial de um item. `conjunto` = a ficha publicou a nota só para o grupo (requisito/alínea). */
+export interface OficialCriterio {
+  linhaId: string; inciso: string; alinea: string; descricao: string | null; comentario: string | null;
+  pontuacao: number; maximo: number; conjunto: boolean; origem: 'ficha' | 'comentario' | 'inferencia' | null;
+  linhaPontuacao: number; linhaMaximo: number; itensNaLinha: number;
 }
 export interface ResultadoGrupo { max: number; atual: number; expectativa: number; meta: number }
 export interface ResultadoEixo extends ResultadoGrupo { eixo: Eixo | null; criterios: ResultadoCriterio[] }
 export interface PontoSerie { mes: string; atual: number; expectativa: number }
 
 export interface Resultado {
+  final: boolean;                      // true = resultado final oficial (fichas do CNJ), não medições mensais
   criterios: ResultadoCriterio[];      // critérios principais do ramo
   subpremios: { id: string; nome: string; criterios: ResultadoCriterio[]; total: ResultadoGrupo }[];
   total: ResultadoGrupo;
@@ -91,16 +99,31 @@ export function calcular(est: Estrutura, tribunal: TribunalRef | string, painel:
   }
   for (const l of medsPor.values()) l.sort((a, b) => a.competencia.localeCompare(b.competencia));
 
+  // resultado final oficial: por item quando desdobrado; senão, a nota vale para o conjunto de itens da linha da ficha
+  const oficiais = painel.oficiais ?? [];
+  const final = oficiais.length > 0;
+  const ofItem = new Map<string, OficialCriterio>();
+  for (const l of oficiais) {
+    const base = { linhaId: l.id, inciso: l.inciso, alinea: l.alinea, descricao: l.descricao, comentario: l.comentario,
+      linhaPontuacao: Number(l.pontuacao), linhaMaximo: Number(l.maximo), itensNaLinha: l.criterios.length };
+    if (l.itens.length) for (const i of l.itens) ofItem.set(i.criterio_id, { ...base, pontuacao: Number(i.pontuacao), maximo: Number(i.maximo), conjunto: false, origem: i.origem });
+    else for (const cid of l.criterios) ofItem.set(cid, { ...base, pontuacao: Number(l.pontuacao), maximo: Number(l.maximo), conjunto: true, origem: null });
+  }
+
   const montar = (c: Criterio): ResultadoCriterio | null => {
-    const max = maxCriterio(c, t);
-    if (max == null || !c.ativo) return null;
+    const of = final ? ofItem.get(c.id) ?? null : null;
+    const maxModelo = maxCriterio(c, t);
+    if ((maxModelo == null && !of) || !c.ativo) return null;
     const meds = medsPor.get(c.id) ?? [];
     const ult = meds.length ? meds[meds.length - 1] : null;
     const a = acomp.get(c.id);
+    const individual = of && !of.conjunto;
+    const max = individual ? of.maximo : (maxModelo ?? 0);
+    const pts = final ? (individual ? of.pontuacao : 0) : (ult ? ult.pontuacao : 0);
     return {
       criterio: c, max,
-      atual: ult ? ult.pontuacao : 0,
-      expectativa: ult ? (ult.expectativa_final ?? ult.pontuacao) : 0,
+      atual: pts,
+      expectativa: final ? pts : (ult ? (ult.expectativa_final ?? ult.pontuacao) : 0),
       meta: a?.meta_pontuacao == null ? null : Number(a.meta_pontuacao),
       situacao: a?.situacao ?? 'nao_iniciado',
       ultima: ult?.competencia ?? null,
@@ -109,7 +132,8 @@ export function calcular(est: Estrutura, tribunal: TribunalRef | string, painel:
       unidadeInformacao: a?.unidade_informacao_id ?? null,
       requisito: c.requisito_id ? reqs.get(c.requisito_id) ?? null : null,
       parametros: c.criterio_ramos.find((x) => x.ramo === t.ramo)?.parametros ?? null,
-      foraDaBase: a?.situacao === 'nao_se_aplica',
+      foraDaBase: final ? (!of || (of.conjunto ? of.linhaMaximo === 0 : of.maximo === 0)) : a?.situacao === 'nao_se_aplica',
+      oficial: of,
     };
   };
 
@@ -121,12 +145,18 @@ export function calcular(est: Estrutura, tribunal: TribunalRef | string, painel:
   const naBase = (rs: ResultadoCriterio[]) => rs.filter((r) => !r.foraDaBase);
   const somar = (rs: ResultadoCriterio[]): ResultadoGrupo => {
     const b = naBase(rs);
-    return {
-      max: somaComTeto(b, grupo, teto, (r) => r.max),
-      atual: somaComTeto(b, grupo, teto, (r) => r.atual),
-      expectativa: somaComTeto(b, grupo, teto, (r) => r.expectativa),
-      meta: somaComTeto(b, grupo, teto, (r) => r.meta ?? 0),
+    const ind = b.filter((r) => !r.oficial?.conjunto);
+    const s = {
+      max: somaComTeto(ind, grupo, teto, (r) => r.max),
+      atual: somaComTeto(ind, grupo, teto, (r) => r.atual),
+      expectativa: somaComTeto(ind, grupo, teto, (r) => r.expectativa),
+      meta: somaComTeto(ind, grupo, teto, (r) => r.meta ?? 0),
     };
+    // linhas da ficha publicadas só em conjunto: entram uma vez, com a nota e o máximo oficiais
+    const conj = new Map<string, OficialCriterio>();
+    for (const r of b) if (r.oficial?.conjunto) conj.set(r.oficial.linhaId, r.oficial);
+    for (const o of conj.values()) { s.max += o.linhaMaximo; s.atual += o.linhaPontuacao; s.expectativa += o.linhaPontuacao; }
+    return s;
   };
 
   const eixosOrd = [...est.eixos].sort((a, b) => a.ordem - b.ordem);
@@ -137,7 +167,7 @@ export function calcular(est: Estrutura, tribunal: TribunalRef | string, painel:
   const semEixo = principais.filter((r) => !r.criterio.eixo_id || !est.eixos.some((e) => e.id === r.criterio.eixo_id));
   if (semEixo.length) eixos.push({ eixo: null, criterios: semEixo, ...somar(semEixo) });
 
-  const serie: PontoSerie[] = meses.map((mes) => {
+  const serie: PontoSerie[] = final ? [] : meses.map((mes) => {
     const us = naBase(principais).map((r) => ({ r, u: ultimaAte(r.medicoes, mes) }));
     return {
       mes,
@@ -157,9 +187,17 @@ export function calcular(est: Estrutura, tribunal: TribunalRef | string, painel:
 
   const selos = selosDoTribunal(est, t);
   return {
-    criterios: principais, subpremios, total, eixos, meses, serie, selos,
+    final, criterios: principais, subpremios, total, eixos, meses, serie, selos,
     seloAtual: seloPara(selos, percentual(total.atual, total.max)),
     seloProjetado: seloPara(selos, percentual(total.expectativa, total.max)),
     situacoes,
   };
+}
+
+/** Rótulo da pontuação de um item: no resultado oficial publicado em conjunto, mostra a nota do grupo. */
+export function rotuloPontuacao(r: ResultadoCriterio, num: (v: number) => string): { valor: string; sub: string | null } {
+  if (r.oficial?.conjunto) {
+    return { valor: '—', sub: `conjunto ${r.oficial.alinea !== '-' ? r.oficial.alinea : r.oficial.inciso}: ${num(r.oficial.linhaPontuacao)} / ${num(r.oficial.linhaMaximo)}` };
+  }
+  return { valor: `${num(r.atual)} / ${num(r.max)}`, sub: r.foraDaBase ? 'fora da base' : null };
 }

@@ -2,7 +2,7 @@ import { useLocation } from 'preact-iso';
 import { useApp } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { dataBR, mesLongo, num, pct } from '../lib/format';
-import { percentual } from '../lib/score';
+import { percentual, rotuloPontuacao } from '../lib/score';
 import { Empty, Erro, Loading, SeloChip, StatusSituacao, ProgressCell } from '../components/ui';
 import { MedidorSelo, Trajetoria, EixosBullet, RadialCriterios, MapaCalor, BarraSituacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
@@ -22,9 +22,14 @@ export default function Dashboard() {
   const comMedicao = res.criterios.filter((r) => r.ultima).length;
   const ultimaComp = res.criterios.reduce<string | null>((a, r) => (r.ultima && (!a || r.ultima > a) ? r.ultima : a), null);
   const abrir = (id: string) => route('/criterios/' + id);
-  const atencao = res.criterios
-    .filter((r) => r.situacao === 'em_risco' || (r.meta != null && r.expectativa < r.meta))
-    .sort((a, b) => (b.max - b.expectativa) - (a.max - a.expectativa)).slice(0, 6);
+  const atencao = res.final
+    ? res.criterios.filter((r) => r.oficial && !r.oficial.conjunto && !r.foraDaBase && r.atual < r.max)
+      .sort((a, b) => (b.max - b.atual) - (a.max - a.atual)).slice(0, 8)
+    : res.criterios
+      .filter((r) => r.situacao === 'em_risco' || (r.meta != null && r.expectativa < r.meta))
+      .sort((a, b) => (b.max - b.expectativa) - (a.max - a.expectativa)).slice(0, 6);
+  const itensOficiais = res.criterios.filter((r) => r.oficial && !r.oficial.conjunto).length;
+  const conjuntos = new Set(res.criterios.filter((r) => r.oficial?.conjunto).map((r) => r.oficial!.linhaId)).size;
   const minhaUnidade = perfil?.papel === 'usuario' ? perfil.unidade_id : null;
   const meus = minhaUnidade ? res.criterios.filter((r) => r.unidadeCriterio === minhaUnidade || r.unidadeInformacao === minhaUnidade) : [];
 
@@ -41,31 +46,56 @@ export default function Dashboard() {
     <>
       <Cabecalho tribunal={tribunal.sigla} nome={tribunal.nome} certame={certame.nome}
         periodo={`${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}`}
-        extra={ultimaComp ? `Última competência registrada: ${mesLongo(ultimaComp)}` : 'Nenhuma medição registrada ainda'} />
+        extra={res.final ? 'Resultado final oficial (fichas avaliativas do CNJ)' : ultimaComp ? `Última competência registrada: ${mesLongo(ultimaComp)}` : 'Nenhuma medição registrada ainda'} />
+
+      {res.final && (
+        <div class="alert info small">
+          Resultado final oficial do CNJ: pontuação, máximo considerado e comentários de cada requisito conforme a ficha avaliativa (após recursos).
+          Penalidades do art. 13, se houver, não constam das fichas. Itens publicados apenas em conjunto aparecem com a nota do grupo.
+        </div>
+      )}
 
       <div class="grid g4">
         <div class="card kpi">
-          <span class="label">Pontuação atual</span>
+          <span class="label">{res.final ? 'Pontuação final (oficial)' : 'Pontuação atual'}</span>
           <span class="value">{num(total.atual)}</span>
-          <span class="sub">{pct(pA)} de {num(total.max)} pontos possíveis</span>
+          <span class="sub">{pct(pA)} de {num(total.max)} pontos {res.final ? 'considerados pelo CNJ' : 'possíveis'}</span>
         </div>
+        {res.final ? (
+          <div class="card kpi">
+            <span class="label">Pontos não obtidos</span>
+            <span class="value">{num(total.max - total.atual)}</span>
+            <span class="sub">{pct(100 - pA)} do máximo considerado</span>
+          </div>
+        ) : (
+          <div class="card kpi">
+            <span class="label">Expectativa de pontuação final</span>
+            <span class="value">{num(total.expectativa)}</span>
+            <span class="sub">{pct(pE)} · meta somada {num(total.meta)}</span>
+          </div>
+        )}
         <div class="card kpi">
-          <span class="label">Expectativa de pontuação final</span>
-          <span class="value">{num(total.expectativa)}</span>
-          <span class="sub">{pct(pE)} · meta somada {num(total.meta)}</span>
-        </div>
-        <div class="card kpi">
-          <span class="label">Selo hoje → projetado</span>
+          <span class="label">{res.final ? 'Selo pela pontuação final' : 'Selo hoje → projetado'}</span>
           <span style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 }}>
             <SeloChip selo={res.seloAtual} />
-            <SeloChip selo={res.seloProjetado} vazio="Sem selo projetado" />
+            {res.final
+              ? <span class="small faint">Limiar da categoria; a alternativa por colocação depende do ranking do segmento.</span>
+              : <SeloChip selo={res.seloProjetado} vazio="Sem selo projetado" />}
           </span>
         </div>
-        <div class="card kpi">
-          <span class="label">Critérios com medição</span>
-          <span class="value">{comMedicao}<span class="faint" style={{ fontSize: 18 }}> / {res.criterios.length}</span></span>
-          <span class="sub">{res.situacoes.em_risco} em risco · {res.situacoes.concluido} concluídos</span>
-        </div>
+        {res.final ? (
+          <div class="card kpi">
+            <span class="label">Resultado por item</span>
+            <span class="value">{itensOficiais}<span class="faint" style={{ fontSize: 18 }}> / {res.criterios.filter((r) => r.oficial).length}</span></span>
+            <span class="sub">itens com nota própria · {conjuntos} nota(s) só em conjunto</span>
+          </div>
+        ) : (
+          <div class="card kpi">
+            <span class="label">Critérios com medição</span>
+            <span class="value">{comMedicao}<span class="faint" style={{ fontSize: 18 }}> / {res.criterios.length}</span></span>
+            <span class="sub">{res.situacoes.em_risco} em risco · {res.situacoes.concluido} concluídos</span>
+          </div>
+        )}
       </div>
 
       <div class="grid g3">
@@ -73,10 +103,26 @@ export default function Dashboard() {
           <div class="card-head"><div><h3>Medidor de selo</h3><p>Atual e projeção frente às faixas de selo do certame</p></div></div>
           <MedidorSelo atual={total.atual} expectativa={total.expectativa} max={total.max} selos={res.selos} />
         </div>
-        <div class="card span2">
-          <div class="card-head"><div><h3>Trajetória mensal</h3><p>Pontuação acumulada por competência e perspectiva até o fim do certame</p></div></div>
-          <Trajetoria serie={res.serie} mesesCertame={mesesCertame} max={total.max} selos={res.selos} />
-        </div>
+        {res.final ? (
+          <div class="card span2 flush">
+            <div class="card-head"><div><h3>Resultado final por eixo</h3><p>Soma das linhas da ficha avaliativa oficial</p></div></div>
+            <div class="table-wrap"><table class="t">
+              <thead><tr><th>Eixo</th><th>Alcance</th><th class="n">Pontos</th><th class="n">%</th></tr></thead>
+              <tbody>{res.eixos.map((e, i) => (
+                <tr key={e.eixo?.id ?? i}>
+                  <td><b>{e.eixo?.nome ?? 'Sem eixo'}</b></td>
+                  <td><ProgressCell valor={e.atual} max={e.max} cor={corSerie(i)} /></td>
+                  <td class="n num nowrap">{num(e.atual)} / {num(e.max)}</td>
+                  <td class="n num">{pct(percentual(e.atual, e.max))}</td>
+                </tr>))}</tbody>
+            </table></div>
+          </div>
+        ) : (
+          <div class="card span2">
+            <div class="card-head"><div><h3>Trajetória mensal</h3><p>Pontuação acumulada por competência e perspectiva até o fim do certame</p></div></div>
+            <Trajetoria serie={res.serie} mesesCertame={mesesCertame} max={total.max} selos={res.selos} />
+          </div>
+        )}
       </div>
 
       <div class="grid g2 topo">
@@ -97,26 +143,28 @@ export default function Dashboard() {
       </div>
 
       <div class="card flush">
-        <div class="card-head"><div><h3>Pontos de atenção</h3><p>Em risco ou com expectativa abaixo da meta</p></div></div>
+        <div class="card-head"><div><h3>{res.final ? 'Maiores perdas de pontos' : 'Pontos de atenção'}</h3><p>{res.final ? 'Itens com nota própria na ficha oficial e mais pontos não obtidos' : 'Em risco ou com expectativa abaixo da meta'}</p></div></div>
         {atencao.length ? (
           <div class="table-wrap"><table class="t">
             <tbody>
               {atencao.map((r) => (
                 <tr class="click" onClick={() => abrir(r.criterio.id)}>
                   <td><b>{r.criterio.codigo}</b><span class="sub">{r.criterio.titulo}</span></td>
-                  <td><StatusSituacao s={r.situacao} /></td>
-                  <td class="n num nowrap">{num(r.expectativa)} / {num(r.meta ?? r.max)}</td>
+                  <td>{res.final ? <span class="small muted">−{num(r.max - r.atual)} pts</span> : <StatusSituacao s={r.situacao} />}</td>
+                  <td class="n num nowrap">{res.final ? `${num(r.atual)} / ${num(r.max)}` : `${num(r.expectativa)} / ${num(r.meta ?? r.max)}`}</td>
                 </tr>
               ))}
             </tbody>
           </table></div>
-        ) : <Empty icone="checkc">Nenhum critério em risco no momento.</Empty>}
+        ) : <Empty icone="checkc">{res.final ? 'Nenhuma perda de pontos em itens com nota própria.' : 'Nenhum critério em risco no momento.'}</Empty>}
       </div>
 
-      <div class="card">
-        <div class="card-head"><div><h3>Evolução mensal por critério</h3><p>Percentual da pontuação máxima registrado em cada competência</p></div></div>
-        <MapaCalor eixos={res.eixos} meses={mesesCertame} onSelect={abrir} />
-      </div>
+      {!res.final && (
+        <div class="card">
+          <div class="card-head"><div><h3>Evolução mensal por critério</h3><p>Percentual da pontuação máxima registrado em cada competência</p></div></div>
+          <MapaCalor eixos={res.eixos} meses={mesesCertame} onSelect={abrir} />
+        </div>
+      )}
 
       {meus.length > 0 && (
         <div class="card flush">
@@ -163,15 +211,18 @@ export function TabelaResumo({ itens, abrir }: { itens: import('../lib/score').R
     <div class="table-wrap"><table class="t">
       <thead><tr><th>Critério</th><th>Situação</th><th>Alcance</th><th class="n">Atual</th><th class="n">Expectativa</th></tr></thead>
       <tbody>
-        {itens.map((r) => (
-          <tr class="click" onClick={() => abrir(r.criterio.id)}>
-            <td><b>{r.criterio.codigo}</b><span class="sub">{r.criterio.titulo}</span></td>
-            <td><StatusSituacao s={r.situacao} /></td>
-            <td><ProgressCell valor={r.atual} max={r.max} /></td>
-            <td class="n num">{num(r.atual)} / {num(r.max)}</td>
-            <td class="n num">{num(r.expectativa)}</td>
-          </tr>
-        ))}
+        {itens.map((r) => {
+          const rot = rotuloPontuacao(r, num);
+          return (
+            <tr class="click" onClick={() => abrir(r.criterio.id)}>
+              <td><b>{r.criterio.codigo}</b><span class="sub">{r.criterio.titulo}</span></td>
+              <td><StatusSituacao s={r.situacao} /></td>
+              <td><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} /></td>
+              <td class="n num">{rot.valor}{rot.sub && <span class="sub">{rot.sub}</span>}</td>
+              <td class="n num">{r.oficial?.conjunto ? '—' : num(r.expectativa)}</td>
+            </tr>
+          );
+        })}
       </tbody>
     </table></div>
   );
