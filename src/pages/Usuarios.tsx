@@ -34,7 +34,7 @@ export default function Usuarios() {
   const visiveis = perfis.filter((p) => !filtro || (p.nome + p.email + (trib.get(p.tribunal_id ?? '')?.sigla ?? '')).toLowerCase().includes(filtro.toLowerCase()));
   const pendentes = visiveis.filter((p) => p.status === 'pendente');
   const demais = visiveis.filter((p) => p.status !== 'pendente');
-  const gestoresAtivos = tribunal ? perfis.filter((p) => p.tribunal_id === tribunal.id && p.papel === 'gestor' && p.status === 'ativo').length : 0;
+  const gestoresAtivos = tribunal ? perfis.filter((p) => p.tribunal_id === tribunal.id && (p.papel === 'gestor' || p.papel === 'admin') && p.status === 'ativo').length : 0;
   const podeGerir = (p: Perfil) => isAdmin || (p.papel === 'usuario' && p.id !== eu?.id);
 
   const rpc = async (fn: string, args: Record<string, unknown>, ok: string) => {
@@ -65,7 +65,7 @@ export default function Usuarios() {
               <tr key={p.id}>
                 <td><b>{p.nome}</b><span class="sub">{p.email}</span></td>
                 {global && <td>{trib.get(p.tribunal_id ?? '')?.sigla ?? '—'}</td>}
-                <td>{PAPEL[p.papel]}</td>
+                <td>{p.papel === 'admin' && p.tribunal_id ? 'Administrador e gestor' : PAPEL[p.papel]}</td>
                 <td class="small muted">{dataBR(p.created_at)}</td>
                 <td class="nowrap" style={{ textAlign: 'right' }}>
                   {podeGerir(p) ? <>
@@ -88,7 +88,7 @@ export default function Usuarios() {
               <tr key={p.id}>
                 <td><b>{p.nome}</b>{p.id === eu?.id && <span class="badge" style={{ marginLeft: 6 }}>você</span>}<span class="sub">{p.email}</span></td>
                 {global && <td>{trib.get(p.tribunal_id ?? '')?.sigla ?? '—'}</td>}
-                <td>{PAPEL[p.papel]}</td>
+                <td>{p.papel === 'admin' && p.tribunal_id ? 'Administrador e gestor' : PAPEL[p.papel]}</td>
                 <td>{p.unidade_id ? uni.get(p.unidade_id)?.sigla ?? '—' : <span class="faint">—</span>}</td>
                 <td><span class="badge"><span class="dot" style={{ background: p.status === 'ativo' ? 'var(--good)' : 'var(--neutral)' }} />{p.status === 'ativo' ? 'Ativo' : 'Inativo'}</span></td>
                 <td class="nowrap" style={{ textAlign: 'right' }}>
@@ -184,10 +184,11 @@ function FormEditar({ p, admin, unidades, onClose, onDone }: { p: Perfil; admin:
         <Field label="Papel"><select class="select" value={papel} onChange={(e) => setPapel((e.target as HTMLSelectElement).value as Papel)}>
           {Object.entries(PAPEL).map(([k, v]) => <option value={k}>{v}</option>)}</select></Field>
         <Field label="Tribunal"><select class="select" value={trib} onChange={(e) => setTrib((e.target as HTMLSelectElement).value)}>
-          <option value="">— nenhum (admin) —</option>{tribunais.map((t) => <option value={t.id}>{t.sigla}</option>)}</select></Field>
+          <option value="">— nenhum —</option>{tribunais.map((t) => <option value={t.id}>{t.sigla}</option>)}</select></Field>
         <Field label="Situação"><select class="select" value={status} onChange={(e) => setStatus((e.target as HTMLSelectElement).value as StatusUsuario)}>
           <option value="ativo">Ativo</option><option value="pendente">Pendente</option><option value="inativo">Inativo</option></select></Field>
       </div>}
+      {admin && papel === 'admin' && <p class="small muted">Administrador vinculado a um tribunal também é gestor dele (conta no limite de 2 gestores) e pode alternar o perfil em “Ver como”.</p>}
       {papel === 'usuario' && (
         <Field label="Unidade">
           <select class="select" value={u} onChange={(e) => setU((e.target as HTMLSelectElement).value)}>

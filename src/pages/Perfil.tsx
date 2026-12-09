@@ -3,9 +3,10 @@ import { useApp } from '../lib/app';
 import { sb, msgErro } from '../lib/supabase';
 import { PAPEL } from '../lib/format';
 import { Btn, Field, toast } from '../components/ui';
+import { TrocaPerfil } from '../components/Shell';
 
 export default function Perfil() {
-  const { perfil, tribunal, recarregarPerfil } = useApp();
+  const { perfil, tribunal, tribunais, recarregarPerfil, papelAtivo, podeAlternar, modoGestor } = useApp();
   const [nome, setNome] = useState(perfil?.nome ?? '');
   const [s1, setS1] = useState('');
   const [s2, setS2] = useState('');
@@ -32,7 +33,22 @@ export default function Perfil() {
 
   return (
     <>
-      <div class="page-head"><div><h1>Meu perfil</h1><p>{perfil.email} · {PAPEL[perfil.papel]}{tribunal && perfil.papel !== 'admin' ? ` · ${tribunal.sigla}` : ''}</p></div></div>
+      <div class="page-head"><div><h1>Meu perfil</h1><p>{perfil.email} · {PAPEL[papelAtivo ?? perfil.papel]}{tribunal && papelAtivo !== 'admin' ? ` · ${tribunal.sigla}` : ''}</p></div></div>
+      {perfil.papel === 'admin' && perfil.status === 'ativo' && (
+        <div class="card stack" style={{ marginBottom: '16px' }}>
+          <h3>Perfil de acesso</h3>
+          {podeAlternar ? (
+            <>
+              <p class="small muted">Você é administrador do sistema e também gestor do Prêmio do {tribunais.find((t) => t.id === perfil.tribunal_id)?.sigla}.
+                {modoGestor ? ' Neste momento está vendo o sistema exatamente como um gestor vê: só os dados do seu tribunal, sem a área de administração.'
+                            : ' Alterne para o perfil de gestor para ver e usar o sistema exatamente como um gestor do Prêmio.'}</p>
+              <TrocaPerfil compacto />
+            </>
+          ) : (
+            <p class="small muted">Para também atuar como gestor de um tribunal, vincule seu usuário a ele em Administração › Todos os usuários (campo “Tribunal”). Depois disso aparece a opção “Ver como”.</p>
+          )}
+        </div>
+      )}
       <div class="grid g2" style={{ maxWidth: 900 }}>
         <form class="card stack" onSubmit={salvarNome}>
           <h3>Dados pessoais</h3>

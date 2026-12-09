@@ -1,9 +1,38 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useId, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useApp, getTema, setTema, type Tema } from '../lib/app';
 import { PAPEL } from '../lib/format';
 import { Icon, Marca } from './icons';
+import { toast } from './ui';
+
+/** Admin vinculado a um tribunal alterna entre "Administrador" e "Gestor do Prêmio" desse tribunal. */
+export function TrocaPerfil({ compacto = false }: { compacto?: boolean }) {
+  const { podeAlternar, modoGestor, perfil, tribunais, alternarPerfil } = useApp();
+  const { route } = useLocation();
+  const [carregando, setCarregando] = useState(false);
+  const rotId = useId();
+  if (!podeAlternar) return null;
+  const sigla = tribunais.find((t) => t.id === perfil?.tribunal_id)?.sigla ?? 'tribunal';
+  const trocar = async (gestor: boolean) => {
+    if (gestor === modoGestor || carregando) return;
+    setCarregando(true);
+    const erro = await alternarPerfil(gestor);
+    setCarregando(false);
+    if (erro) { toast(erro, 'error'); return; }
+    toast(gestor ? `Você está vendo o sistema como Gestor do Prêmio do ${sigla}.` : 'Você voltou ao perfil de administrador.');
+    route('/');
+  };
+  return (
+    <div class={'troca-perfil' + (compacto ? ' compacto' : '')}>
+      <span class="small muted" id={rotId}>Ver como</span>
+      <div class="seg" role="group" aria-labelledby={rotId} aria-busy={carregando}>
+        <button type="button" aria-pressed={!modoGestor} disabled={carregando} onClick={() => trocar(false)}>Administrador</button>
+        <button type="button" aria-pressed={modoGestor} disabled={carregando} onClick={() => trocar(true)}>Gestor · {sigla}</button>
+      </div>
+    </div>
+  );
+}
 
 export function TemaToggle() {
   const [t, setT] = useState<Tema>(getTema());
@@ -25,10 +54,15 @@ function NavLink({ href, icone, children }: { href: string; icone: string; child
 }
 
 export function Shell({ children }: { children: ComponentChildren }) {
-  const { perfil, tribunal, tribunais, certames, certame, isAdmin, isGestor, setCertameId, setTribunalId, sair } = useApp();
+  const { perfil, tribunal, tribunais, certames, certame, isAdmin, isGestor, papelAtivo, modoGestor, alternarPerfil, setCertameId, setTribunalId, sair } = useApp();
+  const { route } = useLocation();
   const [aberto, setAberto] = useState(false);
   const { path } = useLocation();
   useEffect(() => setAberto(false), [path]);
+  const voltarAdmin = async () => {
+    const erro = await alternarPerfil(false);
+    if (erro) toast(erro, 'error'); else { toast('Você voltou ao perfil de administrador.'); route('/'); }
+  };
 
   return (
     <div class="app">
@@ -62,9 +96,10 @@ export function Shell({ children }: { children: ComponentChildren }) {
             </div>
             <div class="grow">
               <div style={{ fontWeight: 500, fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{perfil?.nome}</div>
-              <div class="small muted">{perfil ? PAPEL[perfil.papel] : ''}</div>
+              <div class="small muted">{papelAtivo ? PAPEL[papelAtivo] : ''}{modoGestor && tribunal ? ` · ${tribunal.sigla}` : ''}</div>
             </div>
           </a>
+          <TrocaPerfil />
           <button class="btn ghost sm" style={{ width: '100%', justifyContent: 'flex-start' }} onClick={sair}><Icon n="sair" />Sair</button>
         </div>
       </aside>
@@ -84,6 +119,11 @@ export function Shell({ children }: { children: ComponentChildren }) {
             {certames.map((c) => <option value={c.id}>{c.nome}{c.ativo ? '' : ' (encerrado)'}</option>)}
           </select>
           <div class="grow" />
+          {modoGestor && (
+            <button type="button" class="badge modo-gestor" onClick={voltarAdmin} title="Você está vendo o sistema como Gestor do Prêmio. Clique para voltar ao perfil de administrador.">
+              <span class="dot" />Visão de gestor<span class="acao">· voltar a administrador</span>
+            </button>
+          )}
           <TemaToggle />
         </header>
         <main class="content" id="conteudo">{children}</main>

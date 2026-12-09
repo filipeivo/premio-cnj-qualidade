@@ -21,11 +21,14 @@ sub-prêmios, painéis gráficos e página pública opcional.
 
 Nenhum gestor/usuário acessa dados de outro tribunal (testado em `supabase/tests/rls_test.sql`).
 
+**Administrador que também é gestor:** vinculando o admin a um tribunal (Administração › Todos os usuários › campo *Tribunal*), ele passa a contar como um dos 2 gestores desse tribunal e ganha o seletor **Ver como: Administrador | Gestor**. No modo gestor o próprio banco o trata como gestor (`is_admin()` = falso), então ele vê e usa o sistema exatamente como um gestor do Prêmio.
+
 ## Estrutura do banco (`supabase/migrations`)
 1. `001_schema.sql` – tabelas, validações (pontuação ≤ máxima do ramo, competência dentro do certame, limites de usuários)
 2. `002_security.sql` – RLS, cadastro via trigger em `auth.users`, RPCs (`painel`, `resultados_publicos`, aprovações, `copiar_certame`)
 3. `003_seed_base.sql` – ramos da Justiça e os 27 TJs
 4. `004_seed_2027.sql` – certame 2027 (Portaria CNJ 471/2025 + Anexos V–VIII da Portaria 554/2026): 4 eixos, 56 critérios, 2.405 pts na Justiça Estadual. Gerado por `scripts/gerar-seed.py` a partir de `supabase/data/premio_2027.json`.
+5. `005_alternar_perfil.sql` – admin vinculado a um tribunal pode alternar para o perfil de gestor (`alternar_perfil`)
 
 > As faixas de selo (Diamante 85%, Ouro 80%, Prata 75%) vieram de fontes secundárias e devem ser conferidas no Art. 14 da Portaria 471/2025 — editáveis em **Administração › Certames**.
 

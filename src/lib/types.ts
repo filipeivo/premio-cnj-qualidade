@@ -33,6 +33,8 @@ export interface Unidade {
 export interface Perfil {
   id: string; nome: string; email: string; papel: Papel; status: StatusUsuario;
   tribunal_id: string | null; unidade_id: string | null; created_at: string;
+  /** admin vinculado a um tribunal usando o sistema como gestor dele */
+  atuando_como_gestor?: boolean;
 }
 export interface Convite {
   id: string; email: string; papel: Papel; tribunal_id: string; unidade_id: string | null;

@@ -53,7 +53,7 @@ function TelaStatus({ titulo, texto }: { titulo: string; texto: string }) {
 }
 
 function Rotas() {
-  const { pronto, session, perfil, isAdmin } = useApp();
+  const { pronto, session, perfil, isAdmin, papelAtivo } = useApp();
   const { path } = useLocation();
 
   if (!configurado) return <TelaStatus titulo="Configuração pendente" texto="Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY para conectar a plataforma ao banco de dados." />;
@@ -90,7 +90,7 @@ function Rotas() {
     );
   }
   rotas.push(<Route default component={NaoEncontrado} />);
-  return <Shell><Router>{rotas}</Router></Shell>;
+  return <Shell key={papelAtivo ?? ''}><Router>{rotas}</Router></Shell>;
 }
 
 function App() {

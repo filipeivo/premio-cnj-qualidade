@@ -20,7 +20,7 @@ export default function AdminTribunais() {
   if (st.carregando || !st.data) return <Loading />;
   const { ramos, perfis } = st.data;
   const lista = tribunais.filter((t) => !filtro || (t.sigla + t.nome).toLowerCase().includes(filtro.toLowerCase()));
-  const conta = (id: string, papel: string) => perfis.filter((p) => p.tribunal_id === id && p.papel === papel && p.status === 'ativo').length;
+  const conta = (id: string, papel: string) => perfis.filter((p) => p.tribunal_id === id && (p.papel === papel || (papel === 'gestor' && p.papel === 'admin')) && p.status === 'ativo').length;
   const pend = (id: string) => perfis.filter((p) => p.tribunal_id === id && p.status === 'pendente').length;
 
   return (

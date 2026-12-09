@@ -8,11 +8,11 @@ import { MedidorSelo, Trajetoria, EixosBullet, RadialCriterios, MapaCalor, Barra
 import { corSerie } from '../components/charts/base';
 
 export default function Dashboard() {
-  const { tribunal, certame, perfil, isGestor } = useApp();
+  const { tribunal, certame, perfil, isGestor, isAdmin } = useApp();
   const { est, res, mesesCertame, carregando, erro } = usePainel();
   const { route } = useLocation();
 
-  if (!certame) return <Empty icone="calendario">Nenhum certame cadastrado ainda. {perfil?.papel === 'admin' && <a href="/admin/certames">Cadastrar certame</a>}</Empty>;
+  if (!certame) return <Empty icone="calendario">Nenhum certame cadastrado ainda. {isAdmin && <a href="/admin/certames">Cadastrar certame</a>}</Empty>;
   if (!tribunal) return <Empty icone="predio">Tribunal não encontrado para o seu perfil.</Empty>;
   if (erro) return <Erro msg={erro} />;
   if (carregando || !res || !est) return <Loading />;

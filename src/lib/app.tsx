@@ -2,7 +2,7 @@ import { createContext } from 'preact';
 import type { ComponentChildren } from 'preact';
 import { useContext, useEffect, useMemo, useState, useCallback } from 'preact/hooks';
 import type { Session } from '@supabase/supabase-js';
-import { sb, configurado } from './supabase';
+import { sb, configurado, msgErro } from './supabase';
 import { getCertames, getTribunais, invalidar } from './data';
 import type { Certame, Perfil, Tribunal } from './types';
 
@@ -16,8 +16,12 @@ interface AppCtx {
   setCertameId: (id: string) => void;
   tribunal: Tribunal | null;        // tribunal em foco (admin escolhe; demais = o próprio)
   setTribunalId: (id: string) => void;
-  isAdmin: boolean;
+  isAdmin: boolean;                 // admin no modo administrador
   isGestor: boolean;                // gestor do tribunal em foco (ou admin)
+  papelAtivo: 'admin' | 'gestor' | 'usuario' | null; // papel em uso (admin pode atuar como gestor)
+  podeAlternar: boolean;            // admin vinculado a um tribunal
+  modoGestor: boolean;              // admin atuando como gestor do seu tribunal
+  alternarPerfil: (gestor: boolean) => Promise<string | null>;
   recarregarPerfil: () => Promise<void>;
   recarregarBase: () => Promise<void>;
   sair: () => Promise<void>;
@@ -72,7 +76,11 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
     return () => { vivo = false; sub.subscription.unsubscribe(); };
   }, []);
 
-  const isAdmin = perfil?.status === 'ativo' && perfil.papel === 'admin';
+  const ativo = perfil?.status === 'ativo';
+  const modoGestor = !!(ativo && perfil?.papel === 'admin' && perfil.atuando_como_gestor && perfil.tribunal_id);
+  const isAdmin = !!(ativo && perfil?.papel === 'admin' && !modoGestor);
+  const podeAlternar = !!(ativo && perfil?.papel === 'admin' && perfil.tribunal_id);
+  const papelAtivo = !perfil ? null : modoGestor ? 'gestor' : perfil.papel;
   const certame = useMemo(
     () => certames.find((c) => c.id === certameId) ?? certames.find((c) => c.ativo) ?? certames[0] ?? null,
     [certames, certameId]);
@@ -81,10 +89,18 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
     if (isAdmin) return tribunais.find((t) => t.id === tribunalSel) ?? tribunais[0] ?? null;
     return tribunais.find((t) => t.id === perfil.tribunal_id) ?? null;
   }, [perfil, tribunais, tribunalSel, isAdmin]);
-  const isGestor = isAdmin || (perfil?.status === 'ativo' && perfil.papel === 'gestor' && perfil.tribunal_id === tribunal?.id);
+  const isGestor = isAdmin || (ativo && (perfil?.papel === 'gestor' || modoGestor) && perfil?.tribunal_id === tribunal?.id);
 
   const value: AppCtx = {
     pronto, session, perfil, tribunais, certames, certame, tribunal, isAdmin, isGestor: !!isGestor,
+    papelAtivo, podeAlternar, modoGestor,
+    alternarPerfil: async (gestor) => {
+      const { error } = await sb.rpc('alternar_perfil', { p_gestor: gestor });
+      if (error) return msgErro(error);
+      invalidar();
+      await Promise.all([carregarPerfil(session), recarregarBase().catch(() => {})]);
+      return null;
+    },
     setCertameId: (id) => { ls.set('certame', id); setCertameIdState(id); },
     setTribunalId: (id) => { ls.set('tribunal', id); setTribunalSel(id); },
     recarregarPerfil: () => carregarPerfil(session),
