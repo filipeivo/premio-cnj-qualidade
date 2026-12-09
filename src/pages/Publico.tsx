@@ -3,7 +3,7 @@ import { useAsync } from '../lib/app';
 import { sb } from '../lib/supabase';
 import { getCertames, getEstrutura, q } from '../lib/data';
 import { dataBR, mesLongo, num, pct } from '../lib/format';
-import { seloPara } from '../lib/score';
+import { seloPara, selosDoTribunal } from '../lib/score';
 import { Empty, Erro, Loading, SeloChip } from '../components/ui';
 import { Marca } from '../components/icons';
 import { TemaToggle } from '../components/Shell';
@@ -11,7 +11,7 @@ import { Sparkline } from '../components/charts/charts';
 import { corSerie, useWidth, useTip, Tip, TipLinha, barPath } from '../components/charts/base';
 
 interface Pub {
-  id: string; sigla: string; nome: string; ramo: string; uf: string; maximo: number; atual: number; expectativa: number;
+  id: string; sigla: string; nome: string; ramo: string; uf: string; porte?: string | null; maximo: number; atual: number; expectativa: number;
   eixos: { eixo_id: string; maximo: number; atual: number; expectativa: number }[];
   serie: { mes: string; atual: number }[];
 }
@@ -84,7 +84,7 @@ export default function Publico() {
                       <div class="kpi"><span class="label">Atual</span><span class="value">{pct(pa)}</span><span class="sub">{num(t.atual)} de {num(t.maximo)} pts</span></div>
                       <div class="kpi" style={{ textAlign: 'right' }}><span class="label">Projeção</span><span class="value" style={{ fontSize: 22 }}>{pct(pe)}</span></div>
                     </div>
-                    <div class="row"><span class="small muted">Selo projetado:</span><SeloChip selo={seloPara(st.data!.est.selos, pe)} vazio="nenhum" /></div>
+                    <div class="row"><span class="small muted">Selo projetado:</span><SeloChip selo={seloPara(selosDoTribunal(st.data!.est, t), pe)} vazio="nenhum" /></div>
                     <div class="stack" style={{ gap: 6 }}>
                       {st.data!.est.eixos.map((e, i) => {
                         const x = t.eixos.find((y) => y.eixo_id === e.id);

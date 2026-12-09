@@ -5,7 +5,7 @@ import { usePainel } from '../lib/usePainel';
 import { sb, msgErro } from '../lib/supabase';
 import { q, invalidar } from '../lib/data';
 import { competenciaAtual, dataHoraBR, mesLongo, num, pct, SITUACAO, TEMPORALIDADE } from '../lib/format';
-import type { Acompanhamento, Medicao, Situacao } from '../lib/types';
+import type { Acompanhamento, Historico, Medicao, Situacao } from '../lib/types';
 import { Btn, Empty, Erro, Field, Loading, Modal, ProgressCell, StatusSituacao, toast } from '../components/ui';
 import { CriterioMensal } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
@@ -26,19 +26,11 @@ export default function CriterioDetalhe() {
     return { acomp, meds };
   }, [tribunal?.id, id]);
 
-  // histórico: mesmo código em certames anteriores
+  // histórico: mesma série (ID do ano anterior encadeado) no item e no requisito
   const hist = useAsync(async () => {
-    if (!tribunal || !res) return [];
-    const r = res.criterios.find((x) => x.criterio.id === id) ?? res.subpremios.flatMap((s) => s.criterios).find((x) => x.criterio.id === id);
-    if (!r) return [];
-    const { data } = await sb.from('criterios').select('id, certame_id, certames(ano, nome)').eq('codigo', r.criterio.codigo).neq('certame_id', r.criterio.certame_id);
-    const out: { ano: number; pontuacao: number | null }[] = [];
-    for (const c of (data ?? []) as unknown as { id: string; certames: { ano: number } }[]) {
-      const { data: m } = await sb.from('medicoes').select('pontuacao, competencia').eq('tribunal_id', tribunal.id).eq('criterio_id', c.id).order('competencia', { ascending: false }).limit(1);
-      out.push({ ano: c.certames.ano, pontuacao: m?.[0]?.pontuacao ?? null });
-    }
-    return out.sort((a, b) => b.ano - a.ano);
-  }, [tribunal?.id, id, !!res]);
+    if (!tribunal) return null;
+    return q<Historico>(sb.rpc('historico_criterio', { p_tribunal: tribunal.id, p_criterio: id }));
+  }, [tribunal?.id, id]);
 
   const [editAcomp, setEditAcomp] = useState(false);
   const [editMed, setEditMed] = useState<Partial<Medicao> | null>(null);
@@ -77,6 +69,9 @@ export default function CriterioDetalhe() {
             <span class="badge">{c.preenchimento === 'importacao' ? 'Preenchimento por importação' : 'Preenchimento manual'}</span>
           </div>
           <h1>{c.codigo} · {c.titulo}</h1>
+          {(c.referencia || r.requisito) && (
+            <p class="muted">{c.referencia}{r.requisito && r.requisito.titulo !== c.titulo ? ` · ${r.requisito.titulo}` : ''}{r.requisito?.normas && r.requisito.normas !== '—' ? ` · ${r.requisito.normas}` : ''}</p>
+          )}
         </div>
         <StatusSituacao s={r.situacao} />
       </div>
@@ -99,8 +94,10 @@ export default function CriterioDetalhe() {
             <dt>Unidade do critério</dt><dd>{r.unidadeCriterio ? `${uni.get(r.unidadeCriterio)?.sigla} — ${uni.get(r.unidadeCriterio)?.nome}` : <span class="faint">não definida</span>}</dd>
             <dt>Unidade da informação</dt><dd>{r.unidadeInformacao ? `${uni.get(r.unidadeInformacao)?.sigla} — ${uni.get(r.unidadeInformacao)?.nome}` : <span class="faint">não definida</span>}</dd>
             <dt>Unidade de medida</dt><dd>{c.unidade_medida}</dd>
-            <dt>Ano anterior</dt><dd>{acomp?.pontuacao_ano_anterior != null ? num(acomp.pontuacao_ano_anterior) + ' pts' : <span class="faint">—</span>}</dd>
-            {(hist.data ?? []).map((h) => <><dt>Certame {h.ano}</dt><dd>{h.pontuacao != null ? num(h.pontuacao) + ' pts' : '—'}</dd></>)}
+            <dt>Ano anterior (informado)</dt><dd>{acomp?.pontuacao_ano_anterior != null ? num(acomp.pontuacao_ano_anterior) + ' pts' : <span class="faint">—</span>}</dd>
+            {c.codigo_anterior && <><dt>ID no ano anterior</dt><dd class="num">{c.codigo_anterior}</dd></>}
+            {(hist.data?.itens ?? []).map((h) => <><dt>Item · {h.ano}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo}</span></dd></>)}
+            {(hist.data?.requisitos ?? []).filter((h) => h.codigo !== r.requisito?.codigo).map((h) => <><dt>Requisito · {h.ano}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo} · {h.itens} item(ns)</span></dd></>)}
             {acomp && <><dt>Atualizado em</dt><dd>{dataHoraBR(acomp.updated_at)}</dd></>}
           </dl>
         </div>
@@ -112,6 +109,12 @@ export default function CriterioDetalhe() {
           <p class="prose">{c.descricao || '—'}</p>
           <div class="card-head" style={{ marginTop: 16 }}><h3>Regras de medição</h3></div>
           <p class="prose">{c.regras || '—'}</p>
+          {r.parametros && <><div class="card-head" style={{ marginTop: 16 }}><h3>Parâmetro do ramo</h3></div><p class="prose">{r.parametros}</p></>}
+          {c.comprovacao && <><div class="card-head" style={{ marginTop: 16 }}><h3>Forma de comprovação</h3></div><p class="prose">{c.comprovacao}</p></>}
+          {c.periodo_texto && <><div class="card-head" style={{ marginTop: 16 }}><h3>Período de referência</h3></div><p class="prose">{c.periodo_texto}</p></>}
+          {r.requisito?.teto != null && <p class="small muted">Teto do requisito {r.requisito.referencia}: {num(r.requisito.teto)} pts (soma dos itens limitada).</p>}
+          {r.foraDaBase && <div class="alert info small">Marcado como “não se aplica”: este item está fora da pontuação máxima do tribunal.</div>}
+          {c.nota && <div class="alert info small" style={{ marginTop: 12 }}>{c.nota}</div>}
           {(sub?.regras || subVinculado?.regras) && <><div class="card-head" style={{ marginTop: 16 }}><h3>Regras do sub-prêmio</h3></div><p class="prose">{sub?.regras || subVinculado?.regras}</p></>}
           {certame?.url_regulamento && <p style={{ marginTop: 12 }}><a href={certame.url_regulamento} target="_blank" rel="noopener">Regulamento oficial <Icon n="externo" style={{ width: 12, height: 12 }} /></a></p>}
         </div>

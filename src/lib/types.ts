@@ -11,20 +11,42 @@ export interface Tribunal {
 }
 export interface Certame {
   id: string; ano: number; nome: string; portaria: string | null; url_regulamento: string | null;
-  data_inicio: string; data_fim: string; ativo: boolean;
+  data_inicio: string; data_fim: string; ativo: boolean; observacoes?: string | null;
 }
-export interface Selo { id: string; certame_id: string; nome: string; percentual_minimo: number; ordem: number }
+export interface Selo {
+  id: string; certame_id: string; nome: string; percentual_minimo: number; ordem: number;
+  /** preenchido quando o limiar vem de uma faixa do Art. 14 (ramo/porte): exige pontuação estritamente acima */
+  faixa?: SeloFaixa | null;
+}
+/** Faixa de selo por categoria (Art. 14): acima de X%, ou até a N-ésima colocação com piso Y%. */
+export interface SeloFaixa {
+  id: string; selo_id: string; ramo: string; porte: string | null;
+  acima_de: number; colocacao: number | null; piso: number | null; dispositivo: string | null;
+}
 export interface Eixo { id: string; certame_id: string; nome: string; descricao: string | null; ordem: number }
 export interface SubPremio {
   id: string; certame_id: string; nome: string; descricao: string | null; regras: string | null;
   url: string | null; criterio_id: string | null;
 }
-export interface CriterioRamo { criterio_id: string; ramo: string; pontuacao_maxima: number }
+export interface CriterioRamo { criterio_id: string; ramo: string; pontuacao_maxima: number; parametros?: string | null }
+/** Exceção por tribunal: pontuação máxima própria (null = não se aplica ao tribunal). */
+export interface CriterioTribunal { criterio_id: string; tribunal_sigla: string; pontuacao_maxima: number | null; motivo: string | null }
+/** Requisito da portaria (inciso/alínea). Agrupa os itens pontuáveis e carrega o vínculo histórico. */
+export interface Requisito {
+  id: string; certame_id: string; eixo_id: string | null; codigo: string; referencia: string | null;
+  artigo: string | null; inciso: string | null; titulo: string; normas: string | null; tribunais_texto: string | null;
+  fonte_apuracao: string | null; anexo: string | null; pagina: number | null; teto: number | null;
+  codigo_anterior: string | null; requisito_anterior_id: string | null; serie: string | null; ordem: number;
+}
+/** Item pontuável (menor granularidade). `codigo` = ID anual (AAAA.EIXO.AA.INCISO.ITEM). */
 export interface Criterio {
-  id: string; certame_id: string; eixo_id: string | null; subpremio_id: string | null;
+  id: string; certame_id: string; eixo_id: string | null; subpremio_id: string | null; requisito_id?: string | null;
   codigo: string; titulo: string; descricao: string | null; regras: string | null;
   temporalidade: Temporalidade; unidade_medida: string; preenchimento: Preenchimento;
-  ordem: number; ativo: boolean; criterio_ramos: CriterioRamo[];
+  ordem: number; ativo: boolean; criterio_ramos: CriterioRamo[]; criterio_tribunais?: CriterioTribunal[];
+  referencia?: string | null; item?: string | null; apelido?: string | null; comprovacao?: string | null;
+  periodo_inicio?: string | null; periodo_fim?: string | null; periodo_texto?: string | null; nota?: string | null;
+  codigo_anterior?: string | null; criterio_anterior_id?: string | null; serie?: string | null;
 }
 export interface Unidade {
   id: string; tribunal_id: string; nome: string; sigla: string;
@@ -59,5 +81,11 @@ export interface Painel {
   unidades: { id: string; sigla: string; nome: string }[];
 }
 export interface Estrutura {
-  certame: Certame; eixos: Eixo[]; selos: Selo[]; subpremios: SubPremio[]; criterios: Criterio[];
+  certame: Certame; eixos: Eixo[]; selos: Selo[]; selo_faixas: SeloFaixa[]; subpremios: SubPremio[];
+  requisitos: Requisito[]; criterios: Criterio[];
 }
+export interface HistoricoLinha {
+  ano: number; codigo: string; referencia: string | null; titulo: string;
+  maximo: number | null; pontuacao: number | null; expectativa?: number | null; itens?: number;
+}
+export interface Historico { itens: HistoricoLinha[]; requisitos: HistoricoLinha[] }

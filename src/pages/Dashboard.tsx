@@ -71,11 +71,11 @@ export default function Dashboard() {
       <div class="grid g3">
         <div class="card">
           <div class="card-head"><div><h3>Medidor de selo</h3><p>Atual e projeção frente às faixas de selo do certame</p></div></div>
-          <MedidorSelo atual={total.atual} expectativa={total.expectativa} max={total.max} selos={est.selos} />
+          <MedidorSelo atual={total.atual} expectativa={total.expectativa} max={total.max} selos={res.selos} />
         </div>
         <div class="card span2">
           <div class="card-head"><div><h3>Trajetória mensal</h3><p>Pontuação acumulada por competência e perspectiva até o fim do certame</p></div></div>
-          <Trajetoria serie={res.serie} mesesCertame={mesesCertame} max={total.max} selos={est.selos} />
+          <Trajetoria serie={res.serie} mesesCertame={mesesCertame} max={total.max} selos={res.selos} />
         </div>
       </div>
 

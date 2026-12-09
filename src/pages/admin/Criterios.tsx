@@ -28,13 +28,24 @@ export default function AdminCriterios() {
   const atualizar = () => { invalidar(); st.recarregar(); };
   const eixoIdx = new Map(est.eixos.map((e, i) => [e.id, i]));
   const subNome = new Map(est.subpremios.map((s) => [s.id, s.nome]));
-  const lista = est.criterios.filter((c) => !filtro || (c.codigo + c.titulo).toLowerCase().includes(filtro.toLowerCase()));
-  const totais = ramos.map((r) => ({ r, t: est.criterios.filter((c) => !c.subpremio_id && c.ativo).reduce((a, c) => a + Number(c.criterio_ramos.find((x) => x.ramo === r.codigo)?.pontuacao_maxima ?? 0), 0) }));
+  const lista = est.criterios.filter((c) => !filtro || (c.codigo + ' ' + (c.referencia ?? '') + ' ' + c.titulo).toLowerCase().includes(filtro.toLowerCase()));
+  // total do ramo (regra geral; exceções por tribunal superior não entram) com teto por requisito
+  const totais = ramos.map((r) => {
+    const por = new Map<string, number>();
+    for (const c of est.criterios.filter((c) => !c.subpremio_id && c.ativo)) {
+      const g = c.requisito_id ?? c.id;
+      por.set(g, (por.get(g) ?? 0) + Number(c.criterio_ramos.find((x) => x.ramo === r.codigo)?.pontuacao_maxima ?? 0));
+    }
+    let t = 0;
+    for (const [g, v] of por) { const teto = est.requisitos.find((q) => q.id === g)?.teto; t += teto == null ? v : Math.min(v, teto); }
+    return { r, t };
+  });
 
   const exportar = () => baixarCSV(`criterios-${certame.ano}.csv`, [
-    ['codigo', 'titulo', 'eixo', 'subpremio', 'descricao', 'regras', 'temporalidade', 'unidade_medida', 'preenchimento', ...ramos.map((r) => r.codigo)],
-    ...est.criterios.map((c) => [c.codigo, c.titulo, est.eixos.find((e) => e.id === c.eixo_id)?.nome ?? '', c.subpremio_id ? subNome.get(c.subpremio_id) ?? '' : '',
-      c.descricao ?? '', c.regras ?? '', c.temporalidade, c.unidade_medida, c.preenchimento,
+    ['codigo', 'codigo_anterior', 'referencia', 'requisito', 'item', 'apelido', 'titulo', 'eixo', 'subpremio', 'descricao', 'regras', 'comprovacao', 'periodo_referencia', 'temporalidade', 'unidade_medida', 'preenchimento', ...ramos.map((r) => r.codigo)],
+    ...est.criterios.map((c) => [c.codigo, c.codigo_anterior ?? '', c.referencia ?? '', est.requisitos.find((r) => r.id === c.requisito_id)?.codigo ?? '', c.item ?? '', c.apelido ?? '',
+      c.titulo, est.eixos.find((e) => e.id === c.eixo_id)?.nome ?? '', c.subpremio_id ? subNome.get(c.subpremio_id) ?? '' : '',
+      c.descricao ?? '', c.regras ?? '', c.comprovacao ?? '', c.periodo_texto ?? '', c.temporalidade, c.unidade_medida, c.preenchimento,
       ...ramos.map((r) => c.criterio_ramos.find((x) => x.ramo === r.codigo)?.pontuacao_maxima ?? '')]),
   ]);
 
@@ -90,7 +101,7 @@ export default function AdminCriterios() {
           </table></div>
         ) : <Empty icone="regua">Nenhum critério. Cadastre manualmente, importe uma planilha ou copie a estrutura de outro certame.</Empty>}
       </div>
-      <p class="small faint">Importação: colunas codigo, titulo, eixo, subpremio, descricao, regras, temporalidade, unidade_medida, preenchimento e uma coluna por ramo ({ramos.map((r) => r.codigo).join(', ')}) com a pontuação máxima. Critérios com o mesmo código são atualizados.</p>
+      <p class="small faint">Importação: colunas codigo (ID anual, ex.: 2026.GOV.09.I.a), titulo, eixo, subpremio, descricao, regras, temporalidade, unidade_medida, preenchimento; opcionais codigo_anterior (ID do ano anterior), referencia, requisito, item, apelido, comprovacao; e uma coluna por ramo ({ramos.map((r) => r.codigo).join(', ')}) com a pontuação máxima. Critérios com o mesmo código são atualizados.</p>
       {edit && <FormCriterio c={edit} est={est} ramos={ramos} onClose={() => setEdit(null)} onSaved={() => { setEdit(null); atualizar(); }} />}
     </>
   );
@@ -114,6 +125,12 @@ async function importarCriterios(dados: Celula[][], est: Estrutura, ramos: Ramo[
     const dados = {
       certame_id: est.certame.id, codigo, titulo: v('titulo') || codigo, eixo_id: eixo?.id ?? null, subpremio_id: sub?.id ?? null,
       descricao: v('descricao') || null, regras: v('regras') || null, temporalidade,
+      ...(col('referencia') >= 0 ? { referencia: v('referencia') || null } : {}),
+      ...(col('codigo_anterior') >= 0 ? { codigo_anterior: v('codigo_anterior') || null } : {}),
+      ...(col('apelido') >= 0 ? { apelido: v('apelido') || null } : {}),
+      ...(col('comprovacao') >= 0 ? { comprovacao: v('comprovacao') || null } : {}),
+      ...(col('item') >= 0 ? { item: v('item') || null } : {}),
+      ...(col('requisito') >= 0 ? { requisito_id: est.requisitos.find((r) => r.codigo === v('requisito'))?.id ?? null } : {}),
       unidade_medida: v('unidade_medida') || 'pontos', preenchimento: v('preenchimento').toLowerCase().startsWith('import') ? 'importacao' : 'manual',
     };
     const existente = est.criterios.find((c) => c.codigo === codigo && (c.subpremio_id ?? null) === (sub?.id ?? null));
@@ -170,7 +187,7 @@ function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio
       <form onSubmit={salvar} class="stack">
         {erro && <div class="alert error">{erro}</div>}
         <div class="grid g3">
-          <Field label="Código (ID)"><input class="input" value={f.codigo} onInput={set('codigo')} placeholder="Art. 9º, I" /></Field>
+          <Field label="Código (ID)"><input class="input" value={f.codigo} onInput={set('codigo')} placeholder="2026.GOV.09.I.a" /></Field>
           <div class="span2"><Field label="Título"><input class="input" value={f.titulo} onInput={set('titulo')} /></Field></div>
           <Field label="Eixo"><select class="select" value={f.eixo_id} onChange={set('eixo_id')}><option value="">— sem eixo —</option>{est.eixos.map((e) => <option value={e.id}>{e.nome}</option>)}</select></Field>
           <Field label="Sub-prêmio (se for critério interno dele)"><select class="select" value={f.subpremio_id} onChange={set('subpremio_id')}><option value="">— Prêmio CNJ de Qualidade —</option>{est.subpremios.map((s) => <option value={s.id}>{s.nome}</option>)}</select></Field>
