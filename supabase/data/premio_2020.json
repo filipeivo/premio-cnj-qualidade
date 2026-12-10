@@ -350,7 +350,7 @@
  "requisitos": [
   {
    "codigo": "2020.GOV.05.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.II",
    "referencia": "Art. 5º, I",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -366,7 +366,7 @@
    "itens": [
     {
      "codigo": "2020.GOV.05.I",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.II",
      "referencia": "Art. 5º, I",
      "ordem": 10,
      "item": null,
@@ -391,14 +391,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2019 o Núcleo de Estatística (art. 6º, I) e as RAE (art. 6º, II, pelo menos três reuniões) eram requisitos separados, de 10 pts cada; em 2020 foram fundidos num critério único de 10 pts.",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2020.GOV.05.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.III",
    "referencia": "Art. 5º, II",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -414,7 +414,7 @@
    "itens": [
     {
      "codigo": "2020.GOV.05.II",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.III",
      "referencia": "Art. 5º, II",
      "ordem": 20,
      "item": null,
@@ -447,7 +447,7 @@
   },
   {
    "codigo": "2020.GOV.05.III",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.IV",
    "referencia": "Art. 5º, III",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -463,7 +463,7 @@
    "itens": [
     {
      "codigo": "2020.GOV.05.III.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.IV.a",
      "referencia": "Art. 5º, III, a",
      "ordem": 30,
      "item": "a",
@@ -491,7 +491,7 @@
     },
     {
      "codigo": "2020.GOV.05.III.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.IV.b",
      "referencia": "Art. 5º, III, b",
      "ordem": 40,
      "item": "b",
@@ -519,7 +519,7 @@
     },
     {
      "codigo": "2020.GOV.05.III.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.IV.c",
      "referencia": "Art. 5º, III, c",
      "ordem": 50,
      "item": "c",
@@ -547,7 +547,7 @@
     },
     {
      "codigo": "2020.GOV.05.III.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.IV.d",
      "referencia": "Art. 5º, III, d",
      "ordem": 60,
      "item": "d",
@@ -575,7 +575,7 @@
     },
     {
      "codigo": "2020.GOV.05.III.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.IV.e",
      "referencia": "Art. 5º, III, e",
      "ordem": 70,
      "item": "e",
@@ -603,7 +603,7 @@
     },
     {
      "codigo": "2020.GOV.05.III.f",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.IV.f",
      "referencia": "Art. 5º, III, f",
      "ordem": 80,
      "item": "f",
@@ -661,7 +661,7 @@
   },
   {
    "codigo": "2020.GOV.05.IV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.VIII",
    "referencia": "Art. 5º, IV",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -677,7 +677,7 @@
    "itens": [
     {
      "codigo": "2020.GOV.05.IV.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.VIII.a",
      "referencia": "Art. 5º, IV, a",
      "ordem": 100,
      "item": "a",
@@ -707,7 +707,7 @@
     },
     {
      "codigo": "2020.GOV.05.IV.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.VIII.b",
      "referencia": "Art. 5º, IV, b",
      "ordem": 110,
      "item": "b",
@@ -737,7 +737,7 @@
     },
     {
      "codigo": "2020.GOV.05.IV.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.VIII.c",
      "referencia": "Art. 5º, IV, c",
      "ordem": 120,
      "item": "c",
@@ -767,7 +767,7 @@
     },
     {
      "codigo": "2020.GOV.05.IV.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.VIII.d",
      "referencia": "Art. 5º, IV, d",
      "ordem": 130,
      "item": "d",
@@ -797,7 +797,7 @@
     },
     {
      "codigo": "2020.GOV.05.IV.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.VIII.e",
      "referencia": "Art. 5º, IV, e",
      "ordem": 140,
      "item": "e",
@@ -827,7 +827,7 @@
     },
     {
      "codigo": "2020.GOV.05.IV.f",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.VIII.f",
      "referencia": "Art. 5º, IV, f",
      "ordem": 150,
      "item": "f",
@@ -859,7 +859,7 @@
   },
   {
    "codigo": "2020.GOV.05.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.IX",
    "referencia": "Art. 5º, V",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -875,7 +875,7 @@
    "itens": [
     {
      "codigo": "2020.GOV.05.V.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.IX.a",
      "referencia": "Art. 5º, V, a",
      "ordem": 160,
      "item": "a",
@@ -905,7 +905,7 @@
     },
     {
      "codigo": "2020.GOV.05.V.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.IX.b",
      "referencia": "Art. 5º, V, b",
      "ordem": 170,
      "item": "b",
@@ -935,7 +935,7 @@
     },
     {
      "codigo": "2020.GOV.05.V.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.IX.c",
      "referencia": "Art. 5º, V, c",
      "ordem": 180,
      "item": "c",
@@ -1030,7 +1030,7 @@
   },
   {
    "codigo": "2020.GOV.05.VI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.X",
    "referencia": "Art. 5º, VI",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1046,7 +1046,7 @@
    "itens": [
     {
      "codigo": "2020.GOV.05.VI",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.X.a",
      "referencia": "Art. 5º, VI",
      "ordem": 210,
      "item": null,
@@ -1071,14 +1071,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "O anexo diz “ato normativo vigente em 31 de agosto de 2019” — provável erro material (nos demais requisitos a data é 31/8/2020). A planilha de resultados só tem 0 ou 15 pts (sem ações da Comissão no período = 0).",
+     "nota": "O anexo diz “ato normativo vigente em 31 de agosto de 2019” — provável erro material (nos demais requisitos a data é 31/8/2020). A planilha de resultados só tem 0 ou 15 pts (sem ações da Comissão no período = 0). Em 2019 o requisito (art. 6º, X) exigia duas reuniões da Comissão e também pontuava a unidade administrativa de acessibilidade estruturada (b, 5 pts).",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2020.GOV.05.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.XI",
    "referencia": "Art. 5º, VII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1094,7 +1094,7 @@
    "itens": [
     {
      "codigo": "2020.GOV.05.VII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.XI.a",
      "referencia": "Art. 5º, VII, a",
      "ordem": 220,
      "item": "a",
@@ -1124,7 +1124,7 @@
     },
     {
      "codigo": "2020.GOV.05.VII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.XI.b",
      "referencia": "Art. 5º, VII, b",
      "ordem": 230,
      "item": "b",
@@ -1154,7 +1154,7 @@
     },
     {
      "codigo": "2020.GOV.05.VII.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.XI.c",
      "referencia": "Art. 5º, VII, c",
      "ordem": 240,
      "item": "c",
@@ -1179,14 +1179,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2019 as ações contra as patologias causadoras de afastamento (XI.c) e contra as constatadas nos exames periódicos (XI.d) eram itens separados; em 2020 foram fundidas.",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2020.GOV.05.VIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.XIII",
    "referencia": "Art. 5º, VIII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1202,7 +1202,7 @@
    "itens": [
     {
      "codigo": "2020.GOV.05.VIII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.XIII",
      "referencia": "Art. 5º, VIII",
      "ordem": 250,
      "item": null,
@@ -1234,7 +1234,7 @@
   },
   {
    "codigo": "2020.GOV.05.IX",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.XIV",
    "referencia": "Art. 5º, IX",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1250,7 +1250,7 @@
    "itens": [
     {
      "codigo": "2020.GOV.05.IX.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.XIV.a",
      "referencia": "Art. 5º, IX, a",
      "ordem": 260,
      "item": "a",
@@ -1275,7 +1275,7 @@
     },
     {
      "codigo": "2020.GOV.05.IX.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.XIV.b",
      "referencia": "Art. 5º, IX, b",
      "ordem": 270,
      "item": "b",
@@ -1302,7 +1302,7 @@
   },
   {
    "codigo": "2020.GOV.05.X",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.XV",
    "referencia": "Art. 5º, X",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1318,7 +1318,7 @@
    "itens": [
     {
      "codigo": "2020.GOV.05.X",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.XV",
      "referencia": "Art. 5º, X",
      "ordem": 280,
      "item": null,
@@ -1546,7 +1546,7 @@
   },
   {
    "codigo": "2020.PRO.06.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.PRO.07.I",
    "referencia": "Art. 6º, I",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -1562,7 +1562,7 @@
    "itens": [
     {
      "codigo": "2020.PRO.06.I",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.I",
      "referencia": "Art. 6º, I",
      "ordem": 350,
      "item": null,
@@ -1591,7 +1591,7 @@
   },
   {
    "codigo": "2020.PRO.06.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.PRO.07.II",
    "referencia": "Art. 6º, II",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -1607,7 +1607,7 @@
    "itens": [
     {
      "codigo": "2020.PRO.06.II",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.II",
      "referencia": "Art. 6º, II",
      "ordem": 360,
      "item": null,
@@ -1642,7 +1642,7 @@
   },
   {
    "codigo": "2020.PRO.06.III",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.PRO.07.III",
    "referencia": "Art. 6º, III",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -1658,7 +1658,7 @@
    "itens": [
     {
      "codigo": "2020.PRO.06.III",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.III",
      "referencia": "Art. 6º, III",
      "ordem": 370,
      "item": null,
@@ -1692,7 +1692,7 @@
   },
   {
    "codigo": "2020.PRO.06.IV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.PRO.07.IV",
    "referencia": "Art. 6º, IV",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -1708,7 +1708,7 @@
    "itens": [
     {
      "codigo": "2020.PRO.06.IV",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.IV",
      "referencia": "Art. 6º, IV",
      "ordem": 380,
      "item": null,
@@ -1737,7 +1737,7 @@
   },
   {
    "codigo": "2020.PRO.06.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.PRO.07.V",
    "referencia": "Art. 6º, V",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -1753,7 +1753,7 @@
    "itens": [
     {
      "codigo": "2020.PRO.06.V.m1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.V.m1",
      "referencia": "Art. 6º, V, Meta 1",
      "ordem": 390,
      "item": "m1",
@@ -1785,7 +1785,7 @@
     },
     {
      "codigo": "2020.PRO.06.V.m2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.V.m2",
      "referencia": "Art. 6º, V, Meta 2",
      "ordem": 400,
      "item": "m2",
@@ -1824,7 +1824,7 @@
     },
     {
      "codigo": "2020.PRO.06.V.m3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.V.m3",
      "referencia": "Art. 6º, V, Meta 3",
      "ordem": 410,
      "item": "m3",
@@ -1850,12 +1850,12 @@
       "estadual": "Percentual de conciliação em 2019 ≥15% = 5; ≥20% = 7; ≥25% = 10."
      },
      "excecoes": {},
-     "nota": "Segmentos que têm a meta em 2019 (Metas Nacionais para 2019, XII Encontro Nacional): Justiça Federal, Justiça do Trabalho e Justiça Estadual. O TSE não consta da lista de máximos do art. 6º, V (planilha sem linha pontuada).",
+     "nota": "Segmentos que têm a meta em 2019 (Metas Nacionais para 2019, XII Encontro Nacional): Justiça Federal, Justiça do Trabalho e Justiça Estadual. O TSE não consta da lista de máximos do art. 6º, V (planilha sem linha pontuada). Em 2019 (Metas 2018: “Aumentar os casos solucionados por conciliação”) a Meta 3 valia só para a Justiça Federal e a do Trabalho; em 2020 entra a Justiça Estadual.",
      "ativo": true
     },
     {
      "codigo": "2020.PRO.06.V.m4",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.V.m4",
      "referencia": "Art. 6º, V, Meta 4",
      "ordem": 420,
      "item": "m4",
@@ -1888,12 +1888,12 @@
       "TST": null,
       "TSE": null
      },
-     "nota": "Segmentos que têm a meta em 2019 (Metas Nacionais para 2019, XII Encontro Nacional): STJ, Justiça Estadual, Justiça Federal, Justiça Eleitoral e Justiça Militar da União e dos Estados. O TSE não consta da lista de máximos do art. 6º, V (planilha sem linha pontuada).",
+     "nota": "Segmentos que têm a meta em 2019 (Metas Nacionais para 2019, XII Encontro Nacional): STJ, Justiça Estadual, Justiça Federal, Justiça Eleitoral e Justiça Militar da União e dos Estados. O TSE não consta da lista de máximos do art. 6º, V (planilha sem linha pontuada). Em 2019 (Metas 2018) a Meta 4 tratava de corrupção e improbidade administrativa, sem os ilícitos eleitorais, e não se aplicava à Justiça Eleitoral.",
      "ativo": true
     },
     {
      "codigo": "2020.PRO.06.V.m5",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.V.m5",
      "referencia": "Art. 6º, V, Meta 5",
      "ordem": 430,
      "item": "m5",
@@ -1914,12 +1914,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Segmentos que têm a meta em 2019 (Metas Nacionais para 2019, XII Encontro Nacional): Justiça Federal e Justiça do Trabalho. O TSE não consta da lista de máximos do art. 6º, V (planilha sem linha pontuada).",
+     "nota": "Segmentos que têm a meta em 2019 (Metas Nacionais para 2019, XII Encontro Nacional): Justiça Federal e Justiça do Trabalho. O TSE não consta da lista de máximos do art. 6º, V (planilha sem linha pontuada). Em 2019 (Metas 2018) a Meta 5 também se aplicava à Justiça Estadual.",
      "ativo": true
     },
     {
      "codigo": "2020.PRO.06.V.m6",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.V.m6",
      "referencia": "Art. 6º, V, Meta 6",
      "ordem": 440,
      "item": "m6",
@@ -1955,7 +1955,7 @@
     },
     {
      "codigo": "2020.PRO.06.V.m7",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.V.m7",
      "referencia": "Art. 6º, V, Meta 7",
      "ordem": 450,
      "item": "m7",
@@ -1987,7 +1987,7 @@
     },
     {
      "codigo": "2020.PRO.06.V.m8",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.V.m8",
      "referencia": "Art. 6º, V, Meta 8",
      "ordem": 460,
      "item": "m8",
@@ -2007,14 +2007,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Segmentos que têm a meta em 2019 (Metas Nacionais para 2019, XII Encontro Nacional): Justiça Estadual. O TSE não consta da lista de máximos do art. 6º, V (planilha sem linha pontuada).",
+     "nota": "Segmentos que têm a meta em 2019 (Metas Nacionais para 2019, XII Encontro Nacional): Justiça Estadual. O TSE não consta da lista de máximos do art. 6º, V (planilha sem linha pontuada). Em 2019 (Metas 2018) a Meta 8 era “Fortalecer a rede de enfrentamento à violência doméstica e familiar contra as mulheres”, medida por questionário de requisitos da rede; em 2020 (Metas 2019) mede o julgamento dos casos pendentes de feminicídio e de violência doméstica.",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2020.PRO.06.VI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.PRO.07.VI",
    "referencia": "Art. 6º, VI",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2030,7 +2030,7 @@
    "itens": [
     {
      "codigo": "2020.PRO.06.VI",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.VI",
      "referencia": "Art. 6º, VI",
      "ordem": 470,
      "item": null,
@@ -2065,7 +2065,7 @@
   },
   {
    "codigo": "2020.PRO.06.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.PRO.07.VII",
    "referencia": "Art. 6º, VII",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2081,7 +2081,7 @@
    "itens": [
     {
      "codigo": "2020.PRO.06.VII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.VII.d",
      "referencia": "Art. 6º, VII, a",
      "ordem": 480,
      "item": "a",
@@ -2101,7 +2101,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2019 era o item (d) do requisito de enfrentamento à violência doméstica (art. 7º, VII), que também pontuava o envio e o lançamento dos dados (a–c), em 2020 levados ao art. 8º, VI.",
      "ativo": true
     },
     {
@@ -2158,7 +2158,7 @@
   },
   {
    "codigo": "2020.PRO.06.VIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.PRO.07.VIII",
    "referencia": "Art. 6º, VIII",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2174,7 +2174,7 @@
    "itens": [
     {
      "codigo": "2020.PRO.06.VIII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.VIII.c",
      "referencia": "Art. 6º, VIII",
      "ordem": 510,
      "item": null,
@@ -2194,7 +2194,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2019 era o item (c) do requisito Mês Nacional do Júri (art. 7º, VIII), que também pontuava o envio dos dados (a, b), em 2020 levados ao art. 8º, VII.",
      "ativo": true
     }
    ]
@@ -2430,7 +2430,7 @@
   },
   {
    "codigo": "2020.TRA.07.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.TRA.08.IV",
    "referencia": "Art. 7º, I",
    "eixo": "Transparência",
    "eixo_codigo": "TRA",
@@ -2446,7 +2446,7 @@
    "itens": [
     {
      "codigo": "2020.TRA.07.I",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.TRA.08.IV",
      "referencia": "Art. 7º, I",
      "ordem": 580,
      "item": null,
@@ -2478,7 +2478,7 @@
   },
   {
    "codigo": "2020.TRA.07.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.XII",
    "referencia": "Art. 7º, II",
    "eixo": "Transparência",
    "eixo_codigo": "TRA",
@@ -2494,7 +2494,7 @@
    "itens": [
     {
      "codigo": "2020.TRA.07.II",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.XII",
      "referencia": "Art. 7º, II",
      "ordem": 590,
      "item": null,
@@ -2573,7 +2573,7 @@
   },
   {
    "codigo": "2020.DAT.08.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.TRA.08.II",
    "referencia": "Art. 8º, I",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -2619,7 +2619,7 @@
     },
     {
      "codigo": "2020.DAT.08.I.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.TRA.08.II.b",
      "referencia": "Art. 8º, I, b",
      "ordem": 620,
      "item": "b",
@@ -2644,14 +2644,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Aspectos b.1 a b.13 sem pontuação própria: item único de 150 pts (a planilha detalha o relatório de inconsistências em A a M, sem pontos por aspecto). O b.10 cita a “Resolução CNJ nº 64/2008”; a numeração única é a da Res. CNJ nº 65/2008. O texto HTML do atos.cnj.jus.br perde o trecho entre “<” e “>” do b.7 (lido no PDF).",
+     "nota": "Aspectos b.1 a b.13 sem pontuação própria: item único de 150 pts (a planilha detalha o relatório de inconsistências em A a M, sem pontos por aspecto). O b.10 cita a “Resolução CNJ nº 64/2008”; a numeração única é a da Res. CNJ nº 65/2008. O texto HTML do atos.cnj.jus.br perde o trecho entre “<” e “>” do b.7 (lido no PDF). Em 2019 (envio no padrão MNI, art. 8º, II) a validação tinha 11 aspectos e 100 pts; em 2020, 13 aspectos (acrescidos CPF/CNPJ das partes e Chave Única Processual) e 150 pts.",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2020.DAT.08.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.TRA.08.I",
    "referencia": "Art. 8º, II",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -2667,7 +2667,7 @@
    "itens": [
     {
      "codigo": "2020.DAT.08.II",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.TRA.08.II.a",
      "referencia": "Art. 8º, II",
      "ordem": 630,
      "item": null,
@@ -2692,14 +2692,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Só a alínea (c) é pontuada; (a) e (b) são condições: registrado sem ITEM.",
+     "nota": "Só a alínea (c) é pontuada; (a) e (b) são condições: registrado sem ITEM. Em 2019 a consistência dos dados processuais (MNI) com o Justiça em Números e o Módulo de Produtividade Mensal era um único item (art. 8º, II, a, 100 pts); em 2020 desdobrada por sistema (II e III) e medida contra o DataJud. O envio tempestivo dos dados do JN, condição deste requisito, era o art. 8º, I de 2019 (50 pts, com consistência JN × MPM).",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2020.DAT.08.III",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.TRA.08.I",
    "referencia": "Art. 8º, III",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -2715,7 +2715,7 @@
    "itens": [
     {
      "codigo": "2020.DAT.08.III",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.TRA.08.II.a",
      "referencia": "Art. 8º, III",
      "ordem": 640,
      "item": null,
@@ -2740,7 +2740,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Só a alínea (b) é pontuada; (a) é condição: registrado sem ITEM.",
+     "nota": "Só a alínea (b) é pontuada; (a) é condição: registrado sem ITEM. Em 2019 a consistência dos dados processuais (MNI) com o Justiça em Números e o Módulo de Produtividade Mensal era um único item (art. 8º, II, a, 100 pts); em 2020 desdobrada por sistema (II e III) e medida contra o DataJud. O envio tempestivo dos dados do MPM, condição deste requisito, era o art. 8º, I de 2019 (50 pts, com consistência JN × MPM).",
      "ativo": true
     }
    ]
@@ -2795,7 +2795,7 @@
   },
   {
    "codigo": "2020.DAT.08.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.TRA.08.III",
    "referencia": "Art. 8º, V",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -2811,7 +2811,7 @@
    "itens": [
     {
      "codigo": "2020.DAT.08.V",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.TRA.08.III.a",
      "referencia": "Art. 8º, V",
      "ordem": 660,
      "item": null,
@@ -2834,14 +2834,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Desconsiderado pela Comissão Avaliadora (art. 12: requisito impossível de avaliar sai da pontuação máxima): a planilha de resultados de 2020 traz máximo 0 e pontuação 0 para todos os tribunais, e a pontuação relativa divulgada pelo CNJ só fecha sem este requisito. Motivo não publicado.",
+     "nota": "Desconsiderado pela Comissão Avaliadora (art. 12: requisito impossível de avaliar sai da pontuação máxima): a planilha de resultados de 2020 traz máximo 0 e pontuação 0 para todos os tribunais, e a pontuação relativa divulgada pelo CNJ só fecha sem este requisito. Motivo não publicado. Em 2019 pontuava o envio dos dados ao BNPR (art. 8º, III, a, 10 pts) e o NUGEP estruturado (b); em 2020 mede a consistência dos suspensos/sobrestados do BNPR com o DataJud.",
      "ativo": false
     }
    ]
   },
   {
    "codigo": "2020.DAT.08.VI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.PRO.07.VII",
    "referencia": "Art. 8º, VI",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -2857,7 +2857,7 @@
    "itens": [
     {
      "codigo": "2020.DAT.08.VI.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.VII.a",
      "referencia": "Art. 8º, VI, c",
      "ordem": 670,
      "item": "c",
@@ -2877,12 +2877,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "O texto não cobre diferenças de 15,01% a 20%.",
+     "nota": "O texto não cobre diferenças de 15,01% a 20%. Em 2019 pontuava o envio dos dados das semanas “Justiça pela Paz em Casa” (art. 7º, VII, a, 5 pts); em 2020 o envio virou condição e pontua-se a consistência desses dados.",
      "ativo": true
     },
     {
      "codigo": "2020.DAT.08.VI.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.VII.b",
      "referencia": "Art. 8º, VI, d",
      "ordem": 680,
      "item": "d",
@@ -2902,14 +2902,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "O texto não cobre diferenças de 15,01% a 20%. O período de referência está cortado no anexo (“b) para o” sem complemento, seguido de “Para o item (b), os dados enviados até 31 de agosto de 2019 e até 28 de fevereiro de 2020 (ref. ano 2019)”).",
+     "nota": "O texto não cobre diferenças de 15,01% a 20%. O período de referência está cortado no anexo (“b) para o” sem complemento, seguido de “Para o item (b), os dados enviados até 31 de agosto de 2019 e até 28 de fevereiro de 2020 (ref. ano 2019)”). Em 2019 pontuava o envio dos dados semestrais e anuais do art. 9º da Res. 254/2018 (art. 7º, VII, b) e, em item próprio, o lançamento adequado dos processos de violência doméstica (c); em 2020 o envio virou condição e pontua-se a consistência com o DataJud.",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2020.DAT.08.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.PRO.07.VIII",
    "referencia": "Art. 8º, VII",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -2925,7 +2925,7 @@
    "itens": [
     {
      "codigo": "2020.DAT.08.VII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.VIII.b",
      "referencia": "Art. 8º, VII, b",
      "ordem": 690,
      "item": "b",
@@ -2950,7 +2950,7 @@
     },
     {
      "codigo": "2020.DAT.08.VII.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.PRO.07.VIII.a",
      "referencia": "Art. 8º, VII, c",
      "ordem": 700,
      "item": "c",
@@ -2970,7 +2970,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "O texto não cobre diferenças de 15,01% a 20%.",
+     "nota": "O texto não cobre diferenças de 15,01% a 20%. Em 2019 pontuava o envio dos dados do Mês Nacional do Júri (art. 7º, VIII, a, 5 pts); em 2020 o envio virou condição e pontua-se a consistência com o DataJud.",
      "ativo": true
     }
    ]
@@ -3111,7 +3111,7 @@
   },
   {
    "codigo": "2020.DAT.08.XI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.V",
    "referencia": "Art. 8º, XI",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -3127,7 +3127,7 @@
    "itens": [
     {
      "codigo": "2020.DAT.08.XI.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.V.a",
      "referencia": "Art. 8º, XI, a",
      "ordem": 740,
      "item": "a",
@@ -3157,7 +3157,7 @@
     },
     {
      "codigo": "2020.DAT.08.XI.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.V.c",
      "referencia": "Art. 8º, XI, b",
      "ordem": 750,
      "item": "b",
@@ -3187,7 +3187,7 @@
     },
     {
      "codigo": "2020.DAT.08.XI.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.V.d",
      "referencia": "Art. 8º, XI, c",
      "ordem": 760,
      "item": "c",
@@ -3217,7 +3217,7 @@
     },
     {
      "codigo": "2020.DAT.08.XI.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.V.e",
      "referencia": "Art. 8º, XI, d",
      "ordem": 770,
      "item": "d",
@@ -3297,7 +3297,7 @@
   },
   {
    "codigo": "2020.DAT.08.XIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.VI",
    "referencia": "Art. 8º, XIII",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -3313,7 +3313,7 @@
    "itens": [
     {
      "codigo": "2020.DAT.08.XIII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.VI",
      "referencia": "Art. 8º, XIII",
      "ordem": 790,
      "item": null,
@@ -3345,7 +3345,7 @@
   },
   {
    "codigo": "2020.DAT.08.XIV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2019.GOV.06.VII",
    "referencia": "Art. 8º, XIV",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -3361,7 +3361,7 @@
    "itens": [
     {
      "codigo": "2020.DAT.08.XIV",
-     "codigo_anterior": null,
+     "codigo_anterior": "2019.GOV.06.VII",
      "referencia": "Art. 8º, XIV",
      "ordem": 800,
      "item": null,

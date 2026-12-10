@@ -339,7 +339,7 @@
  "requisitos": [
   {
    "codigo": "2021.GOV.05.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.GOV.05.I",
    "referencia": "Art. 5º, I",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -355,7 +355,7 @@
    "itens": [
     {
      "codigo": "2021.GOV.05.I.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.I",
      "referencia": "Art. 5º, I, a",
      "ordem": 10,
      "item": "a",
@@ -380,12 +380,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (10 pts): RAE com uso de informações do Núcleo de Estatística; em 2021 desdobrado em RAE (a, mínimo de duas) e núcleo em funcionamento (b).",
      "ativo": true
     },
     {
      "codigo": "2021.GOV.05.I.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.I",
      "referencia": "Art. 5º, I, b",
      "ordem": 20,
      "item": "b",
@@ -410,14 +410,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (10 pts): RAE com uso de informações do Núcleo de Estatística; em 2021 desdobrado em RAE (a, mínimo de duas) e núcleo em funcionamento (b).",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2021.GOV.05.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.GOV.05.II",
    "referencia": "Art. 5º, II",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -433,7 +433,7 @@
    "itens": [
     {
      "codigo": "2021.GOV.05.II.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.II",
      "referencia": "Art. 5º, II, a",
      "ordem": 30,
      "item": "a",
@@ -459,12 +459,12 @@
       "eleitoral": "Não é exigido comitê orçamentário na Justiça Eleitoral."
      },
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (10 pts): comitês em funcionamento, comprovados pelo ato normativo e pelas atas; em 2021 desdobrado em comitês (a) e ao menos duas reuniões (b).",
      "ativo": true
     },
     {
      "codigo": "2021.GOV.05.II.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.II",
      "referencia": "Art. 5º, II, b",
      "ordem": 40,
      "item": "b",
@@ -490,14 +490,14 @@
       "eleitoral": "Não é exigido comitê orçamentário na Justiça Eleitoral."
      },
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (10 pts): comitês em funcionamento, comprovados pelo ato normativo e pelas atas; em 2021 desdobrado em comitês (a) e ao menos duas reuniões (b).",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2021.GOV.05.III",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.GOV.05.III",
    "referencia": "Art. 5º, III",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -513,7 +513,7 @@
    "itens": [
     {
      "codigo": "2021.GOV.05.III.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.III.a",
      "referencia": "Art. 5º, III, a",
      "ordem": 50,
      "item": "a",
@@ -541,7 +541,7 @@
     },
     {
      "codigo": "2021.GOV.05.III.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.III.b",
      "referencia": "Art. 5º, III, b",
      "ordem": 60,
      "item": "b",
@@ -569,7 +569,7 @@
     },
     {
      "codigo": "2021.GOV.05.III.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.III.c",
      "referencia": "Art. 5º, III, c",
      "ordem": 70,
      "item": "c",
@@ -597,7 +597,7 @@
     },
     {
      "codigo": "2021.GOV.05.III.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.III.d",
      "referencia": "Art. 5º, III, d",
      "ordem": 80,
      "item": "d",
@@ -620,12 +620,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Texto original (Portaria 135): “área de apoio direto”; a Portaria 151/2021 corrigiu para “apoio indireto”.",
+     "nota": "Texto original (Portaria 135): “área de apoio direto”; a Portaria 151/2021 corrigiu para “apoio indireto”. Em 2020 o texto do regime sem acordo falava em “apoio direto” (o do regime com acordo, em “apoio indireto”); em 2021 a Portaria 151 uniformizou para “apoio indireto”.",
      "ativo": true
     },
     {
      "codigo": "2021.GOV.05.III.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.III.e",
      "referencia": "Art. 5º, III, e",
      "ordem": 90,
      "item": "e",
@@ -648,12 +648,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Texto original (Portaria 135): “área de apoio direto”; a Portaria 151/2021 corrigiu para “apoio indireto”.",
+     "nota": "Texto original (Portaria 135): “área de apoio direto”; a Portaria 151/2021 corrigiu para “apoio indireto”. Em 2020 o texto do regime sem acordo falava em “apoio direto” (o do regime com acordo, em “apoio indireto”); em 2021 a Portaria 151 uniformizou para “apoio indireto”.",
      "ativo": true
     },
     {
      "codigo": "2021.GOV.05.III.f",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.III.f",
      "referencia": "Art. 5º, III, f",
      "ordem": 100,
      "item": "f",
@@ -676,12 +676,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Texto original (Portaria 135): “área de apoio direto”; a Portaria 151/2021 corrigiu para “apoio indireto”.",
+     "nota": "Texto original (Portaria 135): “área de apoio direto”; a Portaria 151/2021 corrigiu para “apoio indireto”. Em 2020 o texto do regime sem acordo falava em “apoio direto” (o do regime com acordo, em “apoio indireto”); em 2021 a Portaria 151 uniformizou para “apoio indireto”.",
      "ativo": true
     },
     {
      "codigo": "2021.GOV.05.III.g",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.III.g",
      "referencia": "Art. 5º, III, g",
      "ordem": 110,
      "item": "g",
@@ -711,7 +711,7 @@
   },
   {
    "codigo": "2021.GOV.05.IV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.GOV.05.IV",
    "referencia": "Art. 5º, IV",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -727,7 +727,7 @@
    "itens": [
     {
      "codigo": "2021.GOV.05.IV.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.IV.a",
      "referencia": "Art. 5º, IV, a",
      "ordem": 120,
      "item": "a",
@@ -757,7 +757,7 @@
     },
     {
      "codigo": "2021.GOV.05.IV.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.IV.b",
      "referencia": "Art. 5º, IV, b",
      "ordem": 130,
      "item": "b",
@@ -787,7 +787,7 @@
     },
     {
      "codigo": "2021.GOV.05.IV.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.IV.c",
      "referencia": "Art. 5º, IV, c",
      "ordem": 140,
      "item": "c",
@@ -817,7 +817,7 @@
     },
     {
      "codigo": "2021.GOV.05.IV.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.IV.d",
      "referencia": "Art. 5º, IV, d",
      "ordem": 150,
      "item": "d",
@@ -847,7 +847,7 @@
     },
     {
      "codigo": "2021.GOV.05.IV.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.IV.e",
      "referencia": "Art. 5º, IV, e",
      "ordem": 160,
      "item": "e",
@@ -877,7 +877,7 @@
     },
     {
      "codigo": "2021.GOV.05.IV.f",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.IV.f",
      "referencia": "Art. 5º, IV, f",
      "ordem": 170,
      "item": "f",
@@ -909,7 +909,7 @@
   },
   {
    "codigo": "2021.GOV.05.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.GOV.05.V",
    "referencia": "Art. 5º, V",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -925,7 +925,7 @@
    "itens": [
     {
      "codigo": "2021.GOV.05.V.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.V.a",
      "referencia": "Art. 5º, V, a",
      "ordem": 180,
      "item": "a",
@@ -955,7 +955,7 @@
     },
     {
      "codigo": "2021.GOV.05.V.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.V.b",
      "referencia": "Art. 5º, V, b",
      "ordem": 190,
      "item": "b",
@@ -985,7 +985,7 @@
     },
     {
      "codigo": "2021.GOV.05.V.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.V.d",
      "referencia": "Art. 5º, V, c",
      "ordem": 200,
      "item": "c",
@@ -1010,12 +1010,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 o IDS era pontuado pelo quartil do segmento (V.d, até 20 pts) e havia item para unidade socioambiental estruturada (V.c); em 2021 a pontuação é proporcional ao IDS (IDS × 25, com IDS ≥ 40%).",
      "ativo": true
     },
     {
      "codigo": "2021.GOV.05.V.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.V.e",
      "referencia": "Art. 5º, V, d",
      "ordem": 210,
      "item": "d",
@@ -1050,7 +1050,7 @@
   },
   {
    "codigo": "2021.GOV.05.VI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.GOV.05.XI",
    "referencia": "Art. 5º, VI",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1092,7 +1092,7 @@
     },
     {
      "codigo": "2021.GOV.05.VI.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.XI.b",
      "referencia": "Art. 5º, VI, b",
      "ordem": 230,
      "item": "b",
@@ -1118,7 +1118,7 @@
     },
     {
      "codigo": "2021.GOV.05.VI.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.XI.c",
      "referencia": "Art. 5º, VI, c",
      "ordem": 240,
      "item": "c",
@@ -1144,7 +1144,7 @@
     },
     {
      "codigo": "2021.GOV.05.VI.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.XI.d",
      "referencia": "Art. 5º, VI, d",
      "ordem": 250,
      "item": "d",
@@ -1170,7 +1170,7 @@
     },
     {
      "codigo": "2021.GOV.05.VI.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.XI.e",
      "referencia": "Art. 5º, VI, e",
      "ordem": 260,
      "item": "e",
@@ -1198,7 +1198,7 @@
   },
   {
    "codigo": "2021.GOV.05.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.GOV.05.XII",
    "referencia": "Art. 5º, VII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1214,7 +1214,7 @@
    "itens": [
     {
      "codigo": "2021.GOV.05.VII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.XII",
      "referencia": "Art. 5º, VII, a",
      "ordem": 270,
      "item": "a",
@@ -1237,12 +1237,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (art. 5º, XII, 10 pts, todos os tribunais), comprovado pelo ato da comissão e pelos planos de segurança orgânica e de formação; em 2021 desdobrado em comissão (a) e plano de formação (b), só TJ, TRF, TRT e TRE.",
      "ativo": true
     },
     {
      "codigo": "2021.GOV.05.VII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.XII",
      "referencia": "Art. 5º, VII, b",
      "ordem": 280,
      "item": "b",
@@ -1265,7 +1265,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (art. 5º, XII, 10 pts, todos os tribunais), comprovado pelo ato da comissão e pelos planos de segurança orgânica e de formação; em 2021 desdobrado em comissão (a) e plano de formação (b), só TJ, TRF, TRT e TRE.",
      "ativo": true
     }
    ]
@@ -1886,7 +1886,7 @@
   },
   {
    "codigo": "2021.GOV.05.XVI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.GOV.05.X",
    "referencia": "Art. 5º, XVI",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1902,7 +1902,7 @@
    "itens": [
     {
      "codigo": "2021.GOV.05.XVI.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.GOV.05.X",
      "referencia": "Art. 5º, XVI, a",
      "ordem": 460,
      "item": "a",
@@ -1927,7 +1927,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 o requisito (art. 5º, X, 10 pts) pontuava ações de incentivo à igualdade de gênero (criação de GT ou comitê, normativos, cursos, eventos, incentivo à participação em bancas etc.); em 2021 exige-se a existência de GT, comitê, diretoria ou comissão.",
      "ativo": true
     },
     {
@@ -1992,7 +1992,7 @@
   },
   {
    "codigo": "2021.PRO.06.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.PRO.06.I",
    "referencia": "Art. 6º, I",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2008,7 +2008,7 @@
    "itens": [
     {
      "codigo": "2021.PRO.06.I",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.I",
      "referencia": "Art. 6º, I",
      "ordem": 490,
      "item": null,
@@ -2037,7 +2037,7 @@
   },
   {
    "codigo": "2021.PRO.06.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.PRO.06.II",
    "referencia": "Art. 6º, II",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2053,7 +2053,7 @@
    "itens": [
     {
      "codigo": "2021.PRO.06.II",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.II",
      "referencia": "Art. 6º, II",
      "ordem": 500,
      "item": null,
@@ -2088,7 +2088,7 @@
   },
   {
    "codigo": "2021.PRO.06.III",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.PRO.06.III",
    "referencia": "Art. 6º, III",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2104,7 +2104,7 @@
    "itens": [
     {
      "codigo": "2021.PRO.06.III",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.III",
      "referencia": "Art. 6º, III",
      "ordem": 510,
      "item": null,
@@ -2138,7 +2138,7 @@
   },
   {
    "codigo": "2021.PRO.06.IV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.PRO.06.IV",
    "referencia": "Art. 6º, IV",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2154,7 +2154,7 @@
    "itens": [
     {
      "codigo": "2021.PRO.06.IV",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.IV",
      "referencia": "Art. 6º, IV",
      "ordem": 520,
      "item": null,
@@ -2183,7 +2183,7 @@
   },
   {
    "codigo": "2021.PRO.06.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.PRO.06.V",
    "referencia": "Art. 6º, V",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2199,7 +2199,7 @@
    "itens": [
     {
      "codigo": "2021.PRO.06.V.m1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.V.m1",
      "referencia": "Art. 6º, V, Meta 1",
      "ordem": 530,
      "item": "m1",
@@ -2231,7 +2231,7 @@
     },
     {
      "codigo": "2021.PRO.06.V.m2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.V.m2",
      "referencia": "Art. 6º, V, Meta 2",
      "ordem": 540,
      "item": "m2",
@@ -2263,7 +2263,7 @@
     },
     {
      "codigo": "2021.PRO.06.V.m3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.V.m3",
      "referencia": "Art. 6º, V, Meta 3",
      "ordem": 550,
      "item": "m3",
@@ -2294,7 +2294,7 @@
     },
     {
      "codigo": "2021.PRO.06.V.m4",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.V.m4",
      "referencia": "Art. 6º, V, Meta 4",
      "ordem": 560,
      "item": "m4",
@@ -2326,7 +2326,7 @@
     },
     {
      "codigo": "2021.PRO.06.V.m5",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.V.m5",
      "referencia": "Art. 6º, V, Meta 5",
      "ordem": 570,
      "item": "m5",
@@ -2352,7 +2352,7 @@
     },
     {
      "codigo": "2021.PRO.06.V.m6",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.V.m6",
      "referencia": "Art. 6º, V, Meta 6",
      "ordem": 580,
      "item": "m6",
@@ -2383,7 +2383,7 @@
     },
     {
      "codigo": "2021.PRO.06.V.m7",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.V.m7",
      "referencia": "Art. 6º, V, Meta 7",
      "ordem": 590,
      "item": "m7",
@@ -2413,7 +2413,7 @@
     },
     {
      "codigo": "2021.PRO.06.V.m8",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.V.m8",
      "referencia": "Art. 6º, V, Meta 8",
      "ordem": 600,
      "item": "m8",
@@ -2554,7 +2554,7 @@
   },
   {
    "codigo": "2021.PRO.06.VI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.PRO.06.VI",
    "referencia": "Art. 6º, VI",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2570,7 +2570,7 @@
    "itens": [
     {
      "codigo": "2021.PRO.06.VI",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.VI",
      "referencia": "Art. 6º, VI",
      "ordem": 650,
      "item": null,
@@ -2605,7 +2605,7 @@
   },
   {
    "codigo": "2021.PRO.06.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.PRO.06.VII",
    "referencia": "Art. 6º, VII",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2621,7 +2621,7 @@
    "itens": [
     {
      "codigo": "2021.PRO.06.VII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.VII.a",
      "referencia": "Art. 6º, VII, a",
      "ordem": 660,
      "item": "a",
@@ -2646,7 +2646,7 @@
     },
     {
      "codigo": "2021.PRO.06.VII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.VII.c",
      "referencia": "Art. 6º, VII, b",
      "ordem": 670,
      "item": "b",
@@ -2666,14 +2666,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Texto original (Portaria 135): “data da concessão ou denegação”, sem as classes 1268 e 12423 (redação da Portaria 151/2021).",
+     "nota": "Texto original (Portaria 135): “data da concessão ou denegação”, sem as classes 1268 e 12423 (redação da Portaria 151/2021). Em 2020 o tempo até a concessão/denegação da medida protetiva era o item (c), com 10 pts, e havia item próprio (b) para a homologação/revogação da medida concedida pela autoridade policial, sem sucessor em 2021.",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2021.PRO.06.VIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.PRO.06.VIII",
    "referencia": "Art. 6º, VIII",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2689,7 +2689,7 @@
    "itens": [
     {
      "codigo": "2021.PRO.06.VIII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.VIII",
      "referencia": "Art. 6º, VIII",
      "ordem": 680,
      "item": null,
@@ -2716,7 +2716,7 @@
   },
   {
    "codigo": "2021.PRO.06.IX",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.PRO.06.IX",
    "referencia": "Art. 6º, IX",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2732,7 +2732,7 @@
    "itens": [
     {
      "codigo": "2021.PRO.06.IX",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.IX",
      "referencia": "Art. 6º, IX",
      "ordem": 690,
      "item": null,
@@ -2759,7 +2759,7 @@
   },
   {
    "codigo": "2021.PRO.06.X",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.PRO.06.X",
    "referencia": "Art. 6º, X",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2775,7 +2775,7 @@
    "itens": [
     {
      "codigo": "2021.PRO.06.X",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.X",
      "referencia": "Art. 6º, X",
      "ordem": 700,
      "item": null,
@@ -2795,14 +2795,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "A portaria rotula o critério único como alínea (a). Texto original (Portaria 135): hierarquia 12754; 12734 pela Portaria 151/2021.",
+     "nota": "A portaria rotula o critério único como alínea (a). Texto original (Portaria 135): hierarquia 12754; 12734 pela Portaria 151/2021. Em 2020 media só as ações de BPC (hierarquia 6114), em TJs e TRFs; em 2021, Direito Assistencial (hierarquia 12734: BPC e Auxílio Emergencial), só TRFs.",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2021.PRO.06.XI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.PRO.06.XI",
    "referencia": "Art. 6º, XI",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2818,7 +2818,7 @@
    "itens": [
     {
      "codigo": "2021.PRO.06.XI.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.XI.a",
      "referencia": "Art. 6º, XI, a",
      "ordem": 710,
      "item": "a",
@@ -2843,7 +2843,7 @@
     },
     {
      "codigo": "2021.PRO.06.XI.b1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.XI.b1",
      "referencia": "Art. 6º, XI, b.1",
      "ordem": 720,
      "item": "b1",
@@ -2868,7 +2868,7 @@
     },
     {
      "codigo": "2021.PRO.06.XI.b2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.PRO.06.XI.b2",
      "referencia": "Art. 6º, XI, b.2",
      "ordem": 730,
      "item": "b2",
@@ -2941,7 +2941,7 @@
   },
   {
    "codigo": "2021.TRA.07.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.TRA.07.I",
    "referencia": "Art. 7º, I",
    "eixo": "Transparência",
    "eixo_codigo": "TRA",
@@ -2957,7 +2957,7 @@
    "itens": [
     {
      "codigo": "2021.TRA.07.I",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.TRA.07.I",
      "referencia": "Art. 7º, I",
      "ordem": 750,
      "item": null,
@@ -2989,7 +2989,7 @@
   },
   {
    "codigo": "2021.TRA.07.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.TRA.07.II",
    "referencia": "Art. 7º, II",
    "eixo": "Transparência",
    "eixo_codigo": "TRA",
@@ -3005,7 +3005,7 @@
    "itens": [
     {
      "codigo": "2021.TRA.07.II",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.TRA.07.II",
      "referencia": "Art. 7º, II",
      "ordem": 760,
      "item": null,
@@ -3037,7 +3037,7 @@
   },
   {
    "codigo": "2021.DAT.08.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.DAT.08.I",
    "referencia": "Art. 8º, I",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -3053,7 +3053,7 @@
    "itens": [
     {
      "codigo": "2021.DAT.08.I.a1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, a.1",
      "ordem": 770,
      "item": "a1",
@@ -3078,12 +3078,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.10 (número do processo).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.a2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, a.2",
      "ordem": 780,
      "item": "a2",
@@ -3108,7 +3108,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.8 (órgão julgador).",
      "ativo": true
     },
     {
@@ -3173,7 +3173,7 @@
     },
     {
      "codigo": "2021.DAT.08.I.a5",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, a.5",
      "ordem": 810,
      "item": "a5",
@@ -3198,12 +3198,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.2 (datas ISO 8601).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.a6",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, a.6",
      "ordem": 820,
      "item": "a6",
@@ -3228,12 +3228,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.1/b.2 (campo obrigatório e datas).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.a7",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, a.7",
      "ordem": 830,
      "item": "a7",
@@ -3258,12 +3258,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.3 (classe).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.a8",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, a.8",
      "ordem": 840,
      "item": "a8",
@@ -3288,12 +3288,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.4/b.5 (assunto).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.a9",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, a.9",
      "ordem": 850,
      "item": "a9",
@@ -3318,12 +3318,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.6 (movimentos válidos).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.a10",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, a.10",
      "ordem": 860,
      "item": "a10",
@@ -3348,7 +3348,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.1/b.6 (movimentos).",
      "ativo": true
     },
     {
@@ -3413,7 +3413,7 @@
     },
     {
      "codigo": "2021.DAT.08.I.a13",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, a.13",
      "ordem": 890,
      "item": "a13",
@@ -3438,12 +3438,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.7 (complementos).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.1",
      "ordem": 900,
      "item": "b1",
@@ -3468,12 +3468,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.12 (dados das partes).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.2",
      "ordem": 910,
      "item": "b2",
@@ -3498,12 +3498,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.12 (dados das partes).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.3",
      "ordem": 920,
      "item": "b3",
@@ -3528,12 +3528,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.12 (nome).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b4",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.4",
      "ordem": 930,
      "item": "b4",
@@ -3558,12 +3558,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.12 (nome).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b5",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.5",
      "ordem": 940,
      "item": "b5",
@@ -3588,12 +3588,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.11 (CPF/CNPJ).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b6",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.6",
      "ordem": 950,
      "item": "b6",
@@ -3618,12 +3618,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.11 (CPF/CNPJ).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b7",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.7",
      "ordem": 960,
      "item": "b7",
@@ -3648,12 +3648,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.11 (CPF/CNPJ).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b8",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.8",
      "ordem": 970,
      "item": "b8",
@@ -3678,12 +3678,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.11 (CPF/CNPJ).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b9",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.9",
      "ordem": 980,
      "item": "b9",
@@ -3708,12 +3708,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.12 (data de nascimento).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b10",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.10",
      "ordem": 990,
      "item": "b10",
@@ -3738,12 +3738,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.12 (data de nascimento).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b11",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.11",
      "ordem": 1000,
      "item": "b11",
@@ -3768,12 +3768,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.12 (sexo).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.b12",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.I.b",
      "referencia": "Art. 8º, I, b.12",
      "ordem": 1010,
      "item": "b12",
@@ -3798,7 +3798,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a validação dos campos do DataJud era um único item (art. 8º, I, b, 150 pts), com 13 aspectos sem pontuação própria; este corresponde ao aspecto b.12 (sexo).",
      "ativo": true
     },
     {
@@ -3893,7 +3893,7 @@
     },
     {
      "codigo": "2021.DAT.08.I.c4",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.V",
      "referencia": "Art. 8º, I, c.4",
      "ordem": 1050,
      "item": "c4",
@@ -3916,7 +3916,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a identificação do tema no complemento dos movimentos de suspensão era aferida no requisito do BNPR (art. 8º, V), pela comparação do número de suspensos com o BNPR; esse requisito foi desconsiderado pela Comissão.",
      "ativo": true
     },
     {
@@ -3977,7 +3977,7 @@
     },
     {
      "codigo": "2021.DAT.08.I.c7",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.VII.b",
      "referencia": "Art. 8º, I, c.7",
      "ordem": 1080,
      "item": "c7",
@@ -3997,12 +3997,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a qualidade dos dados do júri no DataJud era um item único (art. 8º, VII, b, 10 pts) do requisito das ações do júri; em 2021 desdobrada nos itens c.7 a c.12 do DataJud.",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.c8",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.VII.b",
      "referencia": "Art. 8º, I, c.8",
      "ordem": 1090,
      "item": "c8",
@@ -4022,12 +4022,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a qualidade dos dados do júri no DataJud era um item único (art. 8º, VII, b, 10 pts) do requisito das ações do júri; em 2021 desdobrada nos itens c.7 a c.12 do DataJud.",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.c9",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.VII.b",
      "referencia": "Art. 8º, I, c.9",
      "ordem": 1100,
      "item": "c9",
@@ -4047,12 +4047,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a qualidade dos dados do júri no DataJud era um item único (art. 8º, VII, b, 10 pts) do requisito das ações do júri; em 2021 desdobrada nos itens c.7 a c.12 do DataJud.",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.c10",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.VII.b",
      "referencia": "Art. 8º, I, c.10",
      "ordem": 1110,
      "item": "c10",
@@ -4072,12 +4072,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a qualidade dos dados do júri no DataJud era um item único (art. 8º, VII, b, 10 pts) do requisito das ações do júri; em 2021 desdobrada nos itens c.7 a c.12 do DataJud.",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.c11",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.VII.b",
      "referencia": "Art. 8º, I, c.11",
      "ordem": 1120,
      "item": "c11",
@@ -4097,12 +4097,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a qualidade dos dados do júri no DataJud era um item único (art. 8º, VII, b, 10 pts) do requisito das ações do júri; em 2021 desdobrada nos itens c.7 a c.12 do DataJud.",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.I.c12",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.VII.b",
      "referencia": "Art. 8º, I, c.12",
      "ordem": 1130,
      "item": "c12",
@@ -4122,7 +4122,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 a qualidade dos dados do júri no DataJud era um item único (art. 8º, VII, b, 10 pts) do requisito das ações do júri; em 2021 desdobrada nos itens c.7 a c.12 do DataJud.",
      "ativo": true
     },
     {
@@ -4181,7 +4181,7 @@
   },
   {
    "codigo": "2021.DAT.08.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.DAT.08.II",
    "referencia": "Art. 8º, II",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4197,7 +4197,7 @@
    "itens": [
     {
      "codigo": "2021.DAT.08.II.c1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.II",
      "referencia": "Art. 8º, II, c.1",
      "ordem": 1160,
      "item": "c1",
@@ -4222,12 +4222,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "O texto do c.1 a c.3 diz “acima de 25,01” para a perda de 20 pts.",
+     "nota": "O texto do c.1 a c.3 diz “acima de 25,01” para a perda de 20 pts. Em 2020 item único (50 pts) de consistência JN × DataJud, sem variáveis discriminadas; em 2021 desdobrado em casos novos, baixados e sentenças (20 pts cada).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.II.c2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.II",
      "referencia": "Art. 8º, II, c.2",
      "ordem": 1170,
      "item": "c2",
@@ -4252,12 +4252,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "O texto do c.1 a c.3 diz “acima de 25,01” para a perda de 20 pts.",
+     "nota": "O texto do c.1 a c.3 diz “acima de 25,01” para a perda de 20 pts. Em 2020 item único (50 pts) de consistência JN × DataJud, sem variáveis discriminadas; em 2021 desdobrado em casos novos, baixados e sentenças (20 pts cada).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.II.c3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.II",
      "referencia": "Art. 8º, II, c.3",
      "ordem": 1180,
      "item": "c3",
@@ -4282,14 +4282,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "O texto do c.1 a c.3 diz “acima de 25,01” para a perda de 20 pts.",
+     "nota": "O texto do c.1 a c.3 diz “acima de 25,01” para a perda de 20 pts. Em 2020 item único (50 pts) de consistência JN × DataJud, sem variáveis discriminadas; em 2021 desdobrado em casos novos, baixados e sentenças (20 pts cada).",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2021.DAT.08.III",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.DAT.08.III",
    "referencia": "Art. 8º, III",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4305,7 +4305,7 @@
    "itens": [
     {
      "codigo": "2021.DAT.08.III.b1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.III",
      "referencia": "Art. 8º, III, b.1",
      "ordem": 1190,
      "item": "b1",
@@ -4330,12 +4330,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (50 pts) com cinco variáveis (casos novos, pendentes, baixados, sentenças e audiências); em 2021 desdobrado em casos novos, baixados e sentenças (20 pts cada).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.III.b2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.III",
      "referencia": "Art. 8º, III, b.2",
      "ordem": 1200,
      "item": "b2",
@@ -4360,12 +4360,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (50 pts) com cinco variáveis (casos novos, pendentes, baixados, sentenças e audiências); em 2021 desdobrado em casos novos, baixados e sentenças (20 pts cada).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.III.b3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.III",
      "referencia": "Art. 8º, III, b.3",
      "ordem": 1210,
      "item": "b3",
@@ -4390,14 +4390,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (50 pts) com cinco variáveis (casos novos, pendentes, baixados, sentenças e audiências); em 2021 desdobrado em casos novos, baixados e sentenças (20 pts cada).",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2021.DAT.08.IV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.DAT.08.VI",
    "referencia": "Art. 8º, IV",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4413,7 +4413,7 @@
    "itens": [
     {
      "codigo": "2021.DAT.08.IV.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.VI.c",
      "referencia": "Art. 8º, IV, c",
      "ordem": 1220,
      "item": "c",
@@ -4438,7 +4438,7 @@
     },
     {
      "codigo": "2021.DAT.08.IV.d1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.VI.d",
      "referencia": "Art. 8º, IV, d.1",
      "ordem": 1230,
      "item": "d1",
@@ -4458,12 +4458,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (VI.d, 10 pts) com as variáveis casos novos, pendentes, baixados, sentenças e medidas protetivas; em 2021 desdobrado em casos novos, baixados e sentenças (10 pts cada).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.IV.d2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.VI.d",
      "referencia": "Art. 8º, IV, d.2",
      "ordem": 1240,
      "item": "d2",
@@ -4483,12 +4483,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (VI.d, 10 pts) com as variáveis casos novos, pendentes, baixados, sentenças e medidas protetivas; em 2021 desdobrado em casos novos, baixados e sentenças (10 pts cada).",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.IV.d3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.VI.d",
      "referencia": "Art. 8º, IV, d.3",
      "ordem": 1250,
      "item": "d3",
@@ -4508,14 +4508,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (VI.d, 10 pts) com as variáveis casos novos, pendentes, baixados, sentenças e medidas protetivas; em 2021 desdobrado em casos novos, baixados e sentenças (10 pts cada).",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2021.DAT.08.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.DAT.08.IX",
    "referencia": "Art. 8º, V",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4531,7 +4531,7 @@
    "itens": [
     {
      "codigo": "2021.DAT.08.V.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.IX",
      "referencia": "Art. 8º, V, a",
      "ordem": 1260,
      "item": "a",
@@ -4551,12 +4551,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 item único (art. 8º, IX, 20 pts) que comparava sentenças e distribuídos de adoção pelos assuntos 9972 a 9975; em 2021 desdobrado em sentenças (a) e distribuídos (b), pelas classes 1401 e 1412.",
      "ativo": true
     },
     {
      "codigo": "2021.DAT.08.V.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.IX",
      "referencia": "Art. 8º, V, b",
      "ordem": 1270,
      "item": "b",
@@ -4576,7 +4576,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Não avaliado: desconsiderado da pontuação máxima pela Comissão Avaliadora (art. 12 – impossibilidade de avaliação), conforme a planilha de resultados do CNJ, cujos máximos por tribunal reproduzem os percentuais oficiais divulgados em 3/12/2021 (ex.: TJDFT 91,64% = 1.525,77/1.665). Na planilha o item tem máximo 0 para os 27 TJs (a diferença foi calculada, mas não pontuou). O motivo não foi localizado no sítio do CNJ.",
+     "nota": "Não avaliado: desconsiderado da pontuação máxima pela Comissão Avaliadora (art. 12 – impossibilidade de avaliação), conforme a planilha de resultados do CNJ, cujos máximos por tribunal reproduzem os percentuais oficiais divulgados em 3/12/2021 (ex.: TJDFT 91,64% = 1.525,77/1.665). Na planilha o item tem máximo 0 para os 27 TJs (a diferença foi calculada, mas não pontuou). O motivo não foi localizado no sítio do CNJ. Em 2020 item único (art. 8º, IX, 20 pts) que comparava sentenças e distribuídos de adoção pelos assuntos 9972 a 9975; em 2021 desdobrado em sentenças (a) e distribuídos (b), pelas classes 1401 e 1412.",
      "ativo": false
     },
     {
@@ -4608,7 +4608,7 @@
   },
   {
    "codigo": "2021.DAT.08.VI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.DAT.08.V",
    "referencia": "Art. 8º, VI",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4624,7 +4624,7 @@
    "itens": [
     {
      "codigo": "2021.DAT.08.VI",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.V",
      "referencia": "Art. 8º, VI",
      "ordem": 1290,
      "item": null,
@@ -4647,14 +4647,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Não avaliado: a planilha de resultados do CNJ não traz o art. 8º, VI para nenhum tribunal (o inciso só aparece na lista da aba Planilha2) e os máximos de TJs, TRFs, TRTs e Superiores, que reproduzem os percentuais oficiais de 3/12/2021, excluem os 20 pts. Tratado como desconsiderado pela Comissão Avaliadora (art. 12). O motivo não foi localizado no sítio do CNJ. A versão --portaria o mantém.",
+     "nota": "Não avaliado: a planilha de resultados do CNJ não traz o art. 8º, VI para nenhum tribunal (o inciso só aparece na lista da aba Planilha2) e os máximos de TJs, TRFs, TRTs e Superiores, que reproduzem os percentuais oficiais de 3/12/2021, excluem os 20 pts. Tratado como desconsiderado pela Comissão Avaliadora (art. 12). O motivo não foi localizado no sítio do CNJ. A versão --portaria o mantém. Em 2020 (art. 8º, V) comparava os processos suspensos/sobrestados informados ao BNPR com o DataJud; em 2021 exige o envio dos novos campos da Res. 286/2019. Desconsiderado nas duas edições.",
      "ativo": false
     }
    ]
   },
   {
    "codigo": "2021.DAT.08.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.DAT.08.XII",
    "referencia": "Art. 8º, VII",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4670,7 +4670,7 @@
    "itens": [
     {
      "codigo": "2021.DAT.08.VII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.XII",
      "referencia": "Art. 8º, VII",
      "ordem": 1300,
      "item": null,
@@ -4695,14 +4695,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2020 media só os pendentes no PJe (art. 8º, XII, 25 pts); o índice de casos novos eletrônicos (ProcEl) era requisito próprio (XIII, 20 pts). Em 2021, pendentes eletrônicos em qualquer sistema (procEl = 1 no DataJud), 100 pts.",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2021.DAT.08.VIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2020.DAT.08.XIV",
    "referencia": "Art. 8º, VIII",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4718,7 +4718,7 @@
    "itens": [
     {
      "codigo": "2021.DAT.08.VIII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2020.DAT.08.XIV",
      "referencia": "Art. 8º, VIII",
      "ordem": 1310,
      "item": null,
@@ -4743,7 +4743,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Faixas da Portaria 262/2021. Texto anterior (Portarias 135 e 151): 0,60–0,69 = 20; 0,70–0,79 = 30; 0,80–0,89 = 40; a partir de 0,90 = 50.",
+     "nota": "Faixas da Portaria 262/2021. Texto anterior (Portarias 135 e 151): 0,60–0,69 = 20; 0,70–0,79 = 30; 0,80–0,89 = 40; a partir de 0,90 = 50. Em 2020 a faixa “satisfatório” começava em 0,60 e a “excelência” em 0,90; em 2021 (Portaria 262), em 0,30 e 0,80.",
      "ativo": true
     }
    ]

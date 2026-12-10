@@ -338,7 +338,7 @@
  "requisitos": [
   {
    "codigo": "2022.GOV.05.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.I",
    "referencia": "Art. 5º, I",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -354,7 +354,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.I.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.I.a",
      "referencia": "Art. 5º, I, a",
      "ordem": 10,
      "item": "a",
@@ -386,7 +386,7 @@
     },
     {
      "codigo": "2022.GOV.05.I.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.I.b",
      "referencia": "Art. 5º, I, b",
      "ordem": 20,
      "item": "b",
@@ -420,7 +420,7 @@
   },
   {
    "codigo": "2022.GOV.05.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.II",
    "referencia": "Art. 5º, II",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -436,7 +436,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.II.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.II.a",
      "referencia": "Art. 5º, II, a",
      "ordem": 30,
      "item": "a",
@@ -469,7 +469,7 @@
     },
     {
      "codigo": "2022.GOV.05.II.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.II.b",
      "referencia": "Art. 5º, II, b",
      "ordem": 40,
      "item": "b",
@@ -504,7 +504,7 @@
   },
   {
    "codigo": "2022.GOV.05.III",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.III",
    "referencia": "Art. 5º, III",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -520,7 +520,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.III.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.III.a",
      "referencia": "Art. 5º, III, a",
      "ordem": 50,
      "item": "a",
@@ -550,7 +550,7 @@
     },
     {
      "codigo": "2022.GOV.05.III.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.III.b",
      "referencia": "Art. 5º, III, b",
      "ordem": 60,
      "item": "b",
@@ -580,7 +580,7 @@
     },
     {
      "codigo": "2022.GOV.05.III.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.III.c",
      "referencia": "Art. 5º, III, c",
      "ordem": 70,
      "item": "c",
@@ -610,7 +610,7 @@
     },
     {
      "codigo": "2022.GOV.05.III.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.III.d",
      "referencia": "Art. 5º, III, d",
      "ordem": 80,
      "item": "d",
@@ -640,7 +640,7 @@
     },
     {
      "codigo": "2022.GOV.05.III.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.III.e",
      "referencia": "Art. 5º, III, e",
      "ordem": 90,
      "item": "e",
@@ -670,7 +670,7 @@
     },
     {
      "codigo": "2022.GOV.05.III.f",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.III.f",
      "referencia": "Art. 5º, III, f",
      "ordem": 100,
      "item": "f",
@@ -700,7 +700,7 @@
     },
     {
      "codigo": "2022.GOV.05.III.g",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.III.g",
      "referencia": "Art. 5º, III, g",
      "ordem": 110,
      "item": "g",
@@ -732,7 +732,7 @@
   },
   {
    "codigo": "2022.GOV.05.IV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.IV",
    "referencia": "Art. 5º, IV",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -748,7 +748,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.IV.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.IV.a",
      "referencia": "Art. 5º, IV, a",
      "ordem": 120,
      "item": "a",
@@ -775,12 +775,12 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 a consulta pública dirigida só a magistrados(as) e servidores(as) era item próprio (IV.b, 15 pts); em 2022 conta só a consulta aberta a qualquer interessado.",
      "ativo": true
     },
     {
      "codigo": "2022.GOV.05.IV.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.IV.c",
      "referencia": "Art. 5º, IV, b",
      "ordem": 130,
      "item": "b",
@@ -812,7 +812,7 @@
     },
     {
      "codigo": "2022.GOV.05.IV.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.IV.d",
      "referencia": "Art. 5º, IV, c",
      "ordem": 140,
      "item": "c",
@@ -844,7 +844,7 @@
     },
     {
      "codigo": "2022.GOV.05.IV.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.IV.e",
      "referencia": "Art. 5º, IV, d",
      "ordem": 150,
      "item": "d",
@@ -876,7 +876,7 @@
     },
     {
      "codigo": "2022.GOV.05.IV.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.IV.f",
      "referencia": "Art. 5º, IV, e",
      "ordem": 160,
      "item": "e",
@@ -910,7 +910,7 @@
   },
   {
    "codigo": "2022.GOV.05.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.V",
    "referencia": "Art. 5º, V",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -926,7 +926,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.V.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.V.c",
      "referencia": "Art. 5º, V, a",
      "ordem": 170,
      "item": "a",
@@ -958,7 +958,7 @@
     },
     {
      "codigo": "2022.GOV.05.V.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.V.d",
      "referencia": "Art. 5º, V, b",
      "ordem": 180,
      "item": "b",
@@ -988,14 +988,14 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 só contava o aumento do IDS em 10 p.p.; em 2022 passou a valer também o IDS acima do percentil 90 do segmento.",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2022.GOV.05.VI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.VI",
    "referencia": "Art. 5º, VI",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1011,7 +1011,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.VI.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.VI.a",
      "referencia": "Art. 5º, VI, a",
      "ordem": 190,
      "item": "a",
@@ -1039,7 +1039,7 @@
     },
     {
      "codigo": "2022.GOV.05.VI.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.VI.b",
      "referencia": "Art. 5º, VI, b",
      "ordem": 200,
      "item": "b",
@@ -1067,7 +1067,7 @@
     },
     {
      "codigo": "2022.GOV.05.VI.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.VI.c",
      "referencia": "Art. 5º, VI, c",
      "ordem": 210,
      "item": "c",
@@ -1095,7 +1095,7 @@
     },
     {
      "codigo": "2022.GOV.05.VI.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.VI.d",
      "referencia": "Art. 5º, VI, d",
      "ordem": 220,
      "item": "d",
@@ -1125,7 +1125,7 @@
   },
   {
    "codigo": "2022.GOV.05.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.VII",
    "referencia": "Art. 5º, VII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1141,7 +1141,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.VII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.VII.a",
      "referencia": "Art. 5º, VII, a",
      "ordem": 230,
      "item": "a",
@@ -1201,7 +1201,7 @@
     },
     {
      "codigo": "2022.GOV.05.VII.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.VII.b",
      "referencia": "Art. 5º, VII, c",
      "ordem": 250,
      "item": "c",
@@ -1263,7 +1263,7 @@
   },
   {
    "codigo": "2022.GOV.05.VIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.VIII",
    "referencia": "Art. 5º, VIII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1279,7 +1279,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.VIII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.VIII.b",
      "referencia": "Art. 5º, VIII",
      "ordem": 270,
      "item": null,
@@ -1303,14 +1303,14 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 pontuavam a instalação do Centro de Inteligência Local (VIII.a) e o relatório de ações realizadas (VIII.b); em 2022, só as notas técnicas emitidas (5 pts cada).",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2022.GOV.05.IX",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.IX",
    "referencia": "Art. 5º, IX",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1326,7 +1326,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.IX.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.IX.a",
      "referencia": "Art. 5º, IX, a",
      "ordem": 280,
      "item": "a",
@@ -1456,7 +1456,7 @@
   },
   {
    "codigo": "2022.GOV.05.X",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.X",
    "referencia": "Art. 5º, X",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1472,7 +1472,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.X.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.X.a",
      "referencia": "Art. 5º, X, a",
      "ordem": 320,
      "item": "a",
@@ -1504,7 +1504,7 @@
     },
     {
      "codigo": "2022.GOV.05.X.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.X.b",
      "referencia": "Art. 5º, X, b",
      "ordem": 330,
      "item": "b",
@@ -1536,7 +1536,7 @@
     },
     {
      "codigo": "2022.GOV.05.X.c1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.X.c1",
      "referencia": "Art. 5º, X, c.1",
      "ordem": 340,
      "item": "c1",
@@ -1568,7 +1568,7 @@
     },
     {
      "codigo": "2022.GOV.05.X.c2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.X.c2",
      "referencia": "Art. 5º, X, c.2",
      "ordem": 350,
      "item": "c2",
@@ -1600,7 +1600,7 @@
     },
     {
      "codigo": "2022.GOV.05.X.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.X.d",
      "referencia": "Art. 5º, X, d",
      "ordem": 360,
      "item": "d",
@@ -1634,7 +1634,7 @@
   },
   {
    "codigo": "2022.GOV.05.XI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.XI",
    "referencia": "Art. 5º, XI",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1650,7 +1650,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.XI.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.XI.b",
      "referencia": "Art. 5º, XI, a",
      "ordem": 370,
      "item": "a",
@@ -1673,7 +1673,7 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 bastava possuir o órgão central de macrogestão (XI.b); em 2022 exige-se estruturá-lo com estrutura e pessoal próprios.",
      "ativo": true
     },
     {
@@ -1708,7 +1708,7 @@
   },
   {
    "codigo": "2022.GOV.05.XII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.XII",
    "referencia": "Art. 5º, XII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1724,7 +1724,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.XII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.XII",
      "referencia": "Art. 5º, XII, a",
      "ordem": 390,
      "item": "a",
@@ -1744,7 +1744,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Impugnações (2022): por ser medição por ranking, contam só as pessoas efetivamente capacitadas/certificadas (projetos de curso e inscritos não contam); aceitos cursos em parceria com outras instituições.",
+     "nota": "Impugnações (2022): por ser medição por ranking, contam só as pessoas efetivamente capacitadas/certificadas (projetos de curso e inscritos não contam); aceitos cursos em parceria com outras instituições. Em 2021 era o requisito inteiro (sem alíneas), com o total de magistrados(as) como denominador; em 2022, as unidades com competência em violência doméstica (≥ 2º quartil).",
      "ativo": true
     },
     {
@@ -1776,7 +1776,7 @@
   },
   {
    "codigo": "2022.GOV.05.XIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.XIII",
    "referencia": "Art. 5º, XIII",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1792,7 +1792,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.XIII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.XIII.a",
      "referencia": "Art. 5º, XIII, a",
      "ordem": 410,
      "item": "a",
@@ -1820,7 +1820,7 @@
     },
     {
      "codigo": "2022.GOV.05.XIII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.XIII.b",
      "referencia": "Art. 5º, XIII, b",
      "ordem": 420,
      "item": "b",
@@ -1848,7 +1848,7 @@
     },
     {
      "codigo": "2022.GOV.05.XIII.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.XIII.c",
      "referencia": "Art. 5º, XIII, c",
      "ordem": 430,
      "item": "c",
@@ -1878,7 +1878,7 @@
   },
   {
    "codigo": "2022.GOV.05.XIV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.XIV",
    "referencia": "Art. 5º, XIV",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1894,7 +1894,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.XIV",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.XIV",
      "referencia": "Art. 5º, XIV",
      "ordem": 440,
      "item": null,
@@ -1921,7 +1921,7 @@
   },
   {
    "codigo": "2022.GOV.05.XV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.XV",
    "referencia": "Art. 5º, XV",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -1937,7 +1937,7 @@
    "itens": [
     {
      "codigo": "2022.GOV.05.XV",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.GOV.05.XV",
      "referencia": "Art. 5º, XV",
      "ordem": 450,
      "item": null,
@@ -1957,14 +1957,14 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "O texto da portaria diz “número de inspeções realizadas em 6 meses”; erro material corrigido nas impugnações (2022) para “em 12 meses”.",
+     "nota": "O texto da portaria diz “número de inspeções realizadas em 6 meses”; erro material corrigido nas impugnações (2022) para “em 12 meses”. Em 2021 a fórmula considerava inspeções mensais (estabelecimentos × 12); em 2022, bimestrais (× 6).",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2022.GOV.05.XVI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.GOV.05.XVI",
    "referencia": "Art. 5º, XVI",
    "eixo": "Governança",
    "eixo_codigo": "GOV",
@@ -2576,7 +2576,7 @@
   },
   {
    "codigo": "2022.PRO.06.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.I",
    "referencia": "Art. 6º, I",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2592,7 +2592,7 @@
    "itens": [
     {
      "codigo": "2022.PRO.06.I",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.I",
      "referencia": "Art. 6º, I",
      "ordem": 620,
      "item": null,
@@ -2623,7 +2623,7 @@
   },
   {
    "codigo": "2022.PRO.06.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.II",
    "referencia": "Art. 6º, II",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2639,7 +2639,7 @@
    "itens": [
     {
      "codigo": "2022.PRO.06.II",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.II",
      "referencia": "Art. 6º, II",
      "ordem": 630,
      "item": null,
@@ -2669,14 +2669,14 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 o requisito (art. 6º, II) foi desconsiderado pela Comissão (sem pontuação).",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2022.PRO.06.III",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.III",
    "referencia": "Art. 6º, III",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2692,7 +2692,7 @@
    "itens": [
     {
      "codigo": "2022.PRO.06.III",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.III",
      "referencia": "Art. 6º, III",
      "ordem": 640,
      "item": null,
@@ -2729,7 +2729,7 @@
   },
   {
    "codigo": "2022.PRO.06.IV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.IV",
    "referencia": "Art. 6º, IV",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -2871,7 +2871,7 @@
     },
     {
      "codigo": "2022.PRO.06.IV.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.IV",
      "referencia": "Art. 6º, IV, e",
      "ordem": 690,
      "item": "e",
@@ -2899,7 +2899,7 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 o requisito (art. 6º, IV) era só o ICC (fase de conhecimento, 1º grau e juizados), pontuado por quartis até 50 pts; em 2022 virou um dos nove indicadores de conciliação.",
      "ativo": true
     },
     {
@@ -3034,7 +3034,7 @@
   },
   {
    "codigo": "2022.PRO.06.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.V",
    "referencia": "Art. 6º, V",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3050,7 +3050,7 @@
    "itens": [
     {
      "codigo": "2022.PRO.06.V.m1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.V.m1",
      "referencia": "Art. 6º, V, Meta 1",
      "ordem": 740,
      "item": "m1",
@@ -3083,7 +3083,7 @@
     },
     {
      "codigo": "2022.PRO.06.V.m2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.V.m2",
      "referencia": "Art. 6º, V, Meta 2",
      "ordem": 750,
      "item": "m2",
@@ -3116,7 +3116,7 @@
     },
     {
      "codigo": "2022.PRO.06.V.m3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.V.m3",
      "referencia": "Art. 6º, V, Meta 3",
      "ordem": 760,
      "item": "m3",
@@ -3149,7 +3149,7 @@
     },
     {
      "codigo": "2022.PRO.06.V.m4",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.V.m4",
      "referencia": "Art. 6º, V, Meta 4",
      "ordem": 770,
      "item": "m4",
@@ -3214,7 +3214,7 @@
     },
     {
      "codigo": "2022.PRO.06.V.m6",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.V.m6",
      "referencia": "Art. 6º, V, Meta 6",
      "ordem": 790,
      "item": "m6",
@@ -3245,7 +3245,7 @@
     },
     {
      "codigo": "2022.PRO.06.V.m7",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.V.m7",
      "referencia": "Art. 6º, V, Meta 7",
      "ordem": 800,
      "item": "m7",
@@ -3273,7 +3273,7 @@
     },
     {
      "codigo": "2022.PRO.06.V.m8",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.V.m8",
      "referencia": "Art. 6º, V, Meta 8",
      "ordem": 810,
      "item": "m8",
@@ -3298,7 +3298,7 @@
     },
     {
      "codigo": "2022.PRO.06.V.m9",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.V.m9",
      "referencia": "Art. 6º, V, Meta 9",
      "ordem": 820,
      "item": "m9",
@@ -3393,7 +3393,7 @@
   },
   {
    "codigo": "2022.PRO.06.VI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.VI",
    "referencia": "Art. 6º, VI",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3409,7 +3409,7 @@
    "itens": [
     {
      "codigo": "2022.PRO.06.VI",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.VI",
      "referencia": "Art. 6º, VI",
      "ordem": 850,
      "item": null,
@@ -3443,14 +3443,14 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": "Impugnações (2022): passam a contar só os pendentes líquidos — excluídos baixados, suspensos, sobrestados, em arquivo provisório e os já julgados.",
+     "nota": "Impugnações (2022): passam a contar só os pendentes líquidos — excluídos baixados, suspensos, sobrestados, em arquivo provisório e os já julgados. Em 2021 eram antigos os processos distribuídos até 2015 (JE e TSE: até 2016), sobre os pendentes de julgamento; em 2022, os ingressados até 2019, sobre os pendentes líquidos.",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2022.PRO.06.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.VII",
    "referencia": "Art. 6º, VII",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3466,7 +3466,7 @@
    "itens": [
     {
      "codigo": "2022.PRO.06.VII.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.VII.a",
      "referencia": "Art. 6º, VII, a",
      "ordem": 860,
      "item": "a",
@@ -3491,7 +3491,7 @@
     },
     {
      "codigo": "2022.PRO.06.VII.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.VII.b",
      "referencia": "Art. 6º, VII, b",
      "ordem": 870,
      "item": "b",
@@ -3518,7 +3518,7 @@
   },
   {
    "codigo": "2022.PRO.06.VIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.VIII",
    "referencia": "Art. 6º, VIII",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3534,7 +3534,7 @@
    "itens": [
     {
      "codigo": "2022.PRO.06.VIII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.VIII",
      "referencia": "Art. 6º, VIII",
      "ordem": 880,
      "item": null,
@@ -3561,7 +3561,7 @@
   },
   {
    "codigo": "2022.PRO.06.IX",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.IX",
    "referencia": "Art. 6º, IX",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3577,7 +3577,7 @@
    "itens": [
     {
      "codigo": "2022.PRO.06.IX",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.IX",
      "referencia": "Art. 6º, IX",
      "ordem": 890,
      "item": null,
@@ -3604,7 +3604,7 @@
   },
   {
    "codigo": "2022.PRO.06.X",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.X",
    "referencia": "Art. 6º, X",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3620,7 +3620,7 @@
    "itens": [
     {
      "codigo": "2022.PRO.06.X",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.X",
      "referencia": "Art. 6º, X",
      "ordem": 900,
      "item": null,
@@ -3649,7 +3649,7 @@
   },
   {
    "codigo": "2022.PRO.06.XI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.XI",
    "referencia": "Art. 6º, XI",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3665,7 +3665,7 @@
    "itens": [
     {
      "codigo": "2022.PRO.06.XI.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.XI.a",
      "referencia": "Art. 6º, XI, a",
      "ordem": 910,
      "item": "a",
@@ -3690,7 +3690,7 @@
     },
     {
      "codigo": "2022.PRO.06.XI.b1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.XI.b1",
      "referencia": "Art. 6º, XI, b.1",
      "ordem": 920,
      "item": "b1",
@@ -3715,7 +3715,7 @@
     },
     {
      "codigo": "2022.PRO.06.XI.b2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.XI.b2",
      "referencia": "Art. 6º, XI, b.2",
      "ordem": 930,
      "item": "b2",
@@ -3742,7 +3742,7 @@
   },
   {
    "codigo": "2022.PRO.06.XII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.PRO.06.XII",
    "referencia": "Art. 6º, XII",
    "eixo": "Produtividade",
    "eixo_codigo": "PRO",
@@ -3758,7 +3758,7 @@
    "itens": [
     {
      "codigo": "2022.PRO.06.XII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.PRO.06.XII",
      "referencia": "Art. 6º, XII",
      "ordem": 940,
      "item": null,
@@ -3783,7 +3783,7 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 media o tempo médio até o julgamento das ações penais (julgados); em 2022, o tempo médio das ações penais pendentes líquidas.",
      "ativo": true
     }
    ]
@@ -3992,7 +3992,7 @@
   },
   {
    "codigo": "2022.TRA.07.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.TRA.07.I",
    "referencia": "Art. 7º, I",
    "eixo": "Transparência",
    "eixo_codigo": "TRA",
@@ -4008,7 +4008,7 @@
    "itens": [
     {
      "codigo": "2022.TRA.07.I",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.TRA.07.I",
      "referencia": "Art. 7º, I",
      "ordem": 1000,
      "item": null,
@@ -4042,7 +4042,7 @@
   },
   {
    "codigo": "2022.TRA.07.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.TRA.07.II",
    "referencia": "Art. 7º, II",
    "eixo": "Transparência",
    "eixo_codigo": "TRA",
@@ -4058,7 +4058,7 @@
    "itens": [
     {
      "codigo": "2022.TRA.07.II",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.TRA.07.II",
      "referencia": "Art. 7º, II",
      "ordem": 1010,
      "item": null,
@@ -4092,7 +4092,7 @@
   },
   {
    "codigo": "2022.DAT.08.I",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.DAT.08.I",
    "referencia": "Art. 8º, I",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4108,7 +4108,7 @@
    "itens": [
     {
      "codigo": "2022.DAT.08.I.a1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.a3",
      "referencia": "Art. 8º, I, a.1",
      "ordem": 1020,
      "item": "a1",
@@ -4135,12 +4135,12 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 procEl (a.3) e dscSistema (a.4) eram itens separados, com corte de 99%; em 2022 foram fundidos, com corte de 100%.",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.I.a2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.a7",
      "referencia": "Art. 8º, I, a.2",
      "ordem": 1030,
      "item": "a2",
@@ -4172,7 +4172,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.a3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.a8",
      "referencia": "Art. 8º, I, a.3",
      "ordem": 1040,
      "item": "a3",
@@ -4204,7 +4204,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.a4",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.a9",
      "referencia": "Art. 8º, I, a.4",
      "ordem": 1050,
      "item": "a4",
@@ -4231,12 +4231,12 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 movimentos válidos (a.9) e movimentos preenchidos (a.10) eram itens separados; em 2022 foram fundidos.",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.I.a5",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.a11",
      "referencia": "Art. 8º, I, a.5",
      "ordem": 1060,
      "item": "a5",
@@ -4268,7 +4268,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.a6",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.a13",
      "referencia": "Art. 8º, I, a.6",
      "ordem": 1070,
      "item": "a6",
@@ -4300,7 +4300,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.b1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.b7",
      "referencia": "Art. 8º, I, b.1",
      "ordem": 1080,
      "item": "b1",
@@ -4327,12 +4327,12 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": "Impugnações (2022): corte reduzido de 98% para 95% em (b.1) e (b.2).",
+     "nota": "Impugnações (2022): corte reduzido de 98% para 95% em (b.1) e (b.2). Em 2021 documento preenchido (b.5) e documento válido (b.7) do polo ativo eram itens separados (5 pts cada, corte 85%); em 2022 fundidos em CPF/CNPJ válido (>98%, 20 pts).",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.I.b2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.b8",
      "referencia": "Art. 8º, I, b.2",
      "ordem": 1090,
      "item": "b2",
@@ -4359,12 +4359,12 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": "Impugnações (2022): corte reduzido de 98% para 95% em (b.1) e (b.2), e incluídas nas exceções do polo passivo as classes 12371, 12372, 60, 12762, 12374, 1294, 1401, 305, 306, 221, 74, 110 e 11536.",
+     "nota": "Impugnações (2022): corte reduzido de 98% para 95% em (b.1) e (b.2), e incluídas nas exceções do polo passivo as classes 12371, 12372, 60, 12762, 12374, 1294, 1401, 305, 306, 221, 74, 110 e 11536. Em 2021 documento preenchido (b.6) e documento válido (b.8) do polo passivo eram itens separados (5 pts cada, corte 85%); em 2022 fundidos em CPF/CNPJ válido (>98%, 20 pts).",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.I.c1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c1",
      "referencia": "Art. 8º, I, c.1",
      "ordem": 1100,
      "item": "c1",
@@ -4396,7 +4396,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.c2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c2",
      "referencia": "Art. 8º, I, c.2",
      "ordem": 1110,
      "item": "c2",
@@ -4428,7 +4428,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.c3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c3",
      "referencia": "Art. 8º, I, c.3",
      "ordem": 1120,
      "item": "c3",
@@ -4460,7 +4460,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.c4",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c4",
      "referencia": "Art. 8º, I, c.4",
      "ordem": 1130,
      "item": "c4",
@@ -4556,7 +4556,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.c7",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c5",
      "referencia": "Art. 8º, I, c.7",
      "ordem": 1160,
      "item": "c7",
@@ -4581,7 +4581,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.c8",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c6",
      "referencia": "Art. 8º, I, c.8",
      "ordem": 1170,
      "item": "c8",
@@ -4615,7 +4615,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.c9",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c14",
      "referencia": "Art. 8º, I, c.9",
      "ordem": 1180,
      "item": "c9",
@@ -4643,7 +4643,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.c10",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c7",
      "referencia": "Art. 8º, I, c.10",
      "ordem": 1190,
      "item": "c10",
@@ -4668,7 +4668,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.c11",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c9",
      "referencia": "Art. 8º, I, c.11",
      "ordem": 1200,
      "item": "c11",
@@ -4693,7 +4693,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.c12",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c10",
      "referencia": "Art. 8º, I, c.12",
      "ordem": 1210,
      "item": "c12",
@@ -4718,7 +4718,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.c13",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c11",
      "referencia": "Art. 8º, I, c.13",
      "ordem": 1220,
      "item": "c13",
@@ -4743,7 +4743,7 @@
     },
     {
      "codigo": "2022.DAT.08.I.c14",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.I.c12",
      "referencia": "Art. 8º, I, c.14",
      "ordem": 1230,
      "item": "c14",
@@ -4770,7 +4770,7 @@
   },
   {
    "codigo": "2022.DAT.08.II",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.DAT.08.II",
    "referencia": "Art. 8º, II",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -4786,7 +4786,7 @@
    "itens": [
     {
      "codigo": "2022.DAT.08.II.a1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c1",
      "referencia": "Art. 8º, II, a.1",
      "ordem": 1240,
      "item": "a1",
@@ -4812,12 +4812,12 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (casos novos, c.1: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.II.a2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c1",
      "referencia": "Art. 8º, II, a.2",
      "ordem": 1250,
      "item": "a2",
@@ -4843,12 +4843,12 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (casos novos, c.1: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.II.a3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c1",
      "referencia": "Art. 8º, II, a.3",
      "ordem": 1260,
      "item": "a3",
@@ -4873,7 +4873,7 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (casos novos, c.1: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     },
     {
@@ -4908,7 +4908,7 @@
     },
     {
      "codigo": "2022.DAT.08.II.a5",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c1",
      "referencia": "Art. 8º, II, a.5",
      "ordem": 1280,
      "item": "a5",
@@ -4928,12 +4928,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (casos novos, c.1: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.II.b1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c2",
      "referencia": "Art. 8º, II, b.1",
      "ordem": 1290,
      "item": "b1",
@@ -4959,12 +4959,12 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (baixados, c.2: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.II.b2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c2",
      "referencia": "Art. 8º, II, b.2",
      "ordem": 1300,
      "item": "b2",
@@ -4990,12 +4990,12 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (baixados, c.2: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.II.b3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c2",
      "referencia": "Art. 8º, II, b.3",
      "ordem": 1310,
      "item": "b3",
@@ -5020,7 +5020,7 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (baixados, c.2: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     },
     {
@@ -5055,7 +5055,7 @@
     },
     {
      "codigo": "2022.DAT.08.II.b5",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c2",
      "referencia": "Art. 8º, II, b.5",
      "ordem": 1330,
      "item": "b5",
@@ -5075,7 +5075,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (baixados, c.2: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     },
     {
@@ -5227,7 +5227,7 @@
     },
     {
      "codigo": "2022.DAT.08.II.d1",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c3",
      "referencia": "Art. 8º, II, d.1",
      "ordem": 1390,
      "item": "d1",
@@ -5253,12 +5253,12 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (sentenças/decisões, c.3: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.II.d2",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c3",
      "referencia": "Art. 8º, II, d.2",
      "ordem": 1400,
      "item": "d2",
@@ -5284,12 +5284,12 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (sentenças/decisões, c.3: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.II.d3",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c3",
      "referencia": "Art. 8º, II, d.3",
      "ordem": 1410,
      "item": "d3",
@@ -5314,7 +5314,7 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (sentenças/decisões, c.3: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     },
     {
@@ -5349,7 +5349,7 @@
     },
     {
      "codigo": "2022.DAT.08.II.d5",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.II.c3",
      "referencia": "Art. 8º, II, d.5",
      "ordem": 1430,
      "item": "d5",
@@ -5369,7 +5369,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2021 a consistência Justiça em Números × DataJud era medida num só item por variável (sentenças/decisões, c.3: conhecimento e execução extrajudicial, 1º sem./2021, faixas até 20 pts); em 2022 foi desdobrada por grau/tipo (ano 2021, 5 pts cada; 20 nos Superiores).",
      "ativo": true
     }
    ]
@@ -5618,7 +5618,7 @@
   },
   {
    "codigo": "2022.DAT.08.IV",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.DAT.08.IV",
    "referencia": "Art. 8º, IV",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -5634,7 +5634,7 @@
    "itens": [
     {
      "codigo": "2022.DAT.08.IV.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.IV.d1",
      "referencia": "Art. 8º, IV, a",
      "ordem": 1510,
      "item": "a",
@@ -5654,12 +5654,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2021 os casos novos de violência doméstica e de feminicídio formavam um só item (d.1, 1º sem./2021); em 2022 foram desdobrados.",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.IV.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.IV.d1",
      "referencia": "Art. 8º, IV, b",
      "ordem": 1520,
      "item": "b",
@@ -5679,12 +5679,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2021 os casos novos de violência doméstica e de feminicídio formavam um só item (d.1, 1º sem./2021); em 2022 foram desdobrados.",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.IV.c",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.IV.d2",
      "referencia": "Art. 8º, IV, c",
      "ordem": 1530,
      "item": "c",
@@ -5704,12 +5704,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2021 os baixados de violência doméstica e de feminicídio formavam um só item (d.2, 1º sem./2021); em 2022 foram desdobrados.",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.IV.d",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.IV.d2",
      "referencia": "Art. 8º, IV, d",
      "ordem": 1540,
      "item": "d",
@@ -5729,12 +5729,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2021 os baixados de violência doméstica e de feminicídio formavam um só item (d.2, 1º sem./2021); em 2022 foram desdobrados.",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.IV.e",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.IV.d3",
      "referencia": "Art. 8º, IV, e",
      "ordem": 1550,
      "item": "e",
@@ -5754,12 +5754,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2021 as sentenças/decisões de violência doméstica e de feminicídio formavam um só item (d.3, 1º sem./2021); em 2022 foram desdobrados.",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.IV.f",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.IV.d3",
      "referencia": "Art. 8º, IV, f",
      "ordem": 1560,
      "item": "f",
@@ -5779,7 +5779,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2021 as sentenças/decisões de violência doméstica e de feminicídio formavam um só item (d.3, 1º sem./2021); em 2022 foram desdobrados.",
      "ativo": true
     },
     {
@@ -5811,7 +5811,7 @@
   },
   {
    "codigo": "2022.DAT.08.V",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.DAT.08.V",
    "referencia": "Art. 8º, V",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -5827,7 +5827,7 @@
    "itens": [
     {
      "codigo": "2022.DAT.08.V.a",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.V.b",
      "referencia": "Art. 8º, V, a",
      "ordem": 1580,
      "item": "a",
@@ -5847,12 +5847,12 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": null,
+     "nota": "Em 2021 o item (V.b) foi desconsiderado pela Comissão (sem pontuação).",
      "ativo": true
     },
     {
      "codigo": "2022.DAT.08.V.b",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.V.c",
      "referencia": "Art. 8º, V, b",
      "ordem": 1590,
      "item": "b",
@@ -6050,7 +6050,7 @@
   },
   {
    "codigo": "2022.DAT.08.VII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.DAT.08.VII",
    "referencia": "Art. 8º, VII",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -6066,7 +6066,7 @@
    "itens": [
     {
      "codigo": "2022.DAT.08.VII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.VII",
      "referencia": "Art. 8º, VII",
      "ordem": 1650,
      "item": null,
@@ -6100,7 +6100,7 @@
   },
   {
    "codigo": "2022.DAT.08.VIII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.DAT.08.VIII",
    "referencia": "Art. 8º, VIII",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -6116,7 +6116,7 @@
    "itens": [
     {
      "codigo": "2022.DAT.08.VIII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.VIII",
      "referencia": "Art. 8º, VIII",
      "ordem": 1660,
      "item": null,
@@ -6150,7 +6150,7 @@
   },
   {
    "codigo": "2022.DAT.08.IX",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.DAT.08.IX",
    "referencia": "Art. 8º, IX",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -6166,7 +6166,7 @@
    "itens": [
     {
      "codigo": "2022.DAT.08.IX",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.IX",
      "referencia": "Art. 8º, IX",
      "ordem": 1670,
      "item": null,
@@ -6193,14 +6193,14 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Em 2021 só contavam as aprovações na revisão de código-fonte; em 2022 a cessão/designação de servidor(a) ao CNJ passou a valer como alternativa.",
      "ativo": true
     }
    ]
   },
   {
    "codigo": "2022.DAT.08.X",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.DAT.08.X",
    "referencia": "Art. 8º, X",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -6216,7 +6216,7 @@
    "itens": [
     {
      "codigo": "2022.DAT.08.X",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.X",
      "referencia": "Art. 8º, X",
      "ordem": 1680,
      "item": null,
@@ -6249,7 +6249,7 @@
   },
   {
    "codigo": "2022.DAT.08.XI",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.DAT.08.XI",
    "referencia": "Art. 8º, XI",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -6265,7 +6265,7 @@
    "itens": [
     {
      "codigo": "2022.DAT.08.XI",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.XI",
      "referencia": "Art. 8º, XI",
      "ordem": 1690,
      "item": null,
@@ -6297,7 +6297,7 @@
   },
   {
    "codigo": "2022.DAT.08.XII",
-   "codigo_anterior": null,
+   "codigo_anterior": "2021.DAT.08.XII",
    "referencia": "Art. 8º, XII",
    "eixo": "Dados e Tecnologia",
    "eixo_codigo": "DAT",
@@ -6313,7 +6313,7 @@
    "itens": [
     {
      "codigo": "2022.DAT.08.XII",
-     "codigo_anterior": null,
+     "codigo_anterior": "2021.DAT.08.XII",
      "referencia": "Art. 8º, XII",
      "ordem": 1700,
      "item": null,

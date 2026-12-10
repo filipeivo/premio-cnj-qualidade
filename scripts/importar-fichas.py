@@ -165,7 +165,7 @@ def main():
             ativos = [i for i in cob if i.get('ativo', True) and mx_modelo(i) is not None]
             jm = float(sum(mx(i) for i in ativos)) if ativos else None
             aj = ajustes.get((sig, row['Inciso'], row['Alínea']))
-            if aj:
+            if aj and pontos <= float(aj['maximo']) + 0.001:
                 fonte += f" · máximo {fmt(maximo)} → {fmt(aj['maximo'])}: {aj['motivo']}"
                 maximo = float(aj['maximo']); st['máximo ajustado (arquivo de ajustes)'] += 1
             elif row['_vazio']:
@@ -174,7 +174,7 @@ def main():
                 maximo, pontos = jm, 0.0
                 fonte += ' · sem máximo na planilha; incluída com pontuação 0 porque a portaria aplica o critério ao tribunal'
                 st['linha incluída pela portaria'] += 1
-            elif (jm is None and maximo > 0) or (jm is not None and maximo > jm + 0.001):
+            elif ((jm is None and maximo > 0) or (jm is not None and maximo > jm + 0.001)) and pontos <= (jm or 0.0) + 0.001:
                 novo = jm or 0.0
                 fonte += f' · máximo da planilha ({fmt(maximo)}) acima do previsto na portaria para o tribunal; ajustado para {fmt(novo)}'
                 maximo = novo; st['máximo ajustado à portaria'] += 1
