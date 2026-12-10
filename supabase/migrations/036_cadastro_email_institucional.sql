@@ -1,5 +1,5 @@
 -- =====================================================================
--- 033 · Cadastro aberto só com e-mail institucional (S9 da análise de 12/2026)
+-- 036 · Cadastro aberto só com e-mail institucional (S9 da análise de 12/2026)
 --
 -- Na página de entrada, só se cadastra quem usa e-mail de domínio institucional. Padrão: jus.br, que cobre os tribunais
 -- (tjsc.jus.br, trf4.jus.br…) e o CNJ (cnj.jus.br). A lista fica em config_sistema.cadastro_dominios (separada por vírgula;
@@ -46,7 +46,7 @@ begin
     return new;
   end if;
 
-  -- cadastro aberto (sem convite): só com e-mail institucional (033)
+  -- cadastro aberto (sem convite): só com e-mail institucional (036)
   if not email_institucional(new.email) then
     raise exception 'Cadastro só com e-mail institucional (%).',
       coalesce((select valor from config_sistema where chave = 'cadastro_dominios'), 'jus.br') using errcode = 'P0001';

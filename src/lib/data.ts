@@ -17,6 +17,12 @@ async function q<T>(p: PromiseLike<{ data: T | null; error: unknown }>): Promise
 export const getRamos = () => memo('ramos', () => q<Ramo[]>(sb.from('ramos').select('*').order('ordem')));
 export const getTribunais = () => memo('tribunais', () => q<Tribunal[]>(sb.from('tribunais').select('*').order('sigla')));
 export const getCertames = () => memo('certames', () => q<Certame[]>(sb.from('certames').select('*').order('ano', { ascending: false })));
+/** Certames do CNJ acompanhados (página de entrada): o Prêmio CNJ de Qualidade mais os subprêmios do certame ativo. */
+export const getTotalCertames = () => memo('total-certames', async () => {
+  const ativos = await q<{ id: string }[]>(sb.from('certames').select('id').eq('ativo', true));
+  const subs = ativos.length ? await q<{ nome: string }[]>(sb.from('subpremios').select('nome').in('certame_id', ativos.map((c) => c.id))) : [];
+  return 1 + new Set(subs.map((s) => s.nome)).size;
+});
 
 export const getEstrutura = (certameId: string) => memo('estrutura:' + certameId, async (): Promise<Estrutura> => {
   const [certame, eixos, selos, subpremios, requisitos, criterios, portes] = await Promise.all([

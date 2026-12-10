@@ -16,7 +16,7 @@ gerado por `scripts/gerar-diagrama-er.py`.
 | Próximo ciclo | P1, P3, P7, D1, D4, U1, U2, U4, S7, S9, S10 (P4 já resolvido pela `028_medicao_por_tribunal`) | Migração `030_desempenho_integridade_auditoria.sql`; front (janelas, página do critério, perfil, telas do admin) |
 | Depois | D3, D5, D7, D8, D10, U5, U6, CI e testes; D9 em parte | Migração `031_consistencia_dominios_exclusao.sql`; testes em `supabase/tests/` e `src/lib/*.test.ts`; `.github/workflows/ci.yml` |
 | D2 | Exceções por tribunal ligadas pelo id | Migração `032_criterio_tribunais_por_id.sql`; cálculo do front e scripts de seed |
-| S9 (parte) | Cadastro aberto só com e-mail institucional (`.jus.br`) — **aguarda aplicação em produção** | Migração `033_cadastro_email_institucional.sql`; formulário de cadastro |
+| S9 (parte) | Cadastro aberto só com e-mail institucional (`.jus.br`) — **aguarda aplicação em produção** | Migração `036_cadastro_email_institucional.sql`; formulário de cadastro |
 
 Em cada aplicação em produção:
 - **Antes:** as funções e políticas que a migração substituía foram comparadas com as do repositório (todas idênticas, nada feito direto em produção foi sobrescrito), e os dados convertidos foram copiados.
@@ -90,7 +90,7 @@ competência dentro do certame, limites de gestores e usuários, bloqueio após 
 | S6 | Baixa | `convites_guard` rodava só em `insert`. | Também em `update`. | ✅ 029. |
 | S7 | Baixa | `resultados_publicos` era anônima e cara. | Cache. | ✅ 030 (com P3): recálculo no máximo a cada 10 minutos por certame. |
 | S8 | Média | Sem CSP, HSTS nem Permissions-Policy. | CSP restritiva e HSTS. | ✅ `vercel.json`: CSP com `script-src 'self'` (o script do tema virou arquivo), HSTS, Permissions-Policy e COOP. |
-| S9 | Média | Admin sem verificação em duas etapas; cadastro aberto sem CAPTCHA. | MFA com `aal2` para admins; CAPTCHA; opcionalmente só `.jus.br`. | ◐ 030: verificação em duas etapas (cadastro em "Meu perfil", código no login, exigência dos admins pelo banco). 033: cadastro aberto só com e-mail `.jus.br` (lista configurável; convites seguem livres). CAPTCHA pronto mas desligado. |
+| S9 | Média | Admin sem verificação em duas etapas; cadastro aberto sem CAPTCHA. | MFA com `aal2` para admins; CAPTCHA; opcionalmente só `.jus.br`. | ◐ 030: verificação em duas etapas (cadastro em "Meu perfil", código no login, exigência dos admins pelo banco). 036: cadastro aberto só com e-mail `.jus.br` (lista configurável; convites seguem livres). CAPTCHA pronto mas desligado. |
 | S10 | Média | Sem trilha de auditoria; a fila de e-mails guardava endereços para sempre. | Auditoria por trigger e retenção. | ✅ 030: tabela `auditoria` (16 tabelas, antes/depois dos campos alterados), "Histórico de alterações" na página do critério e limpeza da fila após 180 dias. |
 
 ### 2. Desempenho

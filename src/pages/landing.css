@@ -1,6 +1,7 @@
 /* Página de entrada — palco escuro com constelação (estética "velvet void") */
 .landing {
   position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; color: #fff;
+  --marca-louro: #8f88ff; /* louros da marca sempre claros sobre o palco escuro */
   background: radial-gradient(120% 90% at 75% 45%, #0f0b2e 0%, #05040f 55%, #000 100%);
   display: flex; flex-direction: column; color-scheme: dark;
 }
@@ -11,8 +12,10 @@
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 12px; white-space: nowrap; transition: opacity 0.4s;
 }
 .landing-label.on { opacity: 1; animation: lbl 1.9s ease both; }
-.landing-label b { color: #ffb829; margin-right: 6px; letter-spacing: 0.02em; }
-.landing-label span { color: #bdbdbd; }
+.landing-label { display: flex; align-items: center; gap: 6px; }
+.landing-label b { color: #fff; font-size: 13px; letter-spacing: 0.02em; }
+.landing-label .selo { display: block; width: 16px; height: 16px; flex: none; }
+.landing-label .selo svg { display: block; width: 100%; height: 100%; }
 @keyframes lbl { 0% { opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
 
 .landing-nav { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; padding: 20px clamp(16px, 4vw, 48px); }
@@ -26,10 +29,9 @@
 }
 .landing-main > * { pointer-events: auto; }
 .landing-eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #9a9a9a; margin-bottom: 14px; }
-.landing h1 { font-size: clamp(40px, 4.6vw, 64px); font-weight: 400; letter-spacing: -0.045em; line-height: 0.98; color: #fff; }
+.landing h1 { font-size: clamp(36px, 3.6vw, 54px); font-weight: 400; letter-spacing: -0.045em; line-height: 0.98; color: #fff; }
 .landing h1 em { font-style: normal; color: #ffb829; }
 .landing-lead { font-size: 16px; font-weight: 300; color: #bdbdbd; line-height: 1.55; margin-top: 16px; max-width: 460px; }
-.hl-d { color: #8fe3ff; } .hl-o { color: #ffb829; } .hl-p { color: #d5d9e3; }
 .landing-pontos { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: #cfcfcf; }
 .landing-pontos li { display: flex; align-items: center; gap: 10px; }
 .landing-pontos i { width: 8px; height: 8px; transform: rotate(45deg); flex: none; }
