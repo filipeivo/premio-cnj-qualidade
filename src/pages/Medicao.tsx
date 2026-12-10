@@ -34,7 +34,7 @@ export default function Medicao() {
         <Seg label="Seção" valor={aba} onChange={setAba} opcoes={[['periodos', 'Períodos'], ['fontes', 'Fonte dos critérios']]} />
       )}
       {aba === 'fontes' && isGestor ? <FontesCriterios /> : cic.carregando ? <Loading /> : !cic.disponivel ? (
-        <div class="alert info">A medição do período ainda não está disponível neste banco de dados (migração 026 pendente).</div>
+        <div class="alert info">A medição do período ainda não está disponível neste banco de dados (migração 027 pendente).</div>
       ) : !cic.ciclos.length ? (
         <Empty icone="calendario">
           Os períodos de medição de {certame.nome} ainda não foram gerados.{' '}

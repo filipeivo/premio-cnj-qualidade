@@ -221,7 +221,7 @@ function CiclosCertame({ certame }: { certame: Certame }) {
           <h4 class="muted">Medição do período</h4>
           <p class="small muted" style={{ marginTop: 2 }}>
             {certame.medicao_periodicidade === 'mensal' ? 'Mensal' : 'Quinzenal'} · {certame.medicao_prazo_dias ?? 3} dia(s) para registrar ·{' '}
-            {st.erro ? 'indisponível (migração 026 pendente)' : `${ciclos.length} período(s)${proximo ? ` · próximo: ${dataBR(proximo.data_referencia)}` : ''}`}
+            {st.erro ? 'indisponível (migração 027 pendente)' : `${ciclos.length} período(s)${proximo ? ` · próximo: ${dataBR(proximo.data_referencia)}` : ''}`}
           </p>
         </div>
         <div class="row">
