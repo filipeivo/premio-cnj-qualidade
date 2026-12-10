@@ -382,8 +382,10 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .t.medicoes td.feedback { min-width: 320px; white-space: pre-wrap; line-height: 1.5; font-size: 13px; }
 
 /* validação do gestor no canto superior direito da página do critério */
-.page-head.topo { align-items: flex-start; }
-.validacao-box { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+.page-head.topo { align-items: flex-start; flex-wrap: nowrap; }
+.page-head.topo > :first-child { flex: 1 1 auto; min-width: 0; }
+.validacao-box { flex: none; margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+@media (max-width: 760px) { .page-head.topo { flex-wrap: wrap; } }
 .selo-validacao { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: var(--r-pill);
   font-size: 16px; font-weight: 700; border: 1.5px solid currentColor; }
 .selo-validacao svg { width: 20px; height: 20px; stroke-width: 2.4; }
