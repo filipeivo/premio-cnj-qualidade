@@ -24,6 +24,10 @@ Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unid
 **Administrador que também é gestor ou usuário:** vinculando o admin a um tribunal (Administração › Todos os usuários › campo *Tribunal*), ele passa a contar como um dos 2 gestores desse tribunal; vinculando-o também a uma unidade (campo *Unidade*), pode ver o sistema como usuário dela — esse vínculo é só de visualização e não ocupa a vaga da unidade. A troca fica em **Ver como: Administrador | Gestor | Usuário de unidade**; no modo escolhido o próprio banco aplica as permissões daquele perfil (`perfis.perfil_ativo`).
 
 ## Estrutura do banco (`supabase/migrations`)
+Diagrama das tabelas e relacionamentos: [`docs/esquema-banco.png`](docs/esquema-banco.png) (ou `.svg`), gerado por
+`python3 scripts/gerar-diagrama-er.py` (requer Graphviz); ao criar tabela ou chave estrangeira, acrescente-a no script e confira
+com `--conferir` contra a lista de FKs do banco.
+
 1. `001_schema.sql` – tabelas, validações (pontuação ≤ máxima do ramo, competência dentro do certame, limites de usuários)
 2. `002_security.sql` – RLS, cadastro via trigger em `auth.users`, RPCs (`painel`, `resultados_publicos`, aprovações, `copiar_certame`)
 3. `003_seed_base.sql` – ramos da Justiça e os 27 TJs

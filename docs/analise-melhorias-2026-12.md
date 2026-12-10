@@ -3,7 +3,8 @@
 Data: 10/12/2026 · Base analisada: branch `claude/gracious-cerf-ffgh1n` (commit `3444f27`), migrações 001 a 027.
 Diagrama do banco: [`esquema-banco.png`](esquema-banco.png) (também em [`esquema-banco.svg`](esquema-banco.svg), com zoom sem perda).
 
-> **Situação (10/12/2026):** as três etapas do plano foram implementadas. O diagrama retrata o banco até a 027.
+> **Situação (10/12/2026):** as três etapas do plano foram implementadas e estão em produção. O diagrama retrata o banco após a 031
+> (gerado por `scripts/gerar-diagrama-er.py`); os pontos de atenção apontados abaixo se referem ao banco até a 027.
 >
 > | Etapa | Itens | Onde |
 > |---|---|---|
