@@ -1,6 +1,6 @@
 # Sub-prêmios do Prêmio CNJ de Qualidade 2027 – critérios granulares
 
-Levantamento das normas **vigentes em 2026-12-10** de cada sub-prêmio, com os critérios na menor granularidade, a pontuação (ou peso) por segmento e as exceções por tribunal. Fonte de dados: `supabase/data/subpremios_2027.json`; carga no banco: `supabase/migrations/033_subpremios_criterios_2027.sql` (gerados por `scripts/gerar-subpremios.py 2027`).
+Levantamento das normas **vigentes em 2026-12-10** de cada sub-prêmio, com os critérios na menor granularidade, a pontuação (ou peso) por segmento e as exceções por tribunal. Fonte de dados: `supabase/data/subpremios_2027.json`; carga no banco: `supabase/migrations/034_subpremios_criterios_2027.sql` (gerados por `scripts/gerar-subpremios.py 2027`).
 
 > **Cadastrados no sistema** = critérios que entram como “critérios próprios” do sub-prêmio. Os demais ficam só neste relatório (boas práticas avaliadas por prática, requisitos contáveis de outro item, componentes já cadastrados em outro sub-prêmio).
 

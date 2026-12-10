@@ -29,10 +29,9 @@
 }
 .landing-main > * { pointer-events: auto; }
 .landing-eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #9a9a9a; margin-bottom: 14px; }
-.landing h1 { font-size: clamp(40px, 4.6vw, 64px); font-weight: 400; letter-spacing: -0.045em; line-height: 0.98; color: #fff; }
+.landing h1 { font-size: clamp(36px, 3.6vw, 54px); font-weight: 400; letter-spacing: -0.045em; line-height: 0.98; color: #fff; }
 .landing h1 em { font-style: normal; color: #ffb829; }
 .landing-lead { font-size: 16px; font-weight: 300; color: #bdbdbd; line-height: 1.55; margin-top: 16px; max-width: 460px; }
-.hl-d { color: #8fe3ff; } .hl-o { color: #ffb829; } .hl-p { color: #d5d9e3; }
 .landing-pontos { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: #cfcfcf; }
 .landing-pontos li { display: flex; align-items: center; gap: 10px; }
 .landing-pontos i { width: 8px; height: 8px; transform: rotate(45deg); flex: none; }

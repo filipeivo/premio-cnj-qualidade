@@ -10,6 +10,11 @@ import { Captcha, CHAVE_CAPTCHA } from '../components/Captcha';
 
 type Aba = 'entrar' | 'cadastrar' | 'recuperar';
 
+/** Certames do CNJ acompanhados: o Prêmio CNJ de Qualidade e os 7 subprêmios do certame ativo (2027): IDS,
+    iGov-TIC-JUD, IPopRuaJud, Conciliar é Legal, Equidade Racial (Iper), Juízo Verde e Ranking da Transparência.
+    Ao mudar os subprêmios (tabela subpremios), atualize este número. */
+const CERTAMES = 8;
+
 // Selo na frente da sigla do tribunal destacado no mapa (sem atributo style: a CSP bloqueia estilos inline).
 const medalha = (cor: string, aro: string) =>
   `<circle cx="8" cy="8" r="6.5" fill="${cor}"/><circle cx="8" cy="8" r="3.8" fill="none" stroke="${aro}" stroke-width="1.1"/>`;
@@ -62,11 +67,11 @@ export default function Landing() {
       </header>
       <main class="landing-main">
         <section class="landing-copy">
-          <p class="landing-eyebrow">{TRIBUNAIS.length} tribunais · um só painel</p>
-          <h1>Qualidade que se mede <em>mês a mês</em>.</h1>
+          <p class="landing-eyebrow">{TRIBUNAIS.length} tribunais, {CERTAMES} certames do CNJ e 1 só painel</p>
+          <h1>Sistema de Avaliação e <em>Gestão de Desempenho</em></h1>
           <p class="landing-lead">
-            Registre resultados, diagnósticos e planos de ação de cada critério do Prêmio CNJ de Qualidade e acompanhe
-            a perspectiva de <span class="hl-d">Diamante</span>, <span class="hl-o">Ouro</span> ou <span class="hl-p">Prata</span> do seu tribunal.
+            Registre as medições, diagnósticos e planos de ação de cada critério do Prêmio CNJ de Qualidade e correlatos
+            e faça a gestão dos resultados do seu Tribunal.
           </p>
         </section>
         <section class="landing-card" aria-label="Acesso">

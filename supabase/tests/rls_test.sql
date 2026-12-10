@@ -267,3 +267,58 @@ values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-3
 reset role;
 \echo '--- feedback de 500 caracteres na mensal (esperado: 500)'
 select length(feedback) from medicoes where criterio_id = '33333333-3333-3333-3333-333333333334' and competencia = date_trunc('month', current_date)::date;
+
+\echo '=== 033 · REGRAS DE DATA DA MEDIÇÃO (dia fixo ou dia da semana, mensal ou quinzenal)'
+\echo '--- datas por regra (esperado: último dia → 2027-01-31 2027-02-28 2027-03-31 2027-04-30; dia 30 em fev → 2027-02-28)'
+select string_agg(d::text, ' ') from datas_medicao('dia_fixo', array[31], null, '2027-01-01', '2027-04-30') d;
+select string_agg(d::text, ' ') from datas_medicao('dia_fixo', array[30], null, '2027-02-01', '2027-02-28') d;
+\echo '--- 15 e último dia em fevereiro bissexto (esperado: 2028-02-15 2028-02-29)'
+select string_agg(d::text, ' ') from datas_medicao('dia_fixo', array[15, 31], null, '2028-02-01', '2028-02-29') d;
+\echo '--- 1ª quarta-feira (esperado: 2027-01-06 2027-02-03 2027-03-03); 1ª e 3ª quarta de jan/2027 (2027-01-06 2027-01-20)'
+select string_agg(d::text, ' ') from datas_medicao('dia_semana', array[1], 3, '2027-01-01', '2027-03-31') d;
+select string_agg(d::text, ' ') from datas_medicao('dia_semana', array[1, 3], 3, '2027-01-01', '2027-01-31') d;
+\echo '--- última sexta-feira (esperado: 2027-01-29 2027-02-26 2027-03-26); 2ª e 4ª segunda de mar/2027 (2027-03-08 2027-03-22)'
+select string_agg(d::text, ' ') from datas_medicao('dia_semana', array[5], 5, '2027-01-01', '2027-03-31') d;
+select string_agg(d::text, ' ') from datas_medicao('dia_semana', array[2, 4], 1, '2027-03-01', '2027-03-31') d;
+\echo '--- só datas dentro do intervalo (esperado: 2027-02-03)'
+select string_agg(d::text, ' ') from datas_medicao('dia_semana', array[1], 3, '2027-01-07', '2027-02-10') d;
+
+-- certame futuro, para a geração não depender de hoje
+insert into certames (id, ano, nome, data_inicio, data_fim, ativo) values ('11111111-1111-1111-1111-111111111198', 2098, 'Teste regras', '2098-01-01', '2098-06-30', false);
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+\echo '--- gestor: mensal na 1ª quarta-feira a partir de 10/01/2098 (esperado: 5 períodos)'
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'mensal', 3, '2098-01-10', 'dia_semana', null, array[1], 3);
+select string_agg(data_referencia::text || '→' || fecha_em::text, ' ' order by data_referencia) from ciclos_medicao
+ where certame_id = '11111111-1111-1111-1111-111111111198';
+\echo '--- gestor: quinzenal na 3ª e 1ª segunda-feira, fora de ordem (esperado: 12 períodos, semanas {1,3}, todas segundas)'
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'quinzenal', 5, '2098-01-01', 'dia_semana', null, array[3, 1], 1);
+select periodicidade, regra, dias, semanas, dia_semana, prazo_dias from medicao_config where certame_id = '11111111-1111-1111-1111-111111111198';
+select count(*), bool_and(extract(dow from data_referencia) = 1), min(data_referencia), max(data_referencia) from ciclos_medicao
+ where certame_id = '11111111-1111-1111-1111-111111111198';
+\echo '--- gestor: quinzenal nos dias 10 e 25 (esperado: 12 períodos, de 2098-01-10 a 2098-06-25)'
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'quinzenal', 3, '2098-01-01', 'dia_fixo', array[25, 10]);
+select count(*), min(data_referencia), max(data_referencia) from ciclos_medicao where certame_id = '11111111-1111-1111-1111-111111111198';
+\echo '--- chamada antiga, sem regra (esperado: quinzenal 15 e último dia → {15,31}; mensal → dia do início {20})'
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'quinzenal', 3, '2098-01-01');
+select regra, dias, semanas, dia_semana from medicao_config where certame_id = '11111111-1111-1111-1111-111111111198';
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'mensal', 3, '2098-01-20');
+select regra, dias, semanas, dia_semana from medicao_config where certame_id = '11111111-1111-1111-1111-111111111198';
+\echo '--- quinzenal nos dias 15 e 18 (deve falhar: 7 dias de distância)'
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'quinzenal', 3, '2098-01-01', 'dia_fixo', array[15, 18]);
+\echo '--- quinzenal na 4ª e na última quarta (deve falhar: podem coincidir)'
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'quinzenal', 3, '2098-01-01', 'dia_semana', null, array[4, 5], 3);
+\echo '--- quinzenal com a mesma semana duas vezes (deve falhar)'
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'quinzenal', 3, '2098-01-01', 'dia_semana', null, array[2, 2], 3);
+\echo '--- mensal por dia da semana sem o dia (deve falhar)'
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'mensal', 3, '2098-01-01', 'dia_semana', null, array[1]);
+\echo '--- mensal com dois dias (deve falhar)'
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'mensal', 3, '2098-01-01', 'dia_fixo', array[5, 20]);
+\echo '--- prazo de 20 dias (deve falhar)'
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'mensal', 20, '2098-01-01', 'dia_fixo', array[5]);
+\echo '--- configuração mantida depois das falhas (esperado: mensal dia_fixo {20})'
+select periodicidade, regra, dias from medicao_config where certame_id = '11111111-1111-1111-1111-111111111198';
+reset role;
+set role authenticated; set request.jwt.claim.sub = 'cccccccc-0000-0000-0000-000000000001';
+\echo '--- usuário de unidade configura a medição (deve falhar)'
+select configurar_medicao('11111111-1111-1111-1111-111111111198', (select id from tribunais where sigla='TJSC'), 'mensal', 3, '2098-01-01', 'dia_fixo', array[5]);
+reset role;

@@ -1,5 +1,5 @@
 -- =====================================================================
--- 034 · Sub-prêmio vinculado ao requisito que ele apura
+-- 035 · Sub-prêmio vinculado ao requisito que ele apura
 --
 -- subpremios.criterio_id liga o sub-prêmio a um item só. Conciliar é Legal (PRO.10.III, 5 itens em 2027),
 -- Juízo Verde (PRO.10.XII, 3 itens) e iGov-TIC-JUD (DAT.12.V, 2 itens) medem o requisito inteiro e ficavam

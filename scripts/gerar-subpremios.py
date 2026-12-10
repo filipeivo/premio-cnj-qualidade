@@ -4,7 +4,7 @@
 Uso: python3 scripts/gerar-subpremios.py 2027
 
 Lê supabase/data/subpremios_<ano>.json (levantamento das normas vigentes de cada sub-prêmio) e grava:
-  - supabase/migrations/033_subpremios_criterios_<ano>.sql  (carga idempotente no banco)
+  - supabase/migrations/034_subpremios_criterios_<ano>.sql  (carga idempotente no banco)
   - docs/subpremios-criterios-<ano>.md                       (relatório: normas, critérios por segmento e por tribunal)
 
 Só entram no banco os critérios com registrar = true. Cada um vira um critério interno do sub-prêmio
@@ -106,7 +106,7 @@ def md(d):
     L = [f'# Sub-prêmios do Prêmio CNJ de Qualidade {ANO} – critérios granulares', '',
          f'Levantamento das normas **vigentes em {d["data_levantamento"]}** de cada sub-prêmio, com os critérios na menor granularidade, '
          'a pontuação (ou peso) por segmento e as exceções por tribunal. Fonte de dados: '
-         f'`supabase/data/subpremios_{ANO}.json`; carga no banco: `supabase/migrations/033_subpremios_criterios_{ANO}.sql` '
+         f'`supabase/data/subpremios_{ANO}.json`; carga no banco: `supabase/migrations/034_subpremios_criterios_{ANO}.sql` '
          f'(gerados por `scripts/gerar-subpremios.py {ANO}`).', '',
          '> **Cadastrados no sistema** = critérios que entram como “critérios próprios” do sub-prêmio. Os demais ficam só neste relatório '
          '(boas práticas avaliadas por prática, requisitos contáveis de outro item, componentes já cadastrados em outro sub-prêmio).', '',
@@ -166,7 +166,7 @@ def md(d):
 
 def main():
     d = json.loads((RAIZ / f'supabase/data/subpremios_{ANO}.json').read_text())
-    (RAIZ / f'supabase/migrations/033_subpremios_criterios_{ANO}.sql').write_text(sql(d))
+    (RAIZ / f'supabase/migrations/034_subpremios_criterios_{ANO}.sql').write_text(sql(d))
     (RAIZ / f'docs/subpremios-criterios-{ANO}.md').write_text(md(d))
     for s in d['subpremios']:
         print(f"{s['sigla']:7} {len(s['criterios']):3} levantados, {sum(c['registrar'] for c in s['criterios']):3} no banco")
