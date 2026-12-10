@@ -18,7 +18,7 @@ export function msgErro(e: unknown): string {
   if (/Password should be at least/i.test(m)) return 'A senha deve ter pelo menos 8 caracteres.';
   if (/row-level security/i.test(m)) return 'Você não tem permissão para esta operação.';
   if (/duplicate key/i.test(m)) return 'Registro já existente (duplicado).';
-  if (/Database error saving new user/i.test(m)) return 'Não foi possível concluir o cadastro. Verifique o tribunal selecionado.';
+  if (/Database error saving new user/i.test(m)) return 'Não foi possível concluir o cadastro. Se você recebeu um convite, entre pelo link enviado por e-mail; senão, verifique o tribunal selecionado.';
   if (/Failed to fetch|NetworkError/i.test(m)) return 'Falha de conexão. Verifique sua internet.';
   // Mensagens do Supabase Auth (chegam em inglês)
   if (/Error sending .*email/i.test(m)) return 'Não foi possível enviar o e-mail agora. Tente novamente em alguns minutos; se persistir, avise o administrador.';
@@ -34,4 +34,15 @@ export function msgErro(e: unknown): string {
   if (/weak password|Password should contain/i.test(m)) return 'Senha fraca. Use uma senha mais longa, com letras e números.';
   if (/unidade_responsaveis_check/i.test(m)) return 'A data de fim não pode ser anterior à data de início.';
   return m;
+}
+
+/** Envia (ou reenvia) por e-mail o convite de acesso, pela Edge Function "convidar". null = enviado; senão, a mensagem de erro. */
+export async function enviarConvite(conviteId: string): Promise<string | null> {
+  const { data, error } = await sb.functions.invoke('convidar', { body: { convite_id: conviteId } });
+  if (error) {
+    // erro devolvido pela função (FunctionsHttpError traz a resposta em `context`)
+    try { const j = await (error as { context?: Response }).context?.json(); if (j?.erro) return String(j.erro); } catch { /* sem corpo */ }
+    return msgErro(error);
+  }
+  return (data as { enviado?: boolean } | null)?.enviado ? null : 'O servidor não confirmou o envio do convite.';
 }

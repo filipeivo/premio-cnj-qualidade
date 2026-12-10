@@ -55,6 +55,7 @@ Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unid
 23. `023_medicoes_quinzenais.sql` – medições quinzenais (data, pontuação, expectativa e report completo), exibidas no gráfico “Histórico de pontuação” e na tabela “Histórico de medições” do critério; as mensais (`medicoes`) continuam sendo a base do cálculo e do painel. Mesmas regras de acesso e de bloqueio após a validação.
 24. `024_validacao_quatro_itens.sql` – a validação passa a exigir os 4 itens da coluna Situação da lista: Diagnóstico, Plano de Ação, Pontuação Atual e Expectativa Final (antes: Situação Atual no lugar da Expectativa). Na tela, o gestor valida no canto superior direito da página do critério (“Incompleto” enquanto faltar algo; “Validado” com a data depois); a lista mostra só o ✓ Validado.
 27. `027_ciclos_medicao.sql` – **medição do período** e **fonte de cada critério**. `criterios.fonte` (manual, DataJud ou sistema do tribunal, definida pelo admin) e `acompanhamentos.fonte` (o gestor troca para `tribunal`); `certames.medicao_periodicidade` (quinzenal: dia 15 e último dia do mês; mensal: último dia) e `medicao_prazo_dias`; `ciclos_medicao` (gerados por `gerar_ciclos_medicao`), `ciclo_envios`, `ciclo_reaberturas`; regras em `medicoes_quinzenais` (a unidade só registra no período aberto, na data de referência, e não digita a pontuação de critério automático) e cópia da última medição do mês para `medicoes`; fila `emails_fila` + rotina diária `processar_ciclos_medicao` (pg_cron) e Edge Function `enviar-emails` (Gmail). RPCs `medicao_ciclo`, `ciclos_tribunal`, `enviar_medicao_ciclo`, `reabrir_ciclo`, `lembrar_pendentes`.
+28. `028_seguranca_convites_medicao.sql` – correções de segurança da [análise de 12/2026](docs/analise-melhorias-2026-12.md): **convite por e-mail** (a conta do convite nasce sem senha pela Edge Function `convidar`; o perfil é ativado quando a pessoa abre o link; cadastro com senha para e-mail convidado é recusado; `verificar_convite` só diz se há convite); a **unidade não grava `medicoes` direto** (só pela Medição do período; gestor e admin continuam livres); a quinzenal usa o máximo do item **para o tribunal** (`criterio_tribunais`); `disparar_emails` envia o segredo da função de e-mails; `convites_guard` também em alterações; `responsavel_vigente`, `fonte_efetiva`, `ciclo_aberto`, `vincular_historico` e `pontuar_indicador` deixam de ser chamáveis pelo app; índices das colunas usadas pela RLS e pelas exclusões.
 
 25. `025_indicadores.sql` – **indicador de cada item**: `criterio_indicadores` (nome, unidade, tipo `faixas` | `sim_nao` | `manual`, sentido, casas decimais, fonte, observação, conferência) e `criterio_faixas` (faixas de pontuação por ramo: mínimo/máximo com inclusão, pontos; pontos vazios = máximo do item). As medições mensais e quinzenais ganham `valor_indicador`, `valor_esperado`, `pontuacao_calculada`, `ajuste_manual` e `justificativa_ajuste`: sem ajuste, o banco calcula a pontuação e a expectativa pela faixa (`pontuar_indicador`); com ajuste, vale a pontuação informada, com justificativa obrigatória. `recalcular_indicador` (admin) refaz as medições depois de mudar faixas; `copiar_certame` leva indicador e faixas para a nova edição.
 26. `026_indicadores_2027.sql` – indicador e faixas dos 148 itens de 2027 (102 por faixas, 44 sim/não, 2 manuais), gerados por `scripts/gerar-indicadores.py 2027` a partir das regras e dos parâmetros por ramo de `supabase/data/premio_2027.json`; registro conferível em `supabase/data/indicadores_2027.json`.
@@ -209,8 +210,16 @@ Cada unidade tem um histórico de responsáveis (`unidade_responsaveis`: nome, e
 `trocar_responsavel_unidade`); o banco não aceita períodos sobrepostos. `unidades.responsavel` e
 `email_responsavel` são preenchidos automaticamente com o responsável vigente (compatibilidade).
 
+## Convites (gestor e usuário de unidade)
+O admin libera gestores (**Usuários › Liberar gestor**) e o gestor libera um usuário por unidade (**Unidades › Liberar usuário**).
+O app grava o convite e chama a Edge Function `convidar`, que envia pelo Supabase Auth o e-mail **Aceitar convite**
+(`auth.admin.inviteUserByEmail`). A conta nasce sem senha e o perfil fica pendente; quando a pessoa abre o link
+(`/confirmar?type=invite`), informa o nome e escolhe a senha, o banco ativa o perfil e encerra o convite. O cadastro pela página
+de entrada com um e-mail convidado é recusado (quem não tem acesso à caixa de e-mail não pode escolher a senha da conta).
+**Convites abertos** (em Usuários) mostra se o e-mail já foi enviado e tem **Enviar/Reenviar**.
+
 ## E-mails de autenticação
-Os links de confirmação de cadastro e de redefinição de senha apontam para `/confirmar?token_hash=…&type=…`
+Os links de confirmação de cadastro, de convite e de redefinição de senha apontam para `/confirmar?token_hash=…&type=…`
 (modelos em Supabase › Authentication › Emails). A página só valida o link quando a pessoa clica no botão —
 os filtros de segurança de e-mail dos tribunais abrem os links automaticamente e, com o link padrão do Supabase
 (`{{ .ConfirmationURL }}`), gastariam o link de uso único antes da pessoa.
@@ -231,8 +240,26 @@ npm run dev
 
 Implantação: aplicar `025_indicadores.sql`, `026_indicadores_2027.sql` e `027_ciclos_medicao.sql`; publicar `supabase/functions/enviar-emails` com os segredos `SMTP_USER` e `SMTP_PASS` (senha de app do Gmail do sistema; porta 465) e gravar em `config_sistema` as chaves `emails_url` (URL da função) e `emails_chave` (chave anon).
 
+### Implantação da 028 (segurança), nesta ordem
+1. Supabase › Authentication › Emails › **Invite user**: link
+   `{{ .SiteURL }}/confirmar?token_hash={{ .TokenHash }}&type=invite` e assunto “Convite: Prêmio CNJ de Qualidade”.
+   Em URL Configuration, o endereço do app (e `/confirmar`) precisa estar em *Redirect URLs*.
+2. Publique `supabase/functions/convidar` (usa só os segredos padrão; `APP_URL` opcional).
+3. Gere um segredo longo (`openssl rand -hex 32`) e grave-o no banco:
+   `insert into config_sistema values ('emails_segredo', '<valor>') on conflict (chave) do update set valor = excluded.valor;`
+   (ou no Vault, com o nome `emails_segredo`).
+4. Aplique `028_seguranca_convites_medicao.sql` e publique o front desta versão logo em seguida.
+5. Grave o mesmo valor no segredo `EMAILS_SEGREDO` da função `enviar-emails` e publique-a de novo (sem o segredo, ela recusa as
+   chamadas). Teste o Gmail com
+   `curl -H "Authorization: Bearer <anon>" -H "x-emails-segredo: <valor>" "<url da função>?verificar=1"`.
+6. Convites abertos criados antes da 028 não têm e-mail enviado: use **Enviar** em Usuários › Convites abertos.
+7. Cabeçalhos (`vercel.json`): a CSP libera `https://*.supabase.co`; com domínio próprio no Supabase, acrescente-o em `connect-src`.
+
+> Desde a 028, **função nova não é executável por `anon`/`authenticated`**: toda RPC precisa de `grant execute … to authenticated`
+> explícito (e a função usada em política de RLS também, para o papel que consulta).
+
 ## Importação mensal
-Modelo CSV em **Importar resultados › Baixar modelo**. Colunas: `codigo; competencia; valor_indicador; valor_esperado; pontuacao; expectativa_final; feedback` (`codigo` aceita o ID anual ou a referência legal, ex.: `Art. 9º, I, a`)
+Feita pelo gestor do Prêmio (a unidade registra na Medição do período). Modelo CSV em **Importar resultados › Baixar modelo**. Colunas: `codigo; competencia; valor_indicador; valor_esperado; pontuacao; expectativa_final; feedback` (`codigo` aceita o ID anual ou a referência legal, ex.: `Art. 9º, I, a`)
 (aceita .xlsx, .csv ou colar do Excel; competência em `2026-08`, `08/2026` ou `ago/2026`).
 Nos itens com indicador por faixas basta o valor: a pontuação e a expectativa saem das faixas (sim/não aceita `1/0`, `sim/não`, `atendido`).
 `pontuacao` e `expectativa_final` só são necessárias nos itens sem faixas (tipo `manual` ou sem indicador).

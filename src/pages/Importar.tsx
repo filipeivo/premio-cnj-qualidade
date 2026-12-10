@@ -7,7 +7,7 @@ import { competenciaAtual, mesLongo, num } from '../lib/format';
 import { baixarCSV, lerArquivo, mapearCabecalho, normCompetencia, normNumero, parseCSV, type Celula } from '../lib/planilha';
 import type { ResultadoCriterio } from '../lib/score';
 import { enquadrar, fmtValor, indicadorCalcula } from '../lib/indicador';
-import { Btn, Erro, Loading, NomeCriterio, toast } from '../components/ui';
+import { Btn, Empty, Erro, Loading, NomeCriterio, toast } from '../components/ui';
 import { Icon } from '../components/icons';
 
 interface Linha {
@@ -27,7 +27,7 @@ function valorIndicador(v: Celula, simNao: boolean): number | null {
 }
 
 export default function Importar() {
-  const { tribunal, perfil, isGestor, certame } = useApp();
+  const { tribunal, isGestor, certame } = useApp();
   const { est, res, mesesCertame, carregando, erro, recarregar } = usePainel();
   const [linhas, setLinhas] = useState<Linha[] | null>(null);
   const [incluirManuais, setIncluirManuais] = useState(false);
@@ -36,6 +36,7 @@ export default function Importar() {
   const [falha, setFalha] = useState('');
   const [salvando, setSalvando] = useState(false);
 
+  if (!isGestor) return <Empty icone="cadeado">A unidade registra as medições na <a href="/medicao">Medição do período</a>, dentro do prazo. A importação de planilha é feita pelo gestor do Prêmio.</Empty>;
   if (erro) return <Erro msg={erro} />;
   if (carregando || !res || !tribunal || !certame) return <Loading />;
 
@@ -47,7 +48,7 @@ export default function Importar() {
     if (r.criterio.referencia && !porCodigo.has(normCodigo(r.criterio.referencia))) porCodigo.set(normCodigo(r.criterio.referencia), r);
     porCodigo.set(normCodigo(r.criterio.codigo), r);
   }
-  const podeNo = (r: ResultadoCriterio) => isGestor || (!!perfil?.unidade_id && r.unidadeCriterio === perfil.unidade_id && !r.validadoEm);
+  const podeNo = (_r: ResultadoCriterio) => isGestor;
   const importaveis = todos.filter((r) => r.criterio.preenchimento === 'importacao' && podeNo(r));
   const atual = competenciaAtual();
   // banco com indicadores (025): grava o valor; sem eles, importa só a pontuação

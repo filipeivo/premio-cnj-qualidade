@@ -8,7 +8,6 @@ import { Btn } from '../components/ui';
 import './landing.css';
 
 type Aba = 'entrar' | 'cadastrar' | 'recuperar';
-interface Convite { papel: 'gestor' | 'usuario'; tribunal: string; unidade: string | null }
 
 export default function Landing() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -101,16 +100,17 @@ function FormEntrar({ irPara }: { irPara: (a: Aba) => void }) {
 
 function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a: Aba) => void }) {
   const [f, setF] = useState({ nome: '', email: '', senha: '', senha2: '', papel: 'gestor', tribunal_id: '' });
-  const [convite, setConvite] = useState<Convite | null>(null);
+  const [convite, setConvite] = useState(false);   // e-mail com convite: entra pelo link do e-mail, não por aqui
   const [erro, setErro] = useState('');
   const [ok, setOk] = useState('');
   const [carregando, setCarregando] = useState(false);
   const set = (k: keyof typeof f) => (e: Event) => setF({ ...f, [k]: (e.target as HTMLInputElement).value });
 
-  const checarConvite = async () => {
-    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) { setConvite(null); return; }
+  const checarConvite = async (): Promise<boolean> => {
+    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) { setConvite(false); return false; }
     const { data } = await sb.rpc('verificar_convite', { p_email: f.email.trim() });
-    setConvite((data as Convite) ?? null);
+    setConvite(data === true);
+    return data === true;
   };
 
   const cadastrar = async (e: Event) => {
@@ -118,8 +118,9 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
     if (f.nome.trim().length < 3) return setErro('Informe seu nome completo.');
     if (f.senha.length < 8) return setErro('A senha deve ter pelo menos 8 caracteres.');
     if (f.senha !== f.senha2) return setErro('As senhas não conferem.');
-    if (!convite && !f.tribunal_id) return setErro('Selecione o seu tribunal.');
     setCarregando(true);
+    if (await checarConvite()) { setCarregando(false); return; }
+    if (!f.tribunal_id) { setCarregando(false); return setErro('Selecione o seu tribunal.'); }
     const { data, error } = await sb.auth.signUp({
       email: f.email.trim(), password: f.senha,
       options: { data: { nome: f.nome.trim(), papel: f.papel, tribunal_id: f.tribunal_id }, emailRedirectTo: location.origin + '/' },
@@ -135,7 +136,8 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
       <label><span>Nome completo</span><input required autocomplete="name" value={f.nome} onInput={set('nome')} /></label>
       <label><span>E-mail institucional</span><input type="email" required autocomplete="email" value={f.email} onInput={set('email')} onBlur={checarConvite} /></label>
       {convite ? (
-        <div class="landing-ok">Cadastro liberado pelo {convite.tribunal}{convite.unidade ? ` para a unidade ${convite.unidade}` : ' como gestor do Prêmio'}. Seu acesso será ativado automaticamente.</div>
+        <div class="landing-ok" role="status">Este e-mail recebeu um convite do Prêmio. Abra o link <b>Aceitar convite</b> enviado para ele e defina sua senha por lá.
+          Não encontrou? Veja a caixa de spam ou peça ao gestor do Prêmio para reenviar o convite.</div>
       ) : (
         <>
           <div class="landing-seg" role="radiogroup" aria-label="Perfil">
@@ -153,12 +155,14 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
             : 'O gestor do Prêmio do seu tribunal aprovará o cadastro e vinculará sua unidade.'}</p>
         </>
       )}
-      <div class="landing-2">
-        <label><span>Senha</span><input type="password" required autocomplete="new-password" minLength={8} value={f.senha} onInput={set('senha')} /></label>
-        <label><span>Confirmar senha</span><input type="password" required autocomplete="new-password" value={f.senha2} onInput={set('senha2')} /></label>
-      </div>
-      {erro && <div class="landing-erro" role="alert">{erro}</div>}
-      <Btn class="landing-btn" type="submit" carregando={carregando}>Criar cadastro</Btn>
+      {!convite && <>
+        <div class="landing-2">
+          <label><span>Senha</span><input type="password" required autocomplete="new-password" minLength={8} value={f.senha} onInput={set('senha')} /></label>
+          <label><span>Confirmar senha</span><input type="password" required autocomplete="new-password" value={f.senha2} onInput={set('senha2')} /></label>
+        </div>
+        {erro && <div class="landing-erro" role="alert">{erro}</div>}
+        <Btn class="landing-btn" type="submit" carregando={carregando}>Criar cadastro</Btn>
+      </>}
     </form>
   );
 }
