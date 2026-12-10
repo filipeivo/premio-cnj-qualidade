@@ -4,8 +4,8 @@ Data: 10/12/2026 · Base analisada: branch `claude/gracious-cerf-ffgh1n` (commit
 Diagrama do banco: [`esquema-banco.png`](esquema-banco.png) (também em [`esquema-banco.svg`](esquema-banco.svg), com zoom sem perda).
 
 > **Situação:** a etapa "Agora" (S1, S2, S3, S4, S5, D6, P2, S8, além de S6) foi implementada na migração
-> `028_seguranca_convites_medicao.sql`, nas Edge Functions `convidar` (nova) e `enviar-emails`, no front e no `vercel.json`.
-> A implantação segue a ordem descrita no README (“Implantação da 028”). O diagrama retrata o banco até a 027.
+> `029_seguranca_convites_medicao.sql`, nas Edge Functions `convidar` (nova) e `enviar-emails`, no front e no `vercel.json`.
+> A implantação segue a ordem descrita no README (“Implantação da 029”). O diagrama retrata o banco até a 027.
 
 ## Como foi feito
 - [x] Leitura do README, configuração (Vite, Vercel, TS) e das 33 migrações (esquema, RLS, RPCs, triggers e seeds).

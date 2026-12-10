@@ -43,7 +43,7 @@ insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao, expectat
 -- DGE é só a unidade da informação do critério B: isso não dá acesso ao usuário da DGE (018)
 update acompanhamentos set unidade_informacao_id='44444444-0000-0000-0000-000000000001' where criterio_id='33333333-3333-3333-3333-333333333334';
 reset role; reset request.jwt.claim.sub;   -- operações do Supabase Auth rodam sem usuário no JWT
-\echo '--- cadastro com senha num e-mail convidado (deve falhar: só pelo link do convite, 028)'
+\echo '--- cadastro com senha num e-mail convidado (deve falhar: só pelo link do convite, 029)'
 insert into auth.users (email,encrypted_password,raw_user_meta_data) values ('u1@tjsc.jus.br','$2a$10$hash', jsonb_build_object('nome','Intruso','tribunal_id',(select id from tribunais where sigla='TJSC')));
 -- convite enviado pela Edge Function "convidar" (inviteUserByEmail): conta sem senha; o Auth grava invited_at
 insert into auth.users (id,email,raw_user_meta_data) values ('cccccccc-0000-0000-0000-000000000001','U1@tjsc.jus.br','{"nome":"Servidor DGE"}');
@@ -79,7 +79,7 @@ select jsonb_array_length(p->'acompanhamentos') as acomp_no_painel, jsonb_array_
 select count(*) as preenchimento from preenchimento_criterios('11111111-1111-1111-1111-111111111111',(select id from tribunais where sigla='TJSC'));
 \echo '--- histórico do critério B (não é da DGE; deve falhar)'
 select historico_criterio((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333334');
-\echo '--- usuário grava a medição mensal direto (deve falhar: só pela Medição do período, 028)'
+\echo '--- usuário grava a medição mensal direto (deve falhar: só pela Medição do período, 029)'
 insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao, expectativa_final) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333','2026-04-01',25,42);
 \echo '--- usuário grava no critério B (não é responsável; deve falhar)'
 insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333334','2026-06-01',6);
@@ -118,7 +118,7 @@ set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000
 select desfazer_validacao((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333');
 reset role;
 
-\echo '=== 028 · CONVITES, MEDIÇÃO MENSAL, PERMISSÕES, MÁXIMO NA QUINZENAL'
+\echo '=== 029 · CONVITES, MEDIÇÃO MENSAL, PERMISSÕES, MÁXIMO NA QUINZENAL'
 -- unidade de outro tribunal (para tentar desviar um convite) e convite aberto para a DTI do TJSC
 insert into unidades (id, tribunal_id, nome, sigla) values ('44444444-0000-0000-0000-000000000009',(select id from tribunais where sigla='TJSP'),'Unidade SP','USP');
 set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
@@ -139,8 +139,8 @@ select vincular_historico();
 reset role;
 
 -- período de medição aberto hoje no certame de teste
-insert into ciclos_medicao (id, certame_id, data_referencia, abre_em, fecha_em)
-values ('55555555-0000-0000-0000-000000000001','11111111-1111-1111-1111-111111111111', current_date, current_date, current_date + 2);
+insert into ciclos_medicao (id, certame_id, tribunal_id, data_referencia, abre_em, fecha_em)
+values ('55555555-0000-0000-0000-000000000001','11111111-1111-1111-1111-111111111111',(select id from tribunais where sigla='TJSC'), current_date, current_date, current_date + 2);
 set role authenticated; set request.jwt.claim.sub = 'cccccccc-0000-0000-0000-000000000001';
 \echo '--- usuário registra a medição do período (passa e vira a medição mensal)'
 insert into medicoes_quinzenais (tribunal_id, criterio_id, data, ciclo_id, pontuacao, expectativa_final, feedback)

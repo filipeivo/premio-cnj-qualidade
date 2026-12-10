@@ -16,7 +16,7 @@ export function useCiclos() {
   const sit = (c: CicloResumo) => situacaoCiclo(c, hoje, c.reaberto_ate);
   const abertos = ciclos.filter((c) => sit(c) === 'aberto');
   const proximo = ciclos.find((c) => sit(c) === 'agendado') ?? null;
-  return { hoje, ciclos, abertos, proximo, sit, carregando: st.carregando, recarregar: st.recarregar, disponivel: !!st.data };
+  return { hoje, ciclos, abertos, proximo, sit, config: st.data?.config ?? null, carregando: st.carregando, recarregar: st.recarregar, disponivel: !!st.data };
 }
 
 /** Fim efetivo do prazo (com reabertura). */

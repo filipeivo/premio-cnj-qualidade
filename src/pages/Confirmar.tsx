@@ -10,7 +10,7 @@ const TIPOS: EmailOtpType[] = ['recovery', 'email', 'signup', 'invite', 'magicli
 
 /**
  * Destino dos links enviados por e-mail (convite, confirmação de cadastro e redefinição de senha).
- * Convite: a conta nasce sem senha; a pessoa informa o nome e escolhe a senha aqui, e o banco ativa o perfil (028).
+ * Convite: a conta nasce sem senha; a pessoa informa o nome e escolhe a senha aqui, e o banco ativa o perfil (029).
  *
  * O link NÃO é validado ao abrir a página: os sistemas de segurança de e-mail dos
  * tribunais abrem os links das mensagens para verificá-los e, se a validação fosse

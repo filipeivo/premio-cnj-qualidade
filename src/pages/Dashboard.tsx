@@ -219,7 +219,6 @@ export default function Dashboard() {
 }
 
 function Cabecalho({ tribunal, unidade, nome, certame, periodo, extra }: { tribunal: string; unidade?: string; nome: string; certame: string; periodo: string; extra?: string }) {
-  const { isGestor } = useApp();
   return (
     <div class="page-head">
       <div>
@@ -227,8 +226,8 @@ function Cabecalho({ tribunal, unidade, nome, certame, periodo, extra }: { tribu
         <p>{nome} — {certame} ({periodo}){extra ? ` · ${extra}` : ''}</p>
       </div>
       <div class="row no-print">
-        {isGestor && <a class="btn" href="/importar">Importar resultados</a>}
-        <a class="btn primary" href={isGestor ? '/criterios' : '/medicao'}>Registrar medições</a>
+        <a class="btn" href="/criterios">Critérios</a>
+        <a class="btn primary" href="/medicao">Medição do período</a>
       </div>
     </div>
   );

@@ -2,7 +2,7 @@
 // Chamada pelo app (gestor ou admin) com o JWT de quem está logado. A função só envia se ESSA pessoa enxerga o convite
 // pela RLS de `convites` (admin; gestor do tribunal para convite de usuário de unidade).
 // O convite usa o Supabase Auth (auth.admin.inviteUserByEmail): a conta nasce sem senha e só quem abre o link do e-mail
-// entra, define a senha (/confirmar?type=invite) e tem o perfil ativado (migração 028). Reenviar = chamar de novo.
+// entra, define a senha (/confirmar?type=invite) e tem o perfil ativado (migração 029). Reenviar = chamar de novo.
 // Segredos padrão da função: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY. Opcional: APP_URL.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 

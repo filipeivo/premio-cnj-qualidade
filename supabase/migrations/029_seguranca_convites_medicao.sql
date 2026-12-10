@@ -1,5 +1,5 @@
 -- =====================================================================
--- 028 · Segurança e correções da análise de 12/2026 (etapa "Agora" de docs/analise-melhorias-2026-12.md)
+-- 029 · Segurança e correções da análise de 12/2026 (etapa "Agora" de docs/analise-melhorias-2026-12.md)
 --
 -- S1  Convite só vale para quem abre o link enviado ao e-mail. O gestor envia o convite pela Edge Function
 --     "convidar" (auth.admin.inviteUserByEmail). A conta nasce sem senha e o perfil fica pendente; quando a
