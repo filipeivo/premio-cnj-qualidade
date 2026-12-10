@@ -8,7 +8,7 @@ import { competenciaAtual, dataBR, dataHoraBR, mesLongo, num, pct, SITUACAO, TEM
 import { pendenciasValidacao } from '../lib/validacao';
 import type { Acompanhamento, Historico, Medicao, MedicaoQuinzenal, Situacao } from '../lib/types';
 import { Btn, CardRecolhivel, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, TagsUnidades, toast } from '../components/ui';
-import { CriterioMensal } from '../components/charts/charts';
+import { HistoricoPontuacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
 
@@ -194,13 +194,16 @@ export default function CriterioDetalhe() {
         </CardRecolhivel>
       </div>
 
-      <CardRecolhivel id="grafico" rotulo="pontuação mensal" titulo={<h3>Pontuação mensal</h3>} sub="Medições por competência, expectativa de pontuação final e meta">
-        <CriterioMensal r={r} meses={mesesCertame} />
+      <CardRecolhivel id="grafico" rotulo="histórico de pontuação" titulo={<h3>Histórico de pontuação</h3>}
+        sub={quinz.length ? 'Pontuação de cada medição quinzenal, expectativa de pontuação final e meta' : 'Pontuação de cada medição, expectativa de pontuação final e meta'}>
+        <HistoricoPontuacao r={r} meses={mesesCertame} pontos={quinz.length
+          ? quinz.map((z) => ({ data: z.data, quinzenal: true, pontuacao: z.pontuacao == null ? null : Number(z.pontuacao), expectativa: z.expectativa_final == null ? null : Number(z.expectativa_final) }))
+          : r.medicoes.map((md) => ({ data: md.competencia, quinzenal: false, pontuacao: md.pontuacao, expectativa: md.expectativa_final }))} />
       </CardRecolhivel>
 
       <CardRecolhivel id="medicoes" rotulo="medições e feedbacks" flush
         titulo={<h3>{quinz.length ? 'Medições quinzenais e feedbacks' : 'Medições mensais e feedbacks'}</h3>}
-        sub={quinz.length ? `${quinz.length} medição(ões) quinzenal(is) · o gráfico usa a última medição de cada mês` : `${meds.length} registro(s)`}
+        sub={quinz.length ? `${quinz.length} medição(ões) quinzenal(is)` : `${meds.length} registro(s)`}
         acoes={podeEditar && (podeManual
           ? <button class="btn primary sm" onClick={() => setEditMed({ competencia: proximaCompetencia(meds, mesesCertame) })}><Icon n="mais" />Registrar medição</button>
           : <a class="btn sm" href="/importar"><Icon n="upload" />Importar resultados</a>)}>

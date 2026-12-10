@@ -351,58 +351,6 @@ export function BarraSituacao({ situacoes }: { situacoes: Record<Situacao, numbe
 // =====================================================================
 // 7) Critério — colunas mensais + linha de expectativa + meta
 // =====================================================================
-export function CriterioMensal({ r, meses }: { r: ResultadoCriterio; meses: string[] }) {
-  const [ref, w] = useWidth<HTMLDivElement>();
-  const { tip, mostrar, esconder } = useTip();
-  const H = 240, m = { t: 12, r: 56, b: 28, l: 40 };
-  const iw = Math.max(10, w - m.l - m.r), ih = H - m.t - m.b;
-  const n = Math.max(1, meses.length), band = iw / n, bw = Math.min(24, band * 0.6);
-  const yMax = Math.max(r.max, 1);
-  const y = (v: number) => m.t + ih - (v / yMax) * ih;
-  const xc = (i: number) => m.l + band * i + band / 2;
-  const tk = ticks(yMax, 4).filter((t) => t <= yMax * 1.001);
-  const meds = meses.map((mes) => r.medicoes.find((x) => x.competencia === mes) ?? null);
-  const pts = meds.map((md, i) => (md && md.expectativa_final != null ? [xc(i), y(md.expectativa_final)] : null)).filter(Boolean) as number[][];
-  return (
-    <div class="chart" ref={ref} onMouseLeave={esconder}>
-      <svg width={w} height={H} role="img" aria-label="Pontuação mensal do critério">
-        {tk.map((t) => (
-          <g key={t}>
-            <line x1={m.l} x2={m.l + iw} y1={y(t)} y2={y(t)} stroke="var(--grid)" />
-            <text class="tick" x={m.l - 8} y={y(t)} text-anchor="end" dominant-baseline="middle">{compacto(t)}</text>
-          </g>
-        ))}
-        <line x1={m.l} x2={m.l + iw} y1={y(r.max)} y2={y(r.max)} stroke="var(--axis)" />
-        <text x={m.l + iw + 6} y={y(r.max)} dominant-baseline="middle">Máx. {num(r.max)}</text>
-        {r.meta != null && <>
-          <line x1={m.l} x2={m.l + iw} y1={y(r.meta)} y2={y(r.meta)} stroke="var(--s2)" stroke-width="1.5" />
-          <text x={m.l + iw + 6} y={y(r.meta) + (Math.abs(y(r.meta) - y(r.max)) < 12 ? 12 : 0)} dominant-baseline="middle">Meta {num(r.meta)}</text>
-        </>}
-        <line x1={m.l} x2={m.l + iw} y1={y(0)} y2={y(0)} stroke="var(--axis)" />
-        {meses.map((mes, i) => (
-          <g key={mes}>
-            {meds[i] && <path d={colPath(xc(i) - bw / 2, y(meds[i]!.pontuacao), bw, y(0) - y(meds[i]!.pontuacao))} fill="var(--s1)" />}
-            {(n <= 12 || i % 2 === 0) && <text x={xc(i)} y={H - 8} text-anchor="middle">{mesCurto(mes)}</text>}
-            <rect x={xc(i) - band / 2} y={m.t} width={band} height={ih} fill="transparent"
-              onMouseMove={() => mostrar(xc(i), meds[i] ? y(meds[i]!.pontuacao) : y(0) - 20, (
-                <><b>{mesLongo(mes)}</b>
-                  {meds[i] ? <>
-                    <TipLinha cor="var(--s1)" rotulo="Pontuação" valor={num(meds[i]!.pontuacao)} />
-                    <TipLinha cor="var(--s7)" rotulo="Expectativa final" valor={num(meds[i]!.expectativa_final)} /></>
-                    : <span class="muted">Sem medição</span>}
-                </>
-              ))} />
-          </g>
-        ))}
-        {pts.length > 1 && <path d={pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join('')} fill="none" stroke="var(--s7)" stroke-width="2" />}
-        {pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="4" fill="var(--s7)" stroke="var(--chart-surface)" stroke-width="2" />)}
-      </svg>
-      <Tip tip={tip} largura={w} />
-      <Legenda itens={[{ cor: 'var(--s1)', rotulo: 'Pontuação do mês' }, { cor: 'var(--s7)', rotulo: 'Expectativa final', linha: true }, { cor: 'var(--s2)', rotulo: 'Meta', linha: true }]} />
-    </div>
-  );
-}
-
 // =====================================================================
 // 8) Sparkline (página pública)
 // =====================================================================
@@ -417,5 +365,81 @@ export function Sparkline({ valores, max, w = 120, h = 32 }: { valores: number[]
       <path d={d} fill="none" stroke="var(--neutral)" stroke-width="1.5" />
       <circle cx={x(valores.length - 1)} cy={y(valores[valores.length - 1])} r="3" fill="var(--s1)" />
     </svg>
+  );
+}
+
+/** Ponto do histórico de pontuação: medição quinzenal (data exata) ou mensal (competência). */
+export interface PontoHistorico { data: string; quinzenal: boolean; pontuacao: number | null; expectativa: number | null }
+
+const dataCurta = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+
+/** Histórico de pontuação do critério: uma coluna por medição quinzenal (data embaixo, mês agrupando) ou,
+ *  sem quinzenas, uma por mês do certame; linha da expectativa de pontuação final, meta e máximo. */
+export function HistoricoPontuacao({ r, pontos, meses }: { r: ResultadoCriterio; pontos: PontoHistorico[]; meses: string[] }) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const { tip, mostrar, esconder } = useTip();
+  const lista = [...pontos].filter((p) => p.pontuacao != null || p.expectativa != null).sort((a, b) => a.data.localeCompare(b.data));
+  const quinzenal = lista.some((p) => p.quinzenal);
+  const slots = quinzenal
+    ? lista.map((p) => ({ chave: p.data, rotulo: dataCurta(p.data), mes: p.data.slice(0, 7), ponto: p as PontoHistorico | null }))
+    : meses.map((mes) => ({ chave: mes, rotulo: mesCurto(mes), mes: mes.slice(0, 7), ponto: lista.find((p) => p.data.slice(0, 7) === mes.slice(0, 7)) ?? null }));
+  const H = quinzenal ? 272 : 250, m = { t: 12, r: 56, b: quinzenal ? 50 : 28, l: 40 };
+  const iw = Math.max(10, w - m.l - m.r), ih = H - m.t - m.b;
+  const n = Math.max(1, slots.length), band = iw / n, bw = Math.min(28, band * 0.55);
+  const xc = (i: number) => m.l + band * i + band / 2;
+  const yMax = Math.max(r.max, 1);
+  const y = (v: number) => m.t + ih - (Math.min(v, yMax) / yMax) * ih;
+  const tk = ticks(yMax, 4).filter((t) => t <= yMax * 1.001);
+  const exp = slots.map((sl, i) => (sl.ponto?.expectativa != null ? [xc(i), y(sl.ponto.expectativa)] : null)).filter(Boolean) as number[][];
+  // grupos de colunas do mesmo mês (rótulo do mês centralizado e divisória entre meses)
+  const grupos: { mes: string; ini: number; fim: number }[] = [];
+  if (quinzenal) slots.forEach((sl, i) => { const g = grupos[grupos.length - 1]; if (g && g.mes === sl.mes) g.fim = i; else grupos.push({ mes: sl.mes, ini: i, fim: i }); });
+  const passoRotulo = band < 34 ? Math.ceil(34 / band) : 1;
+  return (
+    <div class="chart" ref={ref} onMouseLeave={esconder}>
+      <svg width={w} height={H} role="img" aria-label={`Histórico de pontuação do critério: ${lista.length} medição(ões)`}>
+        {tk.map((t) => (
+          <g key={t}>
+            <line x1={m.l} x2={m.l + iw} y1={y(t)} y2={y(t)} stroke="var(--grid)" />
+            <text class="tick" x={m.l - 8} y={y(t)} text-anchor="end" dominant-baseline="middle">{compacto(t)}</text>
+          </g>
+        ))}
+        {grupos.map((g, k) => (
+          <g key={g.mes}>
+            {k > 0 && <line x1={m.l + band * g.ini} x2={m.l + band * g.ini} y1={m.t} y2={H - 6} stroke="var(--grid)" stroke-dasharray="2 4" />}
+            <text x={(xc(g.ini) + xc(g.fim)) / 2} y={H - 8} text-anchor="middle" style={{ fontWeight: 600 }}>{mesCurto(g.mes + '-01')}</text>
+          </g>
+        ))}
+        <line x1={m.l} x2={m.l + iw} y1={y(r.max)} y2={y(r.max)} stroke="var(--axis)" />
+        <text x={m.l + iw + 6} y={y(r.max)} dominant-baseline="middle">Máx. {num(r.max)}</text>
+        {r.meta != null && <>
+          <line x1={m.l} x2={m.l + iw} y1={y(r.meta)} y2={y(r.meta)} stroke="var(--s2)" stroke-width="1.5" />
+          <text x={m.l + iw + 6} y={y(r.meta) + (Math.abs(y(r.meta) - y(r.max)) < 12 ? 12 : 0)} dominant-baseline="middle">Meta {num(r.meta)}</text>
+        </>}
+        <line x1={m.l} x2={m.l + iw} y1={y(0)} y2={y(0)} stroke="var(--axis)" />
+        {slots.map((sl, i) => (
+          <g key={sl.chave}>
+            {sl.ponto?.pontuacao != null && sl.ponto.pontuacao > 0 && <path d={colPath(xc(i) - bw / 2, y(sl.ponto.pontuacao), bw, y(0) - y(sl.ponto.pontuacao))} fill="var(--s1)" />}
+            {sl.ponto?.pontuacao === 0 && <line x1={xc(i) - bw / 2} x2={xc(i) + bw / 2} y1={y(0) - 1} y2={y(0) - 1} stroke="var(--s1)" stroke-width="3" />}
+            {i % passoRotulo === 0 && <text x={xc(i)} y={quinzenal ? H - 30 : H - 8} text-anchor="middle">{sl.rotulo}</text>}
+          </g>
+        ))}
+        {exp.length > 1 && <path d={exp.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join('')} fill="none" stroke="var(--s7)" stroke-width="2" />}
+        {exp.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="4" fill="var(--s7)" stroke="var(--chart-surface)" stroke-width="2" />)}
+        {slots.map((sl, i) => (
+          <rect key={'h' + sl.chave} x={xc(i) - band / 2} y={m.t} width={band} height={ih} fill="transparent"
+            onMouseMove={() => mostrar(xc(i), sl.ponto?.pontuacao != null ? y(sl.ponto.pontuacao) : y(0) - 20, (
+              <><b>{quinzenal ? `${sl.chave.slice(8, 10)}/${sl.chave.slice(5, 7)}/${sl.chave.slice(0, 4)}` : mesLongo(sl.chave)}</b>
+                {sl.ponto ? <>
+                  <TipLinha cor="var(--s1)" rotulo="Pontuação" valor={num(sl.ponto.pontuacao)} />
+                  <TipLinha cor="var(--s7)" rotulo="Expectativa final" valor={num(sl.ponto.expectativa)} /></>
+                  : <span class="muted">Sem medição</span>}
+              </>
+            ))} />
+        ))}
+      </svg>
+      <Tip tip={tip} largura={w} />
+      <Legenda itens={[{ cor: 'var(--s1)', rotulo: quinzenal ? 'Pontuação na quinzena' : 'Pontuação do mês' }, { cor: 'var(--s7)', rotulo: 'Expectativa final', linha: true }, { cor: 'var(--s2)', rotulo: 'Meta', linha: true }]} />
+    </div>
   );
 }
