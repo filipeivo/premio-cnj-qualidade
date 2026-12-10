@@ -6,7 +6,9 @@ import { sb, msgErro } from '../lib/supabase';
 import { q, invalidar, getUnidadesTribunal } from '../lib/data';
 import { competenciaAtual, dataBR, dataHoraBR, FONTE_CURTA, mesLongo, num, pct, SITUACAO, TEMPORALIDADE } from '../lib/format';
 import { pendenciasValidacao } from '../lib/validacao';
-import type { Acompanhamento, Historico, Medicao, MedicaoQuinzenal, Situacao } from '../lib/types';
+import { normNumero } from '../lib/planilha';
+import { enquadrar, faixasDoRamo, fmtValor, indicadorCalcula, pontosDaFaixa, rotuloFaixa, textoProxima, TIPO_INDICADOR } from '../lib/indicador';
+import type { Acompanhamento, Criterio, CriterioIndicador, Historico, Medicao, MedicaoQuinzenal, Situacao } from '../lib/types';
 import { Btn, CardRecolhivel, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, TagsUnidades, toast } from '../components/ui';
 import { HistoricoPontuacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
@@ -65,11 +67,18 @@ export default function CriterioDetalhe() {
   // tabela: as medições quinzenais (report completo) e, nos meses sem quinzena, a medição mensal
   const quinz = det.data?.quinz ?? [];
   const mesesComQuinzena = new Set(quinz.map((z) => z.data.slice(0, 7)));
+  const indic = (x: Medicao | MedicaoQuinzenal) => ({
+    valor: x.valor_indicador == null ? null : Number(x.valor_indicador), esperado: x.valor_esperado == null ? null : Number(x.valor_esperado),
+    ajuste: !!x.ajuste_manual, justificativa: x.justificativa_ajuste ?? null,
+    calculada: x.pontuacao_calculada == null ? null : Number(x.pontuacao_calculada),
+  });
   const linhasMed = [
-    ...quinz.map((z) => ({ chave: 'q' + z.id, data: z.data, quinzenal: true, pontuacao: z.pontuacao, expectativa: z.expectativa_final, feedback: z.feedback, med: null as Medicao | null })),
+    ...quinz.map((z) => ({ chave: 'q' + z.id, data: z.data, quinzenal: true, pontuacao: z.pontuacao, expectativa: z.expectativa_final, feedback: z.feedback, med: null as Medicao | null, ...indic(z) })),
     ...meds.filter((m) => !mesesComQuinzena.has(m.competencia.slice(0, 7)))
-      .map((m) => ({ chave: m.id, data: m.competencia, quinzenal: false, pontuacao: m.pontuacao as number | null, expectativa: m.expectativa_final, feedback: m.feedback, med: m as Medicao | null })),
+      .map((m) => ({ chave: m.id, data: m.competencia, quinzenal: false, pontuacao: m.pontuacao as number | null, expectativa: m.expectativa_final, feedback: m.feedback, med: m as Medicao | null, ...indic(m) })),
   ].sort((a, b) => b.data.localeCompare(a.data));
+  const ind = c.criterio_indicadores ?? null;
+  const ultimoValor = linhasMed.find((l) => l.valor != null) ?? null;
   const souResp = papelAtivo === 'usuario' && !!perfil?.unidade_id && r.unidadeCriterio === perfil.unidade_id;
   // validado pelo gestor: a unidade não altera mais nada (o banco também bloqueia)
   const validadoEm = acomp?.validado_em ?? r.validadoEm;
@@ -161,6 +170,9 @@ export default function CriterioDetalhe() {
         {certame?.url_regulamento && <p style={{ marginTop: 12 }}><a href={certame.url_regulamento} target="_blank" rel="noopener">Regulamento oficial <Icon n="externo" style={{ width: 12, height: 12 }} /></a></p>}
       </CardRecolhivel>
 
+      {ind && <CartaoIndicador c={c} ind={ind} ramo={tribunal?.ramo} max={r.max}
+        ultimo={ultimoValor ? { valor: ultimoValor.valor!, data: ultimoValor.data, quinzenal: ultimoValor.quinzenal, esperado: ultimoValor.esperado } : null} />}
+
       {r.oficial && <CartaoOficial r={r} />}
 
       <div class="grid g2 topo">
@@ -213,12 +225,13 @@ export default function CriterioDetalhe() {
         {fonte !== 'manual' && <div style={{ padding: '0 16px 12px' }}><div class="alert info small">Pontuação coletada automaticamente ({FONTE_CURTA[fonte]}){isGestor ? ' — o gestor pode corrigir manualmente.' : ': a unidade registra a expectativa e o feedback.'}</div></div>}
         {det.carregando ? <Loading /> : linhasMed.length ? (
           <div class="table-wrap"><table class="t medicoes">
-            <thead><tr><th>Data</th><th class="n">Pontuação</th><th class="n">Expectativa final</th><th>Feedback</th>{podeEditar && <th />}</tr></thead>
+            <thead><tr><th>Data</th>{ind && <th class="n">Indicador</th>}<th class="n">Pontuação</th><th class="n">Expectativa final</th><th>Feedback</th>{podeEditar && <th />}</tr></thead>
             <tbody>
               {linhasMed.map((l) => (
                 <tr key={l.chave}>
                   <td class="nowrap"><b>{l.quinzenal ? dataBR(l.data) : mesLongo(l.data)}</b>{!l.quinzenal && <span class="sub faint">mensal</span>}</td>
-                  <td class="n num">{num(l.pontuacao)}</td>
+                  {ind && <td class="n num nowrap">{fmtValor(l.valor, ind)}{l.esperado != null && <span class="sub faint">esperado: {fmtValor(l.esperado, ind)}</span>}</td>}
+                  <td class="n num">{num(l.pontuacao)}{l.ajuste && <span class="sub" title={l.justificativa ?? ''}>ajuste manual{l.calculada != null ? ` · faixa: ${num(l.calculada)}` : ''}</span>}</td>
                   <td class="n num">{num(l.expectativa)}</td>
                   <td class="feedback">{l.feedback || <span class="faint">—</span>}</td>
                   {podeEditar && <td class="nowrap">
@@ -275,10 +288,54 @@ export default function CriterioDetalhe() {
           onClose={() => setEditAcomp(false)} onSaved={() => { setEditAcomp(false); aposSalvar(); }} />
       )}
       {editMed && tribunal && (
-        <FormMedicao tribunalId={tribunal.id} criterioId={c.id} max={r.max} med={editMed} meses={mesesCertame} existentes={meds}
+        <FormMedicao tribunalId={tribunal.id} criterio={c} ramo={tribunal.ramo} max={r.max} med={editMed} meses={mesesCertame} existentes={meds}
           onClose={() => setEditMed(null)} onSaved={() => { setEditMed(null); aposSalvar(); }} />
       )}
     </>
+  );
+}
+
+/** Indicador do item: valor mais recente, faixa em que caiu, próxima faixa e a tabela de faixas do ramo. */
+function CartaoIndicador({ c, ind, ramo, max, ultimo }: {
+  c: Criterio; ind: CriterioIndicador; ramo: string | undefined; max: number;
+  ultimo: { valor: number; data: string; quinzenal: boolean; esperado: number | null } | null;
+}) {
+  const faixas = faixasDoRamo(c, ramo);
+  const e = ultimo ? enquadrar(c, ramo, max, ultimo.valor) : null;
+  const prox = textoProxima(e, ind);
+  return (
+    <CardRecolhivel id="indicador" rotulo="indicador" titulo={<h3>Indicador</h3>} sub={ind.nome}
+      acoes={<span class="badge">{TIPO_INDICADOR[ind.tipo]}</span>}>
+      <div class="grid g3">
+        <div class="kpi"><span class="label">Último valor</span><span class="value">{ultimo ? fmtValor(ultimo.valor, ind) : '—'}</span>
+          <span class="sub">{ultimo ? `medição de ${ultimo.quinzenal ? dataBR(ultimo.data) : mesLongo(ultimo.data)}` : 'nenhum valor registrado'}</span></div>
+        <div class="kpi"><span class="label">Pontuação pela faixa</span><span class="value">{e ? `${num(e.pontos)} / ${num(max)}` : '—'}</span>
+          <span class="sub">{e?.faixa ? (ind.tipo === 'sim_nao' ? 'requisito atendido' : `faixa ${rotuloFaixa(e.faixa, ind)}`) : e ? 'fora das faixas que pontuam' : ind.tipo === 'manual' ? 'regra composta: pontuação informada' : '—'}</span></div>
+        <div class="kpi"><span class="label">Próxima faixa</span><span class="value" style={{ fontSize: 15 }}>{prox ?? (e && e.pontos >= max ? 'Pontuação máxima' : '—')}</span>
+          <span class="sub">{ultimo?.esperado != null ? `valor esperado ao final: ${fmtValor(ultimo.esperado, ind)}` : ''}</span></div>
+      </div>
+      {ind.tipo !== 'manual' && faixas.length > 0 && (
+        <div class="table-wrap" style={{ marginTop: 12 }}><table class="t">
+          <thead><tr><th>Faixa {ind.unidade && ind.tipo !== 'sim_nao' ? `(${ind.unidade})` : ''}</th><th class="n">Pontos</th></tr></thead>
+          <tbody>{[...faixas].sort((a, b) => pontosDaFaixa(b, max) - pontosDaFaixa(a, max)).map((f) => {
+            const atual = e?.faixa?.id === f.id;
+            return (
+              <tr key={f.id} style={atual ? { background: 'var(--surface-2)', fontWeight: 600 } : undefined}>
+                <td>{rotuloFaixa(f, ind)}{atual && <span class="badge accent" style={{ marginLeft: 8 }}>valor atual</span>}</td>
+                <td class="n num">{num(pontosDaFaixa(f, max))}</td>
+              </tr>
+            );
+          })}</tbody>
+        </table></div>
+      )}
+      <dl class="dl" style={{ marginTop: 12 }}>
+        <dt>Unidade</dt><dd>{ind.unidade}{ind.tipo === 'faixas' ? ` · ${ind.casas_decimais} casa(s) decimal(is)${ind.sentido ? ` · ${ind.sentido === 'menor_melhor' ? 'quanto menor, melhor' : 'quanto maior, melhor'}` : ''}` : ''}</dd>
+        {ind.formula && <><dt>Cálculo</dt><dd>{ind.formula}</dd></>}
+        {ind.fonte && <><dt>Onde obter o valor</dt><dd>{ind.fonte}</dd></>}
+      </dl>
+      {ind.observacao && <div class="alert info small" style={{ marginTop: 8 }}>{ind.observacao}</div>}
+      {!ind.revisado_em && <p class="small faint" style={{ marginTop: 8 }}>Faixas extraídas do texto do regulamento; ainda não conferidas pelo administrador.</p>}
+    </CardRecolhivel>
   );
 }
 
@@ -443,13 +500,23 @@ function EscolherStakeholders({ unidades, marcadas, onClose, onOk }: {
   );
 }
 
-function FormMedicao({ tribunalId, criterioId, max, med, meses, existentes, onClose, onSaved }: {
-  tribunalId: string; criterioId: string; max: number; med: Partial<Medicao>; meses: string[]; existentes: Medicao[];
+const numero = (v: string) => normNumero(v);
+const txt = (v: number | null | undefined) => (v == null ? '' : String(v).replace('.', ','));
+
+function FormMedicao({ tribunalId, criterio, ramo, max, med, meses, existentes, onClose, onSaved }: {
+  tribunalId: string; criterio: Criterio; ramo: string; max: number; med: Partial<Medicao>; meses: string[]; existentes: Medicao[];
   onClose: () => void; onSaved: () => void;
 }) {
+  const ind = criterio.criterio_indicadores ?? null;
+  const calcula = indicadorCalcula(criterio);
+  const simNao = ind?.tipo === 'sim_nao';
   const [comp, setComp] = useState(med.competencia ?? meses[0]);
   const [pont, setPont] = useState(med.pontuacao?.toString() ?? '');
   const [exp, setExp] = useState(med.expectativa_final?.toString() ?? '');
+  const [valor, setValor] = useState(txt(med.valor_indicador));
+  const [esperado, setEsperado] = useState(txt(med.valor_esperado));
+  const [ajuste, setAjuste] = useState(!!med.ajuste_manual);
+  const [just, setJust] = useState(med.justificativa_ajuste ?? '');
   const [fb, setFb] = useState(med.feedback ?? '');
   const [erro, setErro] = useState('');
   const [salvando, setSalvando] = useState(false);
@@ -459,23 +526,53 @@ function FormMedicao({ tribunalId, criterioId, max, med, meses, existentes, onCl
   useEffect(() => {
     if (!med.id) {
       const e = existentes.find((m) => m.competencia === comp);
-      if (e) { setPont(String(e.pontuacao)); setExp(e.expectativa_final?.toString() ?? ''); setFb(e.feedback ?? ''); }
+      if (e) {
+        setPont(String(e.pontuacao)); setExp(e.expectativa_final?.toString() ?? ''); setFb(e.feedback ?? '');
+        setValor(txt(e.valor_indicador)); setEsperado(txt(e.valor_esperado)); setAjuste(!!e.ajuste_manual); setJust(e.justificativa_ajuste ?? '');
+      }
     }
   }, [comp]);
+  const nValor = numero(valor), nEsperado = numero(esperado);
+  const eValor = calcula ? enquadrar(criterio, ramo, max, nValor) : null;
+  const eEsperado = calcula ? enquadrar(criterio, ramo, max, nEsperado) : null;
+  const manual = !calcula || ajuste;   // pontuação digitada (sem faixas, regra composta ou ajuste)
 
   const salvar = async (e: Event) => {
     e.preventDefault(); setErro('');
-    const p = Number(pont.replace(',', '.'));
-    const x = exp === '' ? null : Number(exp.replace(',', '.'));
-    if (pont === '' || Number.isNaN(p) || p < 0 || p > max) { setErro(`Informe a pontuação entre 0 e ${num(max)}.`); return; }
-    if (x != null && (Number.isNaN(x) || x < 0 || x > max)) { setErro(`A expectativa deve estar entre 0 e ${num(max)}.`); return; }
+    if (ind && ((valor !== '' && (nValor == null || Number.isNaN(nValor))) || (esperado !== '' && (nEsperado == null || Number.isNaN(nEsperado))))) {
+      setErro('Valor do indicador inválido.'); return;
+    }
+    let p: number, x: number | null;
+    if (manual) {
+      p = Number(pont.replace(',', '.'));
+      x = exp === '' ? null : Number(exp.replace(',', '.'));
+      if (pont === '' || Number.isNaN(p) || p < 0 || p > max) { setErro(`Informe a pontuação entre 0 e ${num(max)}.`); return; }
+      if (x != null && (Number.isNaN(x) || x < 0 || x > max)) { setErro(`A expectativa deve estar entre 0 e ${num(max)}.`); return; }
+      if (calcula && ajuste && !just.trim()) { setErro('Explique o motivo do ajuste manual da pontuação.'); return; }
+    } else {
+      if (!eValor) { setErro(simNao ? 'Informe se o requisito foi atendido.' : 'Informe o valor do indicador no mês.'); return; }
+      p = eValor.pontos;
+      x = eEsperado ? eEsperado.pontos : null;
+    }
     setSalvando(true);
     const { error } = await sb.from('medicoes').upsert(
-      { tribunal_id: tribunalId, criterio_id: criterioId, competencia: comp, pontuacao: p, expectativa_final: x, feedback: fb.trim() || null, origem: 'manual' },
+      { tribunal_id: tribunalId, criterio_id: criterio.id, competencia: comp, pontuacao: p, expectativa_final: x, feedback: fb.trim() || null, origem: 'manual',
+        ...(ind ? { valor_indicador: nValor, valor_esperado: nEsperado, ajuste_manual: calcula && ajuste, justificativa_ajuste: calcula && ajuste ? just.trim() : null } : {}) },
       { onConflict: 'tribunal_id,criterio_id,competencia' });
     setSalvando(false);
     if (error) setErro(msgErro(error)); else { toast('Medição registrada.'); onSaved(); }
   };
+  const campoValor = (rotulo: string, v: string, set: (s: string) => void) => simNao ? (
+    <Field label={rotulo}>
+      <select class="select" value={v} onChange={(e) => set((e.target as HTMLSelectElement).value)}>
+        <option value="">— selecione —</option><option value="1">Atendido</option><option value="0">Não atendido</option>
+      </select>
+    </Field>
+  ) : (
+    <Field label={`${rotulo}${ind?.unidade && ind.unidade !== 'quantidade' ? ` (${ind.unidade})` : ''}`}>
+      <input class="input" inputMode="decimal" value={v} onInput={(e) => set((e.target as HTMLInputElement).value)} />
+    </Field>
+  );
 
   return (
     <Modal titulo={med.id ? 'Editar medição' : 'Registrar medição mensal'} onClose={onClose}
@@ -488,10 +585,39 @@ function FormMedicao({ tribunalId, criterioId, max, med, meses, existentes, onCl
           </select>
         </Field>
         {jaExiste && <div class="alert info small">Já existe medição nesta competência — ela será atualizada.</div>}
-        <div class="grid g2">
-          <Field label={`Pontuação no mês (máx. ${num(max)})`}><input class="input" inputMode="decimal" required value={pont} onInput={(e) => setPont((e.target as HTMLInputElement).value)} /></Field>
-          <Field label="Expectativa de pontuação final"><input class="input" inputMode="decimal" value={exp} onInput={(e) => setExp((e.target as HTMLInputElement).value)} /></Field>
-        </div>
+        {ind && (
+          <div class="stack" style={{ gap: 8 }}>
+            <span class="campo-rotulo">Indicador: {ind.nome}</span>
+            <div class="grid g2">
+              {campoValor(simNao ? 'Situação no mês' : 'Valor do indicador no mês', valor, setValor)}
+              {campoValor(simNao ? 'Situação esperada ao final' : 'Valor esperado ao final do período', esperado, setEsperado)}
+            </div>
+            {calcula && (
+              <div class="alert info small">
+                Pontuação pela faixa: <b>{eValor ? `${num(eValor.pontos)} / ${num(max)} pts` : '—'}</b>
+                {eValor?.faixa && !simNao && <> (faixa {rotuloFaixa(eValor.faixa, ind)})</>}
+                {' · '}Expectativa: <b>{eEsperado ? `${num(eEsperado.pontos)} pts` : '—'}</b>
+                {textoProxima(eValor, ind) && <div>{textoProxima(eValor, ind)}</div>}
+              </div>
+            )}
+            {!calcula && <p class="small muted">{ind.tipo === 'manual' ? 'Regra composta: informe a pontuação; o valor do indicador fica registrado.' : 'Sem faixas cadastradas: informe a pontuação.'}</p>}
+            {calcula && (
+              <label class="check small"><input type="checkbox" checked={ajuste} onChange={(e) => setAjuste((e.target as HTMLInputElement).checked)} />
+                Ajustar a pontuação manualmente (ex.: dado inconsistente, decisão da Comissão)</label>
+            )}
+          </div>
+        )}
+        {manual && (
+          <div class="grid g2">
+            <Field label={`Pontuação no mês (máx. ${num(max)})`}><input class="input" inputMode="decimal" required value={pont} onInput={(e) => setPont((e.target as HTMLInputElement).value)} /></Field>
+            <Field label="Expectativa de pontuação final"><input class="input" inputMode="decimal" value={exp} onInput={(e) => setExp((e.target as HTMLInputElement).value)} /></Field>
+          </div>
+        )}
+        {calcula && ajuste && (
+          <Field label="Justificativa do ajuste (obrigatória)">
+            <textarea class="textarea" rows={2} value={just} onInput={(e) => setJust((e.target as HTMLTextAreaElement).value)} />
+          </Field>
+        )}
         <Field label={`Feedback (${fb.length}/200)`}>
           <textarea class="textarea" maxLength={200} rows={3} value={fb} onInput={(e) => setFb((e.target as HTMLTextAreaElement).value)} placeholder="Ex.: dados extraídos do DataJud; aguardando validação da unidade." />
         </Field>
