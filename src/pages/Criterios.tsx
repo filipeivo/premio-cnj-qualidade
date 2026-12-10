@@ -18,6 +18,7 @@ export default function Criterios() {
   const [aba, setAba] = useState<'premio' | 'sub'>('premio');
   const [busca, setBusca] = useState('');
   const [eixo, setEixo] = useState('');
+  const [tipo, setTipo] = useState(''); // sub-prêmio (aba Sub-prêmios)
   const [sit, setSit] = useState('');
   const [uni, setUni] = useState('');
   // responsável escolhido direto na tabela (gestor), antes de o painel ser recarregado
@@ -51,7 +52,8 @@ export default function Criterios() {
     let l: ResultadoCriterio[] = aba === 'premio' ? res.criterios : res.subpremios.flatMap((s) => s.criterios);
     // usuário de unidade: somente os itens em que a sua unidade é a responsável (o painel já vem filtrado)
     if (soUnidade) l = l.filter((r) => !!perfil?.unidade_id && r.unidadeCriterio === perfil.unidade_id);
-    if (eixo) l = l.filter((r) => r.criterio.eixo_id === eixo);
+    if (aba === 'premio' && eixo) l = l.filter((r) => r.criterio.eixo_id === eixo);
+    if (aba === 'sub' && tipo) l = l.filter((r) => r.criterio.subpremio_id === tipo);
     if (sit === '_validado') l = l.filter((r) => !!validadoDe(r));
     else if (sit === '_pronto') l = l.filter((r) => !validadoDe(r) && pendDe(r).length === 0);
     else if (sit) l = l.filter((r) => r.situacao === sit);
@@ -59,7 +61,7 @@ export default function Criterios() {
     const b = busca.trim().toLowerCase();
     if (b) l = l.filter((r) => [r.criterio.codigo, r.criterio.referencia, r.criterio.apelido, r.criterio.titulo, r.criterio.descricao, r.requisito?.titulo].join(' ').toLowerCase().includes(b));
     return l;
-  }, [res, aba, soUnidade, eixo, sit, uni, busca, perfil?.unidade_id, respLocal, preench.data]);
+  }, [res, aba, soUnidade, eixo, tipo, sit, uni, busca, perfil?.unidade_id, respLocal, preench.data]);
 
   const definirResponsavel = async (r: ResultadoCriterio, valor: string) => {
     if (!tribunal) return;
@@ -101,10 +103,17 @@ export default function Criterios() {
           <Icon n="busca" style={{ position: 'absolute', left: 11, top: 8, width: 15, color: 'var(--text-3)' }} />
           <input class="input sm" style={{ paddingLeft: 32 }} placeholder="Buscar por ID, artigo ou título" value={busca} onInput={(e) => setBusca((e.target as HTMLInputElement).value)} aria-label="Buscar" />
         </div>
-        <select class="select sm" style={{ width: 'auto' }} value={eixo} onChange={(e) => setEixo((e.target as HTMLSelectElement).value)} aria-label="Eixo">
-          <option value="">Todos os eixos</option>
-          {est.eixos.map((e) => <option value={e.id}>{e.nome}</option>)}
-        </select>
+        {aba === 'sub' ? (
+          <select class="select sm" style={{ width: 'auto' }} value={tipo} onChange={(e) => setTipo((e.target as HTMLSelectElement).value)} aria-label="Tipo de prêmio">
+            <option value="">Todos os tipos de prêmio</option>
+            {res.subpremios.map((s) => <option value={s.id}>{s.nome}</option>)}
+          </select>
+        ) : (
+          <select class="select sm" style={{ width: 'auto' }} value={eixo} onChange={(e) => setEixo((e.target as HTMLSelectElement).value)} aria-label="Eixo">
+            <option value="">Todos os eixos</option>
+            {est.eixos.map((e) => <option value={e.id}>{e.nome}</option>)}
+          </select>
+        )}
         <select class="select sm" style={{ width: 'auto' }} value={sit} onChange={(e) => setSit((e.target as HTMLSelectElement).value)} aria-label="Situação">
           <option value="">Todas as situações</option>
           {Object.entries(SITUACAO).map(([k, v]) => <option value={k}>{v}</option>)}
@@ -173,7 +182,7 @@ export default function Criterios() {
           </table></div>
         ) : (
           <Empty icone="lista">
-            {soUnidade && !busca && !eixo && !sit ? 'Nenhum critério atribuído à sua unidade. O gestor do Prêmio define as unidades responsáveis em cada critério.' : 'Nenhum critério encontrado com esses filtros.'}
+            {soUnidade && !busca && !(aba === 'premio' ? eixo : tipo) && !sit ? 'Nenhum critério atribuído à sua unidade. O gestor do Prêmio define as unidades responsáveis em cada critério.' : 'Nenhum critério encontrado com esses filtros.'}
           </Empty>
         )}
       </div>
