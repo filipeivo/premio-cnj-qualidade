@@ -1,7 +1,7 @@
 # Análise do sistema · melhorias, desempenho, segurança, UX e banco de dados
 
 Análise: 10/12/2026, sobre o banco até a migração 027 (commit `3444f27`). Atualizado em 10/12/2026 com o que foi implementado.
-Diagrama do banco atual (após a 032): [`esquema-banco.png`](esquema-banco.png) ou [`esquema-banco.svg`](esquema-banco.svg),
+Diagrama do banco atual (após a 036): [`esquema-banco.png`](esquema-banco.png) ou [`esquema-banco.svg`](esquema-banco.svg),
 gerado por `scripts/gerar-diagrama-er.py`.
 
 ## Situação da implementação

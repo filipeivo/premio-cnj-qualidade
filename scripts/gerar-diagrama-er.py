@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Diagrama ER do banco (Graphviz): docs/esquema-banco.dot, .png e .svg.
 
-Estado retratado: depois da migração 032. A lista de tabelas e relacionamentos é mantida à mão (colunas principais, sem as de
+Estado retratado: depois da migração 036. A lista de tabelas e relacionamentos é mantida à mão (colunas principais, sem as de
 auditoria); ao criar tabela ou chave estrangeira, acrescente aqui. Conferência: com --conferir <arquivo> (saída de
 `select conrelid::regclass, string_agg(coluna), confrelid::regclass` das FKs), o script lista as FKs do banco que faltam no desenho.
 Uso: python3 scripts/gerar-diagrama-er.py   (precisa do Graphviz para gerar .png/.svg)
@@ -37,11 +37,12 @@ T = {
     'selos': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('nome', 'text', ''), ('percentual_minimo', 'numeric · limiar geral', ''), ('ordem', 'int', '')]),
     'selo_faixas': (REGRAS, [('id', 'uuid', 'pk'), ('selo_id', 'uuid', 'fk'), ('ramo', 'text', 'fk'), ('porte', 'text', ''),
                              ('acima_de / piso', 'numeric', ''), ('colocacao', 'int', ''), ('escopo', 'text', '')]),
-    'subpremios': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('criterio_id', 'uuid', 'fk'), ('nome', 'text', '')]),
+    'subpremios': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('criterio_id', 'uuid', 'fk'),
+                            ('requisito_id', 'uuid · requisito que apura', 'fk'), ('nome', 'text', '')]),
     'requisitos': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('eixo_id', 'uuid', 'fk'), ('codigo', 'text', 'uk'),
                             ('teto', 'numeric', ''), ('requisito_anterior_id', 'uuid', 'fk'), ('serie', 'text', '')]),
     'criterios': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('requisito_id', 'uuid', 'fk'), ('eixo_id', 'uuid · do requisito', 'der'),
-                           ('subpremio_id', 'uuid', 'fk'), ('codigo / apelido', 'text', ''), ('criterio_anterior_id', 'uuid', 'fk'),
+                           ('subpremio_id', 'uuid · do sub-prêmio', 'fk'), ('codigo / apelido', 'text', ''), ('criterio_anterior_id', 'uuid', 'fk'),
                            ('serie', 'text', ''), ('fonte', 'fonte_medicao_t', ''), ('ativo', 'bool', '')]),
     'criterio_ramos': (REGRAS, [('criterio_id', 'uuid', 'pkfk'), ('ramo', 'text', 'pkfk'), ('pontuacao_maxima', 'numeric', ''), ('parametros', 'text', '')]),
     'criterio_tribunais': (REGRAS, [('criterio_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('pontuacao_maxima', 'numeric · vazio = não se aplica', ''), ('motivo', 'text', '')]),
@@ -80,14 +81,15 @@ T = {
     'resultados_publicos_cache': (OFIC, [('certame_id', 'uuid', 'pkfk'), ('dados', 'jsonb', ''), ('gerado_em', 'timestamptz · 10 min', '')]),
 
     'medicao_config': (CICLO, [('certame_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('periodicidade', 'text', ''), ('prazo_dias', 'int', ''),
-                               ('inicio', 'date', ''), ('atualizado_por', 'uuid', 'fk')]),
+                               ('inicio', 'date · a partir de', ''), ('regra', 'text · dia_fixo | dia_semana', ''),
+                               ('dias / semanas', 'int[]', ''), ('dia_semana', 'int · 0 = domingo', ''), ('atualizado_por', 'uuid', 'fk')]),
     'ciclos_medicao': (CICLO, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('tribunal_id', 'uuid', 'fk'), ('data_referencia', 'date', 'uk'),
                                ('abre_em / fecha_em', 'date', ''), ('aviso/lembrete/resumo_em', 'timestamptz', '')]),
     'ciclo_envios': (CICLO, [('ciclo_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('unidade_id', 'uuid', 'pkfk'), ('enviado_em / _por', 'ts / uuid', '')]),
     'ciclo_reaberturas': (CICLO, [('ciclo_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('unidade_id', 'uuid', 'pkfk'), ('ate', 'date', '')]),
     'emails_fila': (CICLO, [('id', 'uuid', 'pk'), ('chave', 'text', 'uk'), ('tipo', 'text', ''), ('para / nome', 'text', ''),
                             ('ciclo_id', 'uuid', 'fk'), ('tribunal_id', 'uuid', 'fk'), ('enviado_em / tentativas', 'ts / int · 180 dias', '')]),
-    'config_sistema': (CICLO, [('chave', 'text', 'pk'), ('valor', 'text', '')]),
+    'config_sistema': (CICLO, [('chave', 'text · mfa_admin, cadastro_dominios…', 'pk'), ('valor', 'text', '')]),
 
     'auditoria': (AUDIT, [('id', 'bigint', 'pk'), ('em', 'timestamptz', ''), ('usuario_id', 'uuid', ''), ('tabela / operacao', 'text', ''),
                           ('registro', 'text', ''), ('tribunal_id / criterio_id', 'uuid · sem FK', ''), ('antes / depois', 'jsonb', ''),
@@ -100,7 +102,7 @@ E = [
     ('tribunais', 'ramo', 'ramos', 'n1', 'a'),
     ('eixos', 'certame_id', 'certames', 'n1', 'c'), ('selos', 'certame_id', 'certames', 'n1', 'c'),
     ('selo_faixas', 'selo_id', 'selos', 'n1', 'c'), ('selo_faixas', 'ramo', 'ramos', 'n1', 'a'),
-    ('subpremios', 'certame_id', 'certames', 'n1', 'c'), ('subpremios', 'criterio_id', 'criterios', 'n1', 'n'),
+    ('subpremios', 'certame_id', 'certames', 'n1', 'c'), ('subpremios', 'criterio_id', 'criterios', 'n1', 'n'), ('subpremios', 'requisito_id', 'requisitos', 'n1', 'n'),
     ('requisitos', 'certame_id', 'certames', 'n1', 'c'), ('requisitos', 'eixo_id', 'eixos', 'n1', 'n'), ('requisitos', 'requisito_anterior_id', 'requisitos', 'self', 'n'),
     ('criterios', 'certame_id', 'certames', 'n1', 'c'), ('criterios', 'requisito_id', 'requisitos', 'n1', 'n'), ('criterios', 'eixo_id', 'eixos', 'n1', 'n'),
     ('criterios', 'subpremio_id', 'subpremios', 'n1', 'c'), ('criterios', 'criterio_anterior_id', 'criterios', 'self', 'n'),
@@ -175,7 +177,7 @@ def dot():
             + '</FONT></TD></TR>')
     out = ['digraph ER {',
            f'  graph [rankdir=LR, fontname="{FONTE}", fontsize=22, labelloc=t, nodesep=0.35, ranksep=1.1, pad=0.4, splines=true, newrank=true,',
-           '         label=<<B>Prêmio CNJ de Qualidade · esquema do banco (Supabase/Postgres) após a migração 032</B><BR/>'
+           '         label=<<B>Prêmio CNJ de Qualidade · esquema do banco (Supabase/Postgres) após a migração 036</B><BR/>'
            f'<FONT POINT-SIZE="13" COLOR="#5b6270">{len(T) - 1} tabelas (+ auth.users) · {sum(1 for e in E if e[3] != "trig")} relacionamentos · '
            'PK = chave primária · FK = chave estrangeira · UK = chave única · colunas de controle (created_at, updated_by…) omitidas</FONT>>];',
            f'  node [shape=plaintext, fontname="{FONTE}"];',
