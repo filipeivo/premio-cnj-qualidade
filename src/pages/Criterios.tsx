@@ -83,6 +83,7 @@ export default function Criterios() {
   if (erro) return <Erro msg={erro} />;
   if (carregando || !res || !est) return <Loading />;
   const sub = new Map(est.subpremios.map((s) => [s.id, s.nome]));
+  const subIdx = new Map(res.subpremios.map((s, i) => [s.id, i]));
 
   return (
     <>
@@ -104,8 +105,8 @@ export default function Criterios() {
           <input class="input sm" style={{ paddingLeft: 32 }} placeholder="Buscar por ID, artigo ou título" value={busca} onInput={(e) => setBusca((e.target as HTMLInputElement).value)} aria-label="Buscar" />
         </div>
         {aba === 'sub' ? (
-          <select class="select sm" style={{ width: 'auto' }} value={tipo} onChange={(e) => setTipo((e.target as HTMLSelectElement).value)} aria-label="Tipo de prêmio">
-            <option value="">Todos os tipos de prêmio</option>
+          <select class="select sm" style={{ width: 'auto' }} value={tipo} onChange={(e) => setTipo((e.target as HTMLSelectElement).value)} aria-label="Certame">
+            <option value="">Todos os certames</option>
             {res.subpremios.map((s) => <option value={s.id}>{s.nome}</option>)}
           </select>
         ) : (
@@ -132,22 +133,36 @@ export default function Criterios() {
         {lista.length ? (
           <div class="table-wrap"><table class="t">
             <thead><tr>
-              <th>Critério</th><th>Eixo</th><th>Responsável</th><th>Situação</th><th>Alcance</th>
+              <th>Critério</th><th>{aba === 'sub' ? 'Certame' : 'Eixo'}</th><th>Responsável</th><th>Situação</th><th>Alcance</th>
               <th class="n">Atual</th><th class="n">Expectativa</th><th>Última</th>
             </tr></thead>
             <tbody>
               {lista.map((r) => {
                 const ei = r.criterio.eixo_id ? eixoIdx.get(r.criterio.eixo_id) ?? -1 : -1;
+                const sp = r.criterio.subpremio_id;
+                // cor da linha: na aba Sub-prêmios segue o sub-prêmio (coluna Certame); na outra, o eixo
+                const ci = aba === 'sub' ? (sp ? subIdx.get(sp) ?? -1 : -1) : ei;
                 return (
                   <tr class="click" key={r.criterio.id} onClick={() => route('/criterios/' + r.criterio.id)}>
                     <td style={{ minWidth: 180 }}>
                       <NomeCriterio c={r.criterio} />
-                      {r.criterio.subpremio_id && <span class="badge" style={{ marginLeft: 6 }}>{sub.get(r.criterio.subpremio_id)}</span>}
                       <span class="sub">{r.criterio.titulo}</span>
                       {r.criterio.referencia && <span class="sub faint">{r.criterio.referencia}{r.requisito && r.requisito.titulo !== r.criterio.titulo ? ` · ${r.requisito.titulo}` : ''}</span>}
                       <span class="sub faint">{r.foraDaBase ? 'fora da base · ' : ''}{TEMPORALIDADE[r.criterio.temporalidade]} · {r.criterio.unidade_medida}</span>
                     </td>
-                    <td class="nowrap"><span class="status"><i style={{ width: 8, height: 8, borderRadius: 2, background: ei >= 0 ? corSerie(ei) : 'var(--neutral)' }} />{ei >= 0 ? est.eixos[ei].nome : '—'}</span></td>
+                    {aba === 'sub' ? (
+                      <td style={{ minWidth: 160, maxWidth: 240 }} onClick={(e) => e.stopPropagation()}>
+                        {sp ? (
+                          <button type="button" class={'status filtro-cel' + (tipo === sp ? ' ativo' : '')} aria-pressed={tipo === sp}
+                            title={tipo === sp ? 'Remover o filtro deste certame' : 'Filtrar por este certame'}
+                            onClick={() => setTipo(tipo === sp ? '' : sp)}>
+                            <i style={{ width: 8, height: 8, borderRadius: 2, flex: 'none', background: ci >= 0 ? corSerie(ci) : 'var(--neutral)' }} />{sub.get(sp) ?? '—'}
+                          </button>
+                        ) : '—'}
+                      </td>
+                    ) : (
+                      <td class="nowrap"><span class="status"><i style={{ width: 8, height: 8, borderRadius: 2, background: ei >= 0 ? corSerie(ei) : 'var(--neutral)' }} />{ei >= 0 ? est.eixos[ei].nome : '—'}</span></td>
+                    )}
                     {isGestor ? (
                       <td class="nowrap" onClick={(e) => e.stopPropagation()}>
                         <select class={'select sm resp-select' + (respDe(r) ? '' : ' vazio')} value={respDe(r) ?? ''}
@@ -171,7 +186,7 @@ export default function Criterios() {
                         ['Validado', !!validadoDe(r)],
                       ]} />
                     </td>
-                    <td><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} cor={ei >= 0 ? corSerie(ei) : undefined} /></td>
+                    <td><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} cor={ci >= 0 ? corSerie(ci) : undefined} /></td>
                     <td class="n num nowrap">{(() => { const rot = rotuloPontuacao(r, num); return <>{rot.valor}{rot.sub && <span class="sub">{rot.sub}</span>}</>; })()}</td>
                     <td class="n num">{r.oficial ? <span class="badge">final CNJ</span> : num(r.expectativa)}{r.meta != null && <span class="sub">meta {num(r.meta)}</span>}</td>
                     <td class="nowrap small muted">{r.ultima ? mesCurto(r.ultima, true) : '—'}</td>

@@ -360,6 +360,10 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 
 .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); white-space: nowrap; }
 .status svg { width: 14px; height: 14px; flex: none; }
+/* célula clicável que aplica/remove um filtro da lista (ex.: coluna Certame dos sub-prêmios) */
+.filtro-cel { white-space: normal; text-align: left; background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 4px; font: inherit; font-size: 12px; cursor: pointer; }
+.filtro-cel:hover { background: var(--hover); color: var(--text); }
+.filtro-cel.ativo { color: var(--text); font-weight: 600; }
 
 /* página de detalhes */
 .dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; font-size: 13px; align-content: start; }
