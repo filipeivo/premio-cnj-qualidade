@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { sb, msgErro } from '../lib/supabase';
-import { getTribunais } from '../lib/data';
+import { getTribunais, getTotalCertames } from '../lib/data';
 import type { Tribunal } from '../lib/types';
-import { TRIBUNAIS, type Destaque, type Selo } from '../landing/destaques';
+import type { Destaque, Selo } from '../landing/destaques';
 import { Marca } from '../components/icons';
 import { Btn } from '../components/ui';
 import './landing.css';
@@ -10,10 +10,6 @@ import { Captcha, CHAVE_CAPTCHA } from '../components/Captcha';
 
 type Aba = 'entrar' | 'cadastrar' | 'recuperar';
 
-/** Certames do CNJ acompanhados: o Prêmio CNJ de Qualidade e os 7 subprêmios do certame ativo (2027): IDS,
-    iGov-TIC-JUD, IPopRuaJud, Conciliar é Legal, Equidade Racial (Iper), Juízo Verde e Ranking da Transparência.
-    Ao mudar os subprêmios (tabela subpremios), atualize este número. */
-const CERTAMES = 8;
 
 // Selo na frente da sigla do tribunal destacado no mapa (sem atributo style: a CSP bloqueia estilos inline).
 const medalha = (cor: string, aro: string) =>
@@ -25,14 +21,23 @@ const ICONE_SELO: Record<Selo, string> = Object.fromEntries(Object.entries({
   Prata: medalha('#d5d9e3', '#7d8494'),
 }).map(([selo, svg]) => [selo, `<i class="selo" title="${selo}"><svg viewBox="0 0 16 16" aria-hidden="true">${svg}</svg></i>`])) as Record<Selo, string>;
 
+/** Chamada do topo com as contagens do banco (tribunais ativos e certames); sem elas, texto sem números. */
+function chamada(tribunais: number, certames: number | null, falhou: boolean) {
+  if (tribunais && certames) return `${tribunais} tribunais, ${certames} certames do CNJ e 1 só painel`;
+  return falhou ? 'Tribunais e certames do CNJ em 1 só painel' : '\u00a0';
+}
+
 export default function Landing() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const rotulo = useRef<HTMLDivElement>(null);
   const [aba, setAba] = useState<Aba>('entrar');
   const [tribunais, setTribunais] = useState<Tribunal[]>([]);
+  const [certames, setCertames] = useState<number | null>(null);
+  const [semContagem, setSemContagem] = useState(false);
 
   useEffect(() => {
-    getTribunais().then(setTribunais).catch(() => {});
+    getTribunais().then(setTribunais).catch(() => setSemContagem(true));
+    getTotalCertames().then(setCertames).catch(() => setSemContagem(true));
     let destruir: (() => void) | null = null, vivo = true;
     const onDestaque = (d: Destaque, seq: number, x: number, y: number) => {
       const el = rotulo.current;
@@ -67,7 +72,7 @@ export default function Landing() {
       </header>
       <main class="landing-main">
         <section class="landing-copy">
-          <p class="landing-eyebrow">{TRIBUNAIS.length} tribunais, {CERTAMES} certames do CNJ e 1 só painel</p>
+          <p class="landing-eyebrow">{chamada(tribunais.filter((t) => t.ativo).length, certames, semContagem)}</p>
           <h1>Sistema de Avaliação e <em>Gestão de Desempenho</em></h1>
           <p class="landing-lead">
             Registre as medições, diagnósticos e planos de ação de cada critério do Prêmio CNJ de Qualidade e correlatos
