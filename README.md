@@ -206,6 +206,17 @@ linhas, com 36 penalidades e 2 pontos extras; os 73 premiados conferem com o res
 Nos mapas de 2024 as linhas sem alínea são separadas por regras sobre o texto do comentário, e a troca de letras do art. 9º, I nas
 fichas (b/e = cargos em comissão; c/f = funções comissionadas) é corrigida no desdobramento.
 
+## Relatório de resultados para a Alta Administração
+Relatório analítico (HTML e PDF A4, com capa, sumário, gráficos e apêndice dos critérios) sobre o resultado de um tribunal
+numa edição: pontos sensíveis em relação ao ano anterior e aos tribunais do mesmo porte, histórico desde 2020 e
+recomendações por selo para a edição seguinte.
+```bash
+python3 scripts/extrair-dados-relatorio.py   # fichas, selos e portes do banco → supabase/data/resultados_oficiais/relatorio/
+python3 scripts/gerar-relatorio-premio.py    # → docs/relatorios/premio-2026-tjsc/ (requer Playwright e pypdf)
+```
+O conteúdo analítico (perdas por item, diagnósticos, ações e pacotes por selo) fica em `scripts/relatorio_tjsc_2026_textos.py`;
+o gerador confere a soma das perdas com as fichas e preenche o sumário com as páginas do PDF.
+
 ## Acompanhamento importado da planilha do tribunal
 A PLANILHA_MESTRE do tribunal (abas MATRIZ, DIAGNÓSTICOS e MEDICOES) é carregada com
 ```bash
