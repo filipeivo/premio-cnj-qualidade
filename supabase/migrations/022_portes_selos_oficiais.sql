@@ -1,4 +1,4 @@
--- 029 · Porte dos tribunais por edição e listas oficiais de premiados do CNJ
+-- 022 · Porte dos tribunais por edição e listas oficiais de premiados do CNJ
 -- Gerado por scripts/gerar-selos.py a partir de supabase/data/portes_tribunais.json e selos_oficiais.json.
 -- Não edite à mão: altere os JSONs e gere de novo.
 

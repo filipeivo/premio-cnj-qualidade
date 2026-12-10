@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera supabase/migrations/029_portes_selos_oficiais.sql a partir de
+"""Gera supabase/migrations/022_portes_selos_oficiais.sql a partir de
    supabase/data/portes_tribunais.json (porte de cada tribunal por edição, Justiça em Números) e
    supabase/data/selos_oficiais.json (listas oficiais de premiados do CNJ, versão final).
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 DADOS = RAIZ / 'supabase' / 'data'
-SAIDA = RAIZ / 'supabase' / 'migrations' / '029_portes_selos_oficiais.sql'
+SAIDA = RAIZ / 'supabase' / 'migrations' / '022_portes_selos_oficiais.sql'
 SELOS = ('Excelência', 'Diamante', 'Ouro', 'Prata')
 
 
@@ -22,7 +22,7 @@ def q(v):
 def main():
     portes = json.loads((DADOS / 'portes_tribunais.json').read_text(encoding='utf-8'))
     oficiais = json.loads((DADOS / 'selos_oficiais.json').read_text(encoding='utf-8'))
-    L = ['-- 029 · Porte dos tribunais por edição e listas oficiais de premiados do CNJ',
+    L = ['-- 022 · Porte dos tribunais por edição e listas oficiais de premiados do CNJ',
          '-- Gerado por scripts/gerar-selos.py a partir de supabase/data/portes_tribunais.json e selos_oficiais.json.',
          '-- Não edite à mão: altere os JSONs e gere de novo.', '']
 

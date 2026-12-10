@@ -107,6 +107,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
           </a>
           <TrocaPerfil />
           <button class="btn ghost sm" style={{ width: '100%', justifyContent: 'flex-start' }} onClick={sair}><Icon n="sair" />Sair</button>
+          <div class="small faint" style={{ paddingLeft: 10, fontSize: 11 }}>versão {__VERSAO__}</div>
         </div>
       </aside>
       <div class="main">

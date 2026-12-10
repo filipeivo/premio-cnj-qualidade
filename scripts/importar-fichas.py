@@ -276,7 +276,7 @@ def main():
                     L.append('insert into resultados_oficiais_itens (resultado_id, criterio_id, pontuacao, pontuacao_maxima, origem) '
                              f"select v_id, k.id, v.p, v.x, {q(o['origem'])} from (values {vals}) as v(cod, p, x) "
                              'join criterios k on k.certame_id = v_cert and k.subpremio_id is null and k.codigo = v.cod;')
-        # selos concedidos: colocação no ramo/porte e lista oficial do CNJ (migração 028), recalculados a cada lote
+        # selos concedidos: colocação no ramo/porte e lista oficial do CNJ (migração 021), recalculados a cada lote
         L.append('perform gravar_selos_concedidos(v_cert);')
         L.append('end $$;')
         (SAIDA / f'resultados_{ANO}_{b // LOTE + 1:02d}.sql').write_text('\n'.join(L) + '\n', encoding='utf-8')

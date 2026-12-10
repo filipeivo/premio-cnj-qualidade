@@ -93,9 +93,9 @@ set role authenticated; set request.jwt.claim.sub = 'cccccccc-0000-0000-0000-000
 select validar_criterio((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333');
 reset role;
 set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
-\echo '--- gestor valida com situação "não iniciado" (deve falhar listando o que falta)'
-select validar_criterio((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333');
-update acompanhamentos set situacao='em_andamento' where criterio_id='33333333-3333-3333-3333-333333333333';
+\echo '--- gestor valida o critério B, sem plano de ação (deve falhar listando o que falta)'
+select validar_criterio((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333334');
+\echo '--- critério A: diagnóstico, plano, pontuação e expectativa preenchidos (valida)'
 select validar_criterio((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333') is not null as validado;
 reset role;
 set role authenticated; set request.jwt.claim.sub = 'cccccccc-0000-0000-0000-000000000001';

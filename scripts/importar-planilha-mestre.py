@@ -17,6 +17,7 @@ O que é gravado (as unidades responsáveis já atribuídas NÃO são alteradas)
                    situacao            ← última medição: = máxima → concluído; abaixo da máxima → em risco
                    pontuacao_ano_anterior ← MATRIZ "Resultado <ano-1>"
   medicoes         uma por mês (a última medição quinzenal do mês): pontuação, expectativa e o report (até 200 caracteres)
+  medicoes_quinzenais  cada medição quinzenal: data, pontuação, expectativa e o report completo
 
 Granularidade: a planilha divide alguns itens em 1º/2º grau (soma-se no item oficial) e junta outros que o sistema
 separa (VII.b → b.1 museu + b.2 virtual; VIII.b → b.1 capacitação inicial + b.2 continuada; PIDs → art. 12, VIII, b).
@@ -384,6 +385,22 @@ for cod in ITENS:
         situacao = 'concluido' if ult['pontuacao'] >= mx else 'em_risco'
     else:
         situacao = None
+    # ---- medições quinzenais (report completo; itens 1º/2º grau somados, com o texto de cada grau)
+    q_linhas = []
+    for qz in quinzenas:
+        textos = OrderedDict()
+        for pp, t in qz['reps']:
+            if t:
+                textos.setdefault(t, []).append(pp[1] or pp[0])
+        if varias:
+            partes_txt = [f"{p_[1] or p_[0]}: sem medição." for p_ in qz['faltam']]
+            partes_txt += [f"{'/'.join(rots)}: {t}" for t, rots in textos.items()]
+            fb = '\n\n'.join(partes_txt)
+        else:
+            fb = next(iter(textos), '')
+        q_linhas.append({'data': qz['data'], 'pontuacao': min(qz['pts'], mx),
+                         'expectativa': None if qz['exp'] is None else min(qz['exp'], mx), 'feedback': fb or None})
+
     nomes = []
     for p in ps:
         for bruto in ((diag.get(p[0]) or [None] * 10)[D['stake']], matriz[p[0]][M['stake']]):
@@ -393,17 +410,40 @@ for cod in ITENS:
                 t = re.sub(r'\s*-\s*', '-', t.strip())
                 if t and t not in nomes:
                     nomes.append(t)
-    registros[cod] = {'stake_nomes': nomes, 'meta': meta, 'diagnostico': '\n\n'.join(diagnostico) or None, 'plano': plano or None,
+    registros[cod] = {'quinzenas': q_linhas, 'stake_nomes': nomes, 'meta': meta, 'diagnostico': '\n\n'.join(diagnostico) or None, 'plano': plano or None,
                       'situacao': situacao, 'anterior': anterior, 'medicoes': medicoes, 'partes': [p[0] for p in ps]}
 
 for cod, txt in SEM_LINHA.items():
     if cod in ITENS and cod not in registros:
-        registros[cod] = {'stake_nomes': [], 'meta': None, 'diagnostico': txt, 'plano': None, 'situacao': 'concluido', 'anterior': None,
+        registros[cod] = {'quinzenas': [], 'stake_nomes': [], 'meta': None, 'diagnostico': txt, 'plano': None, 'situacao': 'concluido', 'anterior': None,
                           'medicoes': [], 'partes': []}
 
 # ---------------------------------------------------------------- SQL
 q = lambda s: 'null' if s is None else "'" + str(s).replace("'", "''") + "'"
 arr = lambda xs: "array[" + ', '.join(q(x) for x in xs) + "]::text[]" if xs else "'{}'::text[]"
+
+
+def sql_quinzenais():
+    vals = [f"  ({q(cod)}, '{z['data']:%Y-%m-%d}', {n(z['pontuacao'])}, {n(z['expectativa'])}, {q(z['feedback'])})"
+            for cod, r in registros.items() for z in r['quinzenas']]
+    if not vals:
+        return ''
+    return f"""
+-- Medições quinzenais: report completo de cada quinzena. Em critério validado pelo gestor só entram as que faltam
+-- (histórico da planilha); as já registradas não são sobrescritas.
+insert into medicoes_quinzenais (tribunal_id, criterio_id, data, pontuacao, expectativa_final, feedback, origem)
+select t.id, k.id, v.data::date, v.pontuacao, v.expectativa, v.feedback, 'importacao'
+  from (values
+{',\n'.join(vals)}
+  ) as v(codigo, data, pontuacao, expectativa, feedback)
+  join certames c on c.ano = {ANO}
+  join criterios k on k.certame_id = c.id and k.codigo = v.codigo and k.subpremio_id is null
+  join tribunais t on t.sigla = {q(SIGLA)}
+on conflict (tribunal_id, criterio_id, data) do update set
+  pontuacao = excluded.pontuacao, expectativa_final = excluded.expectativa_final, feedback = excluded.feedback, origem = 'importacao'
+  where not exists (select 1 from acompanhamentos a where a.tribunal_id = medicoes_quinzenais.tribunal_id
+                     and a.criterio_id = medicoes_quinzenais.criterio_id and a.validado_em is not null);
+"""
 
 
 def sql_stakeholders():
@@ -479,12 +519,14 @@ begin
     pontuacao = excluded.pontuacao, expectativa_final = excluded.expectativa_final, feedback = excluded.feedback, origem = 'importacao';
 end $$;
 {sql_stakeholders()}
+{sql_quinzenais()}
 commit;
 """
 
 saida = RAIZ / 'supabase/data/acompanhamentos'
 saida.mkdir(parents=True, exist_ok=True)
 (saida / f'{ANO}_{SIGLA}.sql').write_text(sql, encoding='utf-8')
+(saida / f'{ANO}_{SIGLA}_quinzenais.sql').write_text(f'-- Só as medições quinzenais (ver {ANO}_{SIGLA}.sql)\nbegin;\n{sql_quinzenais()}commit;\n', encoding='utf-8')
 (saida / f'{ANO}_{SIGLA}_stakeholders.sql').write_text(f'-- Só os stakeholders (ver {ANO}_{SIGLA}.sql)\nbegin;\n{sql_stakeholders()}commit;\n', encoding='utf-8')
 (saida / f'{ANO}_{SIGLA}.json').write_text(json.dumps(registros, ensure_ascii=False, indent=1, default=str), encoding='utf-8')
 

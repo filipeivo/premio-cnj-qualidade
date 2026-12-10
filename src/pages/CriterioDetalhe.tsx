@@ -4,9 +4,9 @@ import { useApp, useAsync } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { sb, msgErro } from '../lib/supabase';
 import { q, invalidar, getUnidadesTribunal } from '../lib/data';
-import { competenciaAtual, dataHoraBR, mesLongo, num, pct, SITUACAO, TEMPORALIDADE } from '../lib/format';
+import { competenciaAtual, dataBR, dataHoraBR, mesLongo, num, pct, SITUACAO, TEMPORALIDADE } from '../lib/format';
 import { pendenciasValidacao } from '../lib/validacao';
-import type { Acompanhamento, Historico, Medicao, Situacao } from '../lib/types';
+import type { Acompanhamento, Historico, Medicao, MedicaoQuinzenal, Situacao } from '../lib/types';
 import { Btn, CardRecolhivel, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, TagsUnidades, toast } from '../components/ui';
 import { CriterioMensal } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
@@ -20,11 +20,13 @@ export default function CriterioDetalhe() {
 
   const det = useAsync(async () => {
     if (!tribunal) return null;
-    const [acomp, meds] = await Promise.all([
+    const [acomp, meds, quinz] = await Promise.all([
       q<Acompanhamento | null>(sb.from('acompanhamentos').select('*').eq('tribunal_id', tribunal.id).eq('criterio_id', id).maybeSingle()),
       q<Medicao[]>(sb.from('medicoes').select('*').eq('tribunal_id', tribunal.id).eq('criterio_id', id).order('competencia', { ascending: false })),
+      q<MedicaoQuinzenal[]>(sb.from('medicoes_quinzenais').select('*').eq('tribunal_id', tribunal.id).eq('criterio_id', id).order('data', { ascending: false }))
+        .catch(() => [] as MedicaoQuinzenal[]),
     ]);
-    return { acomp, meds };
+    return { acomp, meds, quinz };
   }, [tribunal?.id, id]);
 
   // histórico: mesma série (ID do ano anterior encadeado) no item e no requisito
@@ -60,6 +62,14 @@ export default function CriterioDetalhe() {
   const uniTodas = new Map(todasUnidades.map((u) => [u.id, u]));
   const acomp = det.data?.acomp ?? null;
   const meds = det.data?.meds ?? [];
+  // tabela: as medições quinzenais (report completo) e, nos meses sem quinzena, a medição mensal
+  const quinz = det.data?.quinz ?? [];
+  const mesesComQuinzena = new Set(quinz.map((z) => z.data.slice(0, 7)));
+  const linhasMed = [
+    ...quinz.map((z) => ({ chave: 'q' + z.id, data: z.data, quinzenal: true, pontuacao: z.pontuacao, expectativa: z.expectativa_final, feedback: z.feedback, med: null as Medicao | null })),
+    ...meds.filter((m) => !mesesComQuinzena.has(m.competencia.slice(0, 7)))
+      .map((m) => ({ chave: m.id, data: m.competencia, quinzenal: false, pontuacao: m.pontuacao as number | null, expectativa: m.expectativa_final, feedback: m.feedback, med: m as Medicao | null })),
+  ].sort((a, b) => b.data.localeCompare(a.data));
   const souResp = papelAtivo === 'usuario' && !!perfil?.unidade_id && r.unidadeCriterio === perfil.unidade_id;
   // validado pelo gestor: a unidade não altera mais nada (o banco também bloqueia)
   const validadoEm = acomp?.validado_em ?? r.validadoEm;
@@ -68,8 +78,9 @@ export default function CriterioDetalhe() {
   const podeManual = c.preenchimento === 'manual' || isGestor;
   const aposSalvar = () => { invalidar('painel:'); det.recarregar(); recarregar(); };
   const pendencias = pendenciasValidacao({
-    diagnostico: !!acomp?.diagnostico?.trim(), plano: !!acomp?.plano_acao?.trim(), situacao: acomp?.situacao ?? r.situacao,
+    diagnostico: !!acomp?.diagnostico?.trim(), plano: !!acomp?.plano_acao?.trim(),
     pontuacao: meds.length > 0 || !!r.oficial || (painel.oficiais ?? []).some((o) => o.criterios.includes(c.id)),
+    expectativa: meds.some((m) => m.expectativa_final != null),
   });
   const alterarValidacao = async (validar: boolean) => {
     if (!tribunal) return;
@@ -96,37 +107,43 @@ export default function CriterioDetalhe() {
         <a href="/criterios" class="btn ghost sm"><Icon n="voltar" />Critérios</a>
       </div>
 
-      {r.oficial && <CartaoOficial r={r} />}
-
-      <CardRecolhivel id="nome" rotulo="nome do critério"
-        titulo={<h1>{c.apelido?.trim() || c.codigo}{c.apelido?.trim() && <span class="muted" style={{ fontWeight: 400 }}> ({c.codigo})</span>}</h1>}
-        acoes={<>{validadoEm && <span class="badge validado"><Icon n="check" />Validado</span>}<StatusSituacao s={r.situacao} /></>}>
-        <div class="row wrap" style={{ marginBottom: 8 }}>
-          {eixo && <span class="badge"><span class="dot" style={{ background: corSerie(eixoI) }} />{eixo.nome}</span>}
-          {sub && <span class="badge accent">Sub-prêmio: {sub.nome}</span>}
-          {subVinculado && <span class="badge accent">Aferido via {subVinculado.nome}</span>}
-          <span class="badge">{TEMPORALIDADE[c.temporalidade]}</span>
-          <span class="badge">{c.preenchimento === 'importacao' ? 'Preenchimento por importação' : 'Preenchimento manual'}</span>
+      <div class="page-head topo">
+        <div style={{ maxWidth: 900 }}>
+          <div class="row wrap" style={{ marginBottom: 6 }}>
+            {eixo && <span class="badge"><span class="dot" style={{ background: corSerie(eixoI) }} />{eixo.nome}</span>}
+            {sub && <span class="badge accent">Sub-prêmio: {sub.nome}</span>}
+            {subVinculado && <span class="badge accent">Aferido via {subVinculado.nome}</span>}
+            <span class="badge">{TEMPORALIDADE[c.temporalidade]}</span>
+            <span class="badge">{c.preenchimento === 'importacao' ? 'Preenchimento por importação' : 'Preenchimento manual'}</span>
+          </div>
+          <h1>{c.apelido?.trim() || c.codigo}{c.apelido?.trim() && <span class="muted" style={{ fontWeight: 400 }}> ({c.codigo})</span>}</h1>
+          <p>{c.titulo}</p>
+          {(c.referencia || r.requisito) && (
+            <p class="muted">{c.referencia}{r.requisito && r.requisito.titulo !== c.titulo ? ` · ${r.requisito.titulo}` : ''}{r.requisito?.normas && r.requisito.normas !== '—' ? ` · ${r.requisito.normas}` : ''}</p>
+          )}
         </div>
-        <p>{c.titulo}</p>
-        {(c.referencia || r.requisito) && (
-          <p class="muted" style={{ marginTop: 4 }}>{c.referencia}{r.requisito && r.requisito.titulo !== c.titulo ? ` · ${r.requisito.titulo}` : ''}{r.requisito?.normas && r.requisito.normas !== '—' ? ` · ${r.requisito.normas}` : ''}</p>
-        )}
-        {validadoEm ? (
-          <div class="alert ok small row wrap" style={{ marginTop: 12, justifyContent: 'space-between', gap: 8 }}>
-            <span>Validado pelo gestor do Prêmio em <b>{dataHoraBR(validadoEm)}</b>{r.validadoPor ? ` por ${r.validadoPor}` : ''}.
-              {isGestor ? ' A unidade responsável não pode mais alterar este critério.' : ' Alterações bloqueadas: para reabrir, fale com o gestor do Prêmio.'}</span>
-            {isGestor && <Btn class="btn sm" carregando={validando} onClick={() => alterarValidacao(false)}>Desfazer validação</Btn>}
-          </div>
-        ) : isGestor && (
-          <div class="alert small row wrap" style={{ marginTop: 12, justifyContent: 'space-between', gap: 8 }}>
-            <span>{pendencias.length ? <>Para validar, falta preencher: <b>{pendencias.join(', ')}</b>.</> : 'Diagnóstico, plano de ação, situação e pontuação preenchidos: pronto para validar.'}</span>
-            <Btn class="btn sm validar" style={{ marginTop: 0 }} carregando={validando} disabled={pendencias.length > 0} onClick={() => alterarValidacao(true)}>
-              <Icon n="check" />Validar critério
-            </Btn>
-          </div>
-        )}
-      </CardRecolhivel>
+        <div class="validacao-box">
+          {validadoEm ? (
+            <>
+              <span class="selo-validacao ok" role="status"><Icon n="check" />Validado</span>
+              <span class="validacao-det">em {dataHoraBR(validadoEm)}{r.validadoPor ? ` por ${r.validadoPor}` : ''}</span>
+              {isGestor
+                ? <Btn class="btn ghost sm" carregando={validando} onClick={() => alterarValidacao(false)}>Desfazer validação</Btn>
+                : <span class="validacao-det">Alterações bloqueadas pelo gestor</span>}
+            </>
+          ) : pendencias.length ? (
+            <>
+              <span class="selo-validacao incompleto" role="status"><Icon n="alerta" />Incompleto</span>
+              <span class="validacao-det">Falta: {pendencias.join(', ')}</span>
+            </>
+          ) : isGestor ? (
+            <Btn class="btn validar-grande" carregando={validando} onClick={() => alterarValidacao(true)}><Icon n="check" />Validar</Btn>
+          ) : (
+            <span class="selo-validacao aguardando" role="status"><Icon n="relogio" />Aguardando validação</span>
+          )}
+          <StatusSituacao s={r.situacao} />
+        </div>
+      </div>
 
       <CardRecolhivel id="descricao" rotulo="descrição" titulo={<h3>Descrição</h3>}>
         <p class="prose">{c.descricao || '—'}</p>
@@ -141,6 +158,8 @@ export default function CriterioDetalhe() {
         {(sub?.regras || subVinculado?.regras) && <><div class="card-head" style={{ marginTop: 16 }}><h3>Regras do sub-prêmio</h3></div><p class="prose">{sub?.regras || subVinculado?.regras}</p></>}
         {certame?.url_regulamento && <p style={{ marginTop: 12 }}><a href={certame.url_regulamento} target="_blank" rel="noopener">Regulamento oficial <Icon n="externo" style={{ width: 12, height: 12 }} /></a></p>}
       </CardRecolhivel>
+
+      {r.oficial && <CartaoOficial r={r} />}
 
       <div class="grid g2 topo">
         <CardRecolhivel id="diagnostico" rotulo="diagnóstico" titulo={<h3>Diagnóstico</h3>} sub={`Situação atual: ${SITUACAO[r.situacao]}`} acoes={btnEditar}>
@@ -179,28 +198,28 @@ export default function CriterioDetalhe() {
         <CriterioMensal r={r} meses={mesesCertame} />
       </CardRecolhivel>
 
-      <CardRecolhivel id="medicoes" rotulo="medições mensais e feedbacks" flush titulo={<h3>Medições mensais e feedbacks</h3>} sub={`${meds.length} registro(s)`}
+      <CardRecolhivel id="medicoes" rotulo="medições e feedbacks" flush
+        titulo={<h3>{quinz.length ? 'Medições quinzenais e feedbacks' : 'Medições mensais e feedbacks'}</h3>}
+        sub={quinz.length ? `${quinz.length} medição(ões) quinzenal(is) · o gráfico usa a última medição de cada mês` : `${meds.length} registro(s)`}
         acoes={podeEditar && (podeManual
           ? <button class="btn primary sm" onClick={() => setEditMed({ competencia: proximaCompetencia(meds, mesesCertame) })}><Icon n="mais" />Registrar medição</button>
           : <a class="btn sm" href="/importar"><Icon n="upload" />Importar resultados</a>)}>
         {c.preenchimento === 'importacao' && <div style={{ padding: '0 16px 12px' }}><div class="alert info small">Critério configurado para preenchimento por importação de tabela{isGestor ? ' — o gestor pode corrigir manualmente.' : '.'}</div></div>}
-        {det.carregando ? <Loading /> : meds.length ? (
-          <div class="table-wrap"><table class="t">
-            <thead><tr><th>Competência</th><th class="n">Pontuação</th><th class="n">Expectativa final</th><th>Feedback</th><th>Origem</th><th>Atualizado</th>{podeEditar && <th />}</tr></thead>
+        {det.carregando ? <Loading /> : linhasMed.length ? (
+          <div class="table-wrap"><table class="t medicoes">
+            <thead><tr><th>Data</th><th class="n">Pontuação</th><th class="n">Expectativa final</th><th>Feedback</th>{podeEditar && <th />}</tr></thead>
             <tbody>
-              {meds.map((m) => (
-                <tr key={m.id}>
-                  <td class="nowrap"><b>{mesLongo(m.competencia)}</b></td>
-                  <td class="n num">{num(m.pontuacao)}</td>
-                  <td class="n num">{num(m.expectativa_final)}</td>
-                  <td style={{ minWidth: 220 }}>{m.feedback || <span class="faint">—</span>}</td>
-                  <td><span class="badge">{m.origem === 'importacao' ? 'importação' : 'manual'}</span></td>
-                  <td class="small muted nowrap">{dataHoraBR(m.updated_at)}</td>
+              {linhasMed.map((l) => (
+                <tr key={l.chave}>
+                  <td class="nowrap"><b>{l.quinzenal ? dataBR(l.data) : mesLongo(l.data)}</b>{!l.quinzenal && <span class="sub faint">mensal</span>}</td>
+                  <td class="n num">{num(l.pontuacao)}</td>
+                  <td class="n num">{num(l.expectativa)}</td>
+                  <td class="feedback">{l.feedback || <span class="faint">—</span>}</td>
                   {podeEditar && <td class="nowrap">
-                    {podeManual && <button class="btn ghost sm icon" aria-label="Editar" onClick={() => setEditMed(m)}><Icon n="lapis" /></button>}
-                    {isGestor && <button class="btn ghost sm icon danger" aria-label="Excluir" onClick={async () => {
-                      if (!confirm(`Excluir a medição de ${mesLongo(m.competencia)}?`)) return;
-                      const { error } = await sb.from('medicoes').delete().eq('id', m.id);
+                    {l.med && podeManual && <button class="btn ghost sm icon" aria-label="Editar" onClick={() => setEditMed(l.med!)}><Icon n="lapis" /></button>}
+                    {l.med && isGestor && <button class="btn ghost sm icon danger" aria-label="Excluir" onClick={async () => {
+                      if (!confirm(`Excluir a medição de ${mesLongo(l.med!.competencia)}?`)) return;
+                      const { error } = await sb.from('medicoes').delete().eq('id', l.med!.id);
                       if (error) toast(msgErro(error), 'error'); else { toast('Medição excluída.'); aposSalvar(); }
                     }}><Icon n="lixo" /></button>}
                   </td>}

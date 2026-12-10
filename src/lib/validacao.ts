@@ -1,11 +1,10 @@
-import type { Situacao } from './types';
-
-/** O que falta para o gestor validar o critério (vazio = pronto). Mesma regra de pendencias_validacao (020). */
-export function pendenciasValidacao(x: { diagnostico: boolean; plano: boolean; situacao: Situacao | null | undefined; pontuacao: boolean }): string[] {
+/** O que falta para o gestor validar o critério (vazio = pronto): os 4 itens da coluna Situação da lista.
+ *  Mesma regra de pendencias_validacao (024). */
+export function pendenciasValidacao(x: { diagnostico: boolean; plano: boolean; pontuacao: boolean; expectativa: boolean }): string[] {
   const falta: string[] = [];
   if (!x.diagnostico) falta.push('Diagnóstico');
   if (!x.plano) falta.push('Plano de Ação');
-  if (!x.situacao || x.situacao === 'nao_iniciado') falta.push('Situação Atual');
-  if (!x.pontuacao) falta.push('Pontuação');
+  if (!x.pontuacao) falta.push('Pontuação Atual');
+  if (!x.expectativa) falta.push('Expectativa Final');
   return falta;
 }

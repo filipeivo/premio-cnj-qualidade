@@ -1,4 +1,4 @@
--- 028 · Selos pela regra completa de cada edição: colocação, limiar, piso e porte da edição
+-- 021 · Selos pela regra completa de cada edição: colocação, limiar, piso e porte da edição
 --
 -- Revisão dos percentuais de selo 2020–2027 contra o texto das portarias (art. 13 até 2023; art. 14 de 2024 em diante):
 -- os limiares, colocações e pisos gravados em selo_faixas conferem com o texto, salvo os dois ajustes abaixo.
@@ -12,9 +12,9 @@
 --      pontuação relativa” e o CNJ concedeu uma só, ao TRE-MS (98,8%) — TST (85,5%), TJMMG (87,4%) e TJRO (90,5%) ficaram com Diamante.
 --    • 2020, Prata da Justiça Militar: o art. 13, IV, d diz “desde que supere 60%”, mas o CNJ deu Prata ao TJMMG com 56,48%
 --      (3º colocado): vale o mínimo geral de 50% do § 5º.
--- 3. tribunal_portes: porte de cada tribunal em cada edição (Justiça em Números indicado no art. 14), dados na 029.
+-- 3. tribunal_portes: porte de cada tribunal em cada edição (Justiça em Números indicado no art. 14), dados na 022.
 -- 4. selos_concedidos: selo do resultado final de cada tribunal — apurado pelo regulamento e conferido com a lista do CNJ
---    (selos_lista_cnj + certames.selos_lista_fonte, dados na 029), que prevalece quando cadastrada.
+--    (selos_lista_cnj + certames.selos_lista_fonte, dados na 022), que prevalece quando cadastrada.
 -- 5. apurar_selos / gravar_selos_concedidos / atualizar_selos_concedidos; resultados_publicos e copiar_certame atualizados.
 
 -- ---------- 1. Escopo da colocação ----------
