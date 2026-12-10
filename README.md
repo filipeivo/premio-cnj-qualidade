@@ -43,7 +43,7 @@ com `--conferir` contra a lista de FKs do banco.
 12. `012_seed_2023.sql` – certame 2023 (Portaria CNJ 82/2023 com a Portaria 138/2023): eixos nos arts. 5º–8º, 43 requisitos, 117 itens, Metas Nacionais 2022 por segmento, selos por colocação; grava o ID 2023 em 2024.
 13. `013_seed_2022.sql` – certame 2022 (Portaria CNJ 170/2022, com o resultado das impugnações julgadas pela Comissão Avaliadora: 6 itens inativos e 2 ajustes): 52 requisitos, 173 itens, Metas Nacionais 2021; grava o ID 2022 em 2023.
 14. `014_apelido_criterios.sql` – apelido curto (de preferência até 3 palavras) de cada item de 2022 a 2027, exibido como **Apelido (código)** em listas, painel, detalhe e gráficos. Base: coluna APELIDO das matrizes do TJSC; 2027 e 2022–2024 herdam o apelido do item equivalente (`codigo_anterior`), e os itens sem equivalente têm apelido próprio. Gerado por `scripts/gerar-apelidos.py` a partir de `supabase/data/apelidos_criterios.csv`.
-15. `015_perfil_usuario.sql` – administrador vinculado a uma unidade pode ver o sistema como usuário dela (`perfis.perfil_ativo`: admin, gestor ou usuário).
+15. `015_perfil_usuario.sql` – administrador vinculado a uma unidade pode ver o sistema como Ponto Focal dela (`perfis.perfil_ativo`: admin, gestor ou usuario = Ponto Focal).
 16. `016_responsaveis_unidade.sql` – histórico de responsáveis das unidades (`unidade_responsaveis`), com a RPC `trocar_responsavel_unidade`.
 17. `017_preenchimento_criterios.sql` – RPC `preenchimento_criterios`: diz se o diagnóstico e o plano de ação de cada critério foram preenchidos, sem expor o texto.
 18. `018_visao_por_unidade.sql` – visão restrita do usuário de unidade (e do admin no modo usuário): RLS e funções `painel`, `preenchimento_criterios` e `historico_criterio` devolvem só os itens em que a unidade é a responsável pelo critério; resultados oficiais, unidades e responsáveis idem. Gestor e admin continuam vendo o tribunal inteiro.
@@ -224,7 +224,7 @@ Cada unidade tem um histórico de responsáveis (`unidade_responsaveis`: nome, e
 `email_responsavel` são preenchidos automaticamente com o responsável vigente (compatibilidade).
 
 ## Convites (gestor e usuário de unidade)
-O admin libera gestores (**Usuários › Liberar gestor**) e o gestor libera um usuário por unidade (**Unidades › Liberar usuário**).
+O admin libera gestores (**Usuários › Liberar gestor**) e o gestor libera um Ponto Focal por unidade (**Unidades › Liberar Ponto Focal**).
 O app grava o convite e chama a Edge Function `convidar`, que envia pelo Supabase Auth o e-mail **Aceitar convite**
 (`auth.admin.inviteUserByEmail`). A conta nasce sem senha e o perfil fica pendente; quando a pessoa abre o link
 (`/confirmar?type=invite`), informa o nome e escolhe a senha, o banco ativa o perfil e encerra o convite. O cadastro pela página
