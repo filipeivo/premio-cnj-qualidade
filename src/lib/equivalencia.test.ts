@@ -7,19 +7,18 @@ import type { Estrutura, Painel } from './types';
  * A fixture é gerada pelo banco de teste (supabase/tests/equivalencia.sql, rodado por supabase/tests/rodar.sh e pelo CI);
  * sem ela, o teste é pulado.
  */
-const arquivos = import.meta.glob<{ default: Fixture }>('../../supabase/tests/fixtures/equivalencia.json', { eager: true });
-const fixture = Object.values(arquivos)[0]?.default;
+const arquivos = import.meta.glob<{ default: Fixture }>('../../supabase/tests/fixtures/equivalencia*.json', { eager: true });
+const fixtures = Object.values(arquivos).map((a) => a.default);
 
 interface Linha { maximo: number; atual: number; expectativa: number; eixos: { eixo_id: string | null; maximo: number; atual: number; expectativa: number }[]; serie: { mes: string; atual: number }[] }
-interface Fixture { tribunal: { ramo: string; sigla: string; porte: string | null }; estrutura: Estrutura; painel: Painel; publico: Linha }
+interface Fixture { tribunal: { id: string; ramo: string; sigla: string; porte: string | null }; estrutura: Estrutura; painel: Painel; publico: Linha }
 
 const n = (v: unknown) => Number(v);
 
-describe.skipIf(!fixture)('pontuação: app (score.ts) = banco (resultados_publicos)', () => {
-  it('total, eixos e série mensal do TJSC no certame 2027', () => {
-    const f = fixture!;
+describe.skipIf(!fixtures.length)('pontuação: app (score.ts) = banco (resultados_publicos)', () => {
+  it.each(fixtures.map((f) => [f.tribunal.sigla, f] as const))('total, eixos e série mensal do %s no certame 2027', (_sigla, f) => {
     const r = calcular(f.estrutura, f.tribunal, f.painel);
-    expect(r.criterios.length).toBeGreaterThan(100);
+    expect(r.criterios.length).toBeGreaterThan(50);
     expect(r.total.max).toBeCloseTo(n(f.publico.maximo), 2);
     expect(r.total.atual).toBeCloseTo(n(f.publico.atual), 2);
     expect(r.total.expectativa).toBeCloseTo(n(f.publico.expectativa), 2);

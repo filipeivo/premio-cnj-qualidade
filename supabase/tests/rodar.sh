@@ -34,9 +34,12 @@ else
   echo "ok: saída igual à referência"
 fi
 
-echo "== fixture da equivalência app × banco"
-recria "${BASE}_eqv" "${BASE}_base"
+echo "== fixtures da equivalência app × banco (TJSC: sem exceções; TSE: itens que não se aplicam a ele)"
 mkdir -p supabase/tests/fixtures
-psql -X -q -d "${BASE}_eqv" -v saida="$TMP/eqv.json" -f supabase/tests/equivalencia.sql > /dev/null
-cp "$TMP/eqv.json" supabase/tests/fixtures/equivalencia.json
-echo "ok: supabase/tests/fixtures/equivalencia.json"
+rm -f supabase/tests/fixtures/equivalencia*.json
+for SIGLA in TJSC TSE; do
+  recria "${BASE}_eqv" "${BASE}_base"
+  psql -X -q -d "${BASE}_eqv" -v sigla="$SIGLA" -v saida="$TMP/eqv.json" -f supabase/tests/equivalencia.sql > /dev/null
+  cp "$TMP/eqv.json" "supabase/tests/fixtures/equivalencia_$SIGLA.json"
+  echo "ok: supabase/tests/fixtures/equivalencia_$SIGLA.json"
+done

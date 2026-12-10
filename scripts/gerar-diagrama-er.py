@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Diagrama ER do banco (Graphviz): docs/esquema-banco.dot, .png e .svg.
 
-Estado retratado: depois da migração 031. A lista de tabelas e relacionamentos é mantida à mão (colunas principais, sem as de
+Estado retratado: depois da migração 032. A lista de tabelas e relacionamentos é mantida à mão (colunas principais, sem as de
 auditoria); ao criar tabela ou chave estrangeira, acrescente aqui. Conferência: com --conferir <arquivo> (saída de
 `select conrelid::regclass, string_agg(coluna), confrelid::regclass` das FKs), o script lista as FKs do banco que faltam no desenho.
 Uso: python3 scripts/gerar-diagrama-er.py   (precisa do Graphviz para gerar .png/.svg)
@@ -44,7 +44,7 @@ T = {
                            ('subpremio_id', 'uuid', 'fk'), ('codigo / apelido', 'text', ''), ('criterio_anterior_id', 'uuid', 'fk'),
                            ('serie', 'text', ''), ('fonte', 'fonte_medicao_t', ''), ('ativo', 'bool', '')]),
     'criterio_ramos': (REGRAS, [('criterio_id', 'uuid', 'pkfk'), ('ramo', 'text', 'pkfk'), ('pontuacao_maxima', 'numeric', ''), ('parametros', 'text', '')]),
-    'criterio_tribunais': (REGRAS, [('criterio_id', 'uuid', 'pkfk'), ('tribunal_sigla', 'text · FK pela sigla', 'warn'), ('pontuacao_maxima', 'numeric', ''), ('motivo', 'text', '')]),
+    'criterio_tribunais': (REGRAS, [('criterio_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('pontuacao_maxima', 'numeric · vazio = não se aplica', ''), ('motivo', 'text', '')]),
     'criterio_indicadores': (REGRAS, [('criterio_id', 'uuid · 1:1', 'pkfk'), ('nome / unidade', 'text', ''), ('tipo / sentido', 'text', ''), ('casas_decimais', 'smallint', '')]),
     'criterio_faixas': (REGRAS, [('id', 'uuid', 'pk'), ('criterio_id', 'uuid', 'fk'), ('ramo', 'text', 'fk'), ('minimo / maximo', 'numeric', ''), ('pontos', 'numeric', '')]),
 
@@ -105,7 +105,7 @@ E = [
     ('criterios', 'certame_id', 'certames', 'n1', 'c'), ('criterios', 'requisito_id', 'requisitos', 'n1', 'n'), ('criterios', 'eixo_id', 'eixos', 'n1', 'n'),
     ('criterios', 'subpremio_id', 'subpremios', 'n1', 'c'), ('criterios', 'criterio_anterior_id', 'criterios', 'self', 'n'),
     ('criterio_ramos', 'criterio_id', 'criterios', 'n1', 'c'), ('criterio_ramos', 'ramo', 'ramos', 'n1', 'a'),
-    ('criterio_tribunais', 'criterio_id', 'criterios', 'n1', 'c'), ('criterio_tribunais', 'tribunal_sigla', 'tribunais', 'sigla', 'c'),
+    ('criterio_tribunais', 'criterio_id', 'criterios', 'n1', 'c'), ('criterio_tribunais', 'tribunal_id', 'tribunais', 'n1', 'c'),
     ('criterio_indicadores', 'criterio_id', 'criterios', '11', 'c'),
     ('criterio_faixas', 'criterio_id', 'criterios', 'n1', 'c'), ('criterio_faixas', 'ramo', 'ramos', 'n1', 'c'),
 
@@ -168,11 +168,14 @@ def dot():
     leg = ''.join(f'<TR><TD BGCOLOR="{cor}" WIDTH="18"> </TD><TD ALIGN="LEFT"><FONT POINT-SIZE="12">{esc(rot)}</FONT></TD></TR>' for cor, rot in GRUPOS)
     leg += ('<TR><TD COLSPAN="2" ALIGN="LEFT"><FONT POINT-SIZE="11" COLOR="#5b6270">Linha cinza: N:1 (pé de galinha = lado N) · azul: 1:1 · '
             '<B>preta grossa: exclusão protegida (RESTRICT)</B><BR ALIGN="LEFT"/>verde: FK composta (unidade, tribunal) · '
-            '<FONT COLOR="#a86400">pontilhada: cópia por trigger</FONT> · <FONT COLOR="#c62828">vermelha: FK pela sigla</FONT><BR ALIGN="LEFT"/>'
-            '<FONT COLOR="#1565c0">≡ coluna derivada, mantida pelo banco</FONT> · <FONT COLOR="#c62828">! ponto de atenção</FONT></FONT></TD></TR>')
+            '<FONT COLOR="#a86400">pontilhada: cópia por trigger</FONT>'
+            + (' · <FONT COLOR="#c62828">vermelha: FK pela sigla</FONT>' if any(e[3] == 'sigla' for e in E) else '') + '<BR ALIGN="LEFT"/>'
+            '<FONT COLOR="#1565c0">≡ coluna derivada, mantida pelo banco</FONT>'
+            + (' · <FONT COLOR="#c62828">! ponto de atenção</FONT>' if any(m == 'warn' for _, cols in T.values() for *_, m in cols) else '')
+            + '</FONT></TD></TR>')
     out = ['digraph ER {',
            f'  graph [rankdir=LR, fontname="{FONTE}", fontsize=22, labelloc=t, nodesep=0.35, ranksep=1.1, pad=0.4, splines=true, newrank=true,',
-           '         label=<<B>Prêmio CNJ de Qualidade · esquema do banco (Supabase/Postgres) após a migração 031</B><BR/>'
+           '         label=<<B>Prêmio CNJ de Qualidade · esquema do banco (Supabase/Postgres) após a migração 032</B><BR/>'
            f'<FONT POINT-SIZE="13" COLOR="#5b6270">{len(T) - 1} tabelas (+ auth.users) · {sum(1 for e in E if e[3] != "trig")} relacionamentos · '
            'PK = chave primária · FK = chave estrangeira · UK = chave única · colunas de controle (created_at, updated_by…) omitidas</FONT>>];',
            f'  node [shape=plaintext, fontname="{FONTE}"];',

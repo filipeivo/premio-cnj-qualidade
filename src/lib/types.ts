@@ -46,7 +46,11 @@ export interface SubPremio {
 }
 export interface CriterioRamo { criterio_id: string; ramo: string; pontuacao_maxima: number; parametros?: string | null }
 /** Exceção por tribunal: pontuação máxima própria (null = não se aplica ao tribunal). */
-export interface CriterioTribunal { criterio_id: string; tribunal_sigla: string; pontuacao_maxima: number | null; motivo: string | null }
+export interface CriterioTribunal {
+  criterio_id: string; tribunal_id: string; pontuacao_maxima: number | null; motivo: string | null;
+  /** formato anterior à migração 032 (chave pela sigla); lido só enquanto o banco não a tiver aplicado */
+  tribunal_sigla?: string;
+}
 /** Requisito da portaria (inciso/alínea). Agrupa os itens pontuáveis e carrega o vínculo histórico. */
 export interface Requisito {
   id: string; certame_id: string; eixo_id: string | null; codigo: string; referencia: string | null;
