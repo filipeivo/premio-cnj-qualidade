@@ -93,6 +93,23 @@ def main() -> None:
               from selo_faixas sf join selos s on s.id = sf.selo_id join certames c on c.id = s.certame_id
              where c.ano between {a0} and {a1 + 1} and sf.ramo = 'estadual'
              order by c.ano, sf.porte, s.ordem""",
+        # acompanhamento interno registrado na plataforma (diagnóstico, plano de ação e medições) por edição
+        "acompanhamento": f"""
+            with a as (
+              select c.ano, count(*) itens, count(a.diagnostico) diagnosticos, count(a.plano_acao) planos,
+                     count(distinct a.unidade_criterio_id) unidades
+                from acompanhamentos a join criterios cr on cr.id = a.criterio_id
+                join certames c on c.id = cr.certame_id join tribunais t on t.id = a.tribunal_id
+               where t.sigla = 'TJSC' group by c.ano),
+            m as (
+              select c.ano, count(*) medicoes, count(distinct m.criterio_id) itens_medidos,
+                     min(m.competencia) inicio, max(m.competencia) fim
+                from medicoes m join criterios cr on cr.id = m.criterio_id
+                join certames c on c.id = cr.certame_id join tribunais t on t.id = m.tribunal_id
+               where t.sigla = 'TJSC' group by c.ano)
+            select a.*, coalesce(m.medicoes, 0) medicoes, coalesce(m.itens_medidos, 0) itens_medidos, m.inicio, m.fim
+              from a left join m using (ano)
+             where a.ano between {a0} and {a1 + 1} order by a.ano""",
         # totais por eixo
         "totais_eixo": f"""
             select ano, sigla, eixo, eixo_ordem, pontuacao_maxima mx, pontuacao pt, percentual

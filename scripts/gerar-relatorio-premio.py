@@ -51,6 +51,7 @@ reqs = jl("requisitos")
 selos = jl("selos")
 faixas = jl("selo_faixas")
 itens_tjsc = jl("itens_tjsc")
+ACOMP = {r["ano"]: r for r in jl("acompanhamento")}
 REQ = {r["codigo"]: r for r in reqs}
 P26 = json.load(open(RAIZ / "supabase/data/premio_2026.json", encoding="utf-8"))
 P27 = json.load(open(RAIZ / "supabase/data/premio_2027.json", encoding="utf-8"))
@@ -769,7 +770,9 @@ def cap_sintese():
                    f"comprovação, capacitação e ajustes técnicos) leva o tribunal a {fp(100 * (pt26 + PAC['Prata']) / mx26, 1)}; "
                    f"com o pacote <b>Ouro</b> ({f0(PAC['Ouro'])} pontos: margens mínimas de desempenho e qualidade de dados), a "
                    f"{fp(100 * (pt26 + PAC['Prata'] + PAC['Ouro']) / mx26, 1)}; o pacote <b>Diamante</b> "
-                   f"({f0(PAC['Diamante'])} pontos) reúne as lacunas estruturais. O capítulo 9 detalha cada pacote."))
+                   f"({f0(PAC['Diamante'])} pontos) reúne as lacunas estruturais. A recuperação pressupõe retomar o "
+                   f"acompanhamento centralizado com medições quinzenais adotado em 2025 (seção 9.2). O capítulo 9 "
+                   f"detalha cada pacote."))
     acc, tiles = pt26, []
     for s_ in ("Prata", "Ouro", "Diamante"):
         acc += PAC[s_]
@@ -1069,8 +1072,9 @@ def cap_recomendacoes():
     out = [h(1, "s9", "9 Recomendações para o Prêmio 2027")]
     out.append(par("O Prêmio 2027 (Portaria CNJ 471/2025, Anexos V a VIII, acrescidos pela Portaria 554/2026) mantém a "
                    "estrutura de 2026 — 2.405 pontos na Justiça Estadual — e as mesmas regras de selo por porte. Por isso, "
-                   "os pontos não obtidos em 2026 são, quase todos, recuperáveis em 2027. As recomendações estão "
-                   "organizadas em três pacotes cumulativos: cada selo pressupõe o anterior."))
+                   "os pontos não obtidos em 2026 são, quase todos, recuperáveis em 2027. A primeira recomendação é o "
+                   "modelo de acompanhamento do ciclo (9.2), que sustenta as demais; as ações estão organizadas em três "
+                   "pacotes cumulativos, em que cada selo pressupõe o anterior (9.3 a 9.5)."))
     out.append(h(2, "s9-1", "9.1 Metas de pontuação"))
     linhas = []
     mx27 = P27["totais"]["estadual"]["total"]
@@ -1086,21 +1090,22 @@ def cap_recomendacoes():
                    "não é recomendada como estratégia: em 2026 o 5º colocado do médio porte teve 87,35% e o 2º, 90,40%."))
     out.append(figura(graf_escada(), "Figura 8 – Potencial acumulado dos pacotes de recomendação.",
                       "Percentuais sobre 2.400 pontos, mantidos os requisitos com nota máxima em 2026."))
+    out.append(cap_acompanhamento())
     textos_pac = {
-        "Prata": ("9.2 Selo Prata – recuperar o que depende só do tribunal",
+        "Prata": ("9.3 Selo Prata – recuperar o que depende só do tribunal",
                   "Itens de governabilidade alta, que não dependem de mudança de desempenho: evidências enviadas na "
                   "forma exigida, capacitações concluídas e ajustes técnicos pontuais. O pacote, sozinho, supera o "
                   "limiar da Prata com folga, e a Meta 8 de 2026 deve ser assegurada ainda em dezembro de 2026."),
-        "Ouro": ("9.3 Selo Ouro – converter os quase acertos",
+        "Ouro": ("9.4 Selo Ouro – converter os quase acertos",
                  "Itens em que o TJSC ficou perto da faixa seguinte e itens de qualidade de dados com correção conhecida. "
                  "Para o Ouro com folga (82%), basta converter cerca de metade do potencial do pacote."),
-        "Diamante": ("9.4 Selo Diamante – atacar as lacunas estruturais",
+        "Diamante": ("9.5 Selo Diamante – atacar as lacunas estruturais",
                      "Itens que exigem mudanças estruturais ou ganhos consistentes de desempenho. O Diamante com folga "
                      "(87%) exige, além dos pacotes Prata e Ouro integrais, cerca de metade deste pacote — horizonte "
                      "realista de dois ciclos (2027–2028), com início imediato."),
     }
     acc = pt26
-    for i, s in enumerate(("Prata", "Ouro", "Diamante"), 2):
+    for i, s in enumerate(("Prata", "Ouro", "Diamante"), 3):
         tit, intro = textos_pac[s]
         acc += PAC[s]
         out.append(h(2, f"s9-{i}", tit))
@@ -1113,13 +1118,16 @@ def cap_recomendacoes():
                                tag_gov(p["gov"])])
         out.append(tabela(["Item", "Descrição", "Ação", "Pts", "Govern."], linhas, classe="compacta",
                           larguras=["15%", "27%", "42%", "6%", "10%"], num_cols=(3,)))
-    out.append(h(2, "s9-5", "9.5 Ações prioritárias por horizonte"))
+    out.append(h(2, "s9-6", "9.6 Ações prioritárias por horizonte"))
     acoes = [
         ("Até 31/12/2026", [
+            "Instituir o acompanhamento centralizado do ciclo 2027 nos moldes de 2025: pontos focais designados, "
+            "diagnóstico e plano de ação por requisito e medição quinzenal configurada na plataforma (seção 9.2).",
             "Esforço concentrado nas Metas Nacionais 3 e 8 de 2026, que serão usadas no Prêmio 2027 [PRO.10.IV]; cada meta "
             "é tudo ou nada.",
             "Conferir o envio integral dos dados do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud [GOV.09.III].",
             "Designar, por requisito, um responsável pela evidência e um revisor independente (gestão do Prêmio).",
+            "Primeiro report consolidado à Administração, com a pontuação esperada para 2027 e a distância para cada selo.",
         ]),
         ("1º trimestre de 2027", [
             "Montar os dossiês dos requisitos perdidos por forma: listagens de eliminação assinadas [GOV.09.VI], estrutura "
@@ -1146,19 +1154,43 @@ def cap_recomendacoes():
     for prazo, lista in acoes:
         out.append(f'<div class="horizonte"><div class="hz-prazo">{prazo}</div><ul>' +
                    "".join(f"<li>{linkar_refs(x)}</li>" for x in lista) + "</ul></div>")
-    out.append(h(2, "s9-6", "9.6 Governança do ciclo 2027"))
-    out.append('<ul class="lista">' + "".join(f"<li>{x}</li>" for x in [
-        "<b>Checklist de comprovação por requisito</b>, com a exigência literal da Portaria (assinaturas, links "
-        "específicos, quantidades conferidas com os arquivos) e revisão por pessoa diferente de quem preparou a evidência.",
-        "<b>Painel mensal dos indicadores automáticos</b> (DataJud, MPM, Codex, SEEU, BNMP), com o valor atual, o limiar "
-        "e a margem — os quase acertos de 2026 mostram que a margem precisa ser acompanhada, não apenas o atingimento.",
-        "<b>Alertas de margem</b>: item com margem inferior a 2% do limiar entra em acompanhamento quinzenal pela gestão do Prêmio.",
-        "<b>Leitura antecipada das mudanças de regra</b> de cada edição, com simulação do impacto sobre o resultado "
-        "anterior — em 2026, as regras novas custaram mais pontos que qualquer outra causa.",
-        "<b>Recursos não substituem a comprovação</b>: em 2026, seis dos dez recursos do TJSC foram indeferidos — todos "
-        "sobre a forma da evidência ou a interpretação da regra —, e documentos juntados no recurso não são "
-        "considerados (art. 16, § 5º).",
-    ]) + "</ul>")
+    return "".join(out)
+
+
+def cap_acompanhamento():
+    A = T.ACOMPANHAMENTO
+    a25 = ACOMP[ANT]
+    mes = lambda d: ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro",
+                     "outubro", "novembro", "dezembro"][int(d[5:7]) - 1] + " de " + d[:4]
+    out = [h(2, "s9-2", "9.2 Acompanhamento centralizado com medições quinzenais")]
+    out.append(par(A["recomendacao"]))
+    out.append(par(A["evidencia"].format(itens=a25["itens"], diagnosticos=a25["diagnosticos"], planos=a25["planos"],
+                                         unidades=a25["unidades"], medicoes=f0(a25["medicoes"]),
+                                         inicio=mes(a25["inicio"]), fim=mes(a25["fim"]))))
+    linhas = []
+    for ano in (ANT, ANO):
+        r = ACOMP.get(ano, {})
+        sl = SELO[(ano, TRIB)]
+        linhas.append([f"{ano}", f0(r.get("itens", 0)), f0(r.get("diagnosticos", 0)), f0(r.get("planos", 0)),
+                       f0(r.get("medicoes", 0)), fp(num(sl["percentual"])), sl["selo"] or "sem selo"])
+    out.append(tabela(["Ciclo", "Itens acompanhados", "Com diagnóstico", "Com plano de ação", "Medições registradas",
+                       "Resultado", "Selo"], linhas, classe="inteira", larguras=["10%", "16%", "15%", "16%", "17%", "13%", "13%"],
+                      num_cols=(1, 2, 3, 4, 5)))
+    out.append(par("<span class='muted'>Fonte: plataforma de acompanhamento do Prêmio (registros do TJSC) e fichas "
+                   "oficiais do CNJ. Em 2025, os reports quinzenais foram consolidados em uma medição por mês.</span>"))
+    out.append(par("<b>Como o modelo funciona</b>"))
+    out.append(tabela(["Componente", "Funcionamento"], [[f"<b>{a}</b>", b] for a, b in A["componentes"]],
+                      larguras=["24%", "76%"]))
+    out.append(par("<b>Rotinas do ciclo</b>"))
+    out.append('<ul class="lista">' + "".join(f"<li>{x}</li>" for x in A["rotinas"]) + "</ul>")
+    out.append(par("<b>Fundamentação teórica.</b> " + A["teoria"][0]))
+    out.append('<ul class="lista">' + "".join(f"<li><b>{t}.</b> {x}</li>" for t, x in A["teoria"][1:]) + "</ul>")
+    return "".join(out)
+
+
+def cap_referencias():
+    out = [h(1, "ref", "Referências", "sem-num")]
+    out.append('<ul class="refs">' + "".join(f"<li>{r}</li>" for r in T.REFERENCIAS) + "</ul>")
     return "".join(out)
 
 
@@ -1380,6 +1412,9 @@ h2.nova-pag { break-before: page; margin-top: 0; }
   break-inside: avoid; }
 .hz-prazo { font-weight: 700; color: #0e3d7e; font-size: 9pt; }
 .horizonte ul, .lista { margin: 0; padding-left: 13pt; }
+.refs { list-style: none; padding: 0; margin: 0; }
+table.inteira { break-inside: avoid; }
+.refs li { margin-bottom: 7pt; text-align: left; padding-left: 14pt; text-indent: -14pt; }
 .horizonte li, .lista li { margin-bottom: 4pt; text-align: justify; }
 /* apêndice */
 .apendice { font-size: 19pt; }
@@ -1410,7 +1445,7 @@ def montar(pg=None, web=False):
     TOC.clear()
     corpo = [capa(), sumario(), cap_introducao(), cap_sintese(), cap_contexto(), cap_perspectiva1(),
              cap_perspectiva2(), cap_matriz(), cap_indicadores(), cap_conclusao(), cap_recomendacoes(),
-             apendice_a(), apendice_b(), apendice_c()]
+             cap_referencias(), apendice_a(), apendice_b(), apendice_c()]
     toc = ['<ul class="toc">']
     for nivel, ident, titulo in TOC:
         if nivel > 2 and not ident.startswith("r-"):

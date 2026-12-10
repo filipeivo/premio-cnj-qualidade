@@ -398,6 +398,10 @@ CONCLUSAO = [
     "resultado de 2026, levariam o TJSC a cerca de 85%. Os 357 pontos restantes são estruturais (quadro de TIC, "
     "distribuição de FC/CJ, conciliação, IPC-Jus, sustentabilidade) e definem a distância para o Diamante de forma "
     "consistente.",
+    "A recuperação desses pontos depende de acompanhamento contínuo ao longo do ciclo. Em 2025, ano do melhor resultado "
+    "da série, o TJSC acompanhou o Prêmio de forma centralizada, com medições quinzenais das áreas responsáveis; para "
+    "2026, a plataforma não registra esse acompanhamento. Retomar o modelo de 2025 é a primeira recomendação deste "
+    "relatório (seção 9.2).",
 ]
 
 # Ação objetiva de cada item nas tabelas de recomendação (capítulo 9): (requisito, item) -> texto curto.
@@ -450,3 +454,90 @@ ACAO_ITEM = {
     ("2026.DAT.12.IX", "b2"): "Preenchimento obrigatório na audiência de custódia ('sem declaração' conta).",
     ("2026.DAT.12.IX", "b3"): "Preenchimento obrigatório na audiência de custódia ('sem declaração' conta).",
 }
+
+# Seção 9.2 – modelo de acompanhamento do ciclo 2027 (repete o modelo de 2025).
+ACOMPANHAMENTO = {
+    "recomendacao": (
+        "Recomenda-se retomar, já no ciclo 2027, o modelo de acompanhamento adotado em 2025: <b>gestão centralizada</b> do "
+        "Prêmio, com um responsável por requisito em cada área, <b>medições quinzenais</b> registradas pelas próprias "
+        "áreas responsáveis e <b>reports à Administração sempre que necessário</b> — e não apenas no fim do ciclo, quando "
+        "a ficha do CNJ já não admite correção. Como vários períodos de apuração de 2027 já estão correndo (a maioria "
+        "desde 1º/7 ou 1º/8/2026), o modelo deve estar em funcionamento ainda em dezembro de 2026."),
+    "evidencia": (
+        "Em 2025, a plataforma registra {itens} itens acompanhados, com diagnóstico em {diagnosticos} e plano de ação em "
+        "{planos}, a cargo de {unidades} unidades responsáveis, e {medicoes} medições entre {inicio} e {fim}, consolidadas "
+        "a partir dos reports quinzenais das áreas. Esse ciclo teve o melhor resultado da série histórica do TJSC "
+        "(81,08%, selo Ouro). Para o ciclo 2026, a plataforma não registra diagnósticos, planos de ação nem medições. "
+        "A coincidência não demonstra, sozinha, causa e efeito, mas as perdas de 2026 analisadas neste relatório — "
+        "falhas de comprovação e margens mínimas — são exatamente as que um acompanhamento quinzenal detecta a tempo de "
+        "corrigir."),
+    "componentes": [
+        ("Gestão centralizada", "A gestão do Prêmio mantém a matriz de critérios, define responsáveis e prazos, "
+         "consolida as medições, confere as evidências contra a exigência literal da Portaria e reporta à Administração."),
+        ("Áreas responsáveis", "Cada ponto focal registra o diagnóstico, o plano de ação (o quê, quem, quando, como) e, a "
+         "cada quinzena, o valor do indicador, a expectativa de pontuação e um report curto da situação."),
+        ("Medição quinzenal", "Da abertura do período de apuração até a data-base (30/6/2027) e o envio ao CNJ (1º a 12/7/2027). "
+         "Nos critérios automáticos (DataJud, MPM, Codex, SEEU, BNMP), a medição usa os dados do próprio tribunal."),
+        ("Reports à Administração", "Ordinário: painel mensal consolidado, com a pontuação esperada e a distância para cada "
+         "selo. Extraordinário, sempre que necessário: item com margem inferior a 2% do limiar, expectativa que cai de "
+         "faixa, evidência em risco ou decisão que dependa da Alta Administração (lotação, FC/CJ, quadro de TIC, designações)."),
+        ("Ferramenta", "A plataforma de acompanhamento do Prêmio já oferece a medição do período (quinzenal ou mensal), o "
+         "aviso por e-mail às unidades, a validação do critério pelo gestor e a integração com os dados do tribunal."),
+    ],
+    "rotinas": [
+        "<b>Checklist de comprovação por requisito</b>, com a exigência literal da Portaria (assinaturas, links específicos, "
+        "quantidades conferidas com os arquivos) e revisão por pessoa diferente de quem preparou a evidência.",
+        "<b>Acompanhamento da margem, não só do atingimento</b>: os quase acertos de 2026 (Meta 8 com 99,99%, latência "
+        "4 segundos acima do limite) mostram que o indicador precisa ser lido contra o limiar a cada quinzena.",
+        "<b>Leitura antecipada das mudanças de regra</b> de cada edição, com simulação do impacto sobre o resultado "
+        "anterior — em 2026, as regras novas custaram mais pontos que qualquer outra causa.",
+        "<b>Recursos não substituem a comprovação</b>: em 2026, seis dos dez recursos do TJSC foram indeferidos — todos "
+        "sobre a forma da evidência ou a interpretação da regra —, e documentos juntados no recurso não são considerados "
+        "(art. 16, § 5º).",
+    ],
+    "teoria": [
+        "Essas são as práticas mais modernas da teoria de avaliação de desempenho, que deixou de tratar a medição como "
+        "apuração do resultado final e passou a tratá-la como processo contínuo de gestão:",
+        ("Avaliação de desempenho como processo de gestão",
+         "Ensslin et al. (2010) definem a avaliação de desempenho como o processo que constrói conhecimento no decisor "
+         "sobre o contexto avaliado, mensura e integra seus aspectos e permite visualizar o impacto das ações e seu "
+         "gerenciamento. Bourne et al. (2000) descrevem o ciclo de vida do sistema de medição — desenho, implementação, "
+         "uso e atualização —, em que o uso regular das medidas é a etapa que gera resultado."),
+        ("Retorno tempestivo e melhoria contínua",
+         "Neely, Gregory e Platts (1995) incluem entre os princípios dos sistemas de medição o retorno tempestivo e o "
+         "estímulo à melhoria contínua; Ghalayini e Noble (1996) contrapõem as medidas tradicionais, históricas e de "
+         "formato fixo, às medidas contemporâneas, frequentes e voltadas à melhoria."),
+        ("Indicadores preditivos",
+         "Melnyk, Stewart e Swink (2004) distinguem as métricas de resultado das métricas preditivas e atribuem às "
+         "métricas as funções de controle, comunicação e melhoria. A medição quinzenal funciona como indicador preditivo "
+         "da ficha do CNJ, que só chega depois do ciclo encerrado."),
+        ("Uso da informação pelas pessoas",
+         "Nudurupati et al. (2011) mostram que o êxito de um sistema de medição depende mais de como as pessoas usam as "
+         "medidas do que da escolha delas; Bititci et al. (2012) descrevem a passagem do controle racional para o "
+         "controle cultural e de sistemas isolados para sistemas integrados, com atenção ao setor público; "
+         "Franco-Santos, Lucianetti e Bourne (2012) reúnem os efeitos dos sistemas contemporâneos sobre comportamento, "
+         "capacidades e desempenho — o que recomenda usar os reports como apoio à decisão e à aprendizagem, e não como "
+         "instrumento punitivo."),
+    ],
+}
+
+REFERENCIAS = [
+    "BITITCI, U.; GARENGO, P.; DÖRFLER, V.; NUDURUPATI, S. Performance measurement: challenges for tomorrow. "
+    "<i>International Journal of Management Reviews</i>, v. 14, n. 3, p. 305-327, 2012.",
+    "BOURNE, M.; MILLS, J.; WILCOX, M.; NEELY, A.; PLATTS, K. Designing, implementing and updating performance "
+    "measurement systems. <i>International Journal of Operations &amp; Production Management</i>, v. 20, n. 7, "
+    "p. 754-771, 2000.",
+    "ENSSLIN, L.; GIFFHORN, E.; ENSSLIN, S. R.; PETRI, S. M.; VIANNA, W. B. Avaliação do desempenho de empresas "
+    "terceirizadas com o uso da metodologia multicritério de apoio à decisão-construtivista. <i>Pesquisa Operacional</i>, "
+    "v. 30, n. 1, p. 125-152, 2010.",
+    "FRANCO-SANTOS, M.; LUCIANETTI, L.; BOURNE, M. Contemporary performance measurement systems: a review of their "
+    "consequences and a framework for research. <i>Management Accounting Research</i>, v. 23, n. 2, p. 79-119, 2012.",
+    "GHALAYINI, A. M.; NOBLE, J. S. The changing basis of performance measurement. <i>International Journal of "
+    "Operations &amp; Production Management</i>, v. 16, n. 8, p. 63-80, 1996.",
+    "MELNYK, S. A.; STEWART, D. M.; SWINK, M. Metrics and performance measurement in operations management: dealing "
+    "with the metrics maze. <i>Journal of Operations Management</i>, v. 22, n. 3, p. 209-218, 2004.",
+    "NEELY, A.; GREGORY, M.; PLATTS, K. Performance measurement system design: a literature review and research agenda. "
+    "<i>International Journal of Operations &amp; Production Management</i>, v. 15, n. 4, p. 80-116, 1995.",
+    "NUDURUPATI, S. S.; BITITCI, U. S.; KUMAR, V.; CHAN, F. T. S. State of the art literature review on performance "
+    "measurement. <i>Computers &amp; Industrial Engineering</i>, v. 60, n. 2, p. 279-290, 2011.",
+]
