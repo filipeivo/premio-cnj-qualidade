@@ -187,7 +187,7 @@ update acompanhamentos set unidade_criterio_id = '44444444-0000-0000-0000-000000
 insert into acompanhamento_stakeholders values ((select id from tribunais where sigla='TJSC'), '33333333-3333-3333-3333-333333333334', '44444444-0000-0000-0000-000000000009');
 \echo '--- histórico de alterações do critério A visto pelo gestor (esperado: a alteração do usuário, com o nome)'
 select quem, tabela, operacao, depois - 'tribunal_id' as depois from historico_alteracoes((select id from tribunais where sigla='TJSC'), '33333333-3333-3333-3333-333333333333')
- where tabela in ('acompanhamentos', 'acompanhamento_stakeholders') and quem = 'Servidor DGE' order by tabela;
+ where tabela in ('acompanhamentos', 'acompanhamento_stakeholders') and quem = 'Servidor DGE' order by tabela collate "C", depois::text collate "C";
 \echo '--- gestor chama RPC de admin (deve falhar)'
 select ativar_certame('11111111-1111-1111-1111-111111111111');
 reset role;
