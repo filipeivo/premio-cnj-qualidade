@@ -193,6 +193,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .select { appearance: none; padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23888' stroke-width='1.6' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
 .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
 .input.sm, .select.sm { min-height: 30px; padding: 4px 10px; font-size: 13px; border-radius: var(--r-pill); }
+/* responsável escolhido direto na tabela de critérios */
+.select.resp-select { width: auto; min-width: 84px; max-width: 120px; font-weight: 500; text-overflow: ellipsis; }
+.select.resp-select.vazio { color: var(--text-3); font-weight: 400; }
+.select.resp-select:disabled { cursor: progress; opacity: .7; }
 .select.sm { padding-right: 28px; }
 .check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .check input { width: 16px; height: 16px; accent-color: var(--accent); }

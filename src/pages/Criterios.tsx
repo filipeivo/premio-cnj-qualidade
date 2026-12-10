@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
-import { useApp } from '../lib/app';
+import { useApp, useAsync } from '../lib/app';
+import { sb, msgErro } from '../lib/supabase';
+import { invalidar } from '../lib/data';
 import { usePainel } from '../lib/usePainel';
 import { dataBR, mesCurto, num, SITUACAO, TEMPORALIDADE } from '../lib/format';
 import { rotuloPontuacao, type ResultadoCriterio } from '../lib/score';
-import { Empty, Erro, Loading, NomeCriterio, ProgressCell, Seg, StatusSituacao } from '../components/ui';
+import { Empty, Erro, Loading, NomeCriterio, ProgressCell, Seg, StatusSituacao, toast } from '../components/ui';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
 
 export default function Criterios() {
-  const { perfil, isGestor, certame, papelAtivo } = useApp();
+  const { perfil, isGestor, certame, papelAtivo, tribunal } = useApp();
   const { est, res, painel, carregando, erro } = usePainel();
   const { route } = useLocation();
   const souUsuario = papelAtivo === 'usuario';
@@ -19,6 +21,17 @@ export default function Criterios() {
   const [eixo, setEixo] = useState('');
   const [sit, setSit] = useState('');
   const [uni, setUni] = useState('');
+  // responsável escolhido direto na tabela (gestor), antes de o painel ser recarregado
+  const [respLocal, setRespLocal] = useState<Record<string, string | null>>({});
+  const [salvandoResp, setSalvandoResp] = useState<string | null>(null);
+  // usuário ativo de cada unidade, para identificar o responsável na lista
+  const usuariosUnidade = useAsync(async () => {
+    if (!isGestor || !tribunal) return [] as { nome: string; unidade_id: string | null }[];
+    const { data } = await sb.from('perfis').select('nome, unidade_id').eq('tribunal_id', tribunal.id).eq('papel', 'usuario').eq('status', 'ativo');
+    return (data ?? []) as { nome: string; unidade_id: string | null }[];
+  }, [isGestor, tribunal?.id]);
+  const usuarioDa = new Map((usuariosUnidade.data ?? []).filter((u) => u.unidade_id).map((u) => [u.unidade_id as string, u.nome]));
+  const respDe = (r: ResultadoCriterio) => (r.criterio.id in respLocal ? respLocal[r.criterio.id] : r.unidadeCriterio);
 
   const unidades = new Map((painel?.unidades ?? []).map((u) => [u.id, u]));
   const eixoIdx = new Map((est?.eixos ?? []).map((e, i) => [e.id, i]));
@@ -29,11 +42,28 @@ export default function Criterios() {
     if (escopo === 'meus' && perfil?.unidade_id) l = l.filter((r) => r.unidadeCriterio === perfil.unidade_id || r.unidadeInformacao === perfil.unidade_id);
     if (eixo) l = l.filter((r) => r.criterio.eixo_id === eixo);
     if (sit) l = l.filter((r) => r.situacao === sit);
-    if (uni) l = l.filter((r) => (uni === '-' ? !r.unidadeCriterio : r.unidadeCriterio === uni || r.unidadeInformacao === uni));
+    if (uni) l = l.filter((r) => (uni === '-' ? !respDe(r) : respDe(r) === uni || r.unidadeInformacao === uni));
     const b = busca.trim().toLowerCase();
     if (b) l = l.filter((r) => [r.criterio.codigo, r.criterio.referencia, r.criterio.apelido, r.criterio.titulo, r.criterio.descricao, r.requisito?.titulo].join(' ').toLowerCase().includes(b));
     return l;
-  }, [res, aba, escopo, eixo, sit, uni, busca, perfil?.unidade_id]);
+  }, [res, aba, escopo, eixo, sit, uni, busca, perfil?.unidade_id, respLocal]);
+
+  const definirResponsavel = async (r: ResultadoCriterio, valor: string) => {
+    if (!tribunal) return;
+    const novo = valor || null;
+    const anterior = respDe(r);
+    if (novo === anterior) return;
+    const id = r.criterio.id;
+    setSalvandoResp(id);
+    setRespLocal((m) => ({ ...m, [id]: novo }));
+    const { error } = await sb.from('acompanhamentos')
+      .upsert({ tribunal_id: tribunal.id, criterio_id: id, unidade_criterio_id: novo }, { onConflict: 'tribunal_id,criterio_id' });
+    setSalvandoResp(null);
+    if (error) { setRespLocal((m) => ({ ...m, [id]: anterior })); toast(msgErro(error), 'error'); return; }
+    invalidar('painel:');
+    const sigla = novo ? unidades.get(novo)?.sigla : null;
+    toast(sigla ? `${r.criterio.codigo}: responsável agora é ${sigla}.` : `${r.criterio.codigo}: responsável removido.`);
+  };
 
   if (erro) return <Erro msg={erro} />;
   if (carregando || !res || !est) return <Loading />;
@@ -44,7 +74,7 @@ export default function Criterios() {
       <div class="page-head">
         <div>
           <h1>{isGestor ? 'Critérios' : 'Meus critérios'}</h1>
-          <p>{certame?.nome} · clique em um critério para ver o painel completo, registrar medições e o plano de ação</p>
+          <p>{certame?.nome} · clique em um critério para ver o painel completo, registrar medições e o plano de ação{isGestor ? '; escolha a unidade responsável direto na coluna “Responsável”' : ''}</p>
         </div>
         {souUsuario && <Seg label="Escopo" valor={escopo} onChange={setEscopo} opcoes={[['meus', 'Da minha unidade'], ['todos', 'Todos']]} />}
       </div>
@@ -87,7 +117,7 @@ export default function Criterios() {
                 const ei = r.criterio.eixo_id ? eixoIdx.get(r.criterio.eixo_id) ?? -1 : -1;
                 return (
                   <tr class="click" key={r.criterio.id} onClick={() => route('/criterios/' + r.criterio.id)}>
-                    <td style={{ minWidth: 210 }}>
+                    <td style={{ minWidth: 180 }}>
                       <NomeCriterio c={r.criterio} />
                       {r.criterio.subpremio_id && <span class="badge" style={{ marginLeft: 6 }}>{sub.get(r.criterio.subpremio_id)}</span>}
                       <span class="sub">{r.criterio.titulo}</span>
@@ -95,7 +125,20 @@ export default function Criterios() {
                       <span class="sub faint">{r.foraDaBase ? 'fora da base · ' : ''}{TEMPORALIDADE[r.criterio.temporalidade]} · {r.criterio.unidade_medida} · {r.criterio.preenchimento === 'importacao' ? 'importação' : 'manual'}</span>
                     </td>
                     <td class="nowrap"><span class="status"><i style={{ width: 8, height: 8, borderRadius: 2, background: ei >= 0 ? corSerie(ei) : 'var(--neutral)' }} />{ei >= 0 ? est.eixos[ei].nome : '—'}</span></td>
-                    <td class="nowrap">{r.unidadeCriterio ? unidades.get(r.unidadeCriterio)?.sigla ?? '—' : <span class="faint">definir</span>}</td>
+                    {isGestor ? (
+                      <td class="nowrap" onClick={(e) => e.stopPropagation()}>
+                        <select class={'select sm resp-select' + (respDe(r) ? '' : ' vazio')} value={respDe(r) ?? ''}
+                          disabled={salvandoResp === r.criterio.id} aria-busy={salvandoResp === r.criterio.id}
+                          aria-label={`Unidade responsável por ${r.criterio.codigo}`}
+                          title={(() => { const u = respDe(r) ? unidades.get(respDe(r) as string) : null; return u ? `${u.nome}${usuarioDa.get(u.id) ? ` — ${usuarioDa.get(u.id)}` : ' — sem usuário cadastrado'}` : 'Escolha a unidade responsável'; })()}
+                          onChange={(e) => definirResponsavel(r, (e.target as HTMLSelectElement).value)}>
+                          <option value="">definir…</option>
+                          {[...unidades.values()].map((u) => <option value={u.id}>{u.sigla}{usuarioDa.get(u.id) ? ` · ${usuarioDa.get(u.id)}` : ''}</option>)}
+                        </select>
+                      </td>
+                    ) : (
+                      <td class="nowrap">{respDe(r) ? unidades.get(respDe(r) as string)?.sigla ?? '—' : <span class="faint">definir</span>}</td>
+                    )}
                     <td><StatusSituacao s={r.situacao} /></td>
                     <td><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} cor={ei >= 0 ? corSerie(ei) : undefined} /></td>
                     <td class="n num nowrap">{(() => { const rot = rotuloPontuacao(r, num); return <>{rot.valor}{rot.sub && <span class="sub">{rot.sub}</span>}</>; })()}</td>
