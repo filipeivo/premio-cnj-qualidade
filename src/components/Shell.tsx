@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useApp, getTema, setTema, type Tema, type ModoPerfil } from '../lib/app';
+import { useCiclos } from '../lib/ciclos';
 import { PAPEL } from '../lib/format';
 import { Icon, Marca } from './icons';
 import { toast } from './ui';
@@ -59,6 +60,19 @@ function NavLink({ href, icone, children }: { href: string; icone: string; child
   return <a href={href} aria-current={ativo ? 'page' : undefined}><Icon n={icone} />{children}</a>;
 }
 
+/** Item do menu da medição do período, com aviso quando há período aberto (e, para a unidade, ainda não enviado). */
+function NavMedicao() {
+  const { papelAtivo } = useApp();
+  const { abertos } = useCiclos();
+  const pendente = papelAtivo === 'usuario' ? abertos.some((c) => !c.enviados) : abertos.length > 0;
+  return (
+    <NavLink href="/medicao" icone="calendario">
+      <span class="grow">Medição do período</span>
+      {pendente && <span class="badge accent" style={{ fontSize: 10.5, padding: '0 6px' }}>{papelAtivo === 'usuario' ? 'pendente' : 'aberta'}</span>}
+    </NavLink>
+  );
+}
+
 export function Shell({ children }: { children: ComponentChildren }) {
   const { perfil, tribunal, tribunais, certames, certame, isAdmin, isGestor, papelAtivo, modoGestor, modoUsuario, alternarPerfil, setCertameId, setTribunalId, sair } = useApp();
   const { route } = useLocation();
@@ -76,6 +90,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
         <div class="brand"><Marca /><div><b>Prêmio CNJ de Qualidade</b><span>Acompanhamento e gestão</span></div></div>
         <nav class="nav">
           <NavLink href="/" icone="painel">Painel</NavLink>
+          <NavMedicao />
           <NavLink href="/criterios" icone="lista">{isGestor ? 'Critérios' : 'Meus critérios'}</NavLink>
           <NavLink href="/importar" icone="upload">Importar resultados</NavLink>
           {isGestor && <>

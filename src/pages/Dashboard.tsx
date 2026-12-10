@@ -6,6 +6,7 @@ import { percentual, rotuloPontuacao } from '../lib/score';
 import { Empty, Erro, Loading, NomeCriterio, SeloChip, StatusSituacao, ProgressCell } from '../components/ui';
 import { MedidorSelo, Trajetoria, EixosBullet, RadialCriterios, MapaCalor, BarraSituacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
+import { AvisoMedicao } from '../components/AvisoMedicao';
 
 export default function Dashboard() {
   const { tribunal, certame, perfil, isGestor, isAdmin, papelAtivo } = useApp();
@@ -48,6 +49,8 @@ export default function Dashboard() {
       <Cabecalho tribunal={tribunal.sigla} unidade={soUnidade ? perfil?.unidade?.sigla : undefined} nome={tribunal.nome} certame={certame.nome}
         periodo={`${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}`}
         extra={res.final ? 'Resultado final oficial (fichas avaliativas do CNJ)' : ultimaComp ? `Última competência registrada: ${mesLongo(ultimaComp)}` : 'Nenhuma medição registrada ainda'} />
+
+      {!res.final && <AvisoMedicao />}
 
       {soUnidade && (
         <div class="alert info small">

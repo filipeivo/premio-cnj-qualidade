@@ -4,7 +4,7 @@ import { useApp, useAsync } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { sb, msgErro } from '../lib/supabase';
 import { q, invalidar, getUnidadesTribunal } from '../lib/data';
-import { competenciaAtual, dataBR, dataHoraBR, mesLongo, num, pct, SITUACAO, TEMPORALIDADE } from '../lib/format';
+import { competenciaAtual, dataBR, dataHoraBR, FONTE_CURTA, mesLongo, num, pct, SITUACAO, TEMPORALIDADE } from '../lib/format';
 import { pendenciasValidacao } from '../lib/validacao';
 import type { Acompanhamento, Historico, Medicao, MedicaoQuinzenal, Situacao } from '../lib/types';
 import { Btn, CardRecolhivel, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, TagsUnidades, toast } from '../components/ui';
@@ -75,7 +75,9 @@ export default function CriterioDetalhe() {
   const validadoEm = acomp?.validado_em ?? r.validadoEm;
   const bloqueado = !!validadoEm && !isGestor;
   const podeEditar = (isGestor || souResp) && !bloqueado;
-  const podeManual = c.preenchimento === 'manual' || isGestor;
+  // a unidade registra pela tela "Medição do período"; aqui, só o gestor lança ou corrige medições
+  const podeManual = isGestor;
+  const fonte = acomp?.fonte ?? c.fonte ?? 'manual';
   const aposSalvar = () => { invalidar('painel:'); det.recarregar(); recarregar(); };
   const pendencias = pendenciasValidacao({
     diagnostico: !!acomp?.diagnostico?.trim(), plano: !!acomp?.plano_acao?.trim(),
@@ -114,7 +116,7 @@ export default function CriterioDetalhe() {
             {sub && <span class="badge accent">Sub-prêmio: {sub.nome}</span>}
             {subVinculado && <span class="badge accent">Aferido via {subVinculado.nome}</span>}
             <span class="badge">{TEMPORALIDADE[c.temporalidade]}</span>
-            <span class="badge">{c.preenchimento === 'importacao' ? 'Preenchimento por importação' : 'Preenchimento manual'}</span>
+            <span class="badge" title="Fonte da pontuação na medição do período">Fonte: {FONTE_CURTA[fonte]}</span>
           </div>
           <h1>{c.apelido?.trim() || c.codigo}{c.apelido?.trim() && <span class="muted" style={{ fontWeight: 400 }}> ({c.codigo})</span>}</h1>
           <p>{c.titulo}</p>
@@ -206,8 +208,9 @@ export default function CriterioDetalhe() {
         sub={quinz.length ? `${quinz.length} medição(ões) quinzenal(is)` : `${meds.length} registro(s)`}
         acoes={podeEditar && (podeManual
           ? <button class="btn primary sm" onClick={() => setEditMed({ competencia: proximaCompetencia(meds, mesesCertame) })}><Icon n="mais" />Registrar medição</button>
-          : <a class="btn sm" href="/importar"><Icon n="upload" />Importar resultados</a>)}>
-        {c.preenchimento === 'importacao' && <div style={{ padding: '0 16px 12px' }}><div class="alert info small">Critério configurado para preenchimento por importação de tabela{isGestor ? ' — o gestor pode corrigir manualmente.' : '.'}</div></div>}
+          : <a class="btn primary sm" href="/medicao"><Icon n="calendario" />Medição do período</a>)}>
+        {souResp && !isGestor && <div style={{ padding: '0 16px 12px' }}><div class="alert info small">A unidade registra a pontuação, a expectativa e o feedback na <a href="/medicao">Medição do período</a>, quando o período estiver aberto (você recebe um e-mail).</div></div>}
+        {fonte !== 'manual' && <div style={{ padding: '0 16px 12px' }}><div class="alert info small">Pontuação coletada automaticamente ({FONTE_CURTA[fonte]}){isGestor ? ' — o gestor pode corrigir manualmente.' : ': a unidade registra a expectativa e o feedback.'}</div></div>}
         {det.carregando ? <Loading /> : linhasMed.length ? (
           <div class="table-wrap"><table class="t medicoes">
             <thead><tr><th>Data</th><th class="n">Pontuação</th><th class="n">Expectativa final</th><th>Feedback</th>{podeEditar && <th />}</tr></thead>

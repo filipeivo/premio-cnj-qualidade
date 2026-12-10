@@ -2,6 +2,8 @@ export type Papel = 'admin' | 'gestor' | 'usuario';
 export type StatusUsuario = 'pendente' | 'ativo' | 'inativo';
 export type Temporalidade = 'mensal' | 'bimestral' | 'trimestral' | 'semestral' | 'anual' | 'unica';
 export type Preenchimento = 'manual' | 'importacao';
+/** Fonte da pontuação na medição do período: unidade (manual), DataJud ou sistema do tribunal. */
+export type FonteMedicao = 'manual' | 'datajud' | 'tribunal';
 export type Situacao = 'nao_iniciado' | 'em_andamento' | 'em_risco' | 'concluido' | 'nao_se_aplica';
 
 export interface Ramo { codigo: string; nome: string; ordem: number }
@@ -12,6 +14,8 @@ export interface Tribunal {
 export interface Certame {
   id: string; ano: number; nome: string; portaria: string | null; url_regulamento: string | null;
   data_inicio: string; data_fim: string; ativo: boolean; observacoes?: string | null;
+  /** medição do período: quinzenal (dia 15 e último dia do mês) ou mensal (último dia), aberta por N dias */
+  medicao_periodicidade?: 'quinzenal' | 'mensal'; medicao_prazo_dias?: number;
 }
 export interface Selo {
   id: string; certame_id: string; nome: string; percentual_minimo: number; ordem: number;
@@ -57,6 +61,8 @@ export interface Criterio {
   id: string; certame_id: string; eixo_id: string | null; subpremio_id: string | null; requisito_id?: string | null;
   codigo: string; titulo: string; descricao: string | null; regras: string | null;
   temporalidade: Temporalidade; unidade_medida: string; preenchimento: Preenchimento;
+  /** fonte padrão da pontuação na medição do período (o gestor pode trocar para 'tribunal') */
+  fonte?: FonteMedicao;
   ordem: number; ativo: boolean; criterio_ramos: CriterioRamo[]; criterio_tribunais?: CriterioTribunal[];
   /** apelido = nome curto exibido no lugar do código: "Apelido (código)" */
   referencia?: string | null; item?: string | null; apelido?: string | null; comprovacao?: string | null;
@@ -96,6 +102,7 @@ export interface Acompanhamento {
   stakeholders?: string[] | null;   // unidades que participam do fomento do critério
   validado_em?: string | null;      // validação do gestor do Prêmio (bloqueia a unidade)
   validado_por?: string | null;
+  fonte?: 'tribunal' | null;        // escolha do gestor; null = fonte padrão do critério
 }
 export interface Medicao {
   id: string; tribunal_id: string; criterio_id: string; competencia: string;
@@ -106,6 +113,30 @@ export interface MedicaoQuinzenal {
   id: string; tribunal_id: string; criterio_id: string; data: string;
   pontuacao: number | null; expectativa_final: number | null; feedback: string | null;
   origem: Preenchimento; updated_at: string;
+  ciclo_id?: string | null;          // período de medição em que foi registrada
+}
+
+/** Período de medição (ciclo): a unidade registra pontuação, expectativa e feedback de todos os seus critérios. */
+export interface CicloMedicao {
+  id: string; certame_id: string; data_referencia: string; abre_em: string; fecha_em: string;
+  aviso_enviado_em?: string | null; lembrete_enviado_em?: string | null; resumo_enviado_em?: string | null;
+}
+/** Período com a situação no tribunal (RPC ciclos_tribunal). */
+export interface CicloResumo {
+  id: string; data_referencia: string; abre_em: string; fecha_em: string;
+  unidades: number; enviados: number; reaberto_ate: string | null;
+}
+export interface CicloItem {
+  criterio_id: string; unidade_id: string; fonte: FonteMedicao; fonte_padrao: FonteMedicao;
+  situacao: Situacao; validado_em: string | null; maximo: number;
+}
+/** Dados da tela da medição do período (RPC medicao_ciclo). */
+export interface MedicaoCicloDados {
+  ciclo: CicloMedicao & { hoje: string };
+  itens: CicloItem[];
+  medicoes: MedicaoQuinzenal[];      // as últimas de cada item até a data de referência (inclui a do período)
+  envios: { unidade_id: string; enviado_em: string; por: string | null }[];
+  reaberturas: { unidade_id: string; ate: string }[];
 }
 export interface PainelAcomp {
   criterio_id: string; meta_pontuacao: number | null; situacao: Situacao;

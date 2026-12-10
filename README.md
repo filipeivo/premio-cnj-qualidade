@@ -54,6 +54,7 @@ Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unid
 22. `022_portes_selos_oficiais.sql` – portes do Justiça em Números 2024, 2025 e 2026 (2027 provisório = JN 2026), listas oficiais de premiados de 2020 a 2026 e cálculo de `selos_concedidos`. Gerado por `scripts/gerar-selos.py` a partir de `supabase/data/portes_tribunais.json` e `supabase/data/selos_oficiais.json`.
 23. `023_medicoes_quinzenais.sql` – medições quinzenais (data, pontuação, expectativa e report completo), exibidas no gráfico “Histórico de pontuação” e na tabela “Histórico de medições” do critério; as mensais (`medicoes`) continuam sendo a base do cálculo e do painel. Mesmas regras de acesso e de bloqueio após a validação.
 24. `024_validacao_quatro_itens.sql` – a validação passa a exigir os 4 itens da coluna Situação da lista: Diagnóstico, Plano de Ação, Pontuação Atual e Expectativa Final (antes: Situação Atual no lugar da Expectativa). Na tela, o gestor valida no canto superior direito da página do critério (“Incompleto” enquanto faltar algo; “Validado” com a data depois); a lista mostra só o ✓ Validado.
+26. `026_ciclos_medicao.sql` – **medição do período** e **fonte de cada critério**. `criterios.fonte` (manual, DataJud ou sistema do tribunal, definida pelo admin) e `acompanhamentos.fonte` (o gestor troca para `tribunal`); `certames.medicao_periodicidade` (quinzenal: dia 15 e último dia do mês; mensal: último dia) e `medicao_prazo_dias`; `ciclos_medicao` (gerados por `gerar_ciclos_medicao`), `ciclo_envios`, `ciclo_reaberturas`; regras em `medicoes_quinzenais` (a unidade só registra no período aberto, na data de referência, e não digita a pontuação de critério automático) e cópia da última medição do mês para `medicoes`; fila `emails_fila` + rotina diária `processar_ciclos_medicao` (pg_cron) e Edge Function `enviar-emails` (Gmail). RPCs `medicao_ciclo`, `ciclos_tribunal`, `enviar_medicao_ciclo`, `reabrir_ciclo`, `lembrar_pendentes`.
 
 > `020a` a `020e` vieram de uma branch paralela (com os números 014 a 018, já usados aqui) e estão aplicadas no banco; ficam entre 020 e 021 porque 021 e 022 usam `resultados_oficiais.tipo` (020d) e os certames 2019–2021 (020a–020c).
 > `005_alternar_perfil.sql` (admin vinculado a um tribunal pode alternar para o perfil de gestor) e `005_historico_granularidade.sql` vieram de branches paralelas; ambas já estão aplicadas e são independentes.
@@ -217,6 +218,15 @@ cp .env.example .env.local   # preencha URL e chave anon do Supabase
 npm install
 npm run dev
 ```
+
+## Medição do período (quinzenal ou mensal)
+1. **Administração › Certames**: escolha a periodicidade e o prazo (dias) e clique em **Gerar períodos** (de hoje até o fim do certame; dá para ajustar as datas de cada período).
+2. **Administração › Critérios do certame**: coluna **Fonte da medição** (Manual, DataJud ou Sistema do tribunal). O gestor pode trocar um critério para *Sistema do tribunal* em **Medição do período › Fonte dos critérios**.
+3. Na abertura de cada período, a rotina diária (6h05 de Brasília) envia um e-mail a cada usuário de unidade com o link `/medicao/<período>`. Numa só tela ele vê o histórico de cada critério e registra **pontuação atual, expectativa e feedback** (salvos ao sair do campo), e clica em **Enviar medição** (exige os três campos nos critérios manuais).
+4. No último dia, lembrete a quem não enviou; depois do prazo, resumo aos gestores. A unidade não altera mais; o gestor reabre por unidade (com aviso por e-mail) ou lembra os pendentes na hora.
+5. A medição grava em `medicoes_quinzenais` (data = data de referência); a última do mês vira a medição mensal do painel.
+
+Implantação: aplicar `026_ciclos_medicao.sql`; publicar `supabase/functions/enviar-emails` com os segredos `SMTP_USER` e `SMTP_PASS` (senha de app do Gmail do sistema; porta 465) e gravar em `config_sistema` as chaves `emails_url` (URL da função) e `emails_chave` (chave anon).
 
 ## Importação mensal
 Modelo CSV em **Importar resultados › Baixar modelo**. Colunas: `codigo; competencia; pontuacao; expectativa_final; feedback` (`codigo` aceita o ID anual ou a referência legal, ex.: `Art. 9º, I, a`)

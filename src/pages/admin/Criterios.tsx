@@ -2,9 +2,9 @@ import { useState } from 'preact/hooks';
 import { useApp, useAsync } from '../../lib/app';
 import { sb, msgErro } from '../../lib/supabase';
 import { getEstrutura, getRamos, invalidar } from '../../lib/data';
-import { num, rotuloCriterio, TEMPORALIDADE } from '../../lib/format';
+import { FONTE, num, rotuloCriterio, TEMPORALIDADE } from '../../lib/format';
 import { baixarCSV, lerArquivo, mapearCabecalho, normNumero, type Celula } from '../../lib/planilha';
-import type { Criterio, Estrutura, Preenchimento, Ramo, Temporalidade } from '../../lib/types';
+import type { Criterio, Estrutura, FonteMedicao, Preenchimento, Ramo, Temporalidade } from '../../lib/types';
 import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, toast } from '../../components/ui';
 import { corSerie } from '../../components/charts/base';
 import { Icon } from '../../components/icons';
@@ -20,6 +20,8 @@ export default function AdminCriterios() {
   const [edit, setEdit] = useState<Partial<Criterio> | null>(null);
   const [filtro, setFiltro] = useState('');
   const [msgImport, setMsgImport] = useState('');
+  const [fonteFiltro, setFonteFiltro] = useState<FonteMedicao | ''>('');
+  const [fontes, setFontes] = useState<Record<string, FonteMedicao>>({});
 
   if (!certame) return <Empty icone="calendario">Cadastre um certame primeiro.</Empty>;
   if (st.erro) return <Erro msg={st.erro} />;
@@ -28,7 +30,16 @@ export default function AdminCriterios() {
   const atualizar = () => { invalidar(); st.recarregar(); };
   const eixoIdx = new Map(est.eixos.map((e, i) => [e.id, i]));
   const subNome = new Map(est.subpremios.map((s) => [s.id, s.nome]));
-  const lista = est.criterios.filter((c) => !filtro || [c.codigo, c.referencia, c.apelido, c.titulo].join(' ').toLowerCase().includes(filtro.toLowerCase()));
+  const fonteDe = (c: Criterio): FonteMedicao => fontes[c.id] ?? c.fonte ?? 'manual';
+  const lista = est.criterios.filter((c) => (!filtro || [c.codigo, c.referencia, c.apelido, c.titulo].join(' ').toLowerCase().includes(filtro.toLowerCase()))
+    && (!fonteFiltro || fonteDe(c) === fonteFiltro));
+  const mudarFonte = async (c: Criterio, fonte: FonteMedicao) => {
+    const { error } = await sb.from('criterios').update({ fonte }).eq('id', c.id);
+    if (error) { toast(msgErro(error), 'error'); return; }
+    setFontes((f) => ({ ...f, [c.id]: fonte }));
+    invalidar('estrutura:'); invalidar('painel:');
+    toast(`${rotuloCriterio(c)}: fonte ${FONTE[fonte]}.`);
+  };
   // total do ramo (regra geral; exceções por tribunal superior não entram) com teto por requisito
   const totais = ramos.map((r) => {
     const por = new Map<string, number>();
@@ -42,10 +53,10 @@ export default function AdminCriterios() {
   });
 
   const exportar = () => baixarCSV(`criterios-${certame.ano}.csv`, [
-    ['codigo', 'codigo_anterior', 'referencia', 'requisito', 'item', 'apelido', 'titulo', 'eixo', 'subpremio', 'descricao', 'regras', 'comprovacao', 'periodo_referencia', 'temporalidade', 'unidade_medida', 'preenchimento', ...ramos.map((r) => r.codigo)],
+    ['codigo', 'codigo_anterior', 'referencia', 'requisito', 'item', 'apelido', 'titulo', 'eixo', 'subpremio', 'descricao', 'regras', 'comprovacao', 'periodo_referencia', 'temporalidade', 'unidade_medida', 'preenchimento', 'fonte', ...ramos.map((r) => r.codigo)],
     ...est.criterios.map((c) => [c.codigo, c.codigo_anterior ?? '', c.referencia ?? '', est.requisitos.find((r) => r.id === c.requisito_id)?.codigo ?? '', c.item ?? '', c.apelido ?? '',
       c.titulo, est.eixos.find((e) => e.id === c.eixo_id)?.nome ?? '', c.subpremio_id ? subNome.get(c.subpremio_id) ?? '' : '',
-      c.descricao ?? '', c.regras ?? '', c.comprovacao ?? '', c.periodo_texto ?? '', c.temporalidade, c.unidade_medida, c.preenchimento,
+      c.descricao ?? '', c.regras ?? '', c.comprovacao ?? '', c.periodo_texto ?? '', c.temporalidade, c.unidade_medida, c.preenchimento, fonteDe(c),
       ...ramos.map((r) => c.criterio_ramos.find((x) => x.ramo === r.codigo)?.pontuacao_maxima ?? '')]),
   ]);
 
@@ -72,12 +83,15 @@ export default function AdminCriterios() {
       {msgImport && <div class={'alert ' + (msgImport.startsWith('Erro') ? 'error' : 'ok')}>{msgImport}</div>}
       <div class="row wrap">
         <input class="input sm" style={{ width: 260 }} placeholder="Filtrar critérios" value={filtro} onInput={(e) => setFiltro((e.target as HTMLInputElement).value)} />
+        <select class="select sm" style={{ width: 'auto' }} aria-label="Filtrar pela fonte da medição" value={fonteFiltro} onChange={(e) => setFonteFiltro((e.target as HTMLSelectElement).value as FonteMedicao | '')}>
+          <option value="">Todas as fontes</option>{Object.entries(FONTE).map(([k, v]) => <option value={k}>{v}</option>)}
+        </select>
         {totais.filter((x) => x.t > 0).map((x) => <span class="badge" key={x.r.codigo}>{x.r.nome}: {num(x.t)} pts</span>)}
       </div>
       <div class="card flush">
         {lista.length ? (
           <div class="table-wrap"><table class="t">
-            <thead><tr><th>Critério</th><th>Eixo</th><th>Temporalidade</th><th>Preenchimento</th><th>Ramos · pontos</th><th /></tr></thead>
+            <thead><tr><th>Critério</th><th>Eixo</th><th>Temporalidade</th><th>Fonte da medição</th><th>Ramos · pontos</th><th /></tr></thead>
             <tbody>{lista.map((c) => {
               const ei = c.eixo_id ? eixoIdx.get(c.eixo_id) ?? -1 : -1;
               return (
@@ -85,7 +99,12 @@ export default function AdminCriterios() {
                   <td style={{ minWidth: 280 }}><NomeCriterio c={c} />{c.subpremio_id && <span class="badge" style={{ marginLeft: 6 }}>{subNome.get(c.subpremio_id)}</span>}<span class="sub">{c.titulo}</span></td>
                   <td class="nowrap"><span class="status"><i style={{ width: 8, height: 8, borderRadius: 2, background: ei >= 0 ? corSerie(ei) : 'var(--neutral)' }} />{ei >= 0 ? est.eixos[ei].nome : '—'}</span></td>
                   <td>{TEMPORALIDADE[c.temporalidade]}</td>
-                  <td>{c.preenchimento === 'importacao' ? 'Importação' : 'Manual'}</td>
+                  <td>
+                    <select class="select sm" style={{ width: 'auto' }} value={fonteDe(c)} aria-label={`Fonte da medição de ${rotuloCriterio(c)}`}
+                      onChange={(e) => mudarFonte(c, (e.target as HTMLSelectElement).value as FonteMedicao)}>
+                      {Object.entries(FONTE).map(([k, v]) => <option value={k}>{v}</option>)}
+                    </select>
+                  </td>
                   <td class="small">{c.criterio_ramos.map((r) => `${ramos.find((x) => x.codigo === r.ramo)?.nome.replace('Justiça ', '') ?? r.ramo}: ${num(Number(r.pontuacao_maxima))}`).join(' · ') || <span class="faint">nenhum ramo</span>}</td>
                   <td class="nowrap" style={{ textAlign: 'right' }}>
                     <button class="btn ghost sm icon" aria-label="Editar" onClick={() => setEdit(c)}><Icon n="lapis" /></button>
@@ -101,7 +120,7 @@ export default function AdminCriterios() {
           </table></div>
         ) : <Empty icone="regua">Nenhum critério. Cadastre manualmente, importe uma planilha ou copie a estrutura de outro certame.</Empty>}
       </div>
-      <p class="small faint">Importação: colunas codigo (ID anual, ex.: 2026.GOV.09.I.a), titulo, eixo, subpremio, descricao, regras, temporalidade, unidade_medida, preenchimento; opcionais codigo_anterior (ID do ano anterior), referencia, requisito, item, apelido, comprovacao; e uma coluna por ramo ({ramos.map((r) => r.codigo).join(', ')}) com a pontuação máxima. Critérios com o mesmo código são atualizados.</p>
+      <p class="small faint">Importação: colunas codigo (ID anual, ex.: 2026.GOV.09.I.a), titulo, eixo, subpremio, descricao, regras, temporalidade, unidade_medida, preenchimento; opcionais fonte (manual, datajud ou tribunal), codigo_anterior (ID do ano anterior), referencia, requisito, item, apelido, comprovacao; e uma coluna por ramo ({ramos.map((r) => r.codigo).join(', ')}) com a pontuação máxima. Critérios com o mesmo código são atualizados.</p>
       {edit && <FormCriterio c={edit} est={est} ramos={ramos} onClose={() => setEdit(null)} onSaved={() => { setEdit(null); atualizar(); }} />}
     </>
   );
@@ -132,6 +151,7 @@ async function importarCriterios(dados: Celula[][], est: Estrutura, ramos: Ramo[
       ...(col('item') >= 0 ? { item: v('item') || null } : {}),
       ...(col('requisito') >= 0 ? { requisito_id: est.requisitos.find((r) => r.codigo === v('requisito'))?.id ?? null } : {}),
       unidade_medida: v('unidade_medida') || 'pontos', preenchimento: v('preenchimento').toLowerCase().startsWith('import') ? 'importacao' : 'manual',
+      ...(col('fonte') >= 0 ? { fonte: (['manual', 'datajud', 'tribunal'].includes(v('fonte').toLowerCase()) ? v('fonte').toLowerCase() : 'manual') } : {}),
     };
     const existente = est.criterios.find((c) => c.codigo === codigo && (c.subpremio_id ?? null) === (sub?.id ?? null));
     const { data, error } = existente
@@ -154,7 +174,7 @@ function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio
   const [f, setF] = useState({
     codigo: c.codigo ?? '', apelido: c.apelido ?? '', titulo: c.titulo ?? '', eixo_id: c.eixo_id ?? est.eixos[0]?.id ?? '', subpremio_id: c.subpremio_id ?? '',
     descricao: c.descricao ?? '', regras: c.regras ?? '', temporalidade: (c.temporalidade ?? 'anual') as Temporalidade,
-    unidade_medida: c.unidade_medida ?? 'pontos', preenchimento: (c.preenchimento ?? 'manual') as Preenchimento,
+    unidade_medida: c.unidade_medida ?? 'pontos', preenchimento: (c.preenchimento ?? 'manual') as Preenchimento, fonte: (c.fonte ?? 'manual') as FonteMedicao,
     ordem: String(c.ordem ?? (est.criterios.length + 1) * 10), ativo: c.ativo ?? true,
   });
   const [pts, setPts] = useState<Record<string, string>>(Object.fromEntries((c.criterio_ramos ?? []).map((r) => [r.ramo, String(r.pontuacao_maxima)])));
@@ -169,7 +189,7 @@ function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio
     const dados = {
       certame_id: est.certame.id, codigo: f.codigo.trim(), apelido: f.apelido.trim() || null, titulo: f.titulo.trim(), eixo_id: f.eixo_id || null, subpremio_id: f.subpremio_id || null,
       descricao: f.descricao.trim() || null, regras: f.regras.trim() || null, temporalidade: f.temporalidade, unidade_medida: f.unidade_medida.trim() || 'pontos',
-      preenchimento: f.preenchimento, ordem: Number(f.ordem) || 0, ativo: f.ativo,
+      preenchimento: f.preenchimento, fonte: f.fonte, ordem: Number(f.ordem) || 0, ativo: f.ativo,
     };
     const r = c.id ? await sb.from('criterios').update(dados).eq('id', c.id).select('id').single() : await sb.from('criterios').insert(dados).select('id').single();
     if (r.error) { setSalvando(false); setErro(msgErro(r.error)); return; }
@@ -194,7 +214,7 @@ function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio
           <Field label="Sub-prêmio (se for critério interno dele)"><select class="select" value={f.subpremio_id} onChange={set('subpremio_id')}><option value="">— Prêmio CNJ de Qualidade —</option>{est.subpremios.map((s) => <option value={s.id}>{s.nome}</option>)}</select></Field>
           <Field label="Temporalidade"><select class="select" value={f.temporalidade} onChange={set('temporalidade')}>{Object.entries(TEMPORALIDADE).map(([k, v]) => <option value={k}>{v}</option>)}</select></Field>
           <Field label="Unidade de medida"><input class="input" value={f.unidade_medida} onInput={set('unidade_medida')} placeholder="pontos, %, dias…" /></Field>
-          <Field label="Preenchimento"><select class="select" value={f.preenchimento} onChange={set('preenchimento')}><option value="manual">Manual</option><option value="importacao">Importação de tabela</option></select></Field>
+          <Field label="Fonte da medição" dica="Quem informa a pontuação na medição do período"><select class="select" value={f.fonte} onChange={set('fonte')}>{Object.entries(FONTE).map(([k, v]) => <option value={k}>{v}</option>)}</select></Field>
           <Field label="Ordem"><input class="input" type="number" value={f.ordem} onInput={set('ordem')} /></Field>
         </div>
         <Field label="Descrição"><textarea class="textarea" rows={3} value={f.descricao} onInput={set('descricao')} /></Field>

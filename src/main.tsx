@@ -22,6 +22,8 @@ const Unidades = lazy(() => import('./pages/Unidades'));
 const Usuarios = lazy(() => import('./pages/Usuarios'));
 const TribunalConfig = lazy(() => import('./pages/TribunalConfig'));
 const Perfil = lazy(() => import('./pages/Perfil'));
+const Medicao = lazy(() => import('./pages/Medicao'));
+const MedicaoCiclo = lazy(() => import('./pages/MedicaoCiclo'));
 const AdminCertames = lazy(() => import('./pages/admin/Certames'));
 const AdminCriterios = lazy(() => import('./pages/admin/Criterios'));
 const AdminSubpremios = lazy(() => import('./pages/admin/Subpremios'));
@@ -31,6 +33,15 @@ function Redirecionar({ para }: { para: string }) {
   const { route } = useLocation();
   useEffect(() => route(para, true), [para]);
   return null;
+}
+
+// link aberto sem sessão (ex.: e-mail da medição do período): volta para ele depois de entrar
+const VOLTAR = 'voltarPara';
+function guardarDestino(path: string) {
+  try { if (path !== '/' && path !== '/entrar') sessionStorage.setItem(VOLTAR, path + location.search); } catch { /* */ }
+}
+function destinoGuardado(): string {
+  try { const v = sessionStorage.getItem(VOLTAR); sessionStorage.removeItem(VOLTAR); return v && v.startsWith('/') && !v.startsWith('//') ? v : '/'; } catch { return '/'; }
 }
 
 function NaoEncontrado() {
@@ -64,8 +75,12 @@ function Rotas() {
   // links dos e-mails: funciona com ou sem sessão; valida o link só quando a pessoa clica
   if (path === '/confirmar') return <Router>{[<Route path="/confirmar" component={Confirmar} />]}</Router>;
   if (!pronto) return <Loading texto="Carregando plataforma…" />;
-  if (!session) return path === '/entrar' ? <Router>{[<Route path="/entrar" component={Landing} />]}</Router> : <Redirecionar para="/entrar" />;
-  if (path === '/entrar') return <Redirecionar para="/" />;
+  if (!session) {
+    if (path === '/entrar') return <Router>{[<Route path="/entrar" component={Landing} />]}</Router>;
+    guardarDestino(path);
+    return <Redirecionar para="/entrar" />;
+  }
+  if (path === '/entrar') return <Redirecionar para={destinoGuardado()} />;
   if (!perfil) return <Loading texto="Carregando perfil…" />;
   if (perfil.status === 'pendente') {
     return <TelaStatus titulo="Cadastro em análise"
@@ -79,6 +94,8 @@ function Rotas() {
     <Route path="/" component={Dashboard} />,
     <Route path="/criterios" component={Criterios} />,
     <Route path="/criterios/:id" component={CriterioDetalhe} />,
+    <Route path="/medicao" component={Medicao} />,
+    <Route path="/medicao/:id" component={MedicaoCiclo} />,
     <Route path="/importar" component={Importar} />,
     <Route path="/unidades" component={Unidades} />,
     <Route path="/usuarios" component={Usuarios} />,

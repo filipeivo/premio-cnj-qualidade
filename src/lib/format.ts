@@ -62,3 +62,12 @@ export const SITUACAO: Record<string, string> = {
   concluido: 'Concluído', nao_se_aplica: 'Não se aplica',
 };
 export const PAPEL: Record<string, string> = { admin: 'Administrador', gestor: 'Gestor do Prêmio', usuario: 'Usuário de unidade' };
+
+/** Fonte da pontuação na medição do período. */
+export const FONTE: Record<string, string> = { manual: 'Manual (unidade)', datajud: 'DataJud', tribunal: 'Sistema do tribunal' };
+export const FONTE_CURTA: Record<string, string> = { manual: 'Manual', datajud: 'DataJud', tribunal: 'Sistema do tribunal' };
+/** Situação do período em relação a hoje (AAAA-MM-DD). */
+export const situacaoCiclo = (c: { abre_em: string; fecha_em: string }, hoje: string, reabertoAte?: string | null): 'agendado' | 'aberto' | 'encerrado' =>
+  c.abre_em > hoje ? 'agendado' : (c.fecha_em >= hoje || (reabertoAte && reabertoAte >= hoje)) ? 'aberto' : 'encerrado';
+/** Dias entre duas datas ISO (b - a). */
+export const diasEntre = (a: string, b: string) => Math.round((new Date(b + 'T12:00:00').getTime() - new Date(a + 'T12:00:00').getTime()) / 86400000);
