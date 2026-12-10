@@ -7,7 +7,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import nodemailer from 'npm:nodemailer@6.9.16';
 
 type Email = {
-  id: string; tipo: 'abertura' | 'lembrete' | 'reabertura' | 'resumo'; para: string; nome: string | null;
+  id: string; tipo: 'abertura' | 'lembrete' | 'reabertura' | 'resumo' | 'integracao'; para: string; nome: string | null;
   ciclo_id: string | null; dados: Record<string, unknown>;
 };
 
@@ -43,6 +43,13 @@ function montar(e: Email): { assunto: string; texto: string; html: string } {
   } else if (e.tipo === 'reabertura') {
     assunto = `Medição de ${ref} reaberta até ${dataBR(d.ate)} – ${d.unidade}`;
     linhas = [ola, `O gestor do Prêmio reabriu para a unidade ${unidade} a medição com data de referência ${ref}, até ${dataBR(d.ate)}.`];
+  } else if (e.tipo === 'integracao') {
+    assunto = `Integração do ${d.tribunal}: o link da view falhou dois dias seguidos`;
+    linhas = [ola, `A leitura diária da view do ${d.tribunal} falhou de novo. Erro: ${d.erro ?? 'não informado'}.`,
+      `Link cadastrado: ${d.url ?? '—'}. Enquanto isso, os critérios com a fonte “Sistema do tribunal” ficam sem o valor atual.`,
+      'Confira o link e a autenticação em Medição do período › Integração com o tribunal e use “Testar”.'];
+    botao = 'Abrir a integração';
+    link2 = `${APP_URL}/medicao`;
   } else {
     const pend = (d.pendentes as { sigla: string; nome: string }[] | undefined) ?? [];
     assunto = `Medição de ${ref} encerrada: ${d.enviados} de ${d.unidades} unidade(s) enviaram – ${d.tribunal}`;
