@@ -40,13 +40,13 @@ export default function Unidades() {
   return (
     <>
       <div class="page-head">
-        <div><h1>Unidades responsáveis</h1><p>{tribunal.sigla} · cada unidade pode ter 1 usuário com acesso aos critérios sob sua responsabilidade</p></div>
+        <div><h1>Unidades responsáveis</h1><p>{tribunal.sigla} · cada unidade pode ter 1 Ponto Focal com acesso aos critérios sob sua responsabilidade</p></div>
         <button class="btn primary" onClick={() => setEdit({})}><Icon n="mais" />Nova unidade</button>
       </div>
       <div class="card flush">
         {unidades.length ? (
           <div class="table-wrap"><table class="t">
-            <thead><tr><th>Sigla</th><th>Nome</th><th>Responsável</th><th>Usuário da unidade</th><th /></tr></thead>
+            <thead><tr><th>Sigla</th><th>Nome</th><th>Responsável</th><th>Ponto Focal</th><th /></tr></thead>
             <tbody>
               {unidades.map((u) => {
                 const usu = perfis.find((p) => p.unidade_id === u.id && p.papel === 'usuario' && p.status === 'ativo');
@@ -69,7 +69,7 @@ export default function Unidades() {
                               const falha = await enviarConvite(conv.id);
                               toast(falha ? `Convite não enviado: ${falha}` : `Convite reenviado para ${conv.email}.`, falha ? 'error' : undefined);
                             }}>Reenviar</button></span>
-                        : <button class="btn sm" onClick={() => setConvidar(u)}><Icon n="envelope" />Liberar usuário</button>}
+                        : <button class="btn sm" onClick={() => setConvidar(u)}><Icon n="envelope" />Liberar Ponto Focal</button>}
                     </td>
                     <td class="nowrap" style={{ textAlign: 'right' }}>
                       <button class="btn ghost sm icon" aria-label="Editar" onClick={() => setEdit(u)}><Icon n="lapis" /></button>
@@ -278,7 +278,7 @@ export function FormConvite({ tribunalId, unidade, onClose, onSaved }: { tribuna
     onSaved();
   };
   return (
-    <Modal titulo={`Liberar usuário · ${unidade.sigla}`} onClose={onClose}
+    <Modal titulo={`Liberar Ponto Focal · ${unidade.sigla}`} onClose={onClose}
       rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={salvar}>Enviar convite</Btn></>}>
       <form onSubmit={salvar} class="stack">
         {erro && <div class="alert error">{erro}</div>}

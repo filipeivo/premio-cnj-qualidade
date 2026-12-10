@@ -175,7 +175,7 @@ export default function MedicaoCiclo() {
     const { data, error } = await sb.rpc('lembrar_pendentes', { p_ciclo: ciclo.id, p_tribunal: tribunal.id });
     setLembrando(false);
     if (error) toast(msgErro(error), 'error');
-    else toast(data ? `${data} lembrete(s) na fila de envio.` : 'Nenhum lembrete novo: as unidades pendentes já foram lembradas hoje ou não têm usuário ativo.');
+    else toast(data ? `${data} lembrete(s) na fila de envio.` : 'Nenhum lembrete novo: as unidades pendentes já foram lembradas hoje ou não têm Ponto Focal ativo.');
   };
 
   // resumo por unidade (gestor)
