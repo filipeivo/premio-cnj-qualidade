@@ -176,7 +176,7 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
         <>
           <div class="landing-seg" role="radiogroup" aria-label="Perfil">
             <button type="button" role="radio" aria-checked={f.papel === 'gestor'} onClick={() => setF({ ...f, papel: 'gestor' })}>Gestor do Prêmio</button>
-            <button type="button" role="radio" aria-checked={f.papel === 'usuario'} onClick={() => setF({ ...f, papel: 'usuario' })}>Servidor de unidade</button>
+            <button type="button" role="radio" aria-checked={f.papel === 'usuario'} onClick={() => setF({ ...f, papel: 'usuario' })}>Ponto Focal</button>
           </div>
           <label><span>Tribunal</span>
             <select required value={f.tribunal_id} onChange={set('tribunal_id')}>
