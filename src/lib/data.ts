@@ -25,7 +25,7 @@ export const getEstrutura = (certameId: string) => memo('estrutura:' + certameId
     q<Selo[]>(sb.from('selos').select('*').eq('certame_id', certameId).order('ordem')),
     q<SubPremio[]>(sb.from('subpremios').select('*').eq('certame_id', certameId).order('nome')),
     q<Requisito[]>(sb.from('requisitos').select('*').eq('certame_id', certameId).order('ordem')),
-    q<Criterio[]>(sb.from('criterios').select('*, criterio_ramos(*), criterio_tribunais(*)').eq('certame_id', certameId).order('ordem').order('codigo')),
+    getCriterios(certameId),
     q<TribunalPorte[]>(sb.from('tribunal_portes').select('*').eq('certame_id', certameId)),
   ]);
   const faixas = selos.length ? await q<SeloFaixa[]>(sb.from('selo_faixas').select('*').in('selo_id', selos.map((s) => s.id))) : [];
@@ -36,6 +36,25 @@ export const getEstrutura = (certameId: string) => memo('estrutura:' + certameId
     requisitos: requisitos.map((r) => ({ ...r, teto: r.teto == null ? null : Number(r.teto) })),
   };
 });
+
+/** Critérios com ramos, exceções, indicador e faixas. Banco sem a migração 025: carrega sem o indicador. */
+async function getCriterios(certameId: string): Promise<Criterio[]> {
+  const base = '*, criterio_ramos(*), criterio_tribunais(*)';
+  const consulta = (sel: string) => sb.from('criterios').select(sel).eq('certame_id', certameId).order('ordem').order('codigo');
+  const r = await consulta(base + ', criterio_indicadores(*), criterio_faixas(*)');
+  const lista = (r.error ? await q<Criterio[]>(consulta(base) as never) : (r.data as unknown as Criterio[])) ?? [];
+  return lista.map((c) => {
+    const ind = c.criterio_indicadores as unknown;
+    return {
+      ...c,
+      criterio_indicadores: Array.isArray(ind) ? (ind[0] ?? null) : ((ind as Criterio['criterio_indicadores']) ?? null),
+      criterio_faixas: (c.criterio_faixas ?? []).map((f) => ({
+        ...f, minimo: f.minimo == null ? null : Number(f.minimo), maximo: f.maximo == null ? null : Number(f.maximo),
+        pontos: f.pontos == null ? null : Number(f.pontos),
+      })),
+    };
+  });
+}
 
 export const getPainel = (certameId: string, tribunalId: string) =>
   memo(`painel:${certameId}:${tribunalId}`, () =>

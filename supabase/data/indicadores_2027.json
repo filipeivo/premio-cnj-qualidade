@@ -1,0 +1,4051 @@
+{
+ "certame": 2027,
+ "gerado_por": "scripts/gerar-indicadores.py",
+ "avisos": [
+  "2027.GOV.09.XXI.b – estadual: maior faixa vale 10.0 de 20 pts"
+ ],
+ "indicadores": [
+  {
+   "codigo": "2027.GOV.09.I.a",
+   "nome": "Distribuição de servidores(as) entre os graus de jurisdição",
+   "unidade": "sim/não",
+   "fonte": "Painel de Estatísticas do CNJ (casos novos do 1º grau por ano) e MPM",
+   "observacao": "Atendido quando o percentual do 1º grau acompanha o percentual de casos novos do 1º grau, com tolerância de 1 p.p.",
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.I.b",
+   "nome": "Distribuição dos valores de funções comissionadas e cargos em comissão entre os graus",
+   "unidade": "sim/não",
+   "fonte": "Painel de Estatísticas do CNJ (casos novos do 1º grau por ano) e Justiça em Números",
+   "observacao": "Atendido quando o percentual do 1º grau acompanha o percentual de casos novos do 1º grau, com tolerância de 1 p.p.",
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.I.c",
+   "nome": "Limite de 30% de servidores(as) nas áreas de apoio indireto",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 30.0,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.I.d",
+   "nome": "Limite de 30% dos valores de FC/CJ nas áreas de apoio indireto",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 30.0,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.I.e",
+   "nome": "Distribuição do orçamento de natureza não vinculada entre os graus",
+   "unidade": "sim/não",
+   "fonte": "Painel de Estatísticas do CNJ (casos novos do 1º grau por ano) e LOA",
+   "observacao": "Atendido quando o percentual do 1º grau acompanha o percentual de casos novos do 1º grau, com tolerância de 1 p.p.",
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.II.a1",
+   "nome": "Consulta pública sobre as Metas Nacionais",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.II.a2",
+   "nome": "Audiência pública sobre as Metas Nacionais",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.II.b",
+   "nome": "Participação de magistrados(as) e servidores(as) em reuniões sobre as Metas Nacionais",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": "Regra composta: a faixa exige ao mesmo tempo a participação de magistrados(as) e de servidores(as). Informe a pontuação.",
+   "tipo": "manual",
+   "sentido": null,
+   "casas_decimais": 2,
+   "faixas": []
+  },
+  {
+   "codigo": "2027.GOV.09.III",
+   "nome": "Índice de Desempenho de Sustentabilidade (IDS)",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 50.0,
+     "minimo_incluso": true,
+     "maximo": 59.99,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 5
+    },
+    {
+     "ramo": null,
+     "minimo": 60.0,
+     "minimo_incluso": true,
+     "maximo": 69.99,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 4
+    },
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": 74.99,
+     "maximo_incluso": true,
+     "pontos": 30.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 75.0,
+     "minimo_incluso": true,
+     "maximo": 79.99,
+     "maximo_incluso": true,
+     "pontos": 40.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 80.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 50.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.IV.a",
+   "nome": "NatJus que emita Nota Técnica em ações de saúde suplementar",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.IV.b",
+   "nome": "Capacitação de magistrados(as) em precedentes vinculantes do Direito da Saúde",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.IV.c",
+   "nome": "Competências de saúde atendidas (pública e/ou suplementar)",
+   "unidade": "quantidade",
+   "fonte": null,
+   "observacao": "Conte 2 quando houver unidade com as duas competências (c.3) ou duas unidades (pública e suplementar).",
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": "estadual",
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": 10,
+     "ordem": 2
+    },
+    {
+     "ramo": "estadual",
+     "minimo": 2,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 20,
+     "ordem": 1
+    },
+    {
+     "ramo": "federal",
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 10,
+     "ordem": 3
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.IV.d",
+   "nome": "Semana Nacional da Saúde",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.V.a",
+   "nome": "Campanha de orientação sobre assédio e discriminação",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.V.b",
+   "nome": "Semana de combate ao assédio (art. 18-A da Res. 351/2020)",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.V.c",
+   "nome": "Capacitação de ao menos 6,0% dos(as) servidores(as) ocupantes de cargo de chefia",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 6.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.V.d",
+   "nome": "Capacitação de ao menos 6,0% dos(as) magistrados(as)",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 6.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.VI.a",
+   "nome": "Eliminação documental: publicação de pelo menos dois editais de eliminação",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.VI.b1",
+   "nome": "Ambiente físico de preservação da memória",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.VI.b2",
+   "nome": "Ambiente virtual de preservação da memória",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.VII.a",
+   "nome": "Núcleo de Justiça Restaurativa estruturado",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.VII.b",
+   "nome": "Casos derivados e aceitos para tratamento restaurativo",
+   "unidade": "quantidade",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 6,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.VIII.a",
+   "nome": "GMF: estrutura de apoio administrativo",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.VIII.b",
+   "nome": "GMF: equipe multiprofissional",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.IX.a",
+   "nome": "Inspeções bimestrais no meio fechado",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 4,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 95.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 85.0,
+     "minimo_incluso": true,
+     "maximo": 95.0,
+     "maximo_incluso": false,
+     "pontos": 10.0,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.IX.b",
+   "nome": "Inspeções semestrais no meio aberto",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": "As faixas dependem do número de municípios do estado. Informe a pontuação.",
+   "tipo": "manual",
+   "sentido": null,
+   "casas_decimais": 2,
+   "faixas": []
+  },
+  {
+   "codigo": "2027.GOV.09.X.a",
+   "nome": "Igualdade de gênero no ingresso ao 2º grau (promoções por merecimento)",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": "Atendido por paridade, proporção de promovidas ≥ inscritas ou desembargadoras de carreira ≥40% (ver regras).",
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.X.b",
+   "nome": "Igualdade na designação para bancas de concurso da magistratura",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": "Atendido pelo critério de paridade (ver regras para menos de quatro pessoas).",
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.X.c",
+   "nome": "Igualdade na designação de magistradas para a alta administração",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": "Atendido pelo critério de paridade (ver regras para menos de quatro pessoas).",
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.X.d",
+   "nome": "Igualdade na designação de magistradas para as Cortes Eleitorais",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": "Atendido por paridade ou proporção de designadas ≥ inscritas (ver regras).",
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.X.e",
+   "nome": "Igualdade de servidoras em cargos de chefia, assessoramento ou outros cargos e funções comissionadas",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": "Atendido por paridade ou proporção de servidoras com chefia ≥ proporção geral (ver regras).",
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XI.a",
+   "nome": "CEAV instalado",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XI.b",
+   "nome": "CEAV em funcionamento, com atendimento no período",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XI.c",
+   "nome": "CEAV com equipe multiprofissional",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XII.a",
+   "nome": "Ação de capacitação em acessibilidade e inclusão de pessoas com deficiência",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XII.b",
+   "nome": "Capacitação de ao menos 7,0% dos(as) servidores(as)",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 7.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XII.c",
+   "nome": "Capacitação de ao menos 7,0% dos(as) magistrados(as)",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 7.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XIII",
+   "nome": "Cursos de formação inicial e continuada em direitos humanos, gênero, raça e etnia",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XIV",
+   "nome": "Capacitação de facilitadores(as) de programas para autores de violência doméstica",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XV",
+   "nome": "Estruturação de juizados/varas de violência doméstica com equipe multidisciplinar",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XVI",
+   "nome": "Reserva de ao menos 5% das vagas em 100% dos contratos vigentes",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XVII",
+   "nome": "Programa de Preparação à Aposentadoria (PPA) instituído",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XVIII.a",
+   "nome": "Programa de prevenção, orientação e apoio com canal interno sigiloso",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XVIII.b",
+   "nome": "Campanhas institucionais com divulgação dos canais internos e externos",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XIX",
+   "nome": "Capacitação das equipes técnicas multiprofissionais",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XX",
+   "nome": "Resultado no Iper",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 1,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 90.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": 89.9,
+     "maximo_incluso": true,
+     "pontos": 15.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 50.0,
+     "minimo_incluso": true,
+     "maximo": 69.9,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 40.0,
+     "minimo_incluso": true,
+     "maximo": 49.9,
+     "maximo_incluso": true,
+     "pontos": 5.0,
+     "ordem": 4
+    },
+    {
+     "ramo": null,
+     "minimo": 30.0,
+     "minimo_incluso": true,
+     "maximo": 39.9,
+     "maximo_incluso": true,
+     "pontos": 3.0,
+     "ordem": 5
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXI.a",
+   "nome": "Reavaliação dos acolhimentos em até 90 dias",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 90.0,
+     "minimo_incluso": true,
+     "maximo": 97.99,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXI.b",
+   "nome": "Cadastro do grupo étnico-racial no SNA",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 95.0,
+     "minimo_incluso": true,
+     "maximo": 97.99,
+     "maximo_incluso": true,
+     "pontos": 5.0,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXI.c1",
+   "nome": "Grupo de Trabalho Intersetorial do Serviço de Acolhimento em Família Acolhedora",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXI.c2",
+   "nome": "Ações de implantação, ampliação e qualificação do SFA",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXII",
+   "nome": "Grupo de Trabalho ou Comitê Gestor da Política Judiciária para a Pessoa Idosa",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXIII",
+   "nome": "Resultado no IPopRuaJud",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 1,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 90.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": 89.9,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 50.0,
+     "minimo_incluso": true,
+     "maximo": 69.9,
+     "maximo_incluso": true,
+     "pontos": 5.0,
+     "ordem": 3
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXIV.a",
+   "nome": "Links para a Corte IDH e a Comissão IDH no portal (Ação nº 3)",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXIV.b",
+   "nome": "Cursos sobre a CADH e a jurisprudência da Corte IDH (Ação nº 11)",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXV.a",
+   "nome": "Inspeções mensais nos estabelecimentos penais (CNIEP)",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 4,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 95.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 30.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 85.0,
+     "minimo_incluso": true,
+     "maximo": 95.0,
+     "maximo_incluso": false,
+     "pontos": 15.0,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXV.b1",
+   "nome": "Fluxo para casos de tortura e maus-tratos",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXV.b2",
+   "nome": "Fluxo para casos de óbito de pessoas privadas de liberdade",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXV.c",
+   "nome": "Fluxos da Política Antimanicomial",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXV.d1",
+   "nome": "Temáticas capacitadas",
+   "unidade": "quantidade",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 3,
+     "maximo_incluso": true,
+     "pontos": 5,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 4,
+     "minimo_incluso": true,
+     "maximo": 6,
+     "maximo_incluso": true,
+     "pontos": 10,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 7,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 15,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.GOV.09.XXV.d2",
+   "nome": "Temáticas do Pena Justa nos cursos regulares da escola",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.I",
+   "nome": "IPC-Jus do tribunal no segmento",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 60.0,
+     "minimo_incluso": true,
+     "maximo": 70.0,
+     "maximo_incluso": false,
+     "pontos": 15.0,
+     "ordem": 5
+    },
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": 80.0,
+     "maximo_incluso": false,
+     "pontos": 30.0,
+     "ordem": 4
+    },
+    {
+     "ramo": null,
+     "minimo": 80.0,
+     "minimo_incluso": true,
+     "maximo": 90.0,
+     "maximo_incluso": false,
+     "pontos": 50.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 90.0,
+     "minimo_incluso": true,
+     "maximo": 100.0,
+     "maximo_incluso": false,
+     "pontos": 70.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 90.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.II",
+   "nome": "Tempo médio dos processos pendentes líquidos",
+   "unidade": "dias",
+   "fonte": "Painel de Estatísticas do CNJ – aba Tempos",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": "estadual",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 400.0,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 4
+    },
+    {
+     "ramo": "estadual",
+     "minimo": 401.0,
+     "minimo_incluso": true,
+     "maximo": 500.0,
+     "maximo_incluso": true,
+     "pontos": 50.0,
+     "ordem": 5
+    },
+    {
+     "ramo": "estadual",
+     "minimo": 501.0,
+     "minimo_incluso": true,
+     "maximo": 700.0,
+     "maximo_incluso": true,
+     "pontos": 25.0,
+     "ordem": 6
+    },
+    {
+     "ramo": "federal",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 400.0,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 7
+    },
+    {
+     "ramo": "federal",
+     "minimo": 401.0,
+     "minimo_incluso": true,
+     "maximo": 500.0,
+     "maximo_incluso": true,
+     "pontos": 50.0,
+     "ordem": 8
+    },
+    {
+     "ramo": "federal",
+     "minimo": 501.0,
+     "minimo_incluso": true,
+     "maximo": 700.0,
+     "maximo_incluso": true,
+     "pontos": 25.0,
+     "ordem": 9
+    },
+    {
+     "ramo": "trabalho",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 140.0,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 16
+    },
+    {
+     "ramo": "trabalho",
+     "minimo": 141.0,
+     "minimo_incluso": true,
+     "maximo": 200.0,
+     "maximo_incluso": true,
+     "pontos": 50.0,
+     "ordem": 17
+    },
+    {
+     "ramo": "trabalho",
+     "minimo": 201.0,
+     "minimo_incluso": true,
+     "maximo": 300.0,
+     "maximo_incluso": true,
+     "pontos": 25.0,
+     "ordem": 18
+    },
+    {
+     "ramo": "eleitoral",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 80.0,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 1
+    },
+    {
+     "ramo": "eleitoral",
+     "minimo": 81.0,
+     "minimo_incluso": true,
+     "maximo": 100.0,
+     "maximo_incluso": true,
+     "pontos": 50.0,
+     "ordem": 2
+    },
+    {
+     "ramo": "eleitoral",
+     "minimo": 101.0,
+     "minimo_incluso": true,
+     "maximo": 200.0,
+     "maximo_incluso": true,
+     "pontos": 25.0,
+     "ordem": 3
+    },
+    {
+     "ramo": "militar",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 200.0,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 10
+    },
+    {
+     "ramo": "militar",
+     "minimo": 201.0,
+     "minimo_incluso": true,
+     "maximo": 300.0,
+     "maximo_incluso": true,
+     "pontos": 50.0,
+     "ordem": 11
+    },
+    {
+     "ramo": "militar",
+     "minimo": 301.0,
+     "minimo_incluso": true,
+     "maximo": 500.0,
+     "maximo_incluso": true,
+     "pontos": 25.0,
+     "ordem": 12
+    },
+    {
+     "ramo": "superiores",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 250.0,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 13
+    },
+    {
+     "ramo": "superiores",
+     "minimo": 251.0,
+     "minimo_incluso": true,
+     "maximo": 350.0,
+     "maximo_incluso": true,
+     "pontos": 50.0,
+     "ordem": 14
+    },
+    {
+     "ramo": "superiores",
+     "minimo": 351.0,
+     "minimo_incluso": true,
+     "maximo": 450.0,
+     "maximo_incluso": true,
+     "pontos": 25.0,
+     "ordem": 15
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.III.a",
+   "nome": "Indicador I – conciliação no 1º grau",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – aba Conciliação",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": "estadual",
+     "minimo": 30.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    },
+    {
+     "ramo": "federal",
+     "minimo": 8.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 2
+    },
+    {
+     "ramo": "trabalho",
+     "minimo": 45.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 3
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.III.b",
+   "nome": "Indicador II – conciliação nos juizados especiais",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – aba Conciliação",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": "estadual",
+     "minimo": 25.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    },
+    {
+     "ramo": "federal",
+     "minimo": 25.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.III.c",
+   "nome": "Indicador IV – conciliação no 2º grau",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – aba Conciliação",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": "estadual",
+     "minimo": 1.1,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    },
+    {
+     "ramo": "federal",
+     "minimo": 1.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 2
+    },
+    {
+     "ramo": "trabalho",
+     "minimo": 3.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 3
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.III.d",
+   "nome": "Indicador V – execução de títulos extrajudiciais não fiscais",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – aba Conciliação",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": "estadual",
+     "minimo": 53.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    },
+    {
+     "ramo": "federal",
+     "minimo": 12.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.III.e",
+   "nome": "Indicador VI – conciliação na execução judicial e no cumprimento de sentença",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – aba Conciliação",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": "estadual",
+     "minimo": 15.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    },
+    {
+     "ramo": "federal",
+     "minimo": 13.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 2
+    },
+    {
+     "ramo": "trabalho",
+     "minimo": 11.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 3
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IV.m1",
+   "nome": "Meta 1 – Julgar mais processos que os distribuídos",
+   "unidade": "%",
+   "fonte": "Painel de Metas Nacionais (CNJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IV.m2",
+   "nome": "Meta 2 – Julgar processos mais antigos",
+   "unidade": "%",
+   "fonte": "Painel de Metas Nacionais (CNJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IV.m3",
+   "nome": "Meta 3 – Estimular a conciliação",
+   "unidade": "%",
+   "fonte": "Painel de Metas Nacionais (CNJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IV.m4",
+   "nome": "Meta 4 – Priorizar o julgamento dos processos relativos aos crimes contra a Administração Pública, à improbidade administrativa e aos ilícitos eleitorais",
+   "unidade": "%",
+   "fonte": "Painel de Metas Nacionais (CNJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IV.m5",
+   "nome": "Meta 5 – Reduzir a taxa de congestionamento",
+   "unidade": "%",
+   "fonte": "Painel de Metas Nacionais (CNJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IV.m6",
+   "nome": "Meta 6 – Priorizar o julgamento das ações ambientais",
+   "unidade": "%",
+   "fonte": "Painel de Metas Nacionais (CNJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IV.m7",
+   "nome": "Meta 7 – Priorizar o julgamento dos processos relacionados a indígenas, quilombolas e crimes de racismo e injúria racial",
+   "unidade": "%",
+   "fonte": "Painel de Metas Nacionais (CNJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IV.m8",
+   "nome": "Meta 8 – Priorizar o julgamento dos processos relacionados ao feminicídio e à violência doméstica e familiar contra as mulheres",
+   "unidade": "%",
+   "fonte": "Painel de Metas Nacionais (CNJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IV.m9",
+   "nome": "Meta 9 – Estimular a inovação no Poder Judiciário",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IV.m10",
+   "nome": "Meta 10 – Promover os direitos da criança e do adolescente",
+   "unidade": "%",
+   "fonte": "Painel de Metas Nacionais (CNJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.V",
+   "nome": "Processos ajuizados até 2025 sobre os pendentes líquidos não julgados",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – pendentes líquidos por ano de ajuizamento",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": "estadual",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 17.0,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 3
+    },
+    {
+     "ramo": "estadual",
+     "minimo": 17.01,
+     "minimo_incluso": true,
+     "maximo": 22.0,
+     "maximo_incluso": true,
+     "pontos": 35.0,
+     "ordem": 4
+    },
+    {
+     "ramo": "federal",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 17.0,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 5
+    },
+    {
+     "ramo": "federal",
+     "minimo": 17.01,
+     "minimo_incluso": true,
+     "maximo": 22.0,
+     "maximo_incluso": true,
+     "pontos": 35.0,
+     "ordem": 6
+    },
+    {
+     "ramo": "trabalho",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 0.6,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 11
+    },
+    {
+     "ramo": "trabalho",
+     "minimo": 0.61,
+     "minimo_incluso": true,
+     "maximo": 1.1,
+     "maximo_incluso": true,
+     "pontos": 35.0,
+     "ordem": 12
+    },
+    {
+     "ramo": "eleitoral",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 1.5,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 1
+    },
+    {
+     "ramo": "eleitoral",
+     "minimo": 1.51,
+     "minimo_incluso": true,
+     "maximo": 2.5,
+     "maximo_incluso": true,
+     "pontos": 35.0,
+     "ordem": 2
+    },
+    {
+     "ramo": "militar",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 1.5,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 7
+    },
+    {
+     "ramo": "militar",
+     "minimo": 1.51,
+     "minimo_incluso": true,
+     "maximo": 2.5,
+     "maximo_incluso": true,
+     "pontos": 35.0,
+     "ordem": 8
+    },
+    {
+     "ramo": "superiores",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 10.0,
+     "maximo_incluso": true,
+     "pontos": 70.0,
+     "ordem": 9
+    },
+    {
+     "ramo": "superiores",
+     "minimo": 10.01,
+     "minimo_incluso": true,
+     "maximo": 15.0,
+     "maximo_incluso": true,
+     "pontos": 35.0,
+     "ordem": 10
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.VI.a",
+   "nome": "Tempo médio das ações penais de violência doméstica pendentes líquidas",
+   "unidade": "dias",
+   "fonte": "Painel Violência contra a Mulher (CNJ)",
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 300.0,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 301.0,
+     "minimo_incluso": true,
+     "maximo": 400.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.VI.b",
+   "nome": "Tempo médio das ações penais de feminicídio pendentes líquidas",
+   "unidade": "dias",
+   "fonte": "Painel Violência contra a Mulher (CNJ)",
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 400.0,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 401.0,
+     "minimo_incluso": true,
+     "maximo": 600.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.VI.c",
+   "nome": "Tempo médio para decidir medidas protetivas de urgência",
+   "unidade": "dias",
+   "fonte": "Painel de Monitoramento das Medidas Protetivas de Urgência (CNJ)",
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 2.0,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.VII.a",
+   "nome": "Tempo médio dos processos de saúde pendentes líquidos",
+   "unidade": "dias",
+   "fonte": "Painel de Estatísticas do CNJ – Temas Saúde",
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 300.0,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 301.0,
+     "minimo_incluso": true,
+     "maximo": 500.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.VII.b1",
+   "nome": "Índice de conciliação na saúde pública",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – Conciliação Saúde",
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 4.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.VII.b2",
+   "nome": "Índice de conciliação na saúde suplementar",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – Conciliação Saúde",
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 5.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.VIII",
+   "nome": "Tempo médio dos processos de direito assistencial pendentes líquidos",
+   "unidade": "dias",
+   "fonte": "Painel de Estatísticas do CNJ – aba Tempos",
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 200.0,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 201.0,
+     "minimo_incluso": true,
+     "maximo": 400.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IX.a",
+   "nome": "Tempo médio das ações penais pendentes líquidas",
+   "unidade": "dias",
+   "fonte": "Painel de Estatísticas do CNJ – aba Tempos (classes criminais)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": "estadual",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 700.0,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 3
+    },
+    {
+     "ramo": "estadual",
+     "minimo": 701.0,
+     "minimo_incluso": true,
+     "maximo": 1000.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 4
+    },
+    {
+     "ramo": "federal",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 700.0,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 5
+    },
+    {
+     "ramo": "federal",
+     "minimo": 701.0,
+     "minimo_incluso": true,
+     "maximo": 1000.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 6
+    },
+    {
+     "ramo": "eleitoral",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 500.0,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    },
+    {
+     "ramo": "eleitoral",
+     "minimo": 501.0,
+     "minimo_incluso": true,
+     "maximo": 700.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    },
+    {
+     "ramo": "militar",
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 500.0,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 7
+    },
+    {
+     "ramo": "militar",
+     "minimo": 501.0,
+     "minimo_incluso": true,
+     "maximo": 700.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 8
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.IX.b",
+   "nome": "Tempo médio das ações penais do Tribunal do Júri pendentes líquidas",
+   "unidade": "dias",
+   "fonte": "Painel Júri (CNJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 1000.0,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 1001.0,
+     "minimo_incluso": true,
+     "maximo": 1500.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.X",
+   "nome": "IRDR ou IAC julgados",
+   "unidade": "quantidade",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": 5,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 2,
+     "minimo_incluso": true,
+     "maximo": 2,
+     "maximo_incluso": true,
+     "pontos": 10,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 3,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 15,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.XI.a",
+   "nome": "Percentual de unidades de 1º grau com IAD adequado",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – aba Indicadores (por órgão julgador)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 30.01,
+     "minimo_incluso": true,
+     "maximo": 40.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 5
+    },
+    {
+     "ramo": null,
+     "minimo": 40.01,
+     "minimo_incluso": true,
+     "maximo": 50.0,
+     "maximo_incluso": true,
+     "pontos": 15.0,
+     "ordem": 4
+    },
+    {
+     "ramo": null,
+     "minimo": 50.01,
+     "minimo_incluso": true,
+     "maximo": 65.0,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 65.01,
+     "minimo_incluso": true,
+     "maximo": 80.0,
+     "maximo_incluso": true,
+     "pontos": 25.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 80.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 30.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.XI.b",
+   "nome": "Percentual de unidades de 2º grau / Tribunais Superiores com IAD adequado",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – aba Indicadores (por órgão julgador)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 30.01,
+     "minimo_incluso": true,
+     "maximo": 40.0,
+     "maximo_incluso": true,
+     "pontos": 5.0,
+     "ordem": 5
+    },
+    {
+     "ramo": null,
+     "minimo": 40.01,
+     "minimo_incluso": true,
+     "maximo": 50.0,
+     "maximo_incluso": true,
+     "pontos": 8.0,
+     "ordem": 4
+    },
+    {
+     "ramo": null,
+     "minimo": 50.01,
+     "minimo_incluso": true,
+     "maximo": 65.0,
+     "maximo_incluso": true,
+     "pontos": 12.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 65.01,
+     "minimo_incluso": true,
+     "maximo": 80.0,
+     "maximo_incluso": true,
+     "pontos": 15.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 80.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.XII.a",
+   "nome": "IAD nas ações ambientais",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – aba Temas (Ambiental)",
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.XII.b",
+   "nome": "Redução de ao menos 5% dos casos pendentes brutos ambientais",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – aba Temas (Ambiental)",
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": -5.0,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.XII.c",
+   "nome": "Tempo médio dos casos pendentes brutos ambientais ≤700 dias",
+   "unidade": "dias",
+   "fonte": "Painel de Estatísticas do CNJ – aba Temas (Ambiental)",
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 700.0,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.XIII.a",
+   "nome": "Incidentes vencidos de progressão de regime e livramento condicional",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 4,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 1.0,
+     "maximo_incluso": true,
+     "pontos": 50.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 1.0,
+     "minimo_incluso": false,
+     "maximo": 2.0,
+     "maximo_incluso": true,
+     "pontos": 25.0,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.XIII.b",
+   "nome": "Incidentes vencidos de término de pena",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 4,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 0.2,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 0.2,
+     "minimo_incluso": false,
+     "maximo": 0.3,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.XIV.a",
+   "nome": "Regulamentação das audiências concentradas",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.XIV.b",
+   "nome": "Realização de audiências concentradas de reavaliação",
+   "unidade": "%",
+   "fonte": "DataJud (movimento 15050) e CNIUPS",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 90.0,
+     "minimo_incluso": true,
+     "maximo": 100.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 15.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.PRO.10.XV",
+   "nome": "Processos de apuração de ato infracional com até 180 dias",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ – Temas Infância e Juventude",
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": 80.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 80.01,
+     "minimo_incluso": true,
+     "maximo": 90.0,
+     "maximo_incluso": true,
+     "pontos": 15.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 90.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.TRA.11.I",
+   "nome": "Atendimento aos itens do Ranking da Transparência",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 95.0,
+     "minimo_incluso": true,
+     "maximo": 99.99,
+     "maximo_incluso": true,
+     "pontos": 80.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 100.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.TRA.11.II",
+   "nome": "Respostas resolutivas à Ouvidoria do CNJ em até 30 dias",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 1,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 80.1,
+     "minimo_incluso": true,
+     "maximo": 95.0,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 95.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 40.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.a1",
+   "nome": "Assuntos válidos (folha ou nível ≥3) em 99% dos processos",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Assuntos)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 99.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.a2",
+   "nome": "Movimentos nacionais válidos e em último nível em 99% dos processos",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Código e Último Nível)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 99.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.a3",
+   "nome": "Complementos tabelados válidos em mais de 98% dos movimentos",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Complementos)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.b1",
+   "nome": "Documento (CPF/CNPJ) válido no polo ativo",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Documento CPF/CNPJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.b2",
+   "nome": "Documento (CPF/CNPJ) válido no polo passivo",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Documento CPF/CNPJ)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.b3",
+   "nome": "Tipo de representante processual válido",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Representante)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 95.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.b4",
+   "nome": "Inscrição OAB dos advogados",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Inscrição do Advogado)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.b5",
+   "nome": "Raça/cor das partes pessoa física",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Raça/Cor)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 90.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.c1",
+   "nome": "Complemento nos movimentos de remessa",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Remessa)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 99.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.c2",
+   "nome": "Complemento nos movimentos de evolução/retificação/mudança de classe",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Mudança de Classe)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 99.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.c3",
+   "nome": "Complemento e tema BNP nos movimentos de suspensão por precedentes",
+   "unidade": "%",
+   "fonte": "Painel de Saneamento do DataJud",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.c4",
+   "nome": "Complemento nos movimentos de medidas protetivas de urgência",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Medida Protetiva)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 95.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.c5",
+   "nome": "Complemento nos movimentos de sessão do Tribunal do Júri",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Sessão do Júri)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.c6",
+   "nome": "CPF do(a) magistrado(a) nos movimentos de julgamento",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Responsável pelo Julgamento)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.c7",
+   "nome": "Documento geoespacial (KML) nos processos ambientais",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (KML's)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 80.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.d1",
+   "nome": "MTD 1.2: classe processual em 100% dos movimentos",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Classe Processual do movimento)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.d2",
+   "nome": "MTD 1.2: órgão julgador em 100% dos movimentos",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Órgão Julgador do movimento)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.I.d3",
+   "nome": "MTD 1.2: tipo de prioridade quando há pedido de prioridade",
+   "unidade": "%",
+   "fonte": "Painel de Qualidade de Dados do DataJud (Prioridade)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.II.a",
+   "nome": "Cadastro de serventias com até 1% de inconsistência",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 1.0,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.II.b",
+   "nome": "Cadastro de magistrados(as) com até 1% de inconsistência",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 1.0,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.II.c",
+   "nome": "Cadastro de servidores(as) com até 1% de inconsistência",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 1.0,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.II.d",
+   "nome": "Cadastro da força auxiliar com até 3% de inconsistência",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": null,
+     "minimo_incluso": true,
+     "maximo": 3.0,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.III.a",
+   "nome": "Unidades com 100% de classes válidas",
+   "unidade": "%",
+   "fonte": "Painel de Saneamento por Unidade Judiciária",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.III.b",
+   "nome": "Unidades com 99% de assuntos válidos",
+   "unidade": "%",
+   "fonte": "Painel de Saneamento por Unidade Judiciária",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 95,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.III.c1",
+   "nome": "Unidades com documento válido no polo ativo",
+   "unidade": "%",
+   "fonte": "Painel de Saneamento por Unidade Judiciária",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 95,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.III.c2",
+   "nome": "Unidades com documento válido no polo passivo",
+   "unidade": "%",
+   "fonte": "Painel de Saneamento por Unidade Judiciária",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 95,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.IV",
+   "nome": "100% dos processos pendentes eletrônicos",
+   "unidade": "%",
+   "fonte": "Painel de Estatísticas do CNJ (filtro Formato)",
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 100.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.V.a",
+   "nome": "Classificação no iGov-TIC-JUD",
+   "unidade": "índice",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 40.0,
+     "minimo_incluso": true,
+     "maximo": 69.99,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": 89.99,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 90.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 30.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.V.b",
+   "nome": "Quadro permanente de TIC ≥70% do referencial mínimo",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.VI.a",
+   "nome": "Integração ativa ao peticionamento intercorrente",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.VI.b",
+   "nome": "Integração ativa às remessas digitais",
+   "unidade": "sim/não",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "sim_nao",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.VII.a",
+   "nome": "Aderência de casos novos Codex × DataJud",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 80.0,
+     "minimo_incluso": true,
+     "maximo": 89.99,
+     "maximo_incluso": true,
+     "pontos": 5.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 90.0,
+     "minimo_incluso": true,
+     "maximo": 97.99,
+     "maximo_incluso": true,
+     "pontos": 15.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 25.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.VII.b",
+   "nome": "Aderência de casos baixados Codex × DataJud",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 80.0,
+     "minimo_incluso": true,
+     "maximo": 89.99,
+     "maximo_incluso": true,
+     "pontos": 5.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 90.0,
+     "minimo_incluso": true,
+     "maximo": 97.99,
+     "maximo_incluso": true,
+     "pontos": 15.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 25.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.VII.c",
+   "nome": "Correlação de órgãos julgadores (SCA × MPM)",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.VII.d",
+   "nome": "Classes processuais válidas no Codex",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.VII.e",
+   "nome": "Assuntos processuais válidos no Codex",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 98.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.VII.f",
+   "nome": "Latência média de transmissão ao Codex",
+   "unidade": "minutos",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "menor_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 0,
+     "minimo_incluso": true,
+     "maximo": 5,
+     "maximo_incluso": false,
+     "pontos": 35,
+     "ordem": 1
+    },
+    {
+     "ramo": null,
+     "minimo": 5,
+     "minimo_incluso": true,
+     "maximo": 10,
+     "maximo_incluso": false,
+     "pontos": 20,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 10,
+     "minimo_incluso": true,
+     "maximo": 60,
+     "maximo_incluso": false,
+     "pontos": 15,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 60,
+     "minimo_incluso": true,
+     "maximo": 360,
+     "maximo_incluso": true,
+     "pontos": 10,
+     "ordem": 4
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.VII.g",
+   "nome": "Taxa de sucesso de download de binários (Jus.br)",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 40.0,
+     "minimo_incluso": true,
+     "maximo": 60.0,
+     "maximo_incluso": true,
+     "pontos": 5.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 60.01,
+     "minimo_incluso": true,
+     "maximo": 80.0,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 80.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.VIII.a",
+   "nome": "PIDs de nível 1",
+   "unidade": "quantidade",
+   "fonte": null,
+   "observacao": "Inconsistência ou falta de dados zera a pontuação: nesse caso, use o ajuste manual com justificativa.",
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": 5,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 2,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 10,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.VIII.b",
+   "nome": "PIDs de nível 2 a 4",
+   "unidade": "quantidade",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 0,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 1,
+     "minimo_incluso": true,
+     "maximo": 1,
+     "maximo_incluso": true,
+     "pontos": 10,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 2,
+     "minimo_incluso": true,
+     "maximo": 2,
+     "maximo_incluso": true,
+     "pontos": 20,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 3,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 30,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.IX.a",
+   "nome": "CPF nas peças e eventos expedidos",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 80.0,
+     "minimo_incluso": true,
+     "maximo": 89.99,
+     "maximo_incluso": true,
+     "pontos": 10.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 90.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.IX.b1",
+   "nome": "Raça/cor preenchida",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.IX.b2",
+   "nome": "Identidade de gênero preenchida",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.IX.b3",
+   "nome": "Orientação sexual preenchida",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.IX.b4",
+   "nome": "Escolaridade preenchida",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.IX.b5",
+   "nome": "Situação de moradia preenchida",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": true,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": null,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.X",
+   "nome": "Citações eletrônicas pelo Domicílio Judicial Eletrônico",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 5.0,
+     "minimo_incluso": true,
+     "maximo": 20.0,
+     "maximo_incluso": true,
+     "pontos": 5.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 20.01,
+     "minimo_incluso": true,
+     "maximo": 40.0,
+     "maximo_incluso": true,
+     "pontos": 15.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 40.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    }
+   ]
+  },
+  {
+   "codigo": "2027.DAT.12.XI",
+   "nome": "Intimações pelo DJEN sobre atos proferidos",
+   "unidade": "%",
+   "fonte": null,
+   "observacao": null,
+   "tipo": "faixas",
+   "sentido": "maior_melhor",
+   "casas_decimais": 2,
+   "faixas": [
+    {
+     "ramo": null,
+     "minimo": 30.0,
+     "minimo_incluso": true,
+     "maximo": 50.0,
+     "maximo_incluso": true,
+     "pontos": 5.0,
+     "ordem": 3
+    },
+    {
+     "ramo": null,
+     "minimo": 50.01,
+     "minimo_incluso": true,
+     "maximo": 70.0,
+     "maximo_incluso": true,
+     "pontos": 15.0,
+     "ordem": 2
+    },
+    {
+     "ramo": null,
+     "minimo": 70.0,
+     "minimo_incluso": false,
+     "maximo": null,
+     "maximo_incluso": true,
+     "pontos": 20.0,
+     "ordem": 1
+    }
+   ]
+  }
+ ]
+}

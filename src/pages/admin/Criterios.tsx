@@ -4,7 +4,8 @@ import { sb, msgErro } from '../../lib/supabase';
 import { getEstrutura, getRamos, invalidar } from '../../lib/data';
 import { num, rotuloCriterio, TEMPORALIDADE } from '../../lib/format';
 import { baixarCSV, lerArquivo, mapearCabecalho, normNumero, type Celula } from '../../lib/planilha';
-import type { Criterio, Estrutura, Preenchimento, Ramo, Temporalidade } from '../../lib/types';
+import type { Criterio, Estrutura, Preenchimento, Ramo, Temporalidade, TipoIndicador } from '../../lib/types';
+import { TIPO_INDICADOR } from '../../lib/indicador';
 import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, toast } from '../../components/ui';
 import { corSerie } from '../../components/charts/base';
 import { Icon } from '../../components/icons';
@@ -77,7 +78,7 @@ export default function AdminCriterios() {
       <div class="card flush">
         {lista.length ? (
           <div class="table-wrap"><table class="t">
-            <thead><tr><th>Critério</th><th>Eixo</th><th>Temporalidade</th><th>Preenchimento</th><th>Ramos · pontos</th><th /></tr></thead>
+            <thead><tr><th>Critério</th><th>Eixo</th><th>Temporalidade</th><th>Preenchimento</th><th>Indicador</th><th>Ramos · pontos</th><th /></tr></thead>
             <tbody>{lista.map((c) => {
               const ei = c.eixo_id ? eixoIdx.get(c.eixo_id) ?? -1 : -1;
               return (
@@ -86,6 +87,10 @@ export default function AdminCriterios() {
                   <td class="nowrap"><span class="status"><i style={{ width: 8, height: 8, borderRadius: 2, background: ei >= 0 ? corSerie(ei) : 'var(--neutral)' }} />{ei >= 0 ? est.eixos[ei].nome : '—'}</span></td>
                   <td>{TEMPORALIDADE[c.temporalidade]}</td>
                   <td>{c.preenchimento === 'importacao' ? 'Importação' : 'Manual'}</td>
+                  <td class="small nowrap">{c.criterio_indicadores
+                    ? <>{c.criterio_indicadores.tipo === 'faixas' ? `${c.criterio_faixas?.length ?? 0} faixa(s) · ${c.criterio_indicadores.unidade}` : c.criterio_indicadores.tipo === 'sim_nao' ? 'Sim/não' : 'Manual'}
+                      <span class="sub">{c.criterio_indicadores.revisado_em ? '✓ conferido' : 'a conferir'}</span></>
+                    : <span class="faint">—</span>}</td>
                   <td class="small">{c.criterio_ramos.map((r) => `${ramos.find((x) => x.codigo === r.ramo)?.nome.replace('Justiça ', '') ?? r.ramo}: ${num(Number(r.pontuacao_maxima))}`).join(' · ') || <span class="faint">nenhum ramo</span>}</td>
                   <td class="nowrap" style={{ textAlign: 'right' }}>
                     <button class="btn ghost sm icon" aria-label="Editar" onClick={() => setEdit(c)}><Icon n="lapis" /></button>
@@ -150,7 +155,21 @@ async function importarCriterios(dados: Celula[][], est: Estrutura, ramos: Ramo[
   return n;
 }
 
+interface FaixaEd { ramo: string; minimo: string; minIncl: boolean; maximo: string; maxIncl: boolean; pontos: string }
+const txtNum = (v: number | null | undefined) => (v == null ? '' : String(v).replace('.', ','));
+
 function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio>; est: Estrutura; ramos: Ramo[]; onClose: () => void; onSaved: () => void }) {
+  const { perfil } = useApp();
+  const ind0 = c.criterio_indicadores ?? null;
+  const [ind, setInd] = useState({
+    ativo: !!ind0, nome: ind0?.nome ?? '', unidade: ind0?.unidade ?? '%', tipo: (ind0?.tipo ?? 'faixas') as TipoIndicador,
+    sentido: ind0?.sentido ?? 'maior_melhor', casas: String(ind0?.casas_decimais ?? 2), fonte: ind0?.fonte ?? '',
+    formula: ind0?.formula ?? '', observacao: ind0?.observacao ?? '', revisado: !!ind0?.revisado_em,
+  });
+  const [faixas, setFaixas] = useState<FaixaEd[]>([...(c.criterio_faixas ?? [])].sort((a, b) => (a.ramo ?? '').localeCompare(b.ramo ?? '') || a.ordem - b.ordem)
+    .map((f) => ({ ramo: f.ramo ?? '', minimo: txtNum(f.minimo), minIncl: f.minimo_incluso, maximo: txtNum(f.maximo), maxIncl: f.maximo_incluso, pontos: txtNum(f.pontos) })));
+  const setI = (k: keyof typeof ind) => (e: Event) => setInd({ ...ind, [k]: (e.target as HTMLInputElement).value });
+  const setFx = (i: number, k: keyof FaixaEd, v: string | boolean) => setFaixas(faixas.map((f, j) => (j === i ? { ...f, [k]: v } : f)));
   const [f, setF] = useState({
     codigo: c.codigo ?? '', apelido: c.apelido ?? '', titulo: c.titulo ?? '', eixo_id: c.eixo_id ?? est.eixos[0]?.id ?? '', subpremio_id: c.subpremio_id ?? '',
     descricao: c.descricao ?? '', regras: c.regras ?? '', temporalidade: (c.temporalidade ?? 'anual') as Temporalidade,
@@ -177,8 +196,48 @@ function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio
     const ins = Object.entries(pts).filter(([, v]) => v !== '' && normNumero(v) != null).map(([ramo, v]) => ({ criterio_id: id, ramo, pontuacao_maxima: normNumero(v) }));
     const d = await sb.from('criterio_ramos').delete().eq('criterio_id', id);
     const i2 = ins.length ? await sb.from('criterio_ramos').insert(ins) : { error: null };
+    if (d.error || i2.error) { setSalvando(false); setErro(msgErro(d.error || i2.error)); return; }
+    const e3 = await salvarIndicador(id);
     setSalvando(false);
-    if (d.error || i2.error) setErro(msgErro(d.error || i2.error)); else { toast('Critério salvo.'); onSaved(); }
+    if (e3) setErro(e3); else { toast('Critério salvo.'); onSaved(); }
+  };
+
+  /** Grava indicador e faixas e recalcula as medições que usam o valor do indicador. Devolve a mensagem de erro, se houver. */
+  const salvarIndicador = async (id: string): Promise<string | null> => {
+    if (!ind.ativo) {
+      if (!ind0) return null;
+      const r1 = await sb.from('criterio_faixas').delete().eq('criterio_id', id);
+      const r2 = await sb.from('criterio_indicadores').delete().eq('criterio_id', id);
+      return r1.error || r2.error ? msgErro(r1.error || r2.error) : null;
+    }
+    if (!ind.nome.trim()) return 'Informe o nome do indicador.';
+    let linhas: Record<string, unknown>[] = [];
+    if (ind.tipo === 'sim_nao') linhas = [{ criterio_id: id, ramo: null, minimo: 1, minimo_incluso: true, maximo: 1, maximo_incluso: true, pontos: null, ordem: 1 }];
+    if (ind.tipo === 'faixas') {
+      for (const [i, f] of faixas.entries()) {
+        const mi = normNumero(f.minimo), ma = normNumero(f.maximo), p = f.pontos.trim() === '' ? null : normNumero(f.pontos);
+        if ((f.minimo && mi == null) || (f.maximo && ma == null) || (f.pontos.trim() && p == null)) return `Faixa ${i + 1}: número inválido.`;
+        if (mi == null && ma == null) return `Faixa ${i + 1}: informe o limite inferior, o superior ou ambos.`;
+        if (mi != null && ma != null && mi > ma) return `Faixa ${i + 1}: o limite inferior é maior que o superior.`;
+        linhas.push({ criterio_id: id, ramo: f.ramo || null, minimo: mi, minimo_incluso: f.minIncl, maximo: ma, maximo_incluso: f.maxIncl, pontos: p, ordem: i + 1 });
+      }
+      if (!linhas.length) return 'Cadastre ao menos uma faixa (ou mude o tipo do indicador).';
+    }
+    const casas = Math.min(4, Math.max(0, Number(ind.casas) || 0));
+    const r1 = await sb.from('criterio_indicadores').upsert({
+      criterio_id: id, nome: ind.nome.trim(), unidade: ind.tipo === 'sim_nao' ? 'sim/não' : ind.unidade.trim() || '%', tipo: ind.tipo,
+      sentido: ind.tipo === 'manual' ? null : ind.tipo === 'sim_nao' ? 'maior_melhor' : ind.sentido, casas_decimais: ind.tipo === 'sim_nao' ? 0 : casas,
+      fonte: ind.fonte.trim() || null, formula: ind.formula.trim() || null, observacao: ind.observacao.trim() || null,
+      revisado_em: ind.revisado ? ind0?.revisado_em ?? new Date().toISOString() : null, revisado_por: ind.revisado ? ind0?.revisado_por ?? perfil?.id ?? null : null,
+    }, { onConflict: 'criterio_id' });
+    if (r1.error) return msgErro(r1.error);
+    const r2 = await sb.from('criterio_faixas').delete().eq('criterio_id', id);
+    if (r2.error) return msgErro(r2.error);
+    if (linhas.length) { const r3 = await sb.from('criterio_faixas').insert(linhas); if (r3.error) return msgErro(r3.error); }
+    const r4 = await sb.rpc('recalcular_indicador', { p_criterio: id });
+    if (r4.error) return msgErro(r4.error);
+    if (Number(r4.data) > 0) toast(`${r4.data} medição(ões) recalculada(s) pelas novas faixas.`);
+    return null;
   };
 
   return (
@@ -208,6 +267,47 @@ function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio
           </div>
         </div>
         <label class="check"><input type="checkbox" checked={f.ativo} onChange={(e) => setF({ ...f, ativo: (e.target as HTMLInputElement).checked })} />Critério ativo neste certame</label>
+
+        <div class="stack" style={{ gap: 8, borderTop: '1px solid var(--border)', paddingTop: 12 }}>
+          <label class="check"><input type="checkbox" checked={ind.ativo} onChange={(e) => setInd({ ...ind, ativo: (e.target as HTMLInputElement).checked, nome: ind.nome || f.titulo })} />
+            <b>Indicador do item</b>: a unidade informa o valor e a pontuação sai das faixas</label>
+          {ind.ativo && <>
+            <div class="grid g3">
+              <Field label="Nome do indicador"><input class="input" value={ind.nome} onInput={setI('nome')} placeholder="Tempo médio dos pendentes líquidos" /></Field>
+              <Field label="Tipo"><select class="select" value={ind.tipo} onChange={setI('tipo')}>{Object.entries(TIPO_INDICADOR).map(([k, v]) => <option value={k}>{v}</option>)}</select></Field>
+              {ind.tipo === 'faixas' && <Field label="Unidade do valor"><input class="input" value={ind.unidade} onInput={setI('unidade')} placeholder="%, dias, quantidade, índice, minutos" /></Field>}
+              {ind.tipo === 'faixas' && <Field label="Sentido"><select class="select" value={ind.sentido} onChange={setI('sentido')}><option value="maior_melhor">Quanto maior, melhor</option><option value="menor_melhor">Quanto menor, melhor</option></select></Field>}
+              {ind.tipo === 'faixas' && <Field label="Casas decimais" dica="O valor é arredondado nessa precisão antes de enquadrar"><input class="input" type="number" min={0} max={4} value={ind.casas} onInput={setI('casas')} /></Field>}
+              <Field label="Onde obter o valor"><input class="input" value={ind.fonte} onInput={setI('fonte')} placeholder="Painel de Estatísticas do CNJ – aba Tempos" /></Field>
+            </div>
+            <Field label="Cálculo (opcional)"><input class="input" value={ind.formula} onInput={setI('formula')} placeholder="baixados ÷ casos novos × 100" /></Field>
+            <Field label="Observação (o que o cálculo automático não cobre)"><input class="input" value={ind.observacao} onInput={setI('observacao')} /></Field>
+            {ind.tipo === 'sim_nao' && <p class="small muted">Atendido (valor 1) vale a pontuação máxima do item; não atendido (0) vale zero.</p>}
+            {ind.tipo === 'manual' && <p class="small muted">Regra composta: sem faixas. A unidade informa a pontuação; o valor do indicador fica só registrado.</p>}
+            {ind.tipo === 'faixas' && (
+              <div>
+                <span class="small muted">Faixas: valor entre os limites (vazio = sem limite) vale os pontos (vazio = pontuação máxima do item). Faixas de um ramo substituem as de “todos os ramos” nesse ramo.</span>
+                <div class="table-wrap" style={{ marginTop: 6 }}><table class="t">
+                  <thead><tr><th>Ramo</th><th colSpan={2}>De</th><th colSpan={2}>Até</th><th>Pontos</th><th /></tr></thead>
+                  <tbody>{faixas.map((fx, i) => (
+                    <tr key={i}>
+                      <td><select class="select sm" value={fx.ramo} onChange={(e) => setFx(i, 'ramo', (e.target as HTMLSelectElement).value)}><option value="">Todos os ramos</option>{ramos.map((r) => <option value={r.codigo}>{r.nome}</option>)}</select></td>
+                      <td><select class="select sm" aria-label="Inclui o limite inferior" value={fx.minIncl ? 'ge' : 'gt'} onChange={(e) => setFx(i, 'minIncl', (e.target as HTMLSelectElement).value === 'ge')}><option value="ge">≥</option><option value="gt">&gt;</option></select></td>
+                      <td><input class="input sm" style={{ width: 90 }} inputMode="decimal" aria-label="Limite inferior" value={fx.minimo} onInput={(e) => setFx(i, 'minimo', (e.target as HTMLInputElement).value)} /></td>
+                      <td><select class="select sm" aria-label="Inclui o limite superior" value={fx.maxIncl ? 'le' : 'lt'} onChange={(e) => setFx(i, 'maxIncl', (e.target as HTMLSelectElement).value === 'le')}><option value="le">≤</option><option value="lt">&lt;</option></select></td>
+                      <td><input class="input sm" style={{ width: 90 }} inputMode="decimal" aria-label="Limite superior" value={fx.maximo} onInput={(e) => setFx(i, 'maximo', (e.target as HTMLInputElement).value)} /></td>
+                      <td><input class="input sm" style={{ width: 80 }} inputMode="decimal" aria-label="Pontos" placeholder="máx." value={fx.pontos} onInput={(e) => setFx(i, 'pontos', (e.target as HTMLInputElement).value)} /></td>
+                      <td><button type="button" class="btn ghost sm icon danger" aria-label="Remover faixa" onClick={() => setFaixas(faixas.filter((_, j) => j !== i))}><Icon n="lixo" /></button></td>
+                    </tr>
+                  ))}</tbody>
+                </table></div>
+                <button type="button" class="btn sm" style={{ marginTop: 6 }} onClick={() => setFaixas([...faixas, { ramo: '', minimo: '', minIncl: true, maximo: '', maxIncl: true, pontos: '' }])}><Icon n="mais" />Adicionar faixa</button>
+              </div>
+            )}
+            <label class="check small"><input type="checkbox" checked={ind.revisado} onChange={(e) => setInd({ ...ind, revisado: (e.target as HTMLInputElement).checked })} />
+              Faixas conferidas com o regulamento</label>
+          </>}
+        </div>
       </form>
     </Modal>
   );

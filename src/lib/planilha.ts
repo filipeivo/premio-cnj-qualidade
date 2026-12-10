@@ -44,6 +44,8 @@ const ALIAS: Record<string, string[]> = {
   pontuacao: ['pontuacao', 'pontos', 'nota', 'resultado', 'pontuacaomes'],
   expectativa_final: ['expectativa', 'expectativafinal', 'expectativadepontuacaofinal', 'pontuacaoesperada', 'projecao'],
   feedback: ['feedback', 'observacao', 'observacoes', 'comentario'],
+  valor_indicador: ['valorindicador', 'valordoindicador', 'resultadoindicador', 'resultadodoindicador', 'valor', 'valormes'],
+  valor_esperado: ['valoresperado', 'valoresperadoindicador', 'indicadoresperado', 'esperado', 'valorfinalesperado'],
 };
 /** Mapeia cabeçalhos para campos conhecidos. */
 export function mapearCabecalho(cab: Celula[]): Record<string, number> {

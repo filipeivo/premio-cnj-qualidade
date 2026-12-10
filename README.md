@@ -55,6 +55,9 @@ Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unid
 23. `023_medicoes_quinzenais.sql` – medições quinzenais (data, pontuação, expectativa e report completo), exibidas no gráfico “Histórico de pontuação” e na tabela “Histórico de medições” do critério; as mensais (`medicoes`) continuam sendo a base do cálculo e do painel. Mesmas regras de acesso e de bloqueio após a validação.
 24. `024_validacao_quatro_itens.sql` – a validação passa a exigir os 4 itens da coluna Situação da lista: Diagnóstico, Plano de Ação, Pontuação Atual e Expectativa Final (antes: Situação Atual no lugar da Expectativa). Na tela, o gestor valida no canto superior direito da página do critério (“Incompleto” enquanto faltar algo; “Validado” com a data depois); a lista mostra só o ✓ Validado.
 
+25. `025_indicadores.sql` – **indicador de cada item**: `criterio_indicadores` (nome, unidade, tipo `faixas` | `sim_nao` | `manual`, sentido, casas decimais, fonte, observação, conferência) e `criterio_faixas` (faixas de pontuação por ramo: mínimo/máximo com inclusão, pontos; pontos vazios = máximo do item). As medições mensais e quinzenais ganham `valor_indicador`, `valor_esperado`, `pontuacao_calculada`, `ajuste_manual` e `justificativa_ajuste`: sem ajuste, o banco calcula a pontuação e a expectativa pela faixa (`pontuar_indicador`); com ajuste, vale a pontuação informada, com justificativa obrigatória. `recalcular_indicador` (admin) refaz as medições depois de mudar faixas; `copiar_certame` leva indicador e faixas para a nova edição.
+26. `026_indicadores_2027.sql` – indicador e faixas dos 148 itens de 2027 (102 por faixas, 44 sim/não, 2 manuais), gerados por `scripts/gerar-indicadores.py 2027` a partir das regras e dos parâmetros por ramo de `supabase/data/premio_2027.json`; registro conferível em `supabase/data/indicadores_2027.json`.
+
 > `020a` a `020e` vieram de uma branch paralela (com os números 014 a 018, já usados aqui) e estão aplicadas no banco; ficam entre 020 e 021 porque 021 e 022 usam `resultados_oficiais.tipo` (020d) e os certames 2019–2021 (020a–020c).
 > `005_alternar_perfil.sql` (admin vinculado a um tribunal pode alternar para o perfil de gestor) e `005_historico_granularidade.sql` vieram de branches paralelas; ambas já estão aplicadas e são independentes.
 
@@ -219,5 +222,16 @@ npm run dev
 ```
 
 ## Importação mensal
-Modelo CSV em **Importar resultados › Baixar modelo**. Colunas: `codigo; competencia; pontuacao; expectativa_final; feedback` (`codigo` aceita o ID anual ou a referência legal, ex.: `Art. 9º, I, a`)
+Modelo CSV em **Importar resultados › Baixar modelo**. Colunas: `codigo; competencia; valor_indicador; valor_esperado; pontuacao; expectativa_final; feedback` (`codigo` aceita o ID anual ou a referência legal, ex.: `Art. 9º, I, a`)
 (aceita .xlsx, .csv ou colar do Excel; competência em `2026-08`, `08/2026` ou `ago/2026`).
+Nos itens com indicador por faixas basta o valor: a pontuação e a expectativa saem das faixas (sim/não aceita `1/0`, `sim/não`, `atendido`).
+`pontuacao` e `expectativa_final` só são necessárias nos itens sem faixas (tipo `manual` ou sem indicador).
+
+## Indicador e pontuação automática
+Cada item tem um **indicador** (o que se mede e em que unidade) e **faixas de pontuação** por ramo, cadastrados em
+**Administração › Critérios › Editar › Indicador do item**. Na medição, a unidade informa o **valor do indicador** do mês e o valor
+esperado ao final do período; o banco enquadra o valor na faixa do ramo do tribunal e grava a pontuação e a expectativa.
+A página do critério mostra o último valor, a faixa atual, quanto falta para a próxima faixa e a tabela de faixas.
+Exceções (dado inconsistente, decisão da Comissão) usam o **ajuste manual**, com justificativa. Para uma nova edição:
+`python3 scripts/gerar-indicadores.py <ano>` gera o registro e a migração a partir do JSON da edição; confira as faixas e
+marque “Faixas conferidas com o regulamento”.
