@@ -129,6 +129,9 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
     if (f.senha !== f.senha2) return setErro('As senhas não conferem.');
     setCarregando(true);
     if (await checarConvite()) { setCarregando(false); return; }
+    // cadastro aberto só com e-mail institucional (033); sem a função no banco, a checagem é pulada
+    const { data: institucional } = await sb.rpc('email_institucional', { p_email: f.email.trim() });
+    if (institucional === false) { setCarregando(false); return setErro('Use seu e-mail institucional (terminado em .jus.br). Quem não tem e-mail do tribunal precisa de convite do gestor do Prêmio.'); }
     if (!f.tribunal_id) { setCarregando(false); return setErro('Selecione o seu tribunal.'); }
     if (CHAVE_CAPTCHA && !captcha) { setCarregando(false); return setErro('Confirme que você não é um robô.'); }
     const { data, error } = await sb.auth.signUp({
@@ -146,7 +149,7 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
   return (
     <form class="landing-form" onSubmit={cadastrar}>
       <label><span>Nome completo</span><input required autocomplete="name" value={f.nome} onInput={set('nome')} /></label>
-      <label><span>E-mail institucional</span><input type="email" required autocomplete="email" value={f.email} onInput={set('email')} onBlur={checarConvite} /></label>
+      <label><span>E-mail institucional</span><input type="email" required autocomplete="email" placeholder="nome@tribunal.jus.br" value={f.email} onInput={set('email')} onBlur={checarConvite} /></label>
       {convite ? (
         <div class="landing-ok" role="status">Este e-mail recebeu um convite do Prêmio. Abra o link <b>Aceitar convite</b> enviado para ele e defina sua senha por lá.
           Não encontrou? Veja a caixa de spam ou peça ao gestor do Prêmio para reenviar o convite.</div>

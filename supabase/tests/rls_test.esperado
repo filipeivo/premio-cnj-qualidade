@@ -1,11 +1,11 @@
 --- cadastro sem tribunal (deve falhar)
 ERROR:  Selecione um tribunal válido para o cadastro.
 --- perfis criados
-     email      | papel  |  status  
-----------------+--------+----------
- admin@x.com    | admin  | ativo
- g1@tjsc.jus.br | gestor | pendente
- g2@tjsp.jus.br | gestor | pendente
+      email       | papel  |  status  
+------------------+--------+----------
+ admin@cnj.jus.br | admin  | ativo
+ g1@tjsc.jus.br   | gestor | pendente
+ g2@tjsp.jus.br   | gestor | pendente
 (3 rows)
 
  aprovar_usuario 
@@ -298,5 +298,32 @@ ERROR:  new row for relation "perfis" violates check constraint "perfis_check"
  length 
 --------
     500
+(1 row)
+
+=== 033 · CADASTRO ABERTO SÓ COM E-MAIL INSTITUCIONAL
+--- cadastro com e-mail de fora (deve falhar: só institucional)
+ERROR:  Cadastro só com e-mail institucional (jus.br).
+--- cadastro com e-mail .jus.br (passa, fica pendente)
+        email         |  status  
+----------------------+----------
+ servidor@trf4.jus.br | pendente
+(1 row)
+
+--- domínios: tribunal, só jus.br, maiúsculas, domínio parecido, outro (esperado: t, t, t, f, f)
+ tribunal | jus | maiusculas | parecido | outro 
+----------+-----+------------+----------+-------
+ t        | t   | t          | f        | f
+(1 row)
+
+--- lista configurada com um domínio a mais (esperado: t, f)
+ parceiro | outro 
+----------+-------
+ t        | f
+(1 row)
+
+--- convidado com e-mail de fora (esperado: conta criada pelo convite, pendente até abrir o link)
+        email        |  status  
+---------------------+----------
+ consultor@gmail.com | pendente
 (1 row)
 

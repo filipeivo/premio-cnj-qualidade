@@ -7,13 +7,13 @@ insert into criterios (id, certame_id, eixo_id, codigo, titulo) values ('3333333
  ('33333333-3333-3333-3333-333333333334','11111111-1111-1111-1111-111111111111','22222222-2222-2222-2222-222222222222','Art. 2','Teste B');
 insert into criterio_ramos values ('33333333-3333-3333-3333-333333333333','estadual',50),('33333333-3333-3333-3333-333333333334','estadual',30);
 -- admin (bootstrap)
-insert into auth.users (id,email,raw_user_meta_data) values ('aaaaaaaa-0000-0000-0000-000000000001','admin@x.com', jsonb_build_object('nome','Admin','tribunal_id',(select id from tribunais where sigla='TJSC')));
+insert into auth.users (id,email,raw_user_meta_data) values ('aaaaaaaa-0000-0000-0000-000000000001','admin@cnj.jus.br', jsonb_build_object('nome','Admin','tribunal_id',(select id from tribunais where sigla='TJSC')));
 update perfis set papel='admin', status='ativo', tribunal_id=null where id='aaaaaaaa-0000-0000-0000-000000000001';
 -- gestores pedem cadastro
 insert into auth.users (id,email,raw_user_meta_data) values ('bbbbbbbb-0000-0000-0000-000000000001','g1@tjsc.jus.br', jsonb_build_object('nome','Gestor SC','papel','gestor','tribunal_id',(select id from tribunais where sigla='TJSC')));
 insert into auth.users (id,email,raw_user_meta_data) values ('bbbbbbbb-0000-0000-0000-000000000002','g2@tjsp.jus.br', jsonb_build_object('nome','Gestor SP','papel','gestor','tribunal_id',(select id from tribunais where sigla='TJSP')));
 \echo '--- cadastro sem tribunal (deve falhar)'
-insert into auth.users (email,raw_user_meta_data) values ('x@x.com','{"nome":"x"}');
+insert into auth.users (email,raw_user_meta_data) values ('x@tjsc.jus.br','{"nome":"x"}');
 \echo '--- perfis criados'
 select email, papel, status from perfis order by email;
 
@@ -267,3 +267,28 @@ values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-3
 reset role;
 \echo '--- feedback de 500 caracteres na mensal (esperado: 500)'
 select length(feedback) from medicoes where criterio_id = '33333333-3333-3333-3333-333333333334' and competencia = date_trunc('month', current_date)::date;
+
+\echo '=== 033 · CADASTRO ABERTO SÓ COM E-MAIL INSTITUCIONAL'
+reset role; reset request.jwt.claim.sub; reset request.jwt.claims;
+\echo '--- cadastro com e-mail de fora (deve falhar: só institucional)'
+insert into auth.users (email, encrypted_password, raw_user_meta_data) values ('alguem@gmail.com', 'x', jsonb_build_object('nome','Fulano','tribunal_id',(select id from tribunais where sigla='TJSC')));
+\echo '--- cadastro com e-mail .jus.br (passa, fica pendente)'
+insert into auth.users (email, encrypted_password, raw_user_meta_data) values ('servidor@trf4.jus.br', 'x', jsonb_build_object('nome','Servidor TRF4','tribunal_id',(select id from tribunais where sigla='TRF4')));
+select email, status from perfis where email = 'servidor@trf4.jus.br';
+set role anon;
+\echo '--- domínios: tribunal, só jus.br, maiúsculas, domínio parecido, outro (esperado: t, t, t, f, f)'
+select email_institucional('a@tjsc.jus.br') as tribunal, email_institucional('a@jus.br') as jus, email_institucional('A@CNJ.JUS.BR') as maiusculas,
+       email_institucional('a@fakejus.br') as parecido, email_institucional('a@gmail.com') as outro;
+reset role;
+insert into config_sistema values ('cadastro_dominios', 'jus.br, parceiro.org.br');
+\echo '--- lista configurada com um domínio a mais (esperado: t, f)'
+select email_institucional('a@parceiro.org.br') as parceiro, email_institucional('a@gmail.com') as outro;
+delete from config_sistema where chave = 'cadastro_dominios';
+-- convite para e-mail de fora continua possível (canal controlado pelo gestor)
+insert into unidades (id, tribunal_id, nome, sigla) values ('44444444-0000-0000-0000-000000000003',(select id from tribunais where sigla='TJSC'),'Diretoria de Planejamento','DPL');
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+insert into convites (email, papel, tribunal_id, unidade_id) values ('consultor@gmail.com','usuario',(select id from tribunais where sigla='TJSC'),'44444444-0000-0000-0000-000000000003');
+reset role; reset request.jwt.claim.sub;
+insert into auth.users (id, email, raw_user_meta_data) values ('cccccccc-0000-0000-0000-000000000009','consultor@gmail.com','{"nome":"Consultor"}');
+\echo '--- convidado com e-mail de fora (esperado: conta criada pelo convite, pendente até abrir o link)'
+select email, status from perfis where id = 'cccccccc-0000-0000-0000-000000000009';

@@ -20,7 +20,7 @@ export function msgErro(e: unknown): string {
   if (/duplicate key/i.test(m)) return 'Registro já existente (duplicado).';
   if (/update or delete on table .* violates foreign key constraint/i.test(m))
     return 'Não é possível excluir: o registro está em uso (acompanhamentos, medições ou resultados oficiais de algum tribunal). Inative-o em vez de excluir.';
-  if (/Database error saving new user/i.test(m)) return 'Não foi possível concluir o cadastro. Se você recebeu um convite, entre pelo link enviado por e-mail; senão, verifique o tribunal selecionado.';
+  if (/Database error saving new user/i.test(m)) return 'Não foi possível concluir o cadastro. Use seu e-mail institucional (.jus.br) e o tribunal correto; se você recebeu um convite, entre pelo link enviado por e-mail.';
   if (/Failed to fetch|NetworkError/i.test(m)) return 'Falha de conexão. Verifique sua internet.';
   // Mensagens do Supabase Auth (chegam em inglês)
   if (/Error sending .*email/i.test(m)) return 'Não foi possível enviar o e-mail agora. Tente novamente em alguns minutos; se persistir, avise o administrador.';
