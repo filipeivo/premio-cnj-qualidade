@@ -300,3 +300,128 @@ ERROR:  new row for relation "perfis" violates check constraint "perfis_check"
     500
 (1 row)
 
+=== 032 · REGRAS DE DATA DA MEDIÇÃO (dia fixo ou dia da semana, mensal ou quinzenal)
+--- datas por regra (esperado: último dia → 2027-01-31 2027-02-28 2027-03-31 2027-04-30; dia 30 em fev → 2027-02-28)
+                 string_agg                  
+---------------------------------------------
+ 2027-01-31 2027-02-28 2027-03-31 2027-04-30
+(1 row)
+
+ string_agg 
+------------
+ 2027-02-28
+(1 row)
+
+--- 15 e último dia em fevereiro bissexto (esperado: 2028-02-15 2028-02-29)
+      string_agg       
+-----------------------
+ 2028-02-15 2028-02-29
+(1 row)
+
+--- 1ª quarta-feira (esperado: 2027-01-06 2027-02-03 2027-03-03); 1ª e 3ª quarta de jan/2027 (2027-01-06 2027-01-20)
+            string_agg            
+----------------------------------
+ 2027-01-06 2027-02-03 2027-03-03
+(1 row)
+
+      string_agg       
+-----------------------
+ 2027-01-06 2027-01-20
+(1 row)
+
+--- última sexta-feira (esperado: 2027-01-29 2027-02-26 2027-03-26); 2ª e 4ª segunda de mar/2027 (2027-03-08 2027-03-22)
+            string_agg            
+----------------------------------
+ 2027-01-29 2027-02-26 2027-03-26
+(1 row)
+
+      string_agg       
+-----------------------
+ 2027-03-08 2027-03-22
+(1 row)
+
+--- só datas dentro do intervalo (esperado: 2027-02-03)
+ string_agg 
+------------
+ 2027-02-03
+(1 row)
+
+--- gestor: mensal na 1ª quarta-feira a partir de DD/MM/AAAA (esperado: 5 períodos)
+ configurar_medicao 
+--------------------
+                  5
+(1 row)
+
+                                                  string_agg                                                   
+---------------------------------------------------------------------------------------------------------------
+ 2098-02-05→2098-02-07 2098-03-05→2098-03-07 2098-04-02→2098-04-04 2098-05-07→2098-05-09 2098-06-04→2098-06-06
+(1 row)
+
+--- gestor: quinzenal na 3ª e 1ª segunda-feira, fora de ordem (esperado: 12 períodos, semanas {1,3}, todas segundas)
+ configurar_medicao 
+--------------------
+                 12
+(1 row)
+
+ periodicidade |   regra    | dias | semanas | dia_semana | prazo_dias 
+---------------+------------+------+---------+------------+------------
+ quinzenal     | dia_semana |      | {1,3}   |          1 |          5
+(1 row)
+
+ count | bool_and |    min     |    max     
+-------+----------+------------+------------
+    12 | t        | 2098-01-06 | 2098-06-16
+(1 row)
+
+--- gestor: quinzenal nos dias 10 e 25 (esperado: 12 períodos, de 2098-01-10 a 2098-06-25)
+ configurar_medicao 
+--------------------
+                 12
+(1 row)
+
+ count |    min     |    max     
+-------+------------+------------
+    12 | 2098-01-10 | 2098-06-25
+(1 row)
+
+--- chamada antiga, sem regra (esperado: quinzenal 15 e último dia → {15,31}; mensal → dia do início {20})
+ configurar_medicao 
+--------------------
+                 12
+(1 row)
+
+  regra   |  dias   | semanas | dia_semana 
+----------+---------+---------+------------
+ dia_fixo | {15,31} |         |           
+(1 row)
+
+ configurar_medicao 
+--------------------
+                  6
+(1 row)
+
+  regra   | dias | semanas | dia_semana 
+----------+------+---------+------------
+ dia_fixo | {20} |         |           
+(1 row)
+
+--- quinzenal nos dias 15 e 18 (deve falhar: 7 dias de distância)
+ERROR:  Na medição quinzenal, os dois dias do mês precisam ter pelo menos 7 dias de distância.
+--- quinzenal na 4ª e na última quarta (deve falhar: podem coincidir)
+ERROR:  A 4ª e a última ocorrência caem no mesmo dia nos meses com só 4 ocorrências: escolha outra combinação.
+--- quinzenal com a mesma semana duas vezes (deve falhar)
+ERROR:  Escolha duas semanas diferentes do mês.
+--- mensal por dia da semana sem o dia (deve falhar)
+ERROR:  Escolha o dia da semana.
+--- mensal com dois dias (deve falhar)
+ERROR:  Informe o dia do mês da medição mensal.
+--- prazo de 20 dias (deve falhar)
+ERROR:  O prazo para registrar vai de 1 a 15 dias.
+--- configuração mantida depois das falhas (esperado: mensal dia_fixo {20})
+ periodicidade |  regra   | dias 
+---------------+----------+------
+ mensal        | dia_fixo | {20}
+(1 row)
+
+--- usuário de unidade configura a medição (deve falhar)
+ERROR:  Apenas o gestor do Prêmio do tribunal define a medição do período.

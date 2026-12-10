@@ -1,10 +1,13 @@
+import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { useApp, useAsync } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { fimPrazo, textoPrazo, useCiclos } from '../lib/ciclos';
 import { sb, msgErro } from '../lib/supabase';
 import { q, invalidar } from '../lib/data';
-import { dataBR, dataHoraBR, FONTE, FONTE_CURTA, hojeISO } from '../lib/format';
+import { dataBR, dataHoraBR, FONTE, FONTE_CURTA } from '../lib/format';
+import { datasMedicao, descreverRegra, DIAS_SEMANA, DIAS_SEMANA_CURTO, regraDaConfig, sobreposicoes, ULTIMA_SEMANA, ULTIMO_DIA, validarRegra,
+  type Periodicidade, type RegraDatas, type RegraMedicao } from '../lib/regraMedicao';
 import type { Certame, CicloResumo, FonteMedicao, MedicaoConfig } from '../lib/types';
 import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, Seg, toast } from '../components/ui';
 import { Icon } from '../components/icons';
@@ -46,9 +49,9 @@ export default function Medicao() {
                 <span class="campo-rotulo">Medição do período no {tribunal.sigla} · definida pelo gestor do Prêmio</span>
                 {cfg ? (
                   <p style={{ margin: 0 }}><b>{cfg.periodicidade === 'quinzenal' ? 'Quinzenal' : 'Mensal'}</b>
-                    {' '}({descreverPeriodicidade(cfg)}) · prazo de <b>{cfg.prazo_dias} dia(s)</b> · primeira medição em <b>{dataBR(cfg.inicio)}</b>
+                    {' '}({descreverConfig(cfg)}) · prazo de <b>{cfg.prazo_dias} dia(s)</b> · a partir de <b>{dataBR(cfg.inicio)}</b>
                     <span class="sub faint">Atualizado em {dataHoraBR(cfg.atualizado_em)}{cfg.atualizado_por_nome ? ` por ${cfg.atualizado_por_nome}` : ''}</span></p>
-                ) : <p class="muted" style={{ margin: 0 }}>Ainda não configurada: defina a periodicidade, o prazo e a data da primeira medição.</p>}
+                ) : <p class="muted" style={{ margin: 0 }}>Ainda não configurada: defina a periodicidade, a regra da data (dia fixo do mês ou dia da semana), o prazo e o início.</p>}
               </div>
               <button class={'btn' + (cfg ? '' : ' primary')} onClick={() => setConfigurar(true)}><Icon n="engrenagem" />{cfg ? 'Alterar' : 'Configurar medição'}</button>
             </div>
@@ -67,7 +70,7 @@ export default function Medicao() {
           <div class="card flush">
             <div class="card-head" style={{ padding: '14px 16px 0' }}>
               <div class="card-titulo"><h3>Períodos de {certame.nome}</h3>
-                <p>{cfg ? `${descreverPeriodicidade(cfg)} · prazo de ${cfg.prazo_dias} dia(s) para registrar` : ''}</p></div>
+                <p>{cfg ? `${descreverConfig(cfg)} · prazo de ${cfg.prazo_dias} dia(s) para registrar` : ''}</p></div>
               <div class="card-acoes"><button class="btn sm ghost" onClick={() => setTodos(!todos)}>{todos ? 'Mostrar só os recentes' : 'Mostrar todos'}</button></div>
             </div>
             <TabelaPeriodos ciclos={cic.ciclos} hoje={cic.hoje} soUnidade={soUnidade} todos={todos} gestor={isGestor && !soUnidade} onChange={recarregar} />
@@ -75,66 +78,160 @@ export default function Medicao() {
           </>}
         </>
       )}
-      {configurar && <FormConfig certame={certame} tribunalId={tribunal.id} sigla={tribunal.sigla} cfg={cfg}
+      {configurar && <FormConfig certame={certame} tribunalId={tribunal.id} sigla={tribunal.sigla} cfg={cfg} hoje={cic.hoje}
         onClose={() => setConfigurar(false)} onSaved={() => { setConfigurar(false); recarregar(); }} />}
     </>
   );
 }
 
-/** "dia 15 e último dia de cada mês" / "todo dia 15". */
-function descreverPeriodicidade(c: Pick<MedicaoConfig, 'periodicidade' | 'inicio'>): string {
-  if (c.periodicidade === 'quinzenal') return 'dia 15 e último dia de cada mês';
-  const dia = Number(c.inicio.slice(8, 10));
-  return dia >= 28 ? 'último dia de cada mês' : `todo dia ${dia}`;
-}
+/** "Quinzenal · 1ª e 3ª quarta-feira de cada mês". */
+const descreverConfig = (c: MedicaoConfig) => descreverRegra(regraDaConfig(c));
 
-/** Sugestão de primeira medição: o próximo dia 15. */
-function proximoDia15(hoje: string): string {
-  const [a, m, d] = hoje.split('-').map(Number);
-  if (d < 15) return `${a}-${String(m).padStart(2, '0')}-15`;
-  return m === 12 ? `${a + 1}-01-15` : `${a}-${String(m + 1).padStart(2, '0')}-15`;
-}
+const SEMANAS = [1, 2, 3, 4, ULTIMA_SEMANA];
+const DIAS_MES = [...Array.from({ length: 30 }, (_, i) => i + 1), ULTIMO_DIA];
+const diaSemanaCurto = (iso: string) => DIAS_SEMANA_CURTO[new Date(iso + 'T12:00:00Z').getUTCDay()];
+const maiorData = (...d: string[]) => d.filter(Boolean).sort().pop() ?? '';
 
-/** Gestor define periodicidade, prazo e primeira medição; os períodos futuros sem medição são gerados de novo. */
-function FormConfig({ certame, tribunalId, sigla, cfg, onClose, onSaved }: {
-  certame: Certame; tribunalId: string; sigla: string; cfg: MedicaoConfig | null; onClose: () => void; onSaved: () => void;
+function SelDia({ valor, onChange, rotulo }: { valor: number; onChange: (v: number) => void; rotulo: string }) {
+  return (
+    <select class="select" aria-label={rotulo} value={valor} onChange={(e) => onChange(Number((e.target as HTMLSelectElement).value))}>
+      {DIAS_MES.map((d) => <option value={d}>{d >= ULTIMO_DIA ? 'Último dia do mês' : `Dia ${d}`}</option>)}
+    </select>
+  );
+}
+/** "1ª quarta-feira do mês" … "Última quarta-feira do mês". */
+function SelSemana({ valor, onChange, rotulo, diaSemana }: { valor: number; onChange: (v: number) => void; rotulo: string; diaSemana: number }) {
+  return (
+    <select class="select" aria-label={rotulo} value={valor} onChange={(e) => onChange(Number((e.target as HTMLSelectElement).value))}>
+      {SEMANAS.map((s) => <option value={s}>{s === ULTIMA_SEMANA ? 'Última' : `${s}ª`} {DIAS_SEMANA[diaSemana]} do mês</option>)}
+    </select>
+  );
+}
+/** Rótulo + controle sem <label> em volta (o <label> acionaria o 1º botão do Seg ao clicar no texto). */
+const Grupo = ({ rotulo, dica, children }: { rotulo: string; dica?: string; children: ComponentChildren }) => (
+  <div class="field"><span>{rotulo}</span><div>{children}</div>{dica && <small>{dica}</small>}</div>
+);
+
+/** Gestor define a periodicidade (mensal ou quinzenal), a regra da data (dia fixo do mês ou dia da semana), o prazo e o início;
+ *  os períodos futuros sem medição são gerados de novo. A prévia usa a mesma regra do banco (lib/regraMedicao). */
+function FormConfig({ certame, tribunalId, sigla, cfg, hoje, onClose, onSaved }: {
+  certame: Certame; tribunalId: string; sigla: string; cfg: MedicaoConfig | null; hoje: string; onClose: () => void; onSaved: () => void;
 }) {
-  const [per, setPer] = useState<'quinzenal' | 'mensal'>(cfg?.periodicidade ?? 'quinzenal');
+  const atual = cfg ? regraDaConfig(cfg) : null;
+  const mensalAtual = atual?.periodicidade === 'mensal';
+  const [per, setPer] = useState<Periodicidade>(atual?.periodicidade ?? 'quinzenal');
+  const [regra, setRegra] = useState<RegraMedicao>(atual?.regra ?? 'dia_fixo');
+  // escolhas guardadas por periodicidade: alternar mensal ↔ quinzenal não perde o que foi escolhido
+  const [diaMensal, setDiaMensal] = useState(mensalAtual && atual?.dias?.length ? atual.dias[0] : ULTIMO_DIA);
+  const [diasQuinz, setDiasQuinz] = useState<number[]>(!mensalAtual && atual?.dias?.length === 2 ? atual.dias : [15, ULTIMO_DIA]);
+  const [semanaMensal, setSemanaMensal] = useState(mensalAtual && atual?.semanas?.length ? atual.semanas[0] : 1);
+  const [semanasQuinz, setSemanasQuinz] = useState<number[]>(!mensalAtual && atual?.semanas?.length === 2 ? atual.semanas : [1, 3]);
+  const [diaSemana, setDiaSemana] = useState(atual?.dia_semana ?? 3);
   const [prazo, setPrazo] = useState(String(cfg?.prazo_dias ?? 3));
-  const [inicio, setInicio] = useState(cfg?.inicio ?? proximoDia15(hojeISO()));
+  const [inicio, setInicio] = useState(cfg?.inicio ?? (maiorData(hoje, certame.data_inicio) > certame.data_fim ? certame.data_inicio : maiorData(hoje, certame.data_inicio)));
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState('');
+
+  const ordem = (v: number[]) => [...v].sort((a, b) => a - b);
+  const r: RegraDatas = regra === 'dia_fixo'
+    ? { periodicidade: per, regra, dias: per === 'mensal' ? [diaMensal] : ordem(diasQuinz), semanas: null, dia_semana: null }
+    : { periodicidade: per, regra, dias: null, semanas: per === 'mensal' ? [semanaMensal] : ordem(semanasQuinz), dia_semana: diaSemana };
+  const erroRegra = validarRegra(r);
+  const p = Number(prazo);
+  const desde = maiorData(inicio, certame.data_inicio, hoje);
+  const datas = useMemo(() => (erroRegra || !inicio ? [] : datasMedicao(r, desde, certame.data_fim)), [JSON.stringify(r), desde, certame.data_fim, erroRegra, inicio]);
+  const sobre = Number.isInteger(p) && p >= 1 ? sobreposicoes(datas, p) : [];
+
   const salvar = async () => {
     setErro('');
-    const p = Number(prazo);
     if (!Number.isInteger(p) || p < 1 || p > 15) { setErro('O prazo vai de 1 a 15 dias.'); return; }
-    if (!inicio) { setErro('Informe a data da primeira medição.'); return; }
+    if (!inicio) { setErro('Informe a partir de quando valem as medições.'); return; }
+    if (erroRegra) { setErro(erroRegra); return; }
     setSalvando(true);
-    const { data, error } = await sb.rpc('configurar_medicao', { p_certame: certame.id, p_tribunal: tribunalId, p_periodicidade: per, p_prazo: p, p_inicio: inicio });
+    const { data, error } = await sb.rpc('configurar_medicao', {
+      p_certame: certame.id, p_tribunal: tribunalId, p_periodicidade: per, p_prazo: p, p_inicio: inicio,
+      p_regra: r.regra, p_dias: r.dias, p_semanas: r.semanas, p_dia_semana: r.dia_semana,
+    });
     setSalvando(false);
-    if (error) { setErro(msgErro(error)); return; }
+    if (error) {
+      setErro(error.code === 'PGRST202' ? 'Estas opções de data ainda não estão disponíveis neste banco de dados (migração 032 pendente).' : msgErro(error));
+      return;
+    }
     toast(`Medição configurada: ${data} período(s) gerado(s).`);
     onSaved();
   };
+
+  const MOSTRAR = 8;
   return (
-    <Modal titulo={`Medição do período · ${sigla}`} onClose={onClose}
-      rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={salvar}>Salvar e gerar períodos</Btn></>}>
+    <Modal titulo={`Medição do período · ${sigla}`} onClose={onClose} largo
+      rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} disabled={!!erroRegra} onClick={salvar}>Salvar e gerar períodos</Btn></>}>
       <div class="stack">
         {erro && <div class="alert error">{erro}</div>}
         <div class="grid g2">
-          <Field label="Periodicidade">
-            <select class="select" value={per} onChange={(e) => setPer((e.target as HTMLSelectElement).value as 'quinzenal' | 'mensal')}>
-              <option value="quinzenal">Quinzenal (dia 15 e último dia do mês)</option>
-              <option value="mensal">Mensal (todo mês no dia da primeira medição)</option>
-            </select>
-          </Field>
+          <Grupo rotulo="Periodicidade" dica={per === 'mensal' ? 'Uma medição por mês.' : 'Duas medições por mês.'}>
+            <Seg label="Periodicidade" valor={per} onChange={setPer} opcoes={[['mensal', 'Mensal'], ['quinzenal', 'Quinzenal']]} />
+          </Grupo>
+          <Grupo rotulo="Data de referência" dica={regra === 'dia_fixo' ? 'Sempre no mesmo dia do mês (ex.: dia 10, último dia).' : 'Sempre no mesmo dia da semana (ex.: 1ª quarta-feira).'}>
+            <Seg label="Data de referência" valor={regra} onChange={setRegra} opcoes={[['dia_fixo', 'Dia fixo do mês'], ['dia_semana', 'Dia da semana']]} />
+          </Grupo>
+        </div>
+
+        {regra === 'dia_fixo' ? (
+          per === 'mensal' ? (
+            <div class="grid g2">
+              <Field label="Dia do mês" dica="Nos meses mais curtos, dias 29 a 31 viram o último dia do mês."><SelDia rotulo="Dia do mês" valor={diaMensal} onChange={setDiaMensal} /></Field>
+            </div>
+          ) : (
+            <div class="grid g2">
+              <Field label="1ª medição do mês"><SelDia rotulo="Dia da 1ª medição do mês" valor={diasQuinz[0]} onChange={(v) => setDiasQuinz([v, diasQuinz[1]])} /></Field>
+              <Field label="2ª medição do mês" dica="Pelo menos 7 dias depois da 1ª."><SelDia rotulo="Dia da 2ª medição do mês" valor={diasQuinz[1]} onChange={(v) => setDiasQuinz([diasQuinz[0], v])} /></Field>
+            </div>
+          )
+        ) : (
+          <div class="grid g2">
+            <Field label="Dia da semana">
+              <select class="select" value={diaSemana} onChange={(e) => setDiaSemana(Number((e.target as HTMLSelectElement).value))}>
+                {[1, 2, 3, 4, 5, 6, 0].map((d) => <option value={d}>{DIAS_SEMANA[d][0].toUpperCase() + DIAS_SEMANA[d].slice(1)}</option>)}
+              </select>
+            </Field>
+            {per === 'mensal' ? (
+              <Field label="Medição no mês"><SelSemana rotulo="Medição no mês" diaSemana={diaSemana} valor={semanaMensal} onChange={setSemanaMensal} /></Field>
+            ) : (
+              <div class="span2 grid g2">
+                <Field label="1ª medição do mês"><SelSemana rotulo="1ª medição do mês" diaSemana={diaSemana} valor={semanasQuinz[0]} onChange={(v) => setSemanasQuinz([v, semanasQuinz[1]])} /></Field>
+                <Field label="2ª medição do mês"><SelSemana rotulo="2ª medição do mês" diaSemana={diaSemana} valor={semanasQuinz[1]} onChange={(v) => setSemanasQuinz([semanasQuinz[0], v])} /></Field>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div class="grid g2">
           <Field label="Prazo para registrar (dias)" dica="Contados a partir da data de referência, que é o 1º dia do prazo.">
             <input class="input" type="number" min={1} max={15} value={prazo} onInput={(e) => setPrazo((e.target as HTMLInputElement).value)} />
           </Field>
+          <Field label="Medições a partir de" dica={`Dentro do certame (${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}). A primeira medição é a primeira data da regra a partir deste dia.`}>
+            <input class="input" type="date" min={certame.data_inicio} max={certame.data_fim} value={inicio} onInput={(e) => setInicio((e.target as HTMLInputElement).value)} />
+          </Field>
         </div>
-        <Field label="Primeira medição" dica={`Dentro do certame (${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}). ${per === 'quinzenal' ? 'Os períodos seguintes caem no dia 15 e no último dia de cada mês.' : 'Os períodos seguintes caem no mesmo dia de cada mês.'}`}>
-          <input class="input" type="date" min={certame.data_inicio} max={certame.data_fim} value={inicio} onInput={(e) => setInicio((e.target as HTMLInputElement).value)} />
-        </Field>
+
+        {erroRegra ? <div class="alert error" role="alert">{erroRegra}</div> : (
+          <div class="alert info stack" style={{ gap: 6 }} aria-live="polite">
+            <span><b>{per === 'mensal' ? 'Mensal' : 'Quinzenal'}</b> · {descreverRegra(r)}</span>
+            {datas.length ? <>
+              <span>Primeira medição em <b>{diaSemanaCurto(datas[0])} {dataBR(datas[0])}</b> · <b>{datas.length}</b> período(s) até {dataBR(certame.data_fim)}</span>
+              <span class="row wrap" style={{ gap: 6 }}>
+                {datas.slice(0, MOSTRAR).map((d) => <span class="badge num">{diaSemanaCurto(d)} {dataBR(d)}</span>)}
+                {datas.length > MOSTRAR && <span class="muted small">e mais {datas.length - MOSTRAR}</span>}
+              </span>
+            </> : <span class="muted">Nenhuma data da regra entre {dataBR(desde)} e o fim do certame ({dataBR(certame.data_fim)}).</span>}
+          </div>
+        )}
+        {!erroRegra && sobre.length > 0 && (
+          <div class="alert small" role="status"><Icon n="alerta" width={16} height={16} style={{ color: 'var(--warning)', verticalAlign: '-3px', marginRight: 6 }} />
+            Com prazo de {p} dia(s), o período de {dataBR(sobre[0][0])} ainda estará aberto quando o de {dataBR(sobre[0][1])} abrir
+            {sobre.length > 1 ? ` (${sobre.length} vezes no certame)` : ''}. Reduza o prazo se as unidades não devem ter dois períodos abertos ao mesmo tempo.
+          </div>
+        )}
         <p class="small muted">Ao salvar, os períodos futuros que ainda não têm medição são gerados de novo até o fim do certame. Períodos já abertos ou com medição são mantidos.
           Em cada abertura, as unidades recebem um e-mail com o link da medição.</p>
       </div>
