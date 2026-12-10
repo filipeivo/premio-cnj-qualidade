@@ -12,11 +12,12 @@ import type { Certame, CicloResumo, FonteMedicao, MedicaoConfig } from '../lib/t
 import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, Seg, toast } from '../components/ui';
 import { Icon } from '../components/icons';
 import { ArteCabecalho } from '../components/ArteCabecalho';
+import { IntegracaoTribunal } from './MedicaoIntegracao';
 
 /** Medição do período: lista dos períodos (quinzenais ou mensais) e, para o gestor, a fonte de cada critério. */
 export default function Medicao() {
   const { certame, tribunal, isGestor, papelAtivo, perfil } = useApp();
-  const [aba, setAba] = useState<'periodos' | 'fontes'>('periodos');
+  const [aba, setAba] = useState<'periodos' | 'fontes' | 'integracao'>('periodos');
   const cic = useCiclos();
   const [todos, setTodos] = useState(false);
   const [configurar, setConfigurar] = useState(false);
@@ -39,9 +40,9 @@ export default function Medicao() {
         </div>
       </div>
       {isGestor && (
-        <Seg label="Seção" valor={aba} onChange={setAba} opcoes={[['periodos', 'Períodos'], ['fontes', 'Fonte dos critérios']]} />
+        <Seg label="Seção" valor={aba} onChange={setAba} opcoes={[['periodos', 'Períodos'], ['fontes', 'Fonte dos critérios'], ['integracao', 'Integração com o tribunal']]} />
       )}
-      {aba === 'fontes' && isGestor ? <FontesCriterios /> : cic.carregando ? <Loading /> : !cic.disponivel ? (
+      {aba === 'fontes' && isGestor ? <FontesCriterios /> : aba === 'integracao' && isGestor ? <IntegracaoTribunal /> : cic.carregando ? <Loading /> : !cic.disponivel ? (
         <div class="alert info">A medição do período ainda não está disponível neste banco de dados (migração 028 pendente).</div>
       ) : (
         <>
