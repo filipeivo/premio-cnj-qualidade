@@ -112,7 +112,7 @@ export function IntegracaoTribunal() {
 
       <section class="card stack">
         <div class="card-head"><div class="card-titulo"><h3>1. Tabela padronizada (contrato v1)</h3>
-          <p>O tribunal cria, no seu sistema ou data warehouse (EPROC, PJe, SAGE…), uma view com uma linha por critério e data de apuração, com estas colunas. Os nomes podem ser outros: o sistema reconhece sinônimos e você ajusta a correspondência no teste.</p></div></div>
+          <p>O tribunal cria, no seu sistema ou data warehouse (EPROC, PJe, SAJ…), uma view com uma linha por critério e data de apuração, com estas colunas. Os nomes podem ser outros: o sistema reconhece sinônimos e você ajusta a correspondência no teste.</p></div></div>
         <div class="table-wrap"><table class="t">
           <thead><tr><th>Coluna</th><th>Obrigatória</th><th>Conteúdo</th><th>Exemplo</th></tr></thead>
           <tbody>{CAMPOS.map((c) => <tr key={c.campo}><td class="nowrap"><code>{c.campo}</code></td><td class="nowrap">{c.obrig}</td><td>{c.desc}</td><td class="nowrap small muted">{c.exemplo}</td></tr>)}</tbody>

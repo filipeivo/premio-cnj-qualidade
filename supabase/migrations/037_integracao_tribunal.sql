@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Integração com a view do tribunal (fonte "Sistema do tribunal")
--- O tribunal publica, a partir do seu sistema (EPROC, PJe, SAGE, data warehouse), uma tabela padronizada
+-- O tribunal publica, a partir do seu sistema (EPROC, PJe, SAJ, data warehouse), uma tabela padronizada
 -- com uma linha por critério e data:
 --   tribunal (sigla) · criterio (ID do item, ex.: 2027.GOV.09.III, ou a referência "Art. 9º, III")
 --   · data_referencia · valor_indicador (itens com faixas) ou pontuacao (itens sem faixas)
