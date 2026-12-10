@@ -149,7 +149,7 @@ export interface CicloResumo {
 }
 /** Medição do período no tribunal, definida pelo gestor: mensal (1 por mês) ou quinzenal (2 por mês), por dia fixo do mês
  *  (dias; 31 = último dia) ou por dia da semana (semanas 1–4 ou 5 = última, do dia_semana 0–6), a partir de `inicio`,
- *  aberta por N dias a partir da data de referência. Os campos da regra vêm da migração 032 (ver lib/regraMedicao). */
+ *  aberta por N dias a partir da data de referência. Os campos da regra vêm da migração 033 (ver lib/regraMedicao). */
 export interface MedicaoConfig {
   certame_id: string; tribunal_id: string; periodicidade: 'quinzenal' | 'mensal'; prazo_dias: number; inicio: string;
   regra?: 'dia_fixo' | 'dia_semana'; dias?: number[] | null; semanas?: number[] | null; dia_semana?: number | null;

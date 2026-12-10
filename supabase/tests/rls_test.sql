@@ -268,7 +268,7 @@ reset role;
 \echo '--- feedback de 500 caracteres na mensal (esperado: 500)'
 select length(feedback) from medicoes where criterio_id = '33333333-3333-3333-3333-333333333334' and competencia = date_trunc('month', current_date)::date;
 
-\echo '=== 032 · REGRAS DE DATA DA MEDIÇÃO (dia fixo ou dia da semana, mensal ou quinzenal)'
+\echo '=== 033 · REGRAS DE DATA DA MEDIÇÃO (dia fixo ou dia da semana, mensal ou quinzenal)'
 \echo '--- datas por regra (esperado: último dia → 2027-01-31 2027-02-28 2027-03-31 2027-04-30; dia 30 em fev → 2027-02-28)'
 select string_agg(d::text, ' ') from datas_medicao('dia_fixo', array[31], null, '2027-01-01', '2027-04-30') d;
 select string_agg(d::text, ' ') from datas_medicao('dia_fixo', array[30], null, '2027-02-01', '2027-02-28') d;

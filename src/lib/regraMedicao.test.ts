@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { datasMedicao, descreverRegra, regraDaConfig, sobreposicoes, validarRegra, type RegraDatas } from './regraMedicao';
 
-// Os mesmos casos de supabase/tests/rls_test.sql (seção 032): app e banco têm de gerar as mesmas datas.
+// Os mesmos casos de supabase/tests/rls_test.sql (seção 033): app e banco têm de gerar as mesmas datas.
 const fixo = (periodicidade: RegraDatas['periodicidade'], dias: number[]): RegraDatas => ({ periodicidade, regra: 'dia_fixo', dias, semanas: null, dia_semana: null });
 const semana = (periodicidade: RegraDatas['periodicidade'], semanas: number[], dia_semana: number | null): RegraDatas => ({ periodicidade, regra: 'dia_semana', dias: null, semanas, dia_semana });
 
@@ -56,7 +56,7 @@ describe('descrição e configuração antiga', () => {
     expect(descreverRegra(semana('quinzenal', [1, 3], 3))).toBe('1ª e 3ª quarta-feira de cada mês');
     expect(descreverRegra(semana('mensal', [5], 5))).toBe('última sexta-feira de cada mês');
   });
-  it('config sem os campos da 032 segue a regra de antes', () => {
+  it('config sem os campos da 033 segue a regra de antes', () => {
     expect(regraDaConfig({ periodicidade: 'quinzenal', inicio: '2027-01-15' }).dias).toEqual([15, 31]);
     expect(regraDaConfig({ periodicidade: 'mensal', inicio: '2027-01-20' }).dias).toEqual([20]);
   });

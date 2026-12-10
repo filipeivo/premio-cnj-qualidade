@@ -1,4 +1,4 @@
-/** Regras de data da medição do período (espelho de validar_regra_medicao, data_medicao_no_mes e datas_medicao da migração 032).
+/** Regras de data da medição do período (espelho de validar_regra_medicao, data_medicao_no_mes e datas_medicao da migração 033).
  *  Mensal = 1 medição por mês; quinzenal = 2. Cada uma por dia fixo do mês (31 = último dia) ou por dia da semana
  *  (1ª a 4ª ocorrência no mês; 5 = última). */
 import type { MedicaoConfig } from './types';
@@ -28,7 +28,7 @@ const iso = (a: number, m: number, d: number) => `${a}-${p2(m)}-${p2(d)}`;
 const diasNoMes = (a: number, m: number) => new Date(Date.UTC(a, m, 0)).getUTCDate();
 const diaDaSemana = (a: number, m: number, d: number) => new Date(Date.UTC(a, m - 1, d)).getUTCDay();
 
-/** Configuração gravada → regra completa. Sem os campos da 032 (banco antigo), vale a regra de antes:
+/** Configuração gravada → regra completa. Sem os campos da 033 (banco antigo), vale a regra de antes:
  *  quinzenal = dia 15 e último dia; mensal = dia da primeira medição. */
 export function regraDaConfig(c: Pick<MedicaoConfig, 'periodicidade' | 'inicio'> & Partial<RegraDatas>): RegraDatas {
   const periodicidade: Periodicidade = c.periodicidade === 'mensal' ? 'mensal' : 'quinzenal';

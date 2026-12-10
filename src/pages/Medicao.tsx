@@ -154,7 +154,7 @@ function FormConfig({ certame, tribunalId, sigla, cfg, hoje, onClose, onSaved }:
     });
     setSalvando(false);
     if (error) {
-      setErro(error.code === 'PGRST202' ? 'Estas opções de data ainda não estão disponíveis neste banco de dados (migração 032 pendente).' : msgErro(error));
+      setErro(error.code === 'PGRST202' ? 'Estas opções de data ainda não estão disponíveis neste banco de dados (migração 033 pendente).' : msgErro(error));
       return;
     }
     toast(`Medição configurada: ${data} período(s) gerado(s).`);
