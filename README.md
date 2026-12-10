@@ -250,7 +250,7 @@ npm run dev
 - **CI** (`.github/workflows/ci.yml`): a cada push e pull request roda tipos e build, o teste do banco (Postgres 17) e o Vitest.
 
 ## Medição do período (quinzenal ou mensal)
-1. **Gestor do Prêmio › Medição do período › Configurar medição**: periodicidade (quinzenal: dia 15 e último dia do mês; mensal: todo mês no dia da primeira medição), prazo em dias e data da primeira medição. Os períodos são gerados até o fim do certame; dá para ajustar o prazo de cada um.
+1. **Gestor do Prêmio › Medição do período › Configurar medição**: periodicidade (mensal: 1 por mês; quinzenal: 2 por mês), regra da data (dia fixo do mês, ex.: dia 10 ou dias 15 e último; ou dia da semana, ex.: 1ª quarta-feira ou 1ª e 3ª quarta-feira), prazo em dias e a partir de quando valem as medições (a tela mostra a prévia das datas). Os períodos são gerados até o fim do certame; dá para ajustar o prazo de cada um.
 2. **Fonte da medição**: o administrador define o padrão em **Administração › Critérios do certame** (Manual, DataJud ou Sistema do tribunal); o gestor pode alterar no seu tribunal em **Medição do período › Fonte dos critérios**.
 3. Na abertura de cada período, a rotina diária (6h05 de Brasília) envia um e-mail a cada usuário de unidade com o link `/medicao/<período>`. Numa só tela ele vê o histórico de cada critério e registra o valor do indicador (ou a pontuação), a expectativa e o feedback (salvos ao sair do campo), e clica em **Enviar medição**.
 4. No último dia, lembrete a quem não enviou; depois do prazo, resumo aos gestores. A unidade não altera mais; o gestor reabre por unidade (com aviso por e-mail) ou lembra os pendentes na hora.

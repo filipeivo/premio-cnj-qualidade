@@ -376,7 +376,7 @@ function FontesCriterios() {
     <>
       <div class="alert info small">
         O administrador define a fonte padrão de cada critério no certame; aqui você pode alterá-la para o {tribunal.sigla}: <b>Manual</b> (a unidade informa),
-        <b>DataJud</b> ou <b>Sistema do tribunal</b> (EPROC, PJe, SAGE, data warehouse). Nos critérios automáticos, a unidade não digita o valor atual:
+        <b>DataJud</b> ou <b>Sistema do tribunal</b> (EPROC, PJe, SAJ, data warehouse). Nos critérios automáticos, a unidade não digita o valor atual:
         registra só a expectativa e o feedback. A leitura da tabela padronizada do tribunal será ligada na etapa de integração.
       </div>
       <div class="row wrap">
