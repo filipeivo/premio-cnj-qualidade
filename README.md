@@ -21,7 +21,7 @@ sub-prêmios, painéis gráficos e página pública opcional.
 
 Nenhum gestor/usuário acessa dados de outro tribunal (testado em `supabase/tests/rls_test.sql`).
 
-**Administrador que também é gestor:** vinculando o admin a um tribunal (Administração › Todos os usuários › campo *Tribunal*), ele passa a contar como um dos 2 gestores desse tribunal e ganha o seletor **Ver como: Administrador | Gestor**. No modo gestor o próprio banco o trata como gestor (`is_admin()` = falso), então ele vê e usa o sistema exatamente como um gestor do Prêmio.
+**Administrador que também é gestor ou usuário:** vinculando o admin a um tribunal (Administração › Todos os usuários › campo *Tribunal*), ele passa a contar como um dos 2 gestores desse tribunal; vinculando-o também a uma unidade (campo *Unidade*), pode ver o sistema como usuário dela — esse vínculo é só de visualização e não ocupa a vaga da unidade. A troca fica em **Ver como: Administrador | Gestor | Usuário de unidade**; no modo escolhido o próprio banco aplica as permissões daquele perfil (`perfis.perfil_ativo`).
 
 ## Estrutura do banco (`supabase/migrations`)
 1. `001_schema.sql` – tabelas, validações (pontuação ≤ máxima do ramo, competência dentro do certame, limites de usuários)

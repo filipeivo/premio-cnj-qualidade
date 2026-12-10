@@ -6,7 +6,7 @@ import { Btn, Field, toast } from '../components/ui';
 import { TrocaPerfil } from '../components/Shell';
 
 export default function Perfil() {
-  const { perfil, tribunal, tribunais, recarregarPerfil, papelAtivo, podeAlternar, modoGestor } = useApp();
+  const { perfil, tribunal, tribunais, recarregarPerfil, papelAtivo, podeAlternar, podeUsuario, modoGestor, modoUsuario } = useApp();
   const [nome, setNome] = useState(perfil?.nome ?? '');
   const [s1, setS1] = useState('');
   const [s2, setS2] = useState('');
@@ -39,10 +39,15 @@ export default function Perfil() {
           <h3>Perfil de acesso</h3>
           {podeAlternar ? (
             <>
-              <p class="small muted">Você é administrador do sistema e também gestor do Prêmio do {tribunais.find((t) => t.id === perfil.tribunal_id)?.sigla}.
+              <p class="small muted">
+                Você é administrador do sistema e também gestor do Prêmio do {tribunais.find((t) => t.id === perfil.tribunal_id)?.sigla}
+                {podeUsuario ? `, com acesso de visualização como usuário da unidade ${perfil.unidade?.sigla ?? ''}` : ''}.
                 {modoGestor ? ' Neste momento está vendo o sistema exatamente como um gestor vê: só os dados do seu tribunal, sem a área de administração.'
-                            : ' Alterne para o perfil de gestor para ver e usar o sistema exatamente como um gestor do Prêmio.'}</p>
+                  : modoUsuario ? ' Neste momento está vendo o sistema exatamente como um usuário dessa unidade vê: só os critérios em que ela é responsável.'
+                  : ' Escolha abaixo com que perfil quer ver e usar o sistema.'}
+              </p>
               <TrocaPerfil compacto />
+              {!podeUsuario && <p class="small muted">Para também ver como usuário de uma unidade, vincule seu usuário a ela em Administração › Todos os usuários (campo “Unidade”).</p>}
             </>
           ) : (
             <p class="small muted">Para também atuar como gestor de um tribunal, vincule seu usuário a ele em Administração › Todos os usuários (campo “Tribunal”). Depois disso aparece a opção “Ver como”.</p>

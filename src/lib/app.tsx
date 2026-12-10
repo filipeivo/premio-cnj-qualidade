@@ -18,14 +18,17 @@ interface AppCtx {
   setTribunalId: (id: string) => void;
   isAdmin: boolean;                 // admin no modo administrador
   isGestor: boolean;                // gestor do tribunal em foco (ou admin)
-  papelAtivo: 'admin' | 'gestor' | 'usuario' | null; // papel em uso (admin pode atuar como gestor)
-  podeAlternar: boolean;            // admin vinculado a um tribunal
+  papelAtivo: ModoPerfil | null;    // papel em uso (admin pode atuar como gestor ou usuário)
+  podeAlternar: boolean;            // admin vinculado a um tribunal (pode ver como gestor)
+  podeUsuario: boolean;             // admin vinculado também a uma unidade (pode ver como usuário)
   modoGestor: boolean;              // admin atuando como gestor do seu tribunal
-  alternarPerfil: (gestor: boolean) => Promise<string | null>;
+  modoUsuario: boolean;             // admin atuando como usuário da sua unidade
+  alternarPerfil: (modo: ModoPerfil) => Promise<string | null>;
   recarregarPerfil: () => Promise<void>;
   recarregarBase: () => Promise<void>;
   sair: () => Promise<void>;
 }
+export type ModoPerfil = 'admin' | 'gestor' | 'usuario';
 const Ctx = createContext<AppCtx>(null as unknown as AppCtx);
 export const useApp = () => useContext(Ctx);
 
@@ -45,7 +48,7 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
 
   const carregarPerfil = useCallback(async (s: Session | null) => {
     if (!s) { setPerfil(null); return; }
-    const { data } = await sb.from('perfis').select('*').eq('id', s.user.id).maybeSingle();
+    const { data } = await sb.from('perfis').select('*, unidade:unidades(sigla, nome)').eq('id', s.user.id).maybeSingle();
     setPerfil((data as Perfil) ?? null);
   }, []);
 
@@ -77,10 +80,14 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
   }, []);
 
   const ativo = perfil?.status === 'ativo';
-  const modoGestor = !!(ativo && perfil?.papel === 'admin' && perfil.atuando_como_gestor && perfil.tribunal_id);
-  const isAdmin = !!(ativo && perfil?.papel === 'admin' && !modoGestor);
-  const podeAlternar = !!(ativo && perfil?.papel === 'admin' && perfil.tribunal_id);
-  const papelAtivo = !perfil ? null : modoGestor ? 'gestor' : perfil.papel;
+  const ehAdmin = !!(ativo && perfil?.papel === 'admin');
+  const modoGravado: ModoPerfil = perfil?.perfil_ativo ?? (perfil?.atuando_como_gestor ? 'gestor' : 'admin');
+  const modoGestor = ehAdmin && modoGravado === 'gestor' && !!perfil?.tribunal_id;
+  const modoUsuario = ehAdmin && modoGravado === 'usuario' && !!perfil?.tribunal_id && !!perfil?.unidade_id;
+  const isAdmin = ehAdmin && !modoGestor && !modoUsuario;
+  const podeAlternar = ehAdmin && !!perfil?.tribunal_id;
+  const podeUsuario = podeAlternar && !!perfil?.unidade_id;
+  const papelAtivo: ModoPerfil | null = !perfil ? null : modoGestor ? 'gestor' : modoUsuario ? 'usuario' : perfil.papel;
   const certame = useMemo(
     () => certames.find((c) => c.id === certameId) ?? certames.find((c) => c.ativo) ?? certames[0] ?? null,
     [certames, certameId]);
@@ -93,9 +100,9 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
 
   const value: AppCtx = {
     pronto, session, perfil, tribunais, certames, certame, tribunal, isAdmin, isGestor: !!isGestor,
-    papelAtivo, podeAlternar, modoGestor,
-    alternarPerfil: async (gestor) => {
-      const { error } = await sb.rpc('alternar_perfil', { p_gestor: gestor });
+    papelAtivo, podeAlternar, podeUsuario, modoGestor, modoUsuario,
+    alternarPerfil: async (modo) => {
+      const { error } = await sb.rpc('usar_perfil', { p_perfil: modo });
       if (error) return msgErro(error);
       invalidar();
       await Promise.all([carregarPerfil(session), recarregarBase().catch(() => {})]);

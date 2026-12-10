@@ -173,7 +173,7 @@ function FormEditar({ p, admin, unidades, onClose, onDone }: { p: Perfil; admin:
     if (admin && (papel !== p.papel || trib !== (p.tribunal_id ?? '') || status !== p.status)) {
       ({ error } = await sb.rpc('admin_definir_perfil', { p_perfil: p.id, p_papel: papel, p_tribunal: trib || null, p_status: status }));
     }
-    if (!error && papel === 'usuario' && u !== (p.unidade_id ?? '')) ({ error } = await sb.rpc('atribuir_unidade', { p_perfil: p.id, p_unidade: u || null }));
+    if (!error && (papel === 'usuario' || (papel === 'admin' && trib)) && u !== (p.unidade_id ?? '')) ({ error } = await sb.rpc('atribuir_unidade', { p_perfil: p.id, p_unidade: u || null }));
     setSalvando(false);
     if (error) toast(msgErro(error), 'error'); else { toast('Usuário atualizado.'); onDone(); }
   };
@@ -188,9 +188,9 @@ function FormEditar({ p, admin, unidades, onClose, onDone }: { p: Perfil; admin:
         <Field label="Situação"><select class="select" value={status} onChange={(e) => setStatus((e.target as HTMLSelectElement).value as StatusUsuario)}>
           <option value="ativo">Ativo</option><option value="pendente">Pendente</option><option value="inativo">Inativo</option></select></Field>
       </div>}
-      {admin && papel === 'admin' && <p class="small muted">Administrador vinculado a um tribunal também é gestor dele (conta no limite de 2 gestores) e pode alternar o perfil em “Ver como”.</p>}
-      {papel === 'usuario' && (
-        <Field label="Unidade">
+      {admin && papel === 'admin' && <p class="small muted">Administrador vinculado a um tribunal também é gestor dele (conta no limite de 2 gestores). Vinculado também a uma unidade, pode ver o sistema como usuário dela (não ocupa a vaga da unidade). A troca fica em “Ver como”.</p>}
+      {(papel === 'usuario' || (admin && papel === 'admin' && trib)) && (
+        <Field label={papel === 'admin' ? 'Unidade (para ver o sistema como usuário dela)' : 'Unidade'}>
           <select class="select" value={u} onChange={(e) => setU((e.target as HTMLSelectElement).value)}>
             <option value="">— sem unidade —</option>
             {unidades.filter((x) => x.tribunal_id === (trib || p.tribunal_id)).map((x) => <option value={x.id}>{x.sigla} — {x.nome}</option>)}

@@ -9,10 +9,10 @@ import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
 
 export default function Criterios() {
-  const { perfil, isGestor, certame } = useApp();
+  const { perfil, isGestor, certame, papelAtivo } = useApp();
   const { est, res, painel, carregando, erro } = usePainel();
   const { route } = useLocation();
-  const souUsuario = perfil?.papel === 'usuario';
+  const souUsuario = papelAtivo === 'usuario';
   const [escopo, setEscopo] = useState<'meus' | 'todos'>(souUsuario ? 'meus' : 'todos');
   const [aba, setAba] = useState<'premio' | 'sub'>('premio');
   const [busca, setBusca] = useState('');

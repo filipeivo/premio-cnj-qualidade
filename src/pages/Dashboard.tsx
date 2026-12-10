@@ -8,7 +8,7 @@ import { MedidorSelo, Trajetoria, EixosBullet, RadialCriterios, MapaCalor, Barra
 import { corSerie } from '../components/charts/base';
 
 export default function Dashboard() {
-  const { tribunal, certame, perfil, isGestor, isAdmin } = useApp();
+  const { tribunal, certame, perfil, isGestor, isAdmin, papelAtivo } = useApp();
   const { est, res, mesesCertame, carregando, erro } = usePainel();
   const { route } = useLocation();
 
@@ -30,7 +30,7 @@ export default function Dashboard() {
       .sort((a, b) => (b.max - b.expectativa) - (a.max - a.expectativa)).slice(0, 6);
   const itensOficiais = res.criterios.filter((r) => r.oficial && !r.oficial.conjunto).length;
   const conjuntos = new Set(res.criterios.filter((r) => r.oficial?.conjunto).map((r) => r.oficial!.linhaId)).size;
-  const minhaUnidade = perfil?.papel === 'usuario' ? perfil.unidade_id : null;
+  const minhaUnidade = papelAtivo === 'usuario' ? perfil?.unidade_id ?? null : null;
   const meus = minhaUnidade ? res.criterios.filter((r) => r.unidadeCriterio === minhaUnidade || r.unidadeInformacao === minhaUnidade) : [];
 
   if (!res.criterios.length) {

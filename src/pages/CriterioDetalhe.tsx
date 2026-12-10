@@ -14,7 +14,7 @@ import { Icon } from '../components/icons';
 export default function CriterioDetalhe() {
   const { params } = useRoute();
   const id = params.id;
-  const { tribunal, perfil, isGestor, certame } = useApp();
+  const { tribunal, perfil, isGestor, certame, papelAtivo } = useApp();
   const { est, res, painel, mesesCertame, carregando, erro, recarregar } = usePainel();
 
   const det = useAsync(async () => {
@@ -49,7 +49,7 @@ export default function CriterioDetalhe() {
   const uni = new Map(painel.unidades.map((u) => [u.id, u]));
   const acomp = det.data?.acomp ?? null;
   const meds = det.data?.meds ?? [];
-  const souResp = perfil?.papel === 'usuario' && !!perfil.unidade_id && (r.unidadeCriterio === perfil.unidade_id || r.unidadeInformacao === perfil.unidade_id);
+  const souResp = papelAtivo === 'usuario' && !!perfil?.unidade_id && (r.unidadeCriterio === perfil.unidade_id || r.unidadeInformacao === perfil.unidade_id);
   const podeEditar = isGestor || souResp;
   const podeManual = c.preenchimento === 'manual' || isGestor;
   const aposSalvar = () => { invalidar('painel:'); det.recarregar(); recarregar(); };

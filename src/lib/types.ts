@@ -58,6 +58,10 @@ export interface Perfil {
   tribunal_id: string | null; unidade_id: string | null; created_at: string;
   /** admin vinculado a um tribunal usando o sistema como gestor dele */
   atuando_como_gestor?: boolean;
+  /** perfil em uso pelo admin: admin | gestor (do tribunal) | usuario (da unidade vinculada) */
+  perfil_ativo?: 'admin' | 'gestor' | 'usuario';
+  /** unidade vinculada (carregada junto com o perfil) */
+  unidade?: { sigla: string; nome: string } | null;
 }
 export interface Convite {
   id: string; email: string; papel: Papel; tribunal_id: string; unidade_id: string | null;
