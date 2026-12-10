@@ -123,6 +123,18 @@ O desdobramento por item só é gravado sem ambiguidade (nota própria na ficha;
 ou nota de cada item no comentário com soma conferida). O restante fica no nível publicado, e o painel usa a nota do conjunto.
 Carregado: 2025 (90 tribunais, 6.035 linhas) e 2026 (89 tribunais, 5.956 linhas); TSE não consta das fichas e o TRT16 não consta em 2026.
 
+## Acompanhamento importado da planilha do tribunal
+A PLANILHA_MESTRE do tribunal (abas MATRIZ, DIAGNÓSTICOS e MEDICOES) é carregada com
+```bash
+python3 scripts/importar-planilha-mestre.py 2025 TJSC PLANILHA_MESTRE.xlsx
+```
+O script gera SQL idempotente e um relatório em `supabase/data/acompanhamentos/` (fora do controle de versão: dados internos do tribunal).
+Grava meta (expectativa final do diagnóstico), diagnóstico (situação, stakeholders, diagnóstico final e histórico quinzenal integral),
+plano de ação (inclui o plano para a edição seguinte), situação, resultado do ano anterior e uma medição por mês (a última quinzena do mês,
+com o report em até 200 caracteres). Não altera as unidades responsáveis. Itens divididos em 1º/2º grau na planilha são somados no item oficial;
+os que a planilha junta são repartidos (VII.b, VIII.b e PIDs → art. 12, VIII, b), com a regra registrada no diagnóstico.
+Carregado: TJSC 2025 (144 itens, 715 medições de 03/2025 a 07/2025).
+
 ## Responsáveis das unidades
 Cada unidade tem um histórico de responsáveis (`unidade_responsaveis`: nome, e-mail, início e fim), editado em
 **Unidades › Editar**. *Trocar responsável* encerra o período vigente na véspera do início do novo (RPC

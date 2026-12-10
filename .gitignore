@@ -7,3 +7,5 @@ dist
 
 # resultados oficiais importados das fichas do CNJ (dados de terceiros: não versionar)
 supabase/data/resultados_oficiais/
+# acompanhamento importado das planilhas internas dos tribunais (não versionar)
+supabase/data/acompanhamentos/
