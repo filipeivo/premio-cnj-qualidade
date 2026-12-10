@@ -2972,7 +2972,7 @@
     },
     {
      "codigo": "2026.PRO.10.IV.m6",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.V.m10",
      "referencia": "Art. 10, IV, Meta 6",
      "ordem": 760,
      "item": "m6",
@@ -3093,7 +3093,7 @@
     },
     {
      "codigo": "2026.PRO.10.IV.m10",
-     "codigo_anterior": null,
+     "codigo_anterior": "2025.PRO.10.V.m11",
      "referencia": "Art. 10, IV, Meta 10",
      "ordem": 800,
      "item": "m10",
