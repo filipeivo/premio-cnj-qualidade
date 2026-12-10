@@ -31,6 +31,7 @@ export interface PontoSerie { mes: string; atual: number; expectativa: number }
 
 export interface Resultado {
   final: boolean;                      // true = resultado final oficial (fichas do CNJ), não medições mensais
+  ajustesOficiais: { tipo: 'penalidade' | 'bonus'; descricao: string | null; comentario: string | null; pontuacao: number }[]; // art. 13 e pontos extras: só no total
   criterios: ResultadoCriterio[];      // critérios principais do ramo
   subpremios: { id: string; nome: string; criterios: ResultadoCriterio[]; total: ResultadoGrupo }[];
   total: ResultadoGrupo;
@@ -192,6 +193,9 @@ export function calcular(est: Estrutura, tribunal: TribunalRef | string, painel:
   });
 
   const total = somar(principais);
+  const ajustesOficiais = oficiais.filter((l) => l.tipo === 'penalidade' || l.tipo === 'bonus')
+    .map((l) => ({ tipo: l.tipo as 'penalidade' | 'bonus', descricao: l.descricao, comentario: l.comentario, pontuacao: Number(l.pontuacao) }));
+  for (const a of ajustesOficiais) { total.atual += a.pontuacao; total.expectativa += a.pontuacao; }
   const subpremios = est.subpremios.map((s) => {
     const cs = est.criterios.filter((c) => c.subpremio_id === s.id).sort(ordenar).map(montar).filter(Boolean) as ResultadoCriterio[];
     return { id: s.id, nome: s.nome, criterios: cs, total: somar(cs) };
@@ -203,7 +207,7 @@ export function calcular(est: Estrutura, tribunal: TribunalRef | string, painel:
   const selos = selosDoTribunal(est, t);
   const oficial = final && concedido ? concedido : null;
   return {
-    final, criterios: principais, subpremios, total, eixos, meses, serie, selos,
+    final, ajustesOficiais, criterios: principais, subpremios, total, eixos, meses, serie, selos,
     seloAtual: oficial ? selos.find((s) => s.id === oficial.selo_id) ?? null : seloPara(selos, percentual(total.atual, total.max)),
     seloProjetado: seloPara(selos, percentual(total.expectativa, total.max)),
     concedido: oficial,

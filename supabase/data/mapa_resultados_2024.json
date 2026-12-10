@@ -1,0 +1,706 @@
+{
+ "Art. 10º, I|": [
+  "2024.PRO.10.I"
+ ],
+ "Art. 10º, II|": [
+  "2024.PRO.10.II"
+ ],
+ "Art. 10º, III|": [
+  "2024.PRO.10.III"
+ ],
+ "Art. 10º, IV|": {
+  "regras": [
+   {
+    "contem": [
+     "total de audiências de conciliação e mediação"
+    ],
+    "itens": [
+     "2024.PRO.10.IV.a"
+    ],
+    "alinea": "a)"
+   },
+   {
+    "contem": [
+     "títulos executivos extrajudiciais não fiscais"
+    ],
+    "itens": [
+     "2024.PRO.10.IV.d"
+    ],
+    "alinea": "d)"
+   },
+   {
+    "contem": [
+     "execução judicial ou em cumprimento de sentença"
+    ],
+    "itens": [
+     "2024.PRO.10.IV.e"
+    ],
+    "alinea": "e)"
+   },
+   {
+    "contem": [
+     "de primeiro grau e juizados especiais"
+    ],
+    "itens": [
+     "2024.PRO.10.IV.b"
+    ],
+    "alinea": "b)"
+   },
+   {
+    "contem": [
+     "de segundo grau e de turmas recursais"
+    ],
+    "itens": [
+     "2024.PRO.10.IV.c"
+    ],
+    "alinea": "c)"
+   }
+  ]
+ },
+ "Art. 10º, IX|": [
+  "2024.PRO.10.IX"
+ ],
+ "Art. 10º, V|": [
+  "2024.PRO.10.V.m1",
+  "2024.PRO.10.V.m2",
+  "2024.PRO.10.V.m3",
+  "2024.PRO.10.V.m4",
+  "2024.PRO.10.V.m5",
+  "2024.PRO.10.V.m6",
+  "2024.PRO.10.V.m7",
+  "2024.PRO.10.V.m8",
+  "2024.PRO.10.V.m9",
+  "2024.PRO.10.V.m10",
+  "2024.PRO.10.V.m11"
+ ],
+ "Art. 10º, VI|": [
+  "2024.PRO.10.VI"
+ ],
+ "Art. 10º, VII|": {
+  "regras": [
+   {
+    "contem": [
+     "primeira concessão ou denegação da medida protetiva"
+    ],
+    "itens": [
+     "2024.PRO.10.VII.c"
+    ],
+    "alinea": "c)"
+   },
+   {
+    "contem": [
+     "julgamento de mérito nos processos de feminicídio"
+    ],
+    "itens": [
+     "2024.PRO.10.VII.b"
+    ],
+    "alinea": "b)"
+   },
+   {
+    "contem": [
+     "julgamento de mérito nos processos de violência doméstica e familiar"
+    ],
+    "itens": [
+     "2024.PRO.10.VII.a"
+    ],
+    "alinea": "a)"
+   }
+  ]
+ },
+ "Art. 10º, VIII|": [
+  "2024.PRO.10.VIII"
+ ],
+ "Art. 10º, X|": {
+  "regras": [
+   {
+    "contem": [
+     "total de acolhimentos iniciados"
+    ],
+    "itens": [
+     "2024.PRO.10.X.a"
+    ],
+    "alinea": "a)"
+   },
+   {
+    "contem": [
+     "total de processos de adoção no sna"
+    ],
+    "itens": [
+     "2024.PRO.10.X.b1"
+    ],
+    "alinea": "b.1)"
+   },
+   {
+    "contem": [
+     "total de processos de destituição do sna"
+    ],
+    "itens": [
+     "2024.PRO.10.X.b2"
+    ],
+    "alinea": "b.2)"
+   },
+   {
+    "contem": [
+     "acolhidos há mais de 30 dias com cpf"
+    ],
+    "itens": [
+     "2024.PRO.10.X.c"
+    ],
+    "alinea": "c)"
+   }
+  ]
+ },
+ "Art. 10º, XI|": {
+  "regras": [
+   {
+    "contem": [
+     "ação penal de competência do júri"
+    ],
+    "itens": [
+     "2024.PRO.10.XI.b"
+    ],
+    "alinea": "b)"
+   },
+   {
+    "contem": [
+     "tempo médio dos processos pendentes líquidos"
+    ],
+    "itens": [
+     "2024.PRO.10.XI.a"
+    ],
+    "alinea": "a)"
+   }
+  ]
+ },
+ "Art. 10º, XII|": [
+  "2024.PRO.10.XII"
+ ],
+ "Art. 10º, XIII|": {
+  "regras": [
+   {
+    "contem": [
+     "unidades judiciárias de primeiro grau com iad"
+    ],
+    "itens": [
+     "2024.PRO.10.XIII.a"
+    ],
+    "alinea": "a)"
+   },
+   {
+    "contem": [
+     "unidades judiciárias de",
+     "com iad igual ou superior a 100%"
+    ],
+    "itens": [
+     "2024.PRO.10.XIII.b"
+    ],
+    "alinea": "b)"
+   }
+  ],
+  "padrao": [
+   "2024.PRO.10.XIII.a"
+  ]
+ },
+ "Art. 10º, XIV|": {
+  "regras": [
+   {
+    "contem": [
+     "iad nas ações ambientais"
+    ],
+    "itens": [
+     "2024.PRO.10.XIV.a"
+    ],
+    "alinea": "a)"
+   },
+   {
+    "contem": [
+     "dos processos ambientais ingressados até"
+    ],
+    "itens": [
+     "2024.PRO.10.XIV.b"
+    ],
+    "alinea": "b)"
+   }
+  ]
+ },
+ "Art. 10º, XV|": [
+  "2024.PRO.10.XV"
+ ],
+ "Art. 11º, I|": [
+  "2024.TRA.11.I"
+ ],
+ "Art. 11º, II|": [
+  "2024.TRA.11.II"
+ ],
+ "Art. 12º, I|": {
+  "regras": [
+   {
+    "contem": [
+     "ações penais de competência do júri",
+     "polo passivo"
+    ],
+    "itens": [
+     "2024.DAT.12.I.c8"
+    ],
+    "alinea": "c.8)"
+   },
+   {
+    "contem": [
+     "ações penais de competência do júri",
+     "assuntos da hierarquia 3369"
+    ],
+    "itens": [
+     "2024.DAT.12.I.c6"
+    ],
+    "alinea": "c.6)"
+   },
+   {
+    "contem": [
+     "sessão do tribunal do júri"
+    ],
+    "itens": [
+     "2024.DAT.12.I.c7"
+    ],
+    "alinea": "c.7)"
+   },
+   {
+    "contem": [
+     "movimentos de medidas protetivas"
+    ],
+    "itens": [
+     "2024.DAT.12.I.c5"
+    ],
+    "alinea": "c.5)"
+   },
+   {
+    "contem": [
+     "movimentos de suspensão"
+    ],
+    "itens": [
+     "2024.DAT.12.I.c4"
+    ],
+    "alinea": "c.4)"
+   },
+   {
+    "contem": [
+     "evolução da classe processual"
+    ],
+    "itens": [
+     "2024.DAT.12.I.c3"
+    ],
+    "alinea": "c.3)"
+   },
+   {
+    "contem": [
+     "movimentos de remessa"
+    ],
+    "itens": [
+     "2024.DAT.12.I.c2"
+    ],
+    "alinea": "c.2)"
+   },
+   {
+    "contem": [
+     "movimentos de audiência"
+    ],
+    "itens": [
+     "2024.DAT.12.I.c1"
+    ],
+    "alinea": "c.1)"
+   },
+   {
+    "contem": [
+     "hierarquia 193"
+    ],
+    "itens": [
+     "2024.DAT.12.I.c9"
+    ],
+    "alinea": "c.9)"
+   },
+   {
+    "contem": [
+     "orgaojulgadorcolegiado"
+    ],
+    "itens": [
+     "2024.DAT.12.I.d3"
+    ],
+    "alinea": "d.3)"
+   },
+   {
+    "contem": [
+     "movimento.orgaojulgador.codigoorgao"
+    ],
+    "itens": [
+     "2024.DAT.12.I.d2"
+    ],
+    "alinea": "d.2)"
+   },
+   {
+    "contem": [
+     "movimento.classeprocessual"
+    ],
+    "itens": [
+     "2024.DAT.12.I.d1"
+    ],
+    "alinea": "d.1)"
+   },
+   {
+    "contem": [
+     "juizo100digital"
+    ],
+    "itens": [
+     "2024.DAT.12.I.d4"
+    ],
+    "alinea": "d.4)"
+   },
+   {
+    "contem": [
+     "dadosbasicos.custasiniciais"
+    ],
+    "itens": [
+     "2024.DAT.12.I.d5"
+    ],
+    "alinea": "d.5)"
+   },
+   {
+    "contem": [
+     "tipoprioridade"
+    ],
+    "itens": [
+     "2024.DAT.12.I.d6"
+    ],
+    "alinea": "d.6)"
+   },
+   {
+    "contem": [
+     "advogado.inscricao"
+    ],
+    "itens": [
+     "2024.DAT.12.I.b4"
+    ],
+    "alinea": "b.4)"
+   },
+   {
+    "contem": [
+     "advogado.tiporepresentante"
+    ],
+    "itens": [
+     "2024.DAT.12.I.b3"
+    ],
+    "alinea": "b.3)"
+   },
+   {
+    "contem": [
+     "pessoa.numerodocumentoprincipal",
+     "polo passivo"
+    ],
+    "itens": [
+     "2024.DAT.12.I.b2"
+    ],
+    "alinea": "b.2)"
+   },
+   {
+    "contem": [
+     "pessoa.numerodocumentoprincipal",
+     "polo ativo"
+    ],
+    "itens": [
+     "2024.DAT.12.I.b1"
+    ],
+    "alinea": "b.1)"
+   },
+   {
+    "contem": [
+     "complementos tabelados"
+    ],
+    "itens": [
+     "2024.DAT.12.I.a3"
+    ],
+    "alinea": "a.3)"
+   },
+   {
+    "contem": [
+     "tipomovimentonacional"
+    ],
+    "itens": [
+     "2024.DAT.12.I.a2"
+    ],
+    "alinea": "a.2)"
+   },
+   {
+    "contem": [
+     "tipoassuntoprocessual"
+    ],
+    "itens": [
+     "2024.DAT.12.I.a1"
+    ],
+    "alinea": "a.1)"
+   }
+  ]
+ },
+ "Art. 12º, II|": [
+  "2024.DAT.12.II.a",
+  "2024.DAT.12.II.b",
+  "2024.DAT.12.II.c"
+ ],
+ "Art. 12º, III|": {
+  "regras": [
+   {
+    "contem": [
+     "classeprocessual válidos"
+    ],
+    "itens": [
+     "2024.DAT.12.III.a"
+    ],
+    "alinea": "a)"
+   },
+   {
+    "contem": [
+     "tipoassuntoprocessual"
+    ],
+    "itens": [
+     "2024.DAT.12.III.b"
+    ],
+    "alinea": "b)"
+   },
+   {
+    "contem": [
+     "pessoa.numerodocumentoprincipal",
+     "polo ativo"
+    ],
+    "itens": [
+     "2024.DAT.12.III.c1"
+    ],
+    "alinea": "c.1)"
+   },
+   {
+    "contem": [
+     "pessoa.numerodocumentoprincipal",
+     "polo passivo"
+    ],
+    "itens": [
+     "2024.DAT.12.III.c2"
+    ],
+    "alinea": "c.2)"
+   }
+  ]
+ },
+ "Art. 12º, IV|": [
+  "2024.DAT.12.IV"
+ ],
+ "Art. 12º, IX|": [
+  "2024.DAT.12.IX.a",
+  "2024.DAT.12.IX.b",
+  "2024.DAT.12.IX.c",
+  "2024.DAT.12.IX.d",
+  "2024.DAT.12.IX.e",
+  "2024.DAT.12.IX.f"
+ ],
+ "Art. 12º, V|": [
+  "2024.DAT.12.V.a",
+  "2024.DAT.12.V.b"
+ ],
+ "Art. 12º, VI|": [
+  "2024.DAT.12.VI"
+ ],
+ "Art. 12º, VII|": [
+  "2024.DAT.12.VII"
+ ],
+ "Art. 12º, VIII|": [
+  "2024.DAT.12.VIII.b"
+ ],
+ "Art. 12º, X|": [
+  "2024.DAT.12.X.a",
+  "2024.DAT.12.X.b"
+ ],
+ "Art. 12º, XI|": [
+  "2024.DAT.12.XI"
+ ],
+ "Art. 9º, I|": {
+  "itens": [
+   "2024.GOV.09.I.a",
+   "2024.GOV.09.I.b",
+   "2024.GOV.09.I.c",
+   "2024.GOV.09.I.d",
+   "2024.GOV.09.I.e",
+   "2024.GOV.09.I.f",
+   "2024.GOV.09.I.g"
+  ],
+  "letras": {
+   "b": "c",
+   "c": "b",
+   "e": "f",
+   "f": "e"
+  },
+  "nota": "Nas fichas de 2024, (b)/(e) são cargos em comissão e (c)/(f) funções comissionadas — o inverso das alíneas da portaria."
+ },
+ "Art. 9º, II|": [
+  "2024.GOV.09.II.a1",
+  "2024.GOV.09.II.a2",
+  "2024.GOV.09.II.b"
+ ],
+ "Art. 9º, III|": [
+  "2024.GOV.09.III"
+ ],
+ "Art. 9º, IV|": [
+  "2024.GOV.09.IV.a",
+  "2024.GOV.09.IV.b",
+  "2024.GOV.09.IV.c",
+  "2024.GOV.09.IV.d",
+  "2024.GOV.09.IV.e"
+ ],
+ "Art. 9º, IX|": [
+  "2024.GOV.09.IX"
+ ],
+ "Art. 9º, V|": [
+  "2024.GOV.09.V"
+ ],
+ "Art. 9º, VI|": [
+  "2024.GOV.09.VI.a",
+  "2024.GOV.09.VI.b"
+ ],
+ "Art. 9º, VII|": [
+  "2024.GOV.09.VII.a",
+  "2024.GOV.09.VII.b1",
+  "2024.GOV.09.VII.b2"
+ ],
+ "Art. 9º, VIII|": [
+  "2024.GOV.09.VIII.a",
+  "2024.GOV.09.VIII.b1",
+  "2024.GOV.09.VIII.b2",
+  "2024.GOV.09.VIII.c"
+ ],
+ "Art. 9º, X|": [
+  "2024.GOV.09.X"
+ ],
+ "Art. 9º, XI|": {
+  "regras": [
+   {
+    "contem": [
+     "inspeções",
+     "meio fechado"
+    ],
+    "itens": [
+     "2024.GOV.09.XI.a"
+    ],
+    "alinea": "a)"
+   },
+   {
+    "contem": [
+     "programas inspecionados no meio aberto"
+    ],
+    "itens": [
+     "2024.GOV.09.XI.b"
+    ],
+    "alinea": "b)"
+   }
+  ]
+ },
+ "Art. 9º, XII|": {
+  "regras": [
+   {
+    "contem": [
+     "sexo masculino com cargos de chefia"
+    ],
+    "itens": [
+     "2024.GOV.09.XII.e"
+    ],
+    "alinea": "e)"
+   },
+   {
+    "contem": [
+     "compor corte eleitoral"
+    ],
+    "itens": [
+     "2024.GOV.09.XII.d"
+    ],
+    "alinea": "d)"
+   },
+   {
+    "contem": [
+     "concurso"
+    ],
+    "itens": [
+     "2024.GOV.09.XII.b"
+    ],
+    "alinea": "b)"
+   },
+   {
+    "contem": [
+     "promoção"
+    ],
+    "itens": [
+     "2024.GOV.09.XII.a"
+    ],
+    "alinea": "a)"
+   },
+   {
+    "contem": [
+     "o tribunal informou que"
+    ],
+    "itens": [
+     "2024.GOV.09.XII.c"
+    ],
+    "alinea": "c)"
+   }
+  ]
+ },
+ "Art. 9º, XIII|": [
+  "2024.GOV.09.XIII"
+ ],
+ "Art. 9º, XIV|": [
+  "2024.GOV.09.XIV.a21",
+  "2024.GOV.09.XIV.a22",
+  "2024.GOV.09.XIV.a231",
+  "2024.GOV.09.XIV.a232",
+  "2024.GOV.09.XIV.b"
+ ],
+ "Art. 9º, XIX|": [
+  "2024.GOV.09.XIX"
+ ],
+ "Art. 9º, XV|": [
+  "2024.GOV.09.XV.a",
+  "2024.GOV.09.XV.b"
+ ],
+ "Art. 9º, XVI|": [
+  "2024.GOV.09.XVI.a",
+  "2024.GOV.09.XVI.b"
+ ],
+ "Art. 9º, XVII|": [
+  "2024.GOV.09.XVII"
+ ],
+ "Art. 9º, XVIII|": [
+  "2024.GOV.09.XVIII"
+ ],
+ "Art. 9º, XX|": [
+  "2024.GOV.09.XX.a",
+  "2024.GOV.09.XX.b"
+ ],
+ "Art. 9º, XXI|": [
+  "2024.GOV.09.XXI"
+ ],
+ "Art. 9º, XXII|": [
+  "2024.GOV.09.XXII.a",
+  "2024.GOV.09.XXII.b",
+  "2024.GOV.09.XXII.c"
+ ],
+ "Art. 9º, XXIII|": [
+  "2024.GOV.09.XXIII"
+ ],
+ "Art. 9º, XXIV|": [
+  "2024.GOV.09.XXIV"
+ ],
+ "Art. 9º, XXV|": [
+  "2024.GOV.09.XXV.a",
+  "2024.GOV.09.XXV.b"
+ ],
+ "Penalidades|": {
+  "tipo": "penalidade"
+ },
+ "Ponto Extra Datajud|": {
+  "tipo": "bonus"
+ },
+ "_ignorar_tribunais": {
+  "CJF": "não concorre: Conselho da Justiça Federal não é tribunal do art. 92, II a VII, da CF (art. 1º da Portaria 353/2023); só linhas apuradas pelo DataJud e ausente do resultado oficial"
+ }
+}

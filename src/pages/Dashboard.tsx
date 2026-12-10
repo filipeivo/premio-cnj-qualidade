@@ -68,6 +68,9 @@ export default function Dashboard() {
           <span class="label">{res.final ? 'Pontuação final (oficial)' : 'Pontuação atual'}</span>
           <span class="value">{num(total.atual)}</span>
           <span class="sub">{pct(pA)} de {num(total.max)} pontos {res.final ? 'considerados pelo CNJ' : 'possíveis'}</span>
+          {res.ajustesOficiais.map((a) => (
+            <span class="sub" title={a.comentario ?? undefined}>{a.tipo === 'penalidade' ? 'Penalidade' : 'Ponto extra'}: {a.pontuacao > 0 ? '+' : ''}{num(a.pontuacao)} pts</span>
+          ))}
         </div>
         {res.final ? (
           <div class="card kpi">

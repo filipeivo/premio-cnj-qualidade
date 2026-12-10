@@ -1,0 +1,298 @@
+{
+ "Art. 5°, I|-": [
+  "2023.GOV.05.I.a",
+  "2023.GOV.05.I.b",
+  "2023.GOV.05.I.c",
+  "2023.GOV.05.I.d",
+  "2023.GOV.05.I.e",
+  "2023.GOV.05.I.f",
+  "2023.GOV.05.I.g"
+ ],
+ "Art. 5°, II|": [
+  "2023.GOV.05.II.a",
+  "2023.GOV.05.II.b",
+  "2023.GOV.05.II.c",
+  "2023.GOV.05.II.d",
+  "2023.GOV.05.II.e"
+ ],
+ "Art. 5°, III|-": [
+  "2023.GOV.05.III"
+ ],
+ "Art. 5°, IV|": [
+  "2023.GOV.05.IV.a",
+  "2023.GOV.05.IV.b"
+ ],
+ "Art. 5°, V|": [
+  "2023.GOV.05.V"
+ ],
+ "Art. 5°, VI|": [
+  "2023.GOV.05.VI.a",
+  "2023.GOV.05.VI.b"
+ ],
+ "Art. 5°, VII|": [
+  "2023.GOV.05.VII.a",
+  "2023.GOV.05.VII.b",
+  "2023.GOV.05.VII.c1",
+  "2023.GOV.05.VII.c2"
+ ],
+ "Art. 5°, VIII|": [
+  "2023.GOV.05.VIII.a",
+  "2023.GOV.05.VIII.b"
+ ],
+ "Art. 5°, IX|": [
+  "2023.GOV.05.IX.a",
+  "2023.GOV.05.IX.b"
+ ],
+ "Art. 5°, X|-": [
+  "2023.GOV.05.X"
+ ],
+ "Art. 5°, XI|-": [
+  "2023.GOV.05.XI"
+ ],
+ "Art. 5°, XII|a)": [
+  "2023.GOV.05.XII.a"
+ ],
+ "Art. 5°, XII|b)": [
+  "2023.GOV.05.XII.b"
+ ],
+ "Art. 5°, XII|c)": [
+  "2023.GOV.05.XII.c"
+ ],
+ "Art. 5°, XII|d)": [
+  "2023.GOV.05.XII.d"
+ ],
+ "Art. 5°, XIII|": [
+  "2023.GOV.05.XIII"
+ ],
+ "Art. 5°, XIV|": [
+  "2023.GOV.05.XIV.a",
+  "2023.GOV.05.XIV.b",
+  "2023.GOV.05.XIV.c1",
+  "2023.GOV.05.XIV.c2"
+ ],
+ "Art. 5°, XV|": [
+  "2023.GOV.05.XV.a",
+  "2023.GOV.05.XV.b",
+  "2023.GOV.05.XV.c"
+ ],
+ "Art. 5°, XVI|": [
+  "2023.GOV.05.XVI.a",
+  "2023.GOV.05.XVI.b"
+ ],
+ "Art. 5°, XVII|": [
+  "2023.GOV.05.XVII"
+ ],
+ "Art. 6°, I|": [
+  "2023.PRO.06.I"
+ ],
+ "Art. 6°, II|": [
+  "2023.PRO.06.II"
+ ],
+ "Art. 6°, III|": [
+  "2023.PRO.06.III"
+ ],
+ "Art. 6°, IV|a": [
+  "2023.PRO.06.IV.a"
+ ],
+ "Art. 6°, IV|b": [
+  "2023.PRO.06.IV.b"
+ ],
+ "Art. 6°, IV|c": [
+  "2023.PRO.06.IV.c"
+ ],
+ "Art. 6°, IV|d": [
+  "2023.PRO.06.IV.d"
+ ],
+ "Art. 6°, IV|e": [
+  "2023.PRO.06.IV.e"
+ ],
+ "Art. 6°, IV|": {
+  "regras": [
+   {
+    "contem": [
+     "em execução judicial ou em cumprimento de sentença"
+    ],
+    "itens": [
+     "2023.PRO.06.IV.f"
+    ],
+    "alinea": "f"
+   }
+  ],
+  "padrao": [
+   "2023.PRO.06.IV.f"
+  ]
+ },
+ "Art. 6°, V|": [
+  "2023.PRO.06.V.m1",
+  "2023.PRO.06.V.m2",
+  "2023.PRO.06.V.m3",
+  "2023.PRO.06.V.m4",
+  "2023.PRO.06.V.m5",
+  "2023.PRO.06.V.m6",
+  "2023.PRO.06.V.m7",
+  "2023.PRO.06.V.m8",
+  "2023.PRO.06.V.m11",
+  "2023.PRO.06.V.m12"
+ ],
+ "Art. 6°, VI|": [
+  "2023.PRO.06.VI"
+ ],
+ "Art. 6°, VII|a": [
+  "2023.PRO.06.VII.a"
+ ],
+ "Art. 6°, VII|b": [
+  "2023.PRO.06.VII.b"
+ ],
+ "Art. 6°, VIII|": [
+  "2023.PRO.06.VIII"
+ ],
+ "Art. 6°, IX|": [
+  "2023.PRO.06.IX"
+ ],
+ "Art. 6°, X|a)": [
+  "2023.PRO.06.X.a"
+ ],
+ "Art. 6°, X|b.1)": [
+  "2023.PRO.06.X.b1"
+ ],
+ "Art. 6°, X|b.2)": [
+  "2023.PRO.06.X.b2"
+ ],
+ "Art. 6°, XI|a": [
+  "2023.PRO.06.XI.a"
+ ],
+ "Art. 6°, XI|b": [
+  "2023.PRO.06.XI.b"
+ ],
+ "Art. 6°, XII|": [
+  "2023.PRO.06.XII"
+ ],
+ "Art. 6°, XIII|a": [
+  "2023.PRO.06.XIII.a"
+ ],
+ "Art. 6°, XIII|b": [
+  "2023.PRO.06.XIII.b"
+ ],
+ "Art. 6°, XIV|a": [
+  "2023.PRO.06.XIV.a"
+ ],
+ "Art. 6°, XIV|b": [
+  "2023.PRO.06.XIV.b"
+ ],
+ "Art. 7°, I|-": [
+  "2023.TRA.07.I"
+ ],
+ "Art. 7°, II|": [
+  "2023.TRA.07.II"
+ ],
+ "Art. 8°, I|a1": [
+  "2023.DAT.08.I.a1"
+ ],
+ "Art. 8°, I|a2": [
+  "2023.DAT.08.I.a2"
+ ],
+ "Art. 8°, I|a3": [
+  "2023.DAT.08.I.a3"
+ ],
+ "Art. 8°, I|b1": [
+  "2023.DAT.08.I.b1"
+ ],
+ "Art. 8°, I|b2": [
+  "2023.DAT.08.I.b2"
+ ],
+ "Art. 8°, I|c1": [
+  "2023.DAT.08.I.c1"
+ ],
+ "Art. 8°, I|c2": [
+  "2023.DAT.08.I.c2"
+ ],
+ "Art. 8°, I|c3": [
+  "2023.DAT.08.I.c3"
+ ],
+ "Art. 8°, I|c4": [
+  "2023.DAT.08.I.c4"
+ ],
+ "Art. 8°, I|c5": [
+  "2023.DAT.08.I.c5"
+ ],
+ "Art. 8°, I|c7": [
+  "2023.DAT.08.I.c7"
+ ],
+ "Art. 8°, I|c8": [
+  "2023.DAT.08.I.c8"
+ ],
+ "Art. 8°, I|c9": [
+  "2023.DAT.08.I.c9"
+ ],
+ "Art. 8°, I|c10": [
+  "2023.DAT.08.I.c10"
+ ],
+ "Art. 8°, I|": {
+  "regras": [
+   {
+    "contem": [
+     "c.6"
+    ],
+    "itens": [
+     "2023.DAT.08.I.c6"
+    ],
+    "alinea": "c6"
+   }
+  ],
+  "padrao": [
+   "2023.DAT.08.I.c6"
+  ]
+ },
+ "Art. 8°, II|": [
+  "2023.DAT.08.II.a",
+  "2023.DAT.08.II.b",
+  "2023.DAT.08.II.c",
+  "2023.DAT.08.II.d",
+  "2023.DAT.08.II.e",
+  "2023.DAT.08.II.f"
+ ],
+ "Art. 8°, III|a": [
+  "2023.DAT.08.III.a"
+ ],
+ "Art. 8°, III|b": [
+  "2023.DAT.08.III.b"
+ ],
+ "Art. 8°, III|c1": [
+  "2023.DAT.08.III.c1"
+ ],
+ "Art. 8°, III|c2": [
+  "2023.DAT.08.III.c2"
+ ],
+ "Art. 8°, IV|": [
+  "2023.DAT.08.IV"
+ ],
+ "Art. 8°, V|a)": [
+  "2023.DAT.08.V.a"
+ ],
+ "Art. 8°, V|b)": [
+  "2023.DAT.08.V.b"
+ ],
+ "Art. 8°, VI|": [
+  "2023.DAT.08.VI"
+ ],
+ "Art. 8°, VII|": [
+  "2023.DAT.08.VII"
+ ],
+ "Art. 8°, VIII|": [
+  "2023.DAT.08.VIII.a",
+  "2023.DAT.08.VIII.b",
+  "2023.DAT.08.VIII.c"
+ ],
+ "Art. 8°, IX|": [
+  "2023.DAT.08.IX.a",
+  "2023.DAT.08.IX.b",
+  "2023.DAT.08.IX.c",
+  "2023.DAT.08.IX.d"
+ ],
+ "Art. 8°, X|": [
+  "2023.DAT.08.X"
+ ],
+ "Penalidade|-": {
+  "tipo": "penalidade"
+ }
+}

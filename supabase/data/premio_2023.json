@@ -382,8 +382,10 @@
       "militar": 10
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": null,
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -410,8 +412,10 @@
       "militar": 10
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": null,
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -438,8 +442,10 @@
       "militar": 10
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": null,
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -466,8 +472,10 @@
       "militar": 5
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": null,
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -494,8 +502,10 @@
       "militar": 5
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": null,
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -522,8 +532,10 @@
       "militar": 5
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": null,
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -550,8 +562,10 @@
       "militar": 9
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": "Alternativa da portaria para tribunais com acordo homologado: 8+8+8+4+4+4+9 = 45. Modelado com (a)–(f) na pontuação cheia, (g) = 9 e teto de 45 no requisito.",
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "Alternativa da portaria para tribunais com acordo homologado: 8+8+8+4+4+4+9 = 45. Modelado com (a)–(f) na pontuação cheia, (g) = 9 e teto de 45 no requisito. TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     }
    ]
@@ -766,8 +780,10 @@
       "superiores": 25
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": "Em 2022 a pontuação era proporcional ao IDS (IDS × 25, com IDS ≥50%) e havia item próprio para o aumento do IDS (V.b).",
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "Em 2022 a pontuação era proporcional ao IDS (IDS × 25, com IDS ≥50%) e havia item próprio para o aumento do IDS (V.b). TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     }
    ]
@@ -1572,8 +1588,10 @@
       "superiores": 5
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": null,
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -1602,8 +1620,10 @@
       "superiores": 5
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": null,
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -1632,8 +1652,10 @@
       "superiores": 5
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": null,
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     }
    ]
@@ -1910,8 +1932,10 @@
       "trabalho": 90
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": null,
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     }
    ]
@@ -1961,8 +1985,10 @@
       "eleitoral": "Comparação no biênio (1º/8/2022–31/7/2023 menos 1º/8/2020–31/7/2021); como o DataJud só tem dados desde 2020, avalia-se na JE o valor da TCL indicado em cada item (43,01–45% = 35; 40,01–43% = 40; 38,01–40% = 45; ≤38% = 50).",
       "superiores": "Sem a alternativa do percentil 10 (item e)."
      },
-     "excecoes": {},
-     "nota": "As alternativas por nível da TCL e a regra da Justiça Eleitoral foram incluídas pela Portaria 138/2023; no texto original a alínea (d) não tinha pontuação. A coluna “Tribunais” fala em “comparação quadrienal” na JE, enquanto o período fala em biênio.",
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "As alternativas por nível da TCL e a regra da Justiça Eleitoral foram incluídas pela Portaria 138/2023; no texto original a alínea (d) não tinha pontuação. A coluna “Tribunais” fala em “comparação quadrienal” na JE, enquanto o período fala em biênio. TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     }
    ]
@@ -2267,9 +2293,10 @@
      },
      "parametros": {},
      "excecoes": {
-      "TSE": null
+      "TSE": null,
+      "TRF6": null
      },
-     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V.",
+     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V. TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -2306,9 +2333,10 @@
       "superiores": "STJ: ≥99% dos distribuídos até 31/12/2017 e 95% dos distribuídos em 2018. TST: 100% dos distribuídos até 31/12/2018 e ≥90% dos distribuídos até 31/12/2019. STM (JMU): ≥95% dos distribuídos até 31/12/2019 nas Auditorias e 99% dos distribuídos até 31/12/2020 no STM."
      },
      "excecoes": {
-      "TSE": null
+      "TSE": null,
+      "TRF6": null
      },
-     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V.",
+     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V. TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -2338,8 +2366,10 @@
       "federal": "Prêmio: cumprimento da meta ≥100% = 10; ≥92% = 7. (Meta 2022: alcançar ao menos 6% no Índice de Conciliação do Justiça em Números.)",
       "trabalho": "Prêmio: percentual de conciliação em 2022 ≥48% = 10; ≥43% = 7. (Meta 2022: aumentar o índice em 1 p.p. sobre a média de 2019/2020; cláusula de barreira 40%.)"
      },
-     "excecoes": {},
-     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V.",
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V. TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -2375,9 +2405,10 @@
      },
      "excecoes": {
       "TST": null,
-      "TSE": null
+      "TSE": null,
+      "TRF6": null
      },
-     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V.",
+     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V. TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -2412,9 +2443,10 @@
       "superiores": "STJ: reduzir em 0,5 p.p. a taxa de congestionamento até 31/12/2022. TST: reduzir em 1 p.p. a taxa líquida, exceto execuções fiscais, em relação a 2021. STM (JMU): reduzir em ao menos 0,5 p.p. a taxa líquida do conhecimento no 1º grau em relação a 2020."
      },
      "excecoes": {
-      "TSE": null
+      "TSE": null,
+      "TRF6": null
      },
-     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V.",
+     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V. TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -2528,8 +2560,10 @@
       "estadual": "80% (1º grau) e 95% (2º grau) dos processos de conhecimento da Infância e Juventude cível e de apuração de ato infracional distribuídos até 31/12/2020.",
       "federal": "100% dos casos de sequestro internacional de crianças distribuídos até 31/12/2021, em cada instância."
      },
-     "excecoes": {},
-     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V. Para a Justiça do Trabalho a Meta 11 de 2022 era não processual (ação de combate ao trabalho infantil) e não integra o prêmio (a portaria limita a Meta 11 à JF e à JE).",
+     "excecoes": {
+      "TRF6": null
+     },
+     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V. Para a Justiça do Trabalho a Meta 11 de 2022 era não processual (ação de combate ao trabalho infantil) e não integra o prêmio (a portaria limita a Meta 11 à JF e à JE). TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     },
     {
@@ -2562,9 +2596,10 @@
      "excecoes": {
       "TST": null,
       "STM": null,
-      "TSE": null
+      "TSE": null,
+      "TRF6": null
      },
-     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V.",
+     "nota": "Composição por segmento conforme as Metas Nacionais 2022 aprovadas no 15º ENPJ (2 e 3/12/2021); confere com os máximos do art. 6º, V. TRF6: critério desconsiderado pela Comissão (tribunal instalado em ago./2022, sem 12 meses de dados).",
      "ativo": true
     }
    ]
@@ -3567,8 +3602,8 @@
      "excecoes": {
       "TST": null
      },
-     "nota": null,
-     "ativo": true
+     "nota": "Resultado oficial: critério desconsiderado pela Comissão Avaliadora para todos os tribunais (fichas: “n/a – Critério Desconsiderado”).",
+     "ativo": false
     },
     {
      "codigo": "2023.DAT.08.I.c7",
@@ -4170,12 +4205,11 @@
      "preenchimento": "importacao",
      "pontos": {
       "estadual": 50,
-      "federal": 50,
-      "trabalho": 50
+      "federal": 50
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "A Justiça Militar Estadual foi excluída pela Portaria 138/2023 (no original: todos, exceto Superiores e Justiça Eleitoral). O anexo cita “unidades de apoio direto (Resolução 298/2021)”; a norma correlata no cabeçalho é a Res. 398/2021.",
+     "nota": "A Justiça Militar Estadual foi excluída pela Portaria 138/2023 (no original: todos, exceto Superiores e Justiça Eleitoral). O anexo cita “unidades de apoio direto (Resolução 298/2021)”; a norma correlata no cabeçalho é a Res. 398/2021. Resultado oficial: não aplicado aos TRTs (fichas: “Não se aplica”); motivo não publicado.",
      "ativo": true
     }
    ]
@@ -4527,57 +4561,57 @@
  ],
  "totais": {
   "estadual": {
-   "total": 1725,
+   "total": 1720,
    "por_eixo": {
     "Governança": 410,
     "Produtividade": 615,
     "Transparência": 120,
-    "Dados e Tecnologia": 580
+    "Dados e Tecnologia": 575
    }
   },
   "federal": {
-   "total": 1555,
+   "total": 1550,
    "por_eixo": {
     "Governança": 340,
     "Produtividade": 535,
     "Transparência": 120,
-    "Dados e Tecnologia": 560
+    "Dados e Tecnologia": 555
    }
   },
   "trabalho": {
-   "total": 1330,
+   "total": 1280,
    "por_eixo": {
     "Governança": 265,
     "Produtividade": 395,
     "Transparência": 120,
-    "Dados e Tecnologia": 550
+    "Dados e Tecnologia": 500
    }
   },
   "eleitoral": {
-   "total": 1040,
+   "total": 1035,
    "por_eixo": {
     "Governança": 175,
     "Produtividade": 250,
     "Transparência": 120,
-    "Dados e Tecnologia": 495
+    "Dados e Tecnologia": 490
    }
   },
   "militar": {
-   "total": 1130,
+   "total": 1125,
    "por_eixo": {
     "Governança": 255,
     "Produtividade": 260,
     "Transparência": 120,
-    "Dados e Tecnologia": 495
+    "Dados e Tecnologia": 490
    }
   },
   "STJ": {
-   "total": 930,
+   "total": 925,
    "por_eixo": {
     "Governança": 165,
     "Produtividade": 240,
     "Transparência": 120,
-    "Dados e Tecnologia": 405
+    "Dados e Tecnologia": 400
    }
   },
   "TST": {
@@ -4590,21 +4624,21 @@
    }
   },
   "STM": {
-   "total": 900,
+   "total": 895,
    "por_eixo": {
     "Governança": 165,
     "Produtividade": 210,
     "Transparência": 120,
-    "Dados e Tecnologia": 405
+    "Dados e Tecnologia": 400
    }
   },
   "TSE": {
-   "total": 840,
+   "total": 835,
    "por_eixo": {
     "Governança": 145,
     "Produtividade": 170,
     "Transparência": 120,
-    "Dados e Tecnologia": 405
+    "Dados e Tecnologia": 400
    }
   }
  }
