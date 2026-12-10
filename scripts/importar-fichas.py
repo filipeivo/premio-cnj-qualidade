@@ -6,6 +6,11 @@ Uso:
 Planilha .xlsx (edições 2019–2021): aba BASE com Inciso, Alínea, Nome, Tribunal, Máximo, Pontuação e Comentário; linhas sem máximo
 (“não se aplica”) e linhas repetidas são ignoradas. Se existir supabase/data/mapa_resultados_<ano>.json ({"<Inciso>|<Alínea>": [códigos]}),
 ele define quais itens cada linha cobre; sem o mapa, o requisito é achado pelo artigo e inciso.
+Formato do mapa: "<Inciso>|<Alínea>" → lista de códigos; ou {"regras": [{"contem": [trechos], "itens": [códigos], "alinea": "a)"}], "padrao": [...]}
+quando várias linhas da planilha têm o mesmo inciso/alínea (a 1ª regra cujos trechos aparecem no comentário/indicador vale);
+ou {"tipo": "penalidade" | "bonus"} para linhas de penalidade (art. 13) e ponto extra, que entram só no total; ou {"ignorar": "motivo"}.
+"_ignorar_tribunais": {"SIGLA": "motivo"} descarta linhas de órgãos que não concorrem. MAPA_RESULTADOS e AJUSTES_RESULTADOS
+(variáveis de ambiente) apontam outros arquivos, para teste.
 Verificação com a portaria (só planilhas): máximo da linha acima do previsto para o tribunal é reduzido ao da portaria; linha sem
 máximo na planilha, mas aplicável pela portaria, entra com pontuação 0; supabase/data/ajustes_resultados_<ano>.json corrige
 linhas específicas. Todo ajuste fica registrado no campo fonte.
@@ -48,6 +53,16 @@ def numero(x):
     return float(x.replace('.', '').replace(',', '.'))
 
 
+def numx(v):
+    """Número de célula de planilha: valor numérico ou texto com vírgula ou ponto decimal."""
+    if isinstance(v, (int, float)):
+        return float(v)
+    t = '' if v is None else str(v).strip()
+    if t in ('', '-'):
+        return 0.0
+    return float(t.replace('.', '').replace(',', '.') if ',' in t else t)
+
+
 def ler_xlsx():
     """Aba BASE das planilhas de resultado (2019–2021): uma linha por tribunal × critério/alínea."""
     from openpyxl import load_workbook
@@ -67,8 +82,8 @@ def ler_xlsx():
         com = txt(col(r, 'Comentário', 'Comentário Final'))
         pt = col(r, 'Pontuação')
         linhas.append({'Tribunal': sig, 'Inciso': txt(col(r, 'Inciso')), 'Alínea': txt(col(r, 'Alínea', 'Alinea')), 'Descrição': txt(col(r, 'Nome')),
-                       'Ordem': ordem[sig], 'Máximo': float(mx) if isinstance(mx, (int, float)) else (0.0 if vazio else numero(txt(mx))),
-                       'Pontuação': float(pt) if isinstance(pt, (int, float)) else numero(txt(pt)),
+                       'Ordem': ordem[sig], 'Máximo': 0.0 if vazio else numx(mx), 'Pontuação': numx(pt),
+                       'Indicador': ' '.join(txt(col(r, n)) for n in ('Indicador', 'Indicador2')).strip(),
                        'Comentário': '' if com in ('0', '-') else com, '_arquivo': ORIGEM.name, '_linha': k, '_xlsx': True, '_vazio': vazio})
     return linhas
 
@@ -120,23 +135,51 @@ def main():
     reqs = {r['codigo']: r for r in d['requisitos']}
     por_art = {(int(r['artigo']), r['inciso']): r for r in d['requisitos']}
     item_req = {i['codigo']: (r, i) for r in d['requisitos'] for i in r['itens']}
-    p_mapa = raiz / f'supabase/data/mapa_resultados_{ANO}.json'
+    import os
+    p_mapa = pathlib.Path(os.environ.get('MAPA_RESULTADOS') or raiz / f'supabase/data/mapa_resultados_{ANO}.json')
     mapa = json.loads(p_mapa.read_text(encoding='utf-8')) if p_mapa.exists() else None
+    ignorar_trib = (mapa or {}).get('_ignorar_tribunais', {})
     linhas = ler_xlsx() if ORIGEM.suffix.lower() == '.xlsx' else ler_csvs()
-    p_aj = raiz / f'supabase/data/ajustes_resultados_{ANO}.json'
+    p_aj = pathlib.Path(os.environ.get('AJUSTES_RESULTADOS') or raiz / f'supabase/data/ajustes_resultados_{ANO}.json')
     ajustes = {(a['tribunal'], a['inciso'], a.get('alinea', '')): a for a in json.loads(p_aj.read_text(encoding='utf-8'))['ajustes']} if p_aj.exists() else {}
     fmt = lambda v: str(int(v)) if float(v).is_integer() else str(round(v, 2)).replace('.', ',')
     st, falhas, saida = Counter(), [], {}
     for row in linhas:
         sig = row['Tribunal'].strip(); rm = ramo(sig)
+        if sig in ignorar_trib:
+            st[f'linha ignorada ({sig}: {ignorar_trib[sig]})'] += 1
+            continue
         bruto = re.sub(r'\s+', ' ', row['Inciso'].strip())
         m = re.match(r'^Art\.?\s*(\d+)\s*[º°o]?\s*[-,]\s*([IVXL]+)(?:, ([a-z]))?$', bruto)
         inc = (f"Art. {int(m.group(1))}{'º' if int(m.group(1)) < 10 else ''}, {m.group(2)}" + (f", {m.group(3)}" if m.group(3) else '')) if m else bruto
         req = por_art.get((int(m.group(1)), m.group(2))) if m else None
         al = row['Alínea'].strip() or '-'
-        cob = []
+        cob, tipo = [], 'criterio'
         if mapa is not None:
-            cods = mapa.get(f"{row['Inciso']}|{row['Alínea']}")
+            ent = mapa.get(f"{row['Inciso']}|{row['Alínea']}")
+            if isinstance(ent, dict) and 'ignorar' in ent:
+                st['linha ignorada pelo mapa'] += 1
+                continue
+            if isinstance(ent, dict) and ent.get('tipo') in ('penalidade', 'bonus'):
+                tipo = ent['tipo']
+                pts = numero(row['Pontuação'])
+                pts = -abs(pts) if tipo == 'penalidade' else abs(pts)
+                if pts == 0:
+                    st[f'{tipo} zerada (não gravada)'] += 1
+                    continue
+                st[tipo] += 1
+                saida.setdefault(sig, []).append(dict(
+                    inciso=bruto, alinea=al, descricao=row['Descrição'].strip() or ('Penalidade (art. 13)' if tipo == 'penalidade' else 'Ponto extra'),
+                    ordem=int(row.get('Ordem') or row['_linha']), maximo=0.0, pontos=pts, comentario=row['Comentário'].strip() or None,
+                    req=None, itens=[], desdobra=None, origem=None, fonte=row['_arquivo'], tipo=tipo))
+                continue
+            if isinstance(ent, dict) and 'regras' in ent:
+                texto = ' '.join((row['Comentário'], row.get('Indicador', ''), row['Descrição'])).lower()
+                regra = next((g for g in ent['regras'] if all(t.lower() in texto for t in g['contem'])), None)
+                ent = regra['itens'] if regra else ent.get('padrao')
+                if regra and regra.get('alinea'):
+                    al = regra['alinea']
+            cods = ent
             req, cob = (item_req[cods[0]][0], [item_req[c][1] for c in cods]) if cods else (None, [])
         elif req:
             itens = [i for i in req['itens'] if i.get('ativo', True)] or req['itens']
@@ -195,7 +238,13 @@ def main():
         saida.setdefault(sig, []).append(dict(
             inciso=inc, alinea=al, descricao=row['Descrição'].strip(), ordem=int(row.get('Ordem') or row['_linha']),
             maximo=maximo, pontos=pontos, comentario=row['Comentário'].strip() or None, req=req['codigo'] if req else None,
-            itens=[i['codigo'] for i in cob], desdobra=desdobra, origem=origem, fonte=fonte))
+            itens=[i['codigo'] for i in cob], desdobra=desdobra, origem=origem, fonte=fonte, tipo=tipo))
+    for sig, v in saida.items():
+        rep_ = Counter((o['inciso'], o['alinea']) for o in v)
+        for (i_, a_), n_ in rep_.items():
+            if n_ > 1:
+                falhas.append(f"{sig} · {i_} · {a_} aparece {n_} vezes (inciso/alínea repetidos: use regras com 'alinea' no mapa)")
+                st['linhas repetidas'] += n_
 
     q = lambda s: 'null' if s is None else "'" + str(s).replace("'", "''") + "'"
     n = lambda v: str(int(v)) if float(v).is_integer() else repr(round(v, 2))
@@ -212,10 +261,11 @@ def main():
                   'delete from resultados_oficiais where certame_id = v_cert and tribunal_id = v_trib;']
             for o in saida[sig]:
                 arr = 'array[' + ', '.join(q(c) for c in o['itens']) + ']::text[]' if o['itens'] else "'{}'::text[]"
-                L.append('insert into resultados_oficiais (certame_id, tribunal_id, requisito_id, inciso, alinea, descricao, ordem, pontuacao_maxima, pontuacao, comentario, criterios, fonte) '
+                tipo_col, tipo_val = (', tipo', f", {q(o['tipo'])}") if o.get('tipo', 'criterio') != 'criterio' else ('', '')
+                L.append('insert into resultados_oficiais (certame_id, tribunal_id, requisito_id, inciso, alinea, descricao, ordem, pontuacao_maxima, pontuacao, comentario, criterios, fonte' + tipo_col + ') '
                          f"values (v_cert, v_trib, (select id from requisitos where certame_id = v_cert and codigo = {q(o['req'])}), {q(o['inciso'])}, {q(o['alinea'])}, "
                          f"{q(o['descricao'])}, {o['ordem']}, {n(o['maximo'])}, {n(o['pontos'])}, {q(o['comentario'])}, "
-                         f"array(select id from criterios where certame_id = v_cert and subpremio_id is null and codigo = any({arr})), {q(o['fonte'])}) returning id into v_id;")
+                         f"array(select id from criterios where certame_id = v_cert and subpremio_id is null and codigo = any({arr})), {q(o['fonte'])}{tipo_val}) returning id into v_id;")
                 if o['desdobra']:
                     vals = ', '.join(f"({q(c)}, {n(p)}, {n(x)})" for c, (p, x) in o['desdobra'].items())
                     L.append('insert into resultados_oficiais_itens (resultado_id, criterio_id, pontuacao, pontuacao_maxima, origem) '
