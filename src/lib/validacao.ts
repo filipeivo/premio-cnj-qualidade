@@ -1,5 +1,5 @@
 /** O que falta para o gestor validar o critério (vazio = pronto): os 4 itens da coluna Situação da lista.
- *  Mesma regra de pendencias_validacao (022). */
+ *  Mesma regra de pendencias_validacao (024). */
 export function pendenciasValidacao(x: { diagnostico: boolean; plano: boolean; pontuacao: boolean; expectativa: boolean }): string[] {
   const falta: string[] = [];
   if (!x.diagnostico) falta.push('Diagnóstico');

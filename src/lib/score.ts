@@ -1,4 +1,4 @@
-import type { Criterio, Eixo, Estrutura, Painel, PainelMed, Requisito, Selo, Situacao } from './types';
+import type { Criterio, Eixo, Estrutura, Painel, PainelMed, Requisito, Selo, SeloConcedido, Situacao } from './types';
 import { hojeISO, mesesEntre } from './format';
 
 export interface ResultadoCriterio {
@@ -37,15 +37,18 @@ export interface Resultado {
   eixos: ResultadoEixo[];
   meses: string[];                     // competências do certame até hoje
   serie: PontoSerie[];
-  selos: Selo[];                       // limiares do tribunal (faixas do Art. 14 por ramo/porte, se houver)
-  seloAtual: Selo | null;
+  selos: Selo[];                       // limiares do tribunal (faixas por ramo e porte da edição)
+  seloAtual: Selo | null;              // resultado final: o selo concedido (colocação + limiar + piso); senão, pelo limiar
   seloProjetado: Selo | null;
+  concedido: SeloConcedido | null;     // apuração do resultado final oficial (colocação, concorrentes, regra aplicada)
   situacoes: Record<Situacao, number>;
 }
 
 export const percentual = (v: number, max: number) => (max > 0 ? (v / max) * 100 : 0);
 
-/** Selo alcançado para um percentual (maior percentual mínimo atendido; faixas do Art. 14 exigem "acima de"). */
+/** Selo pelo limiar: maior percentual mínimo atendido (faixas exigem "acima de").
+ *  Não considera colocação: até 2023 a colocação no ramo também era exigida, e de 2024 em diante ela é uma
+ *  alternativa a quem não supera o limiar. O selo efetivamente concedido vem de `selos_concedidos`. */
 export function seloPara(selos: Selo[], p: number): Selo | null {
   const ord = [...selos].sort((a, b) => b.percentual_minimo - a.percentual_minimo);
   return ord.find((s) => (s.faixa ? p > Number(s.percentual_minimo) : p >= Number(s.percentual_minimo))) ?? null;
@@ -53,11 +56,19 @@ export function seloPara(selos: Selo[], p: number): Selo | null {
 
 export interface TribunalRef { ramo: string; sigla?: string | null; porte?: string | null }
 
-/** Selos com o limiar da categoria do tribunal (Art. 14: ramo + porte). Sem faixa, mantém o percentual padrão. */
+/** Porte do tribunal na edição (tribunal_portes); sem registro, o porte cadastrado no tribunal. */
+export function porteNaEdicao(est: Pick<Estrutura, 'portes'>, tribunalId: string | undefined, porteAtual?: string | null): string | null {
+  return est.portes?.find((p) => p.tribunal_id === tribunalId)?.porte ?? porteAtual ?? null;
+}
+
+/** Selos com o limiar da categoria do tribunal (ramo + porte da edição). Sem faixa, mantém o percentual padrão.
+ *  Porte desconhecido em ramo dividido por porte: usa a faixa de maior limiar (os limiares de 2024 a 2027 não variam
+ *  com o porte, só a colocação alternativa e o piso). */
 export function selosDoTribunal(est: Pick<Estrutura, 'selos' | 'selo_faixas'>, t: TribunalRef): Selo[] {
   return est.selos.map((s) => {
     const fs = (est.selo_faixas ?? []).filter((f) => f.selo_id === s.id && f.ramo === t.ramo);
-    const f = fs.find((x) => (x.porte ?? null) === (t.porte ?? null)) ?? fs.find((x) => x.porte == null) ?? fs[0];
+    const f = fs.find((x) => x.porte != null && x.porte === t.porte) ?? fs.find((x) => x.porte == null)
+      ?? [...fs].sort((a, b) => Number(b.acima_de) - Number(a.acima_de))[0];
     return f ? { ...s, percentual_minimo: Number(f.acima_de), faixa: f } : s;
   });
 }
@@ -87,7 +98,7 @@ function ultimaAte(meds: PainelMed[], mes: string): PainelMed | null {
   return u;
 }
 
-export function calcular(est: Estrutura, tribunal: TribunalRef | string, painel: Painel): Resultado {
+export function calcular(est: Estrutura, tribunal: TribunalRef | string, painel: Painel, concedido: SeloConcedido | null = null): Resultado {
   const t: TribunalRef = typeof tribunal === 'string' ? { ramo: tribunal } : tribunal;
   const reqs = new Map((est.requisitos ?? []).map((r) => [r.id, r]));
   const fim = est.certame.data_fim < hojeISO() ? est.certame.data_fim : hojeISO();
@@ -190,10 +201,12 @@ export function calcular(est: Estrutura, tribunal: TribunalRef | string, painel:
   for (const r of principais) situacoes[r.situacao]++;
 
   const selos = selosDoTribunal(est, t);
+  const oficial = final && concedido ? concedido : null;
   return {
     final, criterios: principais, subpremios, total, eixos, meses, serie, selos,
-    seloAtual: seloPara(selos, percentual(total.atual, total.max)),
+    seloAtual: oficial ? selos.find((s) => s.id === oficial.selo_id) ?? null : seloPara(selos, percentual(total.atual, total.max)),
     seloProjetado: seloPara(selos, percentual(total.expectativa, total.max)),
+    concedido: oficial,
     situacoes,
   };
 }

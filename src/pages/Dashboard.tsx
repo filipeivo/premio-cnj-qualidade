@@ -58,7 +58,8 @@ export default function Dashboard() {
       {res.final && (
         <div class="alert info small">
           Resultado final oficial do CNJ: pontuação, máximo considerado e comentários de cada requisito conforme a ficha avaliativa (após recursos).
-          Penalidades do art. 13, se houver, não constam das fichas. Itens publicados apenas em conjunto aparecem com a nota do grupo.
+          Itens publicados apenas em conjunto aparecem com a nota do grupo. O selo concedido considera a colocação no ramo (e no porte, de 2024 em diante),
+          o limiar e o piso do regulamento da edição, sobre a pontuação relativa com penalidades e pontos extras.
         </div>
       )}
 
@@ -88,11 +89,18 @@ export default function Dashboard() {
             <span class="sub">{res.situacoes.concluido} concluído(s) · {res.situacoes.em_risco} em risco</span>
           </div>
         ) : <div class="card kpi">
-          <span class="label">{res.final ? 'Selo pela pontuação final' : 'Selo hoje → projetado'}</span>
+          <span class="label">{res.final ? (res.concedido ? 'Selo concedido' : 'Selo pelo limiar (sem apuração)') : 'Selo hoje → projetado'}</span>
           <span style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 }}>
             <SeloChip selo={res.seloAtual} />
-            {res.final
-              ? <span class="small faint">Limiar da categoria; a alternativa por colocação depende do ranking do segmento.</span>
+            {res.final && res.concedido ? (
+              <span class="small faint">
+                {res.concedido.colocacao}º de {res.concedido.concorrentes} · {res.concedido.categoria} · {pct(res.concedido.percentual)}
+                {res.concedido.selo_id && res.concedido.selo_id === res.concedido.selo_apurado_id && res.concedido.regra ? ` · ${res.concedido.regra}` : ''}
+                {res.concedido.observacao ? ` · ${res.concedido.observacao}` : ''}
+                {res.concedido.origem === 'cnj' ? ' · conferido na lista oficial do CNJ' : ''}
+              </span>
+            ) : res.final
+              ? <span class="small faint">Só o limiar da categoria: a colocação no ramo/porte ainda não foi apurada.</span>
               : <SeloChip selo={res.seloProjetado} vazio="Sem selo projetado" />}
           </span>
         </div>}

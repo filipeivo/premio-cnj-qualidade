@@ -43,8 +43,10 @@ Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unid
 18. `018_visao_por_unidade.sql` – visão restrita do usuário de unidade (e do admin no modo usuário): RLS e funções `painel`, `preenchimento_criterios` e `historico_criterio` devolvem só os itens em que a unidade é a responsável pelo critério; resultados oficiais, unidades e responsáveis idem. Gestor e admin continuam vendo o tribunal inteiro.
 19. `019_stakeholders.sql` – stakeholders do critério: `acompanhamentos.stakeholders` (unidades do próprio tribunal, sem repetição; unidade excluída sai da lista) e a RPC `unidades_do_tribunal` (só sigla e nome), usada para escolher as unidades no diagnóstico.
 20. `020_validacao_gestor.sql` – validação do critério pelo gestor: com diagnóstico, plano de ação, situação atual (≠ não iniciado) e pontuação (medição ou resultado oficial), `validar_criterio` grava data/hora e autor (`validado_em`, `validado_por`); a partir daí o usuário da unidade não altera mais o acompanhamento nem as medições (triggers). `desfazer_validacao` reabre. O painel informa a validação de cada critério.
-21. `021_medicoes_quinzenais.sql` – medições quinzenais (data, pontuação, expectativa e report completo), exibidas na tabela “Medições quinzenais e feedbacks” do critério; as mensais (`medicoes`) continuam sendo a base do gráfico e do cálculo. Mesmas regras de acesso e de bloqueio após a validação.
-22. `022_validacao_quatro_itens.sql` – a validação passa a exigir os 4 itens da coluna Situação da lista: Diagnóstico, Plano de Ação, Pontuação Atual e Expectativa Final (antes: Situação Atual no lugar da Expectativa). Na tela, o gestor valida no canto superior direito da página do critério (“Incompleto” enquanto faltar algo; “Validado” com a data depois); a lista mostra só o ✓ Validado.
+21. `021_selos_colocacao_porte.sql` – selos pela regra completa de cada edição. Revisão de 2020–2027 contra o texto das portarias: limiares, colocações e pisos conferem, com dois ajustes comprovados pelo resultado oficial (Excelência 2023 é única no prêmio, não por ramo; Prata da Justiça Militar 2020 com mínimo de 50%). Cria `selo_faixas.escopo` (colocação contada na categoria, no ramo ou entre todos), `tribunal_portes` (porte por edição), `selos_lista_cnj` + `certames.selos_lista_fonte` (lista oficial de premiados) e `selos_concedidos` (selo de cada tribunal no resultado final, com colocação, categoria e regra atendida); funções `apurar_selos`, `gravar_selos_concedidos` e a RPC de admin `atualizar_selos_concedidos`; `resultados_publicos` passa a devolver o selo concedido e o porte da edição.
+22. `022_portes_selos_oficiais.sql` – portes do Justiça em Números 2024, 2025 e 2026 (2027 provisório = JN 2026), listas oficiais de premiados de 2020 a 2026 e cálculo de `selos_concedidos`. Gerado por `scripts/gerar-selos.py` a partir de `supabase/data/portes_tribunais.json` e `supabase/data/selos_oficiais.json`.
+23. `023_medicoes_quinzenais.sql` – medições quinzenais (data, pontuação, expectativa e report completo), exibidas na tabela “Medições quinzenais e feedbacks” do critério; as mensais (`medicoes`) continuam sendo a base do gráfico e do cálculo. Mesmas regras de acesso e de bloqueio após a validação.
+24. `024_validacao_quatro_itens.sql` – a validação passa a exigir os 4 itens da coluna Situação da lista: Diagnóstico, Plano de Ação, Pontuação Atual e Expectativa Final (antes: Situação Atual no lugar da Expectativa). Na tela, o gestor valida no canto superior direito da página do critério (“Incompleto” enquanto faltar algo; “Validado” com a data depois); a lista mostra só o ✓ Validado.
 
 > `005_alternar_perfil.sql` (admin vinculado a um tribunal pode alternar para o perfil de gestor) e `005_historico_granularidade.sql` vieram de branches paralelas; ambas já estão aplicadas e são independentes.
 
@@ -116,7 +118,16 @@ e a RPC `historico_criterio`. `copiar_certame` já cria a próxima edição com 
 | Justiça Militar Estadual | 265 | 280 | 120 | 635 | **1.300** |
 | STJ / TST / STM / TSE | 190 / 190 / 210 / 190 | 250 / 220 / 220 / 120 | 120 | 605 / 600 / 605 / 605 | **1.165 / 1.130 / 1.155 / 1.035** |
 
-Selos: faixas por ramo e porte do Art. 14 da Portaria 471/2025 (comuns a 2026 e 2027) e das portarias de cada edição (2022 e 2023: colocação no grupo + percentual mínimo, sem porte; 2024 e 2025: limiar, colocação alternativa e piso por ramo/porte) em `selo_faixas`; o painel usa o limiar da categoria do tribunal (“acima de”).
+Selos: faixas por ramo e porte em `selo_faixas`, conforme o artigo de premiação de cada edição (art. 13 até 2023, art. 14 depois):
+
+| Edição | Regra | Porte |
+|---|---|---|
+| 2020–2022 | colocação no ramo **e** pontuação acima do limiar (Diamante > 70%, Ouro > 60%, Prata > 50%; Superiores só pelo limiar); Excelência única no prêmio (> 90% em 2020, > 80% em 2021, > 85% em 2022) | não |
+| 2023 | idem, com Diamante até a 5ª colocação (Estadual, Trabalho, Eleitoral); Excelência única no prêmio (> 85%) | não |
+| 2024–2025 | acima do limiar **ou** até a N-ª colocação da categoria com o piso; Excelência = 1º do ramo acima de 90% (Eleitoral 95%) | Estadual, Trabalho e Eleitoral (Justiça em Números do ano) |
+| 2026–2027 | idem, sem Excelência | idem |
+
+No resultado final, o painel mostra o **selo concedido** (`selos_concedidos`): a apuração pelo regulamento (colocação no ramo/porte, limiar e piso, com penalidades) conferida com a lista oficial do CNJ, que prevalece. A apuração reproduz exatamente as listas de 2023, 2025 e 2026 e a outorga de 2020–2022; as diferenças (notas revistas em recurso em 2020–2022; Ouro do TRF4 e do TRT4 em 2024, fora da regra escrita) ficam em `observacao`. Em certame em andamento, o selo projetado usa só o limiar da categoria (“acima de”), já que a colocação depende dos demais tribunais. Depois de importar ou corrigir resultados oficiais, rode `select atualizar_selos_concedidos('<certame>')` (o `importar-fichas.py` já inclui o recálculo).
 Itens marcados como “não se aplica” no acompanhamento saem da pontuação máxima (art. 7º e art. 14, § 1º).
 
 ## Resultados finais oficiais (fichas avaliativas do CNJ)
