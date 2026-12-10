@@ -140,10 +140,10 @@ def md(d):
         for n in s['normas']:
             L.append(f"- {n['ato']} — {n.get('papel', '')}; {n.get('situacao', '')}. {n.get('url', '')}")
         L += ['', '**Critérios** (pontuação/peso por segmento; — = não se aplica)', '',
-              '| Código | Critério | Grupo | ' + ' | '.join(R) + ' | Sistema |', '|---|---|---|' + '---:|' * len(R) + '---|']
+              '| Código | Critério | Grupo | Unidade | ' + ' | '.join(R) + ' | Sistema |', '|---|---|---|---|' + '---:|' * len(R) + '---|']
         for c in s['criterios']:
             cel = ' | '.join(br(c['pontos'].get(r)) for r in R)
-            L.append(f"| {c['codigo']} | {c['titulo']} | {c['grupo'] or ''} | {cel} | {'sim' if c['registrar'] else 'não'} |")
+            L.append(f"| {c['codigo']} | {c['titulo']} | {c['grupo'] or ''} | {c['unidade_medida']} | {cel} | {'sim' if c['registrar'] else 'não'} |")
         excs = [(c['codigo'], e) for c in s['criterios'] for e in c['excecoes']]
         if excs:
             L += ['', '**Exceções por tribunal**', '']
