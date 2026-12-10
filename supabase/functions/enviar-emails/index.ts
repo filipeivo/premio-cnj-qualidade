@@ -66,10 +66,18 @@ function montar(e: Email): { assunto: string; texto: string; html: string } {
 
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
 
-Deno.serve(async () => {
+Deno.serve(async (req) => {
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
   const user = Deno.env.get('SMTP_USER'), pass = Deno.env.get('SMTP_PASS');
   if (!user || !pass) return json({ erro: 'Defina os segredos SMTP_USER e SMTP_PASS da função.' }, 500);
+
+  // ?verificar=1: só confere o login no Gmail, sem enviar nada
+  if (new URL(req.url).searchParams.has('verificar')) {
+    const t = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
+    try { await t.verify(); return json({ smtp: 'ok', conta: user }); }
+    catch (err) { return json({ smtp: 'falhou', erro: String((err as Error)?.message ?? err).slice(0, 300) }, 502); }
+    finally { t.close(); }
+  }
 
   const { data: lote, error } = await sb.rpc('reservar_emails', { p_limite: 40 });
   if (error) return json({ erro: error.message }, 500);
