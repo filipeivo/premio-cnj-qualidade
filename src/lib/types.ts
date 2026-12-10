@@ -88,6 +88,11 @@ export interface Medicao {
   pontuacao: number; expectativa_final: number | null; feedback: string | null;
   origem: Preenchimento; registrado_por: string | null; created_at: string; updated_at: string;
 }
+export interface MedicaoQuinzenal {
+  id: string; tribunal_id: string; criterio_id: string; data: string;
+  pontuacao: number | null; expectativa_final: number | null; feedback: string | null;
+  origem: Preenchimento; updated_at: string;
+}
 export interface PainelAcomp {
   criterio_id: string; meta_pontuacao: number | null; situacao: Situacao;
   unidade_criterio_id: string | null; unidade_informacao_id: string | null;
