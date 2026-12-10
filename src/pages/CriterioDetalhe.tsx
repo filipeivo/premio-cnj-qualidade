@@ -14,6 +14,7 @@ import { HistoricoPontuacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
 import { ArteCabecalho } from '../components/ArteCabecalho';
+import { HistoricoSubpremio } from '../components/HistoricoSubpremio';
 
 export default function CriterioDetalhe() {
   const { params } = useRoute();
@@ -273,6 +274,11 @@ export default function CriterioDetalhe() {
           </table></div>
         </CardRecolhivel>
       )}
+
+      {(() => {
+        const sp = subVinculado ?? sub;
+        return sp?.sigla && tribunal ? <HistoricoSubpremio sigla={sp.sigla} nome={sp.nome} tribunalId={tribunal.id} /> : null;
+      })()}
 
       <CardRecolhivel id="historico" rotulo="responsáveis e histórico" inicial={false} titulo={<h3>Responsáveis e histórico</h3>}
         sub={[r.unidadeCriterio ? `Unidade do critério: ${uni.get(r.unidadeCriterio)?.sigla}` : 'Unidade do critério não definida', anosHist].filter(Boolean).join(' · ')}>
