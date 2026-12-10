@@ -78,8 +78,9 @@ export default function CriterioDetalhe() {
   const podeManual = c.preenchimento === 'manual' || isGestor;
   const aposSalvar = () => { invalidar('painel:'); det.recarregar(); recarregar(); };
   const pendencias = pendenciasValidacao({
-    diagnostico: !!acomp?.diagnostico?.trim(), plano: !!acomp?.plano_acao?.trim(), situacao: acomp?.situacao ?? r.situacao,
+    diagnostico: !!acomp?.diagnostico?.trim(), plano: !!acomp?.plano_acao?.trim(),
     pontuacao: meds.length > 0 || !!r.oficial || (painel.oficiais ?? []).some((o) => o.criterios.includes(c.id)),
+    expectativa: meds.some((m) => m.expectativa_final != null),
   });
   const alterarValidacao = async (validar: boolean) => {
     if (!tribunal) return;
@@ -106,7 +107,7 @@ export default function CriterioDetalhe() {
         <a href="/criterios" class="btn ghost sm"><Icon n="voltar" />Critérios</a>
       </div>
 
-      <div class="page-head">
+      <div class="page-head topo">
         <div style={{ maxWidth: 900 }}>
           <div class="row wrap" style={{ marginBottom: 6 }}>
             {eixo && <span class="badge"><span class="dot" style={{ background: corSerie(eixoI) }} />{eixo.nome}</span>}
@@ -120,22 +121,27 @@ export default function CriterioDetalhe() {
           {(c.referencia || r.requisito) && (
             <p class="muted">{c.referencia}{r.requisito && r.requisito.titulo !== c.titulo ? ` · ${r.requisito.titulo}` : ''}{r.requisito?.normas && r.requisito.normas !== '—' ? ` · ${r.requisito.normas}` : ''}</p>
           )}
-          {validadoEm ? (
-            <p class="small" style={{ color: 'var(--success-text)' }}>Validado pelo gestor do Prêmio em <b>{dataHoraBR(validadoEm)}</b>{r.validadoPor ? ` por ${r.validadoPor}` : ''}.
-              {isGestor ? ' A unidade responsável não pode mais alterar este critério.' : ' Alterações bloqueadas: para reabrir, fale com o gestor do Prêmio.'}</p>
-          ) : isGestor && (
-            <p class="small muted">{pendencias.length ? <>Para validar, falta preencher: <b>{pendencias.join(', ')}</b>.</> : 'Pronto para validar: diagnóstico, plano de ação, situação e pontuação preenchidos.'}</p>
-          )}
         </div>
-        <div class="row wrap" style={{ gap: 8, justifyContent: 'flex-end' }}>
-          {validadoEm && <span class="badge validado"><Icon n="check" />Validado</span>}
+        <div class="validacao-box">
+          {validadoEm ? (
+            <>
+              <span class="selo-validacao ok" role="status"><Icon n="check" />Validado</span>
+              <span class="validacao-det">em {dataHoraBR(validadoEm)}{r.validadoPor ? ` por ${r.validadoPor}` : ''}</span>
+              {isGestor
+                ? <Btn class="btn ghost sm" carregando={validando} onClick={() => alterarValidacao(false)}>Desfazer validação</Btn>
+                : <span class="validacao-det">Alterações bloqueadas pelo gestor</span>}
+            </>
+          ) : pendencias.length ? (
+            <>
+              <span class="selo-validacao incompleto" role="status"><Icon n="alerta" />Incompleto</span>
+              <span class="validacao-det">Falta: {pendencias.join(', ')}</span>
+            </>
+          ) : isGestor ? (
+            <Btn class="btn validar-grande" carregando={validando} onClick={() => alterarValidacao(true)}><Icon n="check" />Validar</Btn>
+          ) : (
+            <span class="selo-validacao aguardando" role="status"><Icon n="relogio" />Aguardando validação</span>
+          )}
           <StatusSituacao s={r.situacao} />
-          {isGestor && (validadoEm
-            ? <Btn class="btn sm" carregando={validando} onClick={() => alterarValidacao(false)}>Desfazer validação</Btn>
-            : <Btn class="btn sm validar" style={{ marginTop: 0 }} carregando={validando} disabled={pendencias.length > 0}
-                title={pendencias.length ? `Falta: ${pendencias.join(', ')}` : 'Validar o trabalho feito neste critério'} onClick={() => alterarValidacao(true)}>
-                <Icon n="check" />Validar critério
-              </Btn>)}
         </div>
       </div>
 

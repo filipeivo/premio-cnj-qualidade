@@ -4,7 +4,7 @@ import { useApp, useAsync } from '../lib/app';
 import { sb, msgErro } from '../lib/supabase';
 import { invalidar, getPreenchimento } from '../lib/data';
 import { usePainel } from '../lib/usePainel';
-import { dataBR, dataLocalBR, mesCurto, num, SITUACAO, TEMPORALIDADE } from '../lib/format';
+import { dataBR, mesCurto, num, SITUACAO, TEMPORALIDADE } from '../lib/format';
 import { pendenciasValidacao } from '../lib/validacao';
 import { rotuloPontuacao, type ResultadoCriterio } from '../lib/score';
 import { Empty, Erro, Loading, NomeCriterio, ProgressCell, toast } from '../components/ui';
@@ -34,25 +34,14 @@ export default function Criterios() {
   const preench = useAsync(async () => (certame && tribunal ? getPreenchimento(certame.id, tribunal.id).catch(() => []) : []), [certame?.id, tribunal?.id]);
   const preenchDe = new Map((preench.data ?? []).map((x) => [x.criterio_id, x]));
   const respDe = (r: ResultadoCriterio) => (r.criterio.id in respLocal ? respLocal[r.criterio.id] : r.unidadeCriterio);
-  // validação do gestor feita nesta tela, antes de o painel ser recarregado
-  const [validLocal, setValidLocal] = useState<Record<string, string | null>>({});
-  const [validando, setValidando] = useState<string | null>(null);
-  const validadoDe = (r: ResultadoCriterio) => (r.criterio.id in validLocal ? validLocal[r.criterio.id] : r.validadoEm);
+  // validação do gestor (feita na página do critério) e o que falta para ela
+  const validadoDe = (r: ResultadoCriterio) => r.validadoEm;
   const comOficial = new Set((painel?.oficiais ?? []).flatMap((o) => o.criterios));
   const pendDe = (r: ResultadoCriterio) => pendenciasValidacao({
     diagnostico: !!preenchDe.get(r.criterio.id)?.diagnostico, plano: !!preenchDe.get(r.criterio.id)?.plano_acao,
-    situacao: r.situacao, pontuacao: r.medicoes.length > 0 || !!r.oficial || comOficial.has(r.criterio.id),
+    pontuacao: r.medicoes.length > 0 || !!r.oficial || comOficial.has(r.criterio.id),
+    expectativa: r.medicoes.some((m) => m.expectativa_final != null),
   });
-  const validar = async (r: ResultadoCriterio) => {
-    if (!tribunal) return;
-    setValidando(r.criterio.id);
-    const { data, error } = await sb.rpc('validar_criterio', { p_tribunal: tribunal.id, p_criterio: r.criterio.id });
-    setValidando(null);
-    if (error) { toast(msgErro(error), 'error'); return; }
-    setValidLocal((m) => ({ ...m, [r.criterio.id]: (data as string) ?? new Date().toISOString() }));
-    invalidar('painel:');
-    toast(`${r.criterio.codigo} validado. A unidade não pode mais alterar este critério.`);
-  };
 
   const unidades = new Map((painel?.unidades ?? []).map((u) => [u.id, u]));
   const eixoIdx = new Map((est?.eixos ?? []).map((e, i) => [e.id, i]));
@@ -70,7 +59,7 @@ export default function Criterios() {
     const b = busca.trim().toLowerCase();
     if (b) l = l.filter((r) => [r.criterio.codigo, r.criterio.referencia, r.criterio.apelido, r.criterio.titulo, r.criterio.descricao, r.requisito?.titulo].join(' ').toLowerCase().includes(b));
     return l;
-  }, [res, aba, soUnidade, eixo, sit, uni, busca, perfil?.unidade_id, respLocal, validLocal, preench.data]);
+  }, [res, aba, soUnidade, eixo, sit, uni, busca, perfil?.unidade_id, respLocal, preench.data]);
 
   const definirResponsavel = async (r: ResultadoCriterio, valor: string) => {
     if (!tribunal) return;
@@ -164,26 +153,14 @@ export default function Criterios() {
                     ) : (
                       <td class="nowrap">{respDe(r) ? unidades.get(respDe(r) as string)?.sigla ?? '—' : <span class="faint">definir</span>}</td>
                     )}
-                    <td title={`Situação: ${SITUACAO[r.situacao]}${validadoDe(r) ? ` · validado em ${dataLocalBR(validadoDe(r))}` : ''}`}>
+                    <td title={`Situação: ${SITUACAO[r.situacao]}`}>
                       <Preenchimento itens={[
                         ['Diagnóstico', !!preenchDe.get(r.criterio.id)?.diagnostico],
                         ['Plano de Ação', !!preenchDe.get(r.criterio.id)?.plano_acao],
                         ['Pontuação Atual', r.medicoes.length > 0 || !!r.oficial],
                         ['Expectativa Final', r.medicoes.some((m) => m.expectativa_final != null)],
-                        ['Validado', !!validadoDe(r), validadoDe(r) ? dataLocalBR(validadoDe(r)) : undefined],
+                        ['Validado', !!validadoDe(r)],
                       ]} />
-                      {isGestor && !validadoDe(r) && (() => {
-                        const falta = pendDe(r);
-                        return (
-                          <button type="button" class="btn sm validar" disabled={falta.length > 0 || validando === r.criterio.id}
-                            aria-busy={validando === r.criterio.id}
-                            title={falta.length ? `Para validar, falta: ${falta.join(', ')}` : 'Validar o trabalho feito neste critério'}
-                            aria-label={`Validar ${r.criterio.codigo}${falta.length ? ` (falta: ${falta.join(', ')})` : ''}`}
-                            onClick={(e) => { e.stopPropagation(); validar(r); }}>
-                            <Icon n="check" />Validar
-                          </button>
-                        );
-                      })()}
                     </td>
                     <td><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} cor={ei >= 0 ? corSerie(ei) : undefined} /></td>
                     <td class="n num nowrap">{(() => { const rot = rotuloPontuacao(r, num); return <>{rot.valor}{rot.sub && <span class="sub">{rot.sub}</span>}</>; })()}</td>
