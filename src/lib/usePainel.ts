@@ -24,13 +24,15 @@ export function usePainel() {
     const meus = new Set(st.data.painel.acompanhamentos.filter((a) => unidade && a.unidade_criterio_id === unidade).map((a) => a.criterio_id));
     const criterios = st.data.est.criterios.filter((c) => meus.has(c.id));
     const comItens = new Set(criterios.map((c) => c.subpremio_id).filter(Boolean));
-    return { ...st.data.est, criterios, subpremios: st.data.est.subpremios.filter((s) => comItens.has(s.id) || (s.criterio_id && meus.has(s.criterio_id))) };
+    const meusReq = new Set(criterios.map((c) => c.requisito_id).filter(Boolean));
+    return { ...st.data.est, criterios, subpremios: st.data.est.subpremios.filter((s) => comItens.has(s.id)
+      || (s.criterio_id && meus.has(s.criterio_id)) || (s.requisito_id && meusReq.has(s.requisito_id))) };
   }, [st.data, soUnidade, unidade]);
 
   const res = useMemo(() => {
     if (!est || !st.data || !tribunal) return null;
     const porte = porteNaEdicao(est, tribunal.id, tribunal.porte);
-    const r: Resultado = calcular(est, { ramo: tribunal.ramo, sigla: tribunal.sigla, porte }, st.data.painel,
+    const r: Resultado = calcular(est, { ramo: tribunal.ramo, id: tribunal.id, sigla: tribunal.sigla, porte }, st.data.painel,
       soUnidade ? null : st.data.concedido);
     return r;
   }, [est, st.data, soUnidade, tribunal?.id, tribunal?.ramo, tribunal?.sigla, tribunal?.porte]);

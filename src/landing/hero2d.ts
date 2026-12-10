@@ -2,6 +2,7 @@
 import brasil from '../data/brasil.json';
 import { CAPITAIS, dentro } from '../data/capitais';
 import type { Hero, HeroOpts } from './hero3d';
+import { sorteador } from './destaques';
 
 export function iniciarHero2D(canvas: HTMLCanvasElement, opts: HeroOpts = {}): Hero {
   const ctx = canvas.getContext('2d')!;
@@ -13,7 +14,9 @@ export function iniciarHero2D(canvas: HTMLCanvasElement, opts: HeroOpts = {}): H
     if (aneis.some((a) => dentro(lon, lat, a))) pts.push({ lon, lat, c: cores[Math.floor(Math.random() * cores.length)], f: Math.random() * 6.28, s: 1 + Math.random() * 2.2 });
   }
   const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let raf = 0, w = 0, h = 0, k = 1, ox = 0, oy = 0, dest = 0, ultimo = 0;
+  const proximo = sorteador();
+  let raf = 0, w = 0, h = 0, k = 1, ox = 0, oy = 0, ultimo = 0, seq = 0;
+  let dest = proximo();
   const xy = (lon: number, lat: number) => [ox + (lon + 74) * k, oy + (5.5 - lat) * k];
   const layout = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -35,8 +38,8 @@ export function iniciarHero2D(canvas: HTMLCanvasElement, opts: HeroOpts = {}): H
       const [x, y] = xy(c[4], c[3]);
       ctx.strokeStyle = 'rgba(128,82,255,0.18)';
       ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo((x + bx) / 2, Math.min(y, by) - 40, bx, by); ctx.stroke();
-      ctx.fillStyle = i === dest ? '#fff' : '#ffb829';
-      ctx.beginPath(); ctx.arc(x, y, i === dest ? 4 : 2.5, 0, 6.28); ctx.fill();
+      ctx.fillStyle = i === dest.no ? '#fff' : '#ffb829';
+      ctx.beginPath(); ctx.arc(x, y, i === dest.no ? 4 : 2.5, 0, 6.28); ctx.fill();
     });
     for (const p of pts) {
       const [x, y] = xy(p.lon, p.lat);
@@ -46,12 +49,12 @@ export function iniciarHero2D(canvas: HTMLCanvasElement, opts: HeroOpts = {}): H
     }
     ctx.globalAlpha = 1;
     const r = canvas.getBoundingClientRect();
-    const [dx, dy] = xy(CAPITAIS[dest][4], CAPITAIS[dest][3]);
-    opts.onDestaque?.(dest, r.left + dx, r.top + dy);
+    const [dx, dy] = xy(CAPITAIS[dest.no][4], CAPITAIS[dest.no][3]);
+    opts.onDestaque?.(dest, seq, r.left + dx, r.top + dy);
   };
   const loop = (now: number) => {
     const t = now / 1000;
-    if (t - ultimo > 1.9) { ultimo = t; dest = (dest + 7) % CAPITAIS.length; }
+    if (t - ultimo > 1.9) { ultimo = t; dest = proximo(); seq++; }
     desenhar(t);
     raf = requestAnimationFrame(loop);
   };

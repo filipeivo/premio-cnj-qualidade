@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { useApp, useAsync } from '../lib/app';
-import { sb, msgErro } from '../lib/supabase';
+import { sb, msgErro, enviarConvite } from '../lib/supabase';
 import { q, invalidar } from '../lib/data';
 import type { Convite, Perfil, Unidade, UnidadeResponsavel } from '../lib/types';
 import { dataBR, hojeISO, somarDias } from '../lib/format';
@@ -64,7 +64,11 @@ export default function Unidades() {
                     </td>
                     <td>
                       {usu ? <span>{usu.nome}<span class="sub">{usu.email}</span></span>
-                        : conv ? <span class="badge accent">Convite liberado: {conv.email}</span>
+                        : conv ? <span class="row" style={{ gap: 6 }}><span class="badge accent">Convite: {conv.email}</span>
+                            <button class="btn ghost sm" title="Envia de novo o e-mail com o link de acesso" onClick={async () => {
+                              const falha = await enviarConvite(conv.id);
+                              toast(falha ? `Convite não enviado: ${falha}` : `Convite reenviado para ${conv.email}.`, falha ? 'error' : undefined);
+                            }}>Reenviar</button></span>
                         : <button class="btn sm" onClick={() => setConvidar(u)}><Icon n="envelope" />Liberar usuário</button>}
                     </td>
                     <td class="nowrap" style={{ textAlign: 'right' }}>
@@ -264,16 +268,21 @@ export function FormConvite({ tribunalId, unidade, onClose, onSaved }: { tribuna
     e.preventDefault();
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) { setErro('Informe um e-mail válido.'); return; }
     setSalvando(true);
-    const { error } = await sb.from('convites').insert({ email: email.trim(), papel: 'usuario', tribunal_id: tribunalId, unidade_id: unidade.id });
+    const { data, error } = await sb.from('convites').insert({ email: email.trim(), papel: 'usuario', tribunal_id: tribunalId, unidade_id: unidade.id })
+      .select('id').single();
+    if (error) { setSalvando(false); setErro(msgErro(error)); return; }
+    const falha = await enviarConvite((data as { id: string }).id);
     setSalvando(false);
-    if (error) setErro(msgErro(error)); else { toast('Usuário liberado. Ele já pode se cadastrar com este e-mail.'); onSaved(); }
+    if (falha) toast(`Convite registrado, mas o e-mail não foi enviado (${falha}). Use “Reenviar” na lista de unidades.`, 'error');
+    else toast(`Convite enviado para ${email.trim()}.`);
+    onSaved();
   };
   return (
     <Modal titulo={`Liberar usuário · ${unidade.sigla}`} onClose={onClose}
-      rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={salvar}>Liberar cadastro</Btn></>}>
+      rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={salvar}>Enviar convite</Btn></>}>
       <form onSubmit={salvar} class="stack">
         {erro && <div class="alert error">{erro}</div>}
-        <p class="muted">O servidor indicado deverá acessar a página de entrada, escolher <b>Cadastrar</b> e usar exatamente este e-mail. O acesso será ativado automaticamente e vinculado à unidade <b>{unidade.nome}</b>.</p>
+        <p class="muted">O servidor recebe neste e-mail o link <b>Aceitar convite</b>: ao abri-lo, informa o nome e escolhe a senha, e o acesso é ativado e vinculado à unidade <b>{unidade.nome}</b>. Só quem tem acesso a esta caixa de e-mail consegue entrar.</p>
         <Field label="E-mail institucional do servidor"><input class="input" type="email" required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></Field>
       </form>
     </Modal>

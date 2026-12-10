@@ -267,10 +267,14 @@ def main():
             for o in saida[sig]:
                 arr = 'array[' + ', '.join(q(c) for c in o['itens']) + ']::text[]' if o['itens'] else "'{}'::text[]"
                 tipo_col, tipo_val = (', tipo', f", {q(o['tipo'])}") if o.get('tipo', 'criterio') != 'criterio' else ('', '')
-                L.append('insert into resultados_oficiais (certame_id, tribunal_id, requisito_id, inciso, alinea, descricao, ordem, pontuacao_maxima, pontuacao, comentario, criterios, fonte' + tipo_col + ') '
+                L.append('insert into resultados_oficiais (certame_id, tribunal_id, requisito_id, inciso, alinea, descricao, ordem, pontuacao_maxima, pontuacao, comentario, fonte' + tipo_col + ') '
                          f"values (v_cert, v_trib, (select id from requisitos where certame_id = v_cert and codigo = {q(o['req'])}), {q(o['inciso'])}, {q(o['alinea'])}, "
                          f"{q(o['descricao'])}, {o['ordem']}, {n(o['maximo'])}, {n(o['pontos'])}, {q(o['comentario'])}, "
-                         f"array(select id from criterios where certame_id = v_cert and subpremio_id is null and codigo = any({arr})), {q(o['fonte'])}{tipo_val}) returning id into v_id;")
+                         f"{q(o['fonte'])}{tipo_val}) returning id into v_id;")
+                # itens cobertos pela linha da ficha (tabela associativa, migração 030)
+                if o['itens']:
+                    L.append('insert into resultados_oficiais_cobertura (resultado_id, criterio_id) '
+                             f'select v_id, id from criterios where certame_id = v_cert and subpremio_id is null and codigo = any({arr});')
                 if o['desdobra']:
                     vals = ', '.join(f"({q(c)}, {n(p)}, {n(x)})" for c, (p, x) in o['desdobra'].items())
                     L.append('insert into resultados_oficiais_itens (resultado_id, criterio_id, pontuacao, pontuacao_maxima, origem) '

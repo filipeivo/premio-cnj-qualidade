@@ -3,18 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="Plataforma de acompanhamento e gestão do Prêmio CNJ de Qualidade nos Tribunais de Justiça." />
+    <meta name="description" content="Plataforma de acompanhamento e gestão do Prêmio CNJ de Qualidade nos tribunais brasileiros." />
     <meta name="theme-color" content="#04061c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <title>Prêmio CNJ de Qualidade · Acompanhamento</title>
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('tema') || 'auto';
-          if (t !== 'auto') document.documentElement.setAttribute('data-theme', t);
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/tema.js"></script>
   </head>
   <body>
     <div id="app"></div>

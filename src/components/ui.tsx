@@ -32,31 +32,60 @@ export function Toasts() {
 }
 
 // ---------- Modal ----------
-export function Modal({ titulo, onClose, children, rodape, largo }: {
-  titulo: string; onClose: () => void; children: ComponentChildren; rodape?: ComponentChildren; largo?: boolean;
+const FOCAVEIS = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Janela modal. `sujo`: há alterações não salvas — fechar (Esc, clique fora ou ×) pede confirmação antes de descartar.
+ * Acessibilidade: foco vai para o primeiro campo ao abrir, fica preso na janela (Tab) e volta ao elemento de origem ao fechar.
+ */
+export function Modal({ titulo, onClose, children, rodape, largo, sujo }: {
+  titulo: string; onClose: () => void; children: ComponentChildren; rodape?: ComponentChildren; largo?: boolean; sujo?: boolean;
 }) {
   const fundo = useRef<HTMLDivElement>(null);
+  const caixa = useRef<HTMLDivElement>(null);
+  const [confirmarSaida, setConfirmarSaida] = useState(false);
+  const sujoRef = useRef(!!sujo);
+  sujoRef.current = !!sujo;
+  const pedirFechar = () => { if (sujoRef.current) setConfirmarSaida(true); else onClose(); };
+  const fecharRef = useRef(pedirFechar);
+  fecharRef.current = pedirFechar;
   useEffect(() => {
-    // Esc fecha apenas o modal mais acima (um popup pode abrir sobre outro)
+    const origem = document.activeElement as HTMLElement | null;
+    const ehTopo = () => { const abertos = document.querySelectorAll('.modal-back'); return abertos[abertos.length - 1] === fundo.current; };
+    // Esc fecha apenas o modal mais acima (um popup pode abrir sobre outro); Tab circula dentro dele
     const f = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      const abertos = document.querySelectorAll('.modal-back');
-      if (abertos[abertos.length - 1] === fundo.current) onClose();
+      if (!ehTopo()) return;
+      if (e.key === 'Escape') { e.preventDefault(); fecharRef.current(); return; }
+      if (e.key === 'Tab' && caixa.current) {
+        const els = [...caixa.current.querySelectorAll<HTMLElement>(FOCAVEIS)].filter((x) => x.offsetParent !== null);
+        if (!els.length) return;
+        const [prim, ult] = [els[0], els[els.length - 1]];
+        if (e.shiftKey && document.activeElement === prim) { e.preventDefault(); ult.focus(); }
+        else if (!e.shiftKey && document.activeElement === ult) { e.preventDefault(); prim.focus(); }
+      }
     };
     document.addEventListener('keydown', f);
     const ov = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    return () => { document.removeEventListener('keydown', f); document.body.style.overflow = ov; };
+    const campo = caixa.current?.querySelector<HTMLElement>('.modal-body ' + FOCAVEIS) ?? caixa.current?.querySelector<HTMLElement>(FOCAVEIS);
+    campo?.focus();
+    return () => { document.removeEventListener('keydown', f); document.body.style.overflow = ov; origem?.focus?.(); };
   }, []);
   return (
-    <div class="modal-back" ref={fundo} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div class={'modal' + (largo ? ' lg' : '')} role="dialog" aria-modal="true" aria-label={titulo}>
+    <div class="modal-back" ref={fundo} onMouseDown={(e) => e.target === e.currentTarget && pedirFechar()}>
+      <div class={'modal' + (largo ? ' lg' : '')} role="dialog" aria-modal="true" aria-label={titulo} ref={caixa}>
         <div class="modal-head">
           <h2>{titulo}</h2>
-          <button type="button" class="btn ghost icon" onClick={onClose} aria-label="Fechar"><Icon n="x" /></button>
+          <button type="button" class="btn ghost icon" onClick={pedirFechar} aria-label="Fechar"><Icon n="x" /></button>
         </div>
         <div class="modal-body">{children}</div>
-        {rodape && <div class="modal-foot">{rodape}</div>}
+        {confirmarSaida ? (
+          <div class="modal-foot descartar" role="alertdialog" aria-label="Descartar alterações?">
+            <span class="small" style={{ marginRight: 'auto' }}>Há alterações não salvas. Descartar?</span>
+            <button type="button" class="btn" onClick={() => setConfirmarSaida(false)}>Continuar editando</button>
+            <button type="button" class="btn danger" onClick={onClose}>Descartar</button>
+          </div>
+        ) : rodape && <div class="modal-foot">{rodape}</div>}
       </div>
     </div>
   );
