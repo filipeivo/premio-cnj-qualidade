@@ -45,6 +45,12 @@ export const hojeISO = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 export const competenciaAtual = () => hojeISO().slice(0, 8) + '01';
+/** Soma dias a uma data ISO (AAAA-MM-DD), sem efeito de fuso horário. */
+export const somarDias = (iso: string, dias: number) => {
+  const d = new Date(iso + 'T12:00:00');
+  d.setDate(d.getDate() + dias);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 export const TEMPORALIDADE: Record<string, string> = {
   mensal: 'Mensal', bimestral: 'Bimestral', trimestral: 'Trimestral',

@@ -32,5 +32,6 @@ export function msgErro(e: unknown): string {
   if (/Auth session missing|JWT expired/i.test(m)) return 'Sua sessão expirou. Entre novamente.';
   if (/Signups not allowed/i.test(m)) return 'Novos cadastros estão desativados no momento.';
   if (/weak password|Password should contain/i.test(m)) return 'Senha fraca. Use uma senha mais longa, com letras e números.';
+  if (/unidade_responsaveis_check/i.test(m)) return 'A data de fim não pode ser anterior à data de início.';
   return m;
 }

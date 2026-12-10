@@ -52,6 +52,13 @@ export interface Criterio {
 export interface Unidade {
   id: string; tribunal_id: string; nome: string; sigla: string;
   responsavel: string | null; email_responsavel: string | null;
+  /** histórico de responsáveis (quando carregado junto) */
+  unidade_responsaveis?: UnidadeResponsavel[];
+}
+/** Período em que uma pessoa respondeu pela unidade (início/fim null = não informado/em exercício). */
+export interface UnidadeResponsavel {
+  id: string; unidade_id: string; nome: string; email: string | null;
+  inicio: string | null; fim: string | null; created_at: string;
 }
 export interface Perfil {
   id: string; nome: string; email: string; papel: Papel; status: StatusUsuario;

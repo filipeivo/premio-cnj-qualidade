@@ -123,6 +123,12 @@ O desdobramento por item só é gravado sem ambiguidade (nota própria na ficha;
 ou nota de cada item no comentário com soma conferida). O restante fica no nível publicado, e o painel usa a nota do conjunto.
 Carregado: 2025 (90 tribunais, 6.035 linhas) e 2026 (89 tribunais, 5.956 linhas); TSE não consta das fichas e o TRT16 não consta em 2026.
 
+## Responsáveis das unidades
+Cada unidade tem um histórico de responsáveis (`unidade_responsaveis`: nome, e-mail, início e fim), editado em
+**Unidades › Editar**. *Trocar responsável* encerra o período vigente na véspera do início do novo (RPC
+`trocar_responsavel_unidade`); o banco não aceita períodos sobrepostos. `unidades.responsavel` e
+`email_responsavel` são preenchidos automaticamente com o responsável vigente (compatibilidade).
+
 ## E-mails de autenticação
 Os links de confirmação de cadastro e de redefinição de senha apontam para `/confirmar?token_hash=…&type=…`
 (modelos em Supabase › Authentication › Emails). A página só valida o link quando a pessoa clica no botão —
