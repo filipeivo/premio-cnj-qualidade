@@ -29183,8 +29183,1085 @@
    ]
   },
   {
+   "sigla": "POPRUA",
+   "ano": 2024,
+   "edicao": "Índice PopRuaJud – Resultados Preliminares (1º ensaio de cálculo), Tabela 2 do Relatório 'Política Nacional Judicial de Atenção a Pessoa em Situação de Rua' (CNJ/DPJ/Comitê Nacional PopRuaJud/PNUD, 2024) – antecessor do IPopRuaJud da Portaria 176/2025",
+   "indicador": "IPopRuaJud preliminar (escala 0-100): média ponderada de 10 blocos do questionário de diagnóstico da Res. CNJ 425/2021 (pesos: Comitês interinstitucionais 2; Acesso facilitado às instalações 2; Equipes especializadas 1; Fluxos processuais especiais 2; Fluxos de atendimento interinstitucionais 1; Facilitação da documentação 1; Mutirões 5; Articulação e parcerias 1; Capacitação 2; Sistemas informatizados/priorização processual 1)",
+   "unidade": "índice",
+   "maximo": 100,
+   "fonte": "https://www.cnj.jus.br/wp-content/uploads/2025/04/relatorio-pop-rua.pdf (pp. 41-47; Tabela 2 'Resultados Preliminares do índice'). Versão anterior do mesmo relatório referida em https://cnj.jus.br/wp-content/uploads/2024/10/relatorio-pop-rua.pdf (host sem 'www' bloqueado pelo proxy; não conferida)",
+   "publicado_em": null,
+   "observacao": "Questionário enviado em junho/2024 aos 84 TJs, TRFs, TREs e TRTs (prazo até 5/7/2024); 71 responderam e todos os 71 aparecem na Tabela 2. O próprio relatório adverte que é 'um primeiro ensaio de cálculo, sem que houvesse mecanismo de validação e de análise de documentos', com pesquisa por adesão e sem representatividade estatística; metodologia diferente do IPopRuaJud oficial (Portaria 176/2025, 280 pontos em 5 itens) – não comparável diretamente com 2025/2026. O relatório fixa as mesmas faixas do índice oficial (>=90 excelência; 70-89,9 aprimorado; 50-69,9 satisfatório; <50 baixo); a 'classificacao' foi atribuída aplicando essas faixas ao valor publicado. A tabela está em ordem decrescente, mas não traz número de posição (posicao = null). Não há pontuação por bloco por tribunal (a Figura 31 só traz histogramas). PDF baixado do www.cnj.jus.br (upload de 04/2025, criado em 1/4/2025), datado 'Brasília: CNJ, 2024' (ISBN 978-65-5972-164-1); notícia CNJ de 10/12/2024 informa que o relatório foi apresentado no I Encontro Nacional PopRuaJud (25-26/11/2024). Data exata de publicação não confirmada (publicado_em = null).",
+   "codigos": {
+    "B1": "Comitês interinstitucionais (peso 2)",
+    "B2": "Acesso facilitado às instalações judiciárias (peso 2)",
+    "B3": "Composição e funcionamento de equipes especializadas (peso 1)",
+    "B4": "Fluxos processuais especiais (peso 2)",
+    "B5": "Construção de fluxos de atendimento interinstitucionais (peso 1)",
+    "B6": "Facilitação da documentação (peso 1)",
+    "B7": "Realização de mutirões de atendimento (peso 5)",
+    "B8": "Articulação e parcerias institucionais (peso 1)",
+    "B9": "Capacitação (peso 2)",
+    "B10": "Sistemas informatizados e priorização processual (peso 1)"
+   },
+   "resultados": [
+    {
+     "tribunal": "TRF5",
+     "resultado": 83.0,
+     "maximo": null,
+     "classificacao": "aprimorado",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRF3",
+     "resultado": 75.6,
+     "maximo": null,
+     "classificacao": "aprimorado",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJMG",
+     "resultado": 73.5,
+     "maximo": null,
+     "classificacao": "aprimorado",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-TO",
+     "resultado": 69.1,
+     "maximo": null,
+     "classificacao": "satisfatório",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRF2",
+     "resultado": 64.8,
+     "maximo": null,
+     "classificacao": "satisfatório",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJRJ",
+     "resultado": 64.2,
+     "maximo": null,
+     "classificacao": "satisfatório",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT1",
+     "resultado": 58.0,
+     "maximo": null,
+     "classificacao": "satisfatório",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJCE",
+     "resultado": 57.0,
+     "maximo": null,
+     "classificacao": "satisfatório",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJAC",
+     "resultado": 55.8,
+     "maximo": null,
+     "classificacao": "satisfatório",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT13",
+     "resultado": 54.0,
+     "maximo": null,
+     "classificacao": "satisfatório",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJMA",
+     "resultado": 53.1,
+     "maximo": null,
+     "classificacao": "satisfatório",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-RJ",
+     "resultado": 52.1,
+     "maximo": null,
+     "classificacao": "satisfatório",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-SP",
+     "resultado": 47.8,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT20",
+     "resultado": 46.5,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJRS",
+     "resultado": 45.7,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJMT",
+     "resultado": 44.7,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJPE",
+     "resultado": 42.0,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-CE",
+     "resultado": 41.4,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT2",
+     "resultado": 41.0,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRF4",
+     "resultado": 39.0,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-PA",
+     "resultado": 36.7,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-MG",
+     "resultado": 36.7,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRF6",
+     "resultado": 36.7,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJRR",
+     "resultado": 32.3,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-PB",
+     "resultado": 32.1,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-PI",
+     "resultado": 31.5,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJSE",
+     "resultado": 30.5,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJAM",
+     "resultado": 30.5,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT23",
+     "resultado": 30.0,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-PE",
+     "resultado": 27.8,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT10",
+     "resultado": 27.8,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-PR",
+     "resultado": 27.8,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJGO",
+     "resultado": 27.3,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJPR",
+     "resultado": 26.5,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT4",
+     "resultado": 25.6,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT11",
+     "resultado": 25.1,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT3",
+     "resultado": 24.9,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJAL",
+     "resultado": 24.9,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJAP",
+     "resultado": 24.8,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT12",
+     "resultado": 23.5,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-AL",
+     "resultado": 22.2,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJDFT",
+     "resultado": 21.6,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJRN",
+     "resultado": 21.0,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT6",
+     "resultado": 20.6,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-AP",
+     "resultado": 17.3,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJSC",
+     "resultado": 17.3,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT19",
+     "resultado": 14.4,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-SE",
+     "resultado": 14.4,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT21",
+     "resultado": 14.4,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-RS",
+     "resultado": 14.4,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-SC",
+     "resultado": 11.1,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT15",
+     "resultado": 11.1,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-AM",
+     "resultado": 9.6,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJPB",
+     "resultado": 8.9,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT17",
+     "resultado": 8.9,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-MT",
+     "resultado": 8.0,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-GO",
+     "resultado": 7.8,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT9",
+     "resultado": 7.8,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-MS",
+     "resultado": 7.4,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-ES",
+     "resultado": 6.2,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT14",
+     "resultado": 5.6,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJBA",
+     "resultado": 5.6,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT8",
+     "resultado": 5.6,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJMS",
+     "resultado": 5.6,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT18",
+     "resultado": 5.6,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJTO",
+     "resultado": 3.1,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT7",
+     "resultado": 1.2,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT16",
+     "resultado": 0.0,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT24",
+     "resultado": 0.0,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-DF",
+     "resultado": 0.0,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT5",
+     "resultado": 0.0,
+     "maximo": null,
+     "classificacao": "baixo",
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {}
+    }
+   ]
+  },
+  {
+   "sigla": "POPRUA",
+   "ano": 2026,
+   "edicao": "IPopRuaJud (Portaria Presidência CNJ nº 176/2025) – categoria 'Tribunal Destaque IPopRuaJud' do III Prêmio de Boas Práticas na Política Judiciária PopRuaJud (Portaria Presidência CNJ nº 468/2026)",
+   "indicador": "IPopRuaJud (%) = soma dos pontos obtidos nos itens do Anexo da Portaria 176/2025 / soma dos pontos máximos; a fonte só identifica os tribunais com pontuação máxima (100%)",
+   "unidade": "%",
+   "maximo": 100,
+   "fonte": "https://www.cnj.jus.br/acoes-que-promovem-cidadania-e-dignidade-a-populacao-em-situacao-de-rua-recebem-premio-popruajud/",
+   "publicado_em": "2026-11-24",
+   "observacao": "A notícia do CNJ (24/11/2026) lista, por segmento, os tribunais homenageados como 'Tribunal de Destaque IPopRuaJud' por terem 'obtido pontuação máxima no indicador IPopRuaJud'; a juíza Luciana Yuki (Comitê Nacional) explicou que 'a obtenção do índice de 100% não indica que a política esteja completamente implementada' – daí resultado = 100. Pela Portaria 468/2026 (art. 5º, §1º, e art. 10) a categoria premia o tribunal de maior pontuação em cada segmento (Estadual, Federal, Trabalho, Eleitoral) 'com base no resultado mais recente do IPopRuaJud divulgado pelo CNJ'; com o empate no máximo, todos foram homenageados (posicao = 1 no segmento). A fonte NÃO diz de qual ciclo é o resultado; o mais provável (inferência, não confirmada) é o ciclo apurado em 2026 (período de referência 1º/6/2025-31/5/2026), o mesmo usado no Prêmio CNJ de Qualidade 2026 (Portaria 471/2025, Anexo I, art. 9º, XXIII). Classificação 'excelência' decorre da faixa do art. 8º (>=90%). Os demais tribunais (resultado < 100% ou não informado) não constam da fonte. Sem pontos por item (I.a ... V).",
+   "codigos": {
+    "I.a": "Comitê Local multinível (30 pts)",
+    "I.b": "Comitê Local multissetorial (30 pts)",
+    "I.c": "Comitê Local interinstitucional (40 pts)",
+    "II": "Capacitações (30 pts)",
+    "III": "Fluxo de trabalho colaborativo permanente em rede (até 30 pts)",
+    "IV.a": "Mutirões de cidadania – quantidade (até 80 pts)",
+    "IV.b": "Mutirão fora da capital (20 pts)",
+    "V": "Identificação de pessoa em situação de rua no DataJud (20 pts)"
+   },
+   "resultados": [
+    {
+     "tribunal": "TJAC",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Estadual; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Estadual (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJBA",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Estadual; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Estadual (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJCE",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Estadual; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Estadual (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJMT",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Estadual; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Estadual (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJRO",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Estadual; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Estadual (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJRR",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Estadual; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Estadual (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRF2",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Federal; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Federal (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT2",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça do Trabalho; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça do Trabalho (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT8",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça do Trabalho; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça do Trabalho (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT11",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça do Trabalho; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça do Trabalho (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT13",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça do Trabalho; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça do Trabalho (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT14",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça do Trabalho; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça do Trabalho (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT22",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça do Trabalho; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça do Trabalho (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT23",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça do Trabalho; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça do Trabalho (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-AC",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Eleitoral; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Eleitoral (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-ES",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Eleitoral; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Eleitoral (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-GO",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Eleitoral; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Eleitoral (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-MT",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Eleitoral; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Eleitoral (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-PB",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Eleitoral; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Eleitoral (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-RO",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Eleitoral; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Eleitoral (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-RR",
+     "resultado": 100,
+     "maximo": null,
+     "classificacao": "excelência",
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Eleitoral; empate na pontuação máxima do IPopRuaJud)",
+     "premiado": "Tribunal Destaque IPopRuaJud – Justiça Eleitoral (III Prêmio de Boas Práticas na Política Judiciária PopRuaJud, 24/11/2026)",
+     "detalhes": {}
+    }
+   ]
+  },
+  {
    "sigla": "CONC",
    "ano": 2024,
+   "edicao": "XIV Prêmio Conciliar é Legal (Portaria CNJ 91/2023) – modalidade Produtividade (ICoC) e menções honrosas da XVIII Semana Nacional da Conciliação",
+   "indicador": "ICoC – Índice de Composição de Conflitos: média ponderada dos indicadores I a VII padronizados (mín=0, máx=1), peso 1 para I e II e peso 3 para III a VII; período 01/11/2022 a 31/10/2023 (art. 19 da Portaria 91/2023). Vencedor = maior ICoC no segmento.",
+   "unidade": "%",
+   "maximo": 100,
+   "fonte": "https://www.cnj.jus.br/xiv-conciliar-e-legal-reconhece-boas-praticas-e-produtividade-da-justica-em-conciliacao/",
+   "publicado_em": "2024-04-17",
+   "observacao": "Cerimônia em 16/04/2024; notícia e lista de vencedores (https://www.cnj.jus.br/wp-content/uploads/2023/04/vencedores-xiv-conciliar-legal.pdf) de 17/04/2024. A notícia traz o ICoC só dos 3 vencedores ('maiores pontuações'): TRF1 57,71%, TJAL 61,28% e TRT18 63,68%. O ICoC dos demais tribunais e os indicadores I–VII estão só no painel https://justica-em-numeros.cnj.jus.br/conciliar-legal-2023/ (inacessível). As menções honrosas da XVIII Semana Nacional da Conciliação (TRT24, TJAC, TRF6) foram publicadas sem valor. Na XIV as categorias de Boas Práticas eram temáticas e não havia categoria Tribunal. Em 'premiado' constam as práticas que a notícia atribui a tribunal ou a magistrado de tribunal (fonte complementar: https://www.cnj.jus.br/wp-content/uploads/2023/04/resumo-vencedores-xiv-conciliar-legal.pdf).",
+   "codigos": {
+    "posicao_SNC_segmento": "posição no segmento no ICoC da XVIII Semana Nacional da Conciliação (1 = menção honrosa; valor do ICoC não publicado)",
+    "I": "audiências de conciliação/mediação (pré-processual e conhecimento) por procedimentos pré-processuais + casos novos de conhecimento não criminais (peso 1)",
+    "II": "sentenças/decisões homologatórias de acordo por audiências de conciliação/mediação – pré-processual e conhecimento não criminal (peso 1)",
+    "III": "% homologatórias de acordo – conhecimento não criminal, 1º grau e juizados especiais (peso 3)",
+    "IV": "% homologatórias de acordo – conhecimento não criminal, 2º grau e turmas recursais (peso 3)",
+    "V": "% transação penal/composição civil em Termo Circunstanciado sobre sentenças criminais nos juizados (peso 3)",
+    "VI": "% sentenças homologatórias de acordo – execução de título extrajudicial não fiscal (peso 3)",
+    "VII": "% sentenças homologatórias de acordo – execução judicial/cumprimento de sentença não criminal (peso 3)"
+   },
+   "resultados": [
+    {
+     "tribunal": "TRF1",
+     "resultado": 57.71,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Federal)",
+     "premiado": "Vencedor – Modalidade Produtividade (maior ICoC da Justiça Federal)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TJAL",
+     "resultado": 61.28,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça Estadual)",
+     "premiado": "Vencedor – Modalidade Produtividade (maior ICoC da Justiça Estadual)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT18",
+     "resultado": 63.68,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "segmento (Justiça do Trabalho)",
+     "premiado": "Vencedor – Modalidade Produtividade (maior ICoC da Justiça do Trabalho)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRF6",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": "Menção honrosa – melhor desempenho (ICoC) da Justiça Federal na XVIII Semana Nacional da Conciliação (art. 22)",
+     "detalhes": {
+      "posicao_SNC_segmento": 1
+     }
+    },
+    {
+     "tribunal": "TJAC",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": "Menção honrosa – melhor desempenho (ICoC) da Justiça Estadual na XVIII Semana Nacional da Conciliação (art. 22)",
+     "detalhes": {
+      "posicao_SNC_segmento": 1
+     }
+    },
+    {
+     "tribunal": "TRT24",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": "Menção honrosa – melhor desempenho (ICoC) da Justiça do Trabalho na XVIII Semana Nacional da Conciliação (art. 22)",
+     "detalhes": {
+      "posicao_SNC_segmento": 1
+     }
+    },
+    {
+     "tribunal": "TJPE",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": "Vencedor – Boas Práticas, categoria Superendividamento (prática do NUPEMEC/TJPE: 'Programa de Tratamento de Consumidores Superendividados – ProEndividados'); na XIV não havia categoria Tribunal",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRF2",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": "Menção honrosa – Boas Práticas ('Mediando a Saudade – Paz familiar na Subtração Internacional de Crianças e Adolescentes da Haia', da juíza do TRF2 Aline Alves de Melo Miranda Araújo) – prática de magistrada, não do tribunal",
+     "detalhes": {}
+    }
+   ]
+  },
+  {
+   "sigla": "CONC",
+   "ano": 2025,
    "edicao": "XV Prêmio Conciliar é Legal (Portaria CNJ 238/2024) – modalidade Produtividade (ICoC) e menções honrosas da XIX Semana Nacional da Conciliação",
    "indicador": "ICoC – Índice de Composição de Conflitos: média ponderada dos indicadores I a V padronizados (mín=0, máx=1), peso 3 para I e II e peso 1 para III a V; período 01/11/2023 a 31/10/2024 (art. 21 da Portaria 238/2024). Vencedor = maior ICoC no segmento (estadual, federal, trabalho).",
    "unidade": "%",
@@ -29344,7 +30421,7 @@
   },
   {
    "sigla": "CONC",
-   "ano": 2025,
+   "ano": 2026,
    "edicao": "XVI Prêmio Conciliar é Legal (Portarias CNJ 206/2025 e 303/2025) – modalidade Produtividade (ICoC) e menções honrosas da XX Semana Nacional da Conciliação",
    "indicador": "ICoC – Índice de Composição de Conflitos: média ponderada dos indicadores I a VII padronizados (mín=0, máx=1), peso 3 para I e II e peso 1 para III a VII; período 01/11/2024 a 31/10/2025 (art. 21 da Portaria 206/2025). Vencedor = maior ICoC no segmento.",
    "unidade": "%",
@@ -29477,26 +30554,6 @@
      "detalhes": {}
     }
    ]
-  },
-  {
-   "sigla": "CONC",
-   "ano": 2026,
-   "edicao": "XVII Prêmio Conciliar é Legal (Portaria CNJ 472/2026) – modalidade Produtividade (ICoC) e menções honrosas da XXI Semana Nacional da Conciliação",
-   "indicador": "ICoC – Índice de Composição de Conflitos: média ponderada dos indicadores I a VI padronizados (mín=0, máx=1), peso 3 para I e II e peso 1 para III a VI; período 01/11/2025 a 31/10/2026 (art. 33 da Portaria 472/2026); exclui as classes da lista de exceção (https://www.cnj.jus.br/wp-content/uploads/2026/10/lista-classes-excluidas-conciliar-e-legal-2026.xlsx).",
-   "unidade": "%",
-   "maximo": 100,
-   "fonte": "https://atos.cnj.jus.br/atos/detalhar/1958",
-   "publicado_em": null,
-   "observacao": "Edição em andamento em 10/12/2026: inscrições de Boas Práticas até 07/11/2026, XXI Semana Nacional da Conciliação de 3 a 6/11/2026 e envio de dados ao DataJud até 30/11/2026. Nenhum vencedor, menção honrosa ou valor de ICoC publicado ainda (página do prêmio consultada em 10/12/2026).",
-   "codigos": {
-    "I": "% homologatórias de acordo sobre sentenças com resolução de mérito – conhecimento não criminal + reclamações pré-processuais, 1º grau (peso 3)",
-    "II": "idem – juizados especiais (peso 3)",
-    "III": "idem – conhecimento criminal, 1º grau e juizados (exceto cautelares/mandamentais) (peso 1)",
-    "IV": "idem – conhecimento não criminal, 2º grau (peso 1)",
-    "V": "idem – execução de título extrajudicial não fiscal (peso 1)",
-    "VI": "idem – execução judicial/cumprimento de sentença não criminal (peso 1)"
-   },
-   "resultados": []
   },
   {
    "sigla": "IPER",
@@ -37209,6 +38266,1456 @@
      }
     }
    ]
+  },
+  {
+   "sigla": "VERDE",
+   "ano": 2024,
+   "edicao": "Prêmio Juízo Verde 2024 (3ª edição) – Portaria Presidência CNJ nº 108/2024",
+   "indicador": "Premiação (selo honorífico). 'resultado' só para os premiados no eixo I da modalidade Desempenho = IDS (%) do tribunal no Balanço da Sustentabilidade de referência (critério do eixo I); premiados no eixo II (produtividade ambiental, TJs e TRFs) e em Boas Práticas têm resultado = null, pois a nota padronizada e os indicadores do eixo II não foram obtidos",
+   "unidade": "%",
+   "maximo": 100,
+   "fonte": "https://www.cnj.jus.br/tribunais-sao-reconhecidos-por-desempenho-e-praticas-inovadoras-na-area-ambiental/ ; IDS: https://www.cnj.jus.br/wp-content/uploads/2024/05/8o-balanco-da-sustentabilidade-do-poder-judiciario.pdf (Tabela 6 e texto da seção do IDS)",
+   "publicado_em": "2024-06-05",
+   "observacao": "Outorga em 5/6/2024 (evento Judiciário Sustentável). Eixo I: melhor IDS geral do 8º Balanço da Sustentabilidade (ano-base 2023). Eixo II (art. 7º da Port. 108/2024): média dos indicadores padronizados (0 a 1) de (I) IAD ambiental de 1º/3/2023 a 29/2/2024 e (II) % de processos ambientais antigos (ingressados até 31/12/2020) julgados no período. Os resultados completos por tribunal foram publicados só no painel https://justica-em-numeros.cnj.jus.br/juizo-verde-2024/ (host bloqueado pelo proxy); aqui constam apenas os vencedores noticiados pelo CNJ ('quatro cortes receberam distinção').",
+   "codigos": {
+    "I_IDS_segmento": "Segmento de Justiça em que o tribunal aparece na tabela do IDS do Balanço de referência",
+    "I_IDS_posicao_segmento": "Posição do tribunal no ranking do IDS do seu segmento no Balanço de referência",
+    "I_IDS_maior_do_judiciario": "Balanço/notícia do CNJ afirma que foi o maior IDS de todo o Poder Judiciário",
+    "BP_pratica": "Nome da prática premiada na modalidade Boas Práticas"
+   },
+   "resultados": [
+    {
+     "tribunal": "TRE-RS",
+     "resultado": 83.0,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "geral (maior IDS do Poder Judiciário e 1º da Justiça Eleitoral no 8º Balanço)",
+     "premiado": "Prêmio Juízo Verde 2024 – Desempenho, eixo I (melhor resultado no IDS)",
+     "detalhes": {
+      "I_IDS_segmento": "Justiça Eleitoral",
+      "I_IDS_posicao_segmento": 1,
+      "I_IDS_maior_do_judiciario": "sim"
+     }
+    },
+    {
+     "tribunal": "TJMG",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "categoria (eixo II – produtividade na área ambiental, Justiça Estadual)",
+     "premiado": "Prêmio Juízo Verde 2024 – Desempenho, eixo II (produtividade na área ambiental, Justiça Estadual)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRF3",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "categoria (eixo II – produtividade na área ambiental, Justiça Federal)",
+     "premiado": "Prêmio Juízo Verde 2024 – Desempenho, eixo II (produtividade na área ambiental, Justiça Federal)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRT11",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": "Prêmio Juízo Verde 2024 – Boas Práticas",
+     "detalhes": {
+      "BP_pratica": "Barco Escola"
+     }
+    }
+   ]
+  },
+  {
+   "sigla": "VERDE",
+   "ano": 2025,
+   "edicao": "Prêmio Juízo Verde 2025 (4ª edição) – Portaria Presidência CNJ nº 87/2025",
+   "indicador": "Premiação (selo honorífico). 'resultado' só para os premiados no eixo I da modalidade Desempenho = IDS (%) do tribunal no Balanço da Sustentabilidade de referência (critério do eixo I); premiados no eixo II (produtividade ambiental, TJs e TRFs) e em Boas Práticas têm resultado = null, pois a nota padronizada e os indicadores do eixo II não foram obtidos",
+   "unidade": "%",
+   "maximo": 100,
+   "fonte": "https://www.cnj.jus.br/iniciativas-em-meio-ambiente-cnj-entrega-premio-juizo-verde-a-vencedores/ ; https://www.cnj.jus.br/juizo-verde-tribunais-se-destacam-pela-celeridade-no-julgamento-de-processos-ambientais/ ; https://www.cnj.jus.br/transicao-energetica-destaca-atuacao-de-tribunais-na-promocao-da-sustentabilidade-ambiental/ ; IDS: https://www.cnj.jus.br/wp-content/uploads/2025/06/9o-balanco-da-sustentabilidade-do-poder-judiciario.pdf (Tabelas 3 e 4)",
+   "publicado_em": "2025-06-30",
+   "observacao": "Outorga em 30/6/2025 (3ª edição do Judiciário Sustentável). Eixo I: IDS do 9º Balanço (ano-base 2024); o CNJ premiou dois tribunais no IDS ('as primeiras colocações'): TJRR (83,8%, maior IDS do Judiciário) e TRT4 (80,3%, 1º da Justiça do Trabalho), embora o art. 6º da Port. 87/2025 fale em 'o tribunal' de melhor resultado geral. Valores do 9º Balanço com uma casa decimal. Eixo II (art. 7º): média dos indicadores padronizados (0 a 1) de (I) IAD ambiental de 1º/4/2024 a 31/3/2025 e (II) % de processos ambientais ingressados até 31/12/2021 julgados no período. Notícia de 30/6/2025: 'o primeiro lugar ficou, respectivamente, com o TJPE e o TRF-5'. Resultados completos por tribunal apenas em https://justica-em-numeros.cnj.jus.br/juizo-verde-2025/ (bloqueado).",
+   "codigos": {
+    "I_IDS_segmento": "Segmento de Justiça em que o tribunal aparece na tabela do IDS do Balanço de referência",
+    "I_IDS_posicao_segmento": "Posição do tribunal no ranking do IDS do seu segmento no Balanço de referência",
+    "I_IDS_maior_do_judiciario": "Balanço/notícia do CNJ afirma que foi o maior IDS de todo o Poder Judiciário",
+    "BP_pratica": "Nome da prática premiada na modalidade Boas Práticas"
+   },
+   "resultados": [
+    {
+     "tribunal": "TJRR",
+     "resultado": 83.8,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "geral (maior IDS do Poder Judiciário e 1º da Justiça Estadual no 9º Balanço)",
+     "premiado": "Prêmio Juízo Verde 2025 – Desempenho, eixo I (IDS)",
+     "detalhes": {
+      "I_IDS_segmento": "Justiça Estadual",
+      "I_IDS_posicao_segmento": 1,
+      "I_IDS_maior_do_judiciario": "sim"
+     }
+    },
+    {
+     "tribunal": "TRT4",
+     "resultado": 80.3,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "segmento (1º da Justiça do Trabalho no IDS do 9º Balanço)",
+     "premiado": "Prêmio Juízo Verde 2025 – Desempenho, eixo I (IDS)",
+     "detalhes": {
+      "I_IDS_segmento": "Justiça do Trabalho",
+      "I_IDS_posicao_segmento": 1
+     }
+    },
+    {
+     "tribunal": "TJPE",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "categoria (eixo II – produtividade na área ambiental, Justiça Estadual)",
+     "premiado": "Prêmio Juízo Verde 2025 – Desempenho, eixo II (produtividade na área ambiental, Justiça Estadual)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRF5",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "categoria (eixo II – produtividade na área ambiental, Justiça Federal)",
+     "premiado": "Prêmio Juízo Verde 2025 – Desempenho, eixo II (produtividade na área ambiental, Justiça Federal)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-RJ",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": "Prêmio Juízo Verde 2025 – Boas Práticas (iniciativas inovadoras em sustentabilidade na perspectiva ambiental)",
+     "detalhes": {
+      "BP_pratica": "TRE-RJ + Verde"
+     }
+    }
+   ]
+  },
+  {
+   "sigla": "VERDE",
+   "ano": 2026,
+   "edicao": "Prêmio Juízo Verde 2026 – Portaria Presidência CNJ nº 134/2026",
+   "indicador": "Premiação (selo honorífico). 'resultado' só para os premiados no eixo I da modalidade Desempenho = IDS (%) do tribunal no Balanço da Sustentabilidade de referência (critério do eixo I); premiados no eixo II (produtividade ambiental, TJs e TRFs) e em Boas Práticas têm resultado = null, pois a nota padronizada e os indicadores do eixo II não foram obtidos",
+   "unidade": "%",
+   "maximo": 100,
+   "fonte": "https://www.cnj.jus.br/cnj-entrega-premio-juizo-verde-a-iniciativas-de-destaque-na-area-ambiental/ ; IDS: https://www.cnj.jus.br/wp-content/uploads/2026/08/10o-balanco-da-sustentabilidade-do-poder-judiciario-2026.pdf (Tabelas 2 e 6 e texto 'Resultados do IDS')",
+   "publicado_em": "2026-08-14",
+   "observacao": "Vencedores anunciados em 14/8/2026 na 4ª edição do Judiciário Sustentável (notícia publicada em 17/8/2026; a notícia fala em 'cinco iniciativas' mas lista seis tribunais). Eixo I: IDS do 10º Balanço (ano-base 2025): TRE-RR 80,75% (maior do Judiciário); a notícia também reconhece o TJAM 'pelos Indicadores de Desempenho da Sustentabilidade (IDS) no âmbito da Justiça Estadual' (78,26%, 1º da Justiça Estadual). Eixo II (art. 7º da Port. 134/2026): média dos indicadores padronizados (0 a 1) de (I) IAD ambiental de 1º/5/2025 a 30/4/2026, (II) variação dos casos pendentes brutos ambientais (CP abr/2026 / CP abr/2025 - 1) e (III) tempo médio dos pendentes brutos em 30/4/2026. Resultados completos por tribunal apenas em https://justica-em-numeros.cnj.jus.br/juizo-verde-2026/ (bloqueado).",
+   "codigos": {
+    "I_IDS_segmento": "Segmento de Justiça em que o tribunal aparece na tabela do IDS do Balanço de referência",
+    "I_IDS_posicao_segmento": "Posição do tribunal no ranking do IDS do seu segmento no Balanço de referência",
+    "I_IDS_maior_do_judiciario": "Balanço/notícia do CNJ afirma que foi o maior IDS de todo o Poder Judiciário",
+    "BP_pratica": "Nome da prática premiada na modalidade Boas Práticas"
+   },
+   "resultados": [
+    {
+     "tribunal": "TRE-RR",
+     "resultado": 80.75,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "geral (maior IDS do Poder Judiciário e 1º da Justiça Eleitoral no 10º Balanço)",
+     "premiado": "Prêmio Juízo Verde 2026 – Desempenho, eixo I (melhor resultado no IDS)",
+     "detalhes": {
+      "I_IDS_segmento": "Justiça Eleitoral",
+      "I_IDS_posicao_segmento": 1,
+      "I_IDS_maior_do_judiciario": "sim"
+     }
+    },
+    {
+     "tribunal": "TJAM",
+     "resultado": 78.26,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "segmento (1º da Justiça Estadual no IDS do 10º Balanço)",
+     "premiado": "Prêmio Juízo Verde 2026 – Desempenho, IDS no âmbito da Justiça Estadual",
+     "detalhes": {
+      "I_IDS_segmento": "Justiça Estadual",
+      "I_IDS_posicao_segmento": 1
+     }
+    },
+    {
+     "tribunal": "TJAC",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "categoria (eixo II – produtividade na área ambiental, Justiça Estadual)",
+     "premiado": "Prêmio Juízo Verde 2026 – Desempenho, eixo II (indicadores de produtividade na área ambiental, Justiça Estadual)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRF6",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": 1,
+     "posicao_escopo": "categoria (eixo II – produtividade na área ambiental, Justiça Federal)",
+     "premiado": "Prêmio Juízo Verde 2026 – Desempenho, eixo II (indicadores de produtividade ambiental, Justiça Federal)",
+     "detalhes": {}
+    },
+    {
+     "tribunal": "TRE-PI",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": "Prêmio Juízo Verde 2026 – Boas Práticas",
+     "detalhes": {
+      "BP_pratica": "Selo Partido Sustentável 2024"
+     }
+    },
+    {
+     "tribunal": "TRF4",
+     "resultado": null,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": "Prêmio Juízo Verde 2026 – Boas Práticas",
+     "detalhes": {
+      "BP_pratica": "Reparação de Danos Ambientais – Caso Petrobras"
+     }
+    }
+   ]
+  },
+  {
+   "sigla": "TRANSP",
+   "ano": 2024,
+   "edicao": "Ranking da Transparência do Poder Judiciário 2024 (7ª edição) – Portaria CNJ nº 25, de 17/01/2024",
+   "indicador": "% de atendimento dos itens avaliados (86 itens em 10 temas), acrescido de até 2 pontos de bônus por organização/facilidade de acesso aos itens de cada tema (art. 5º, §§ 1º-2º, Portaria 25/2024)",
+   "unidade": "%",
+   "maximo": 102,
+   "fonte": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf ; https://www.cnj.jus.br/13-anos-da-lai-tribunal-do-df-reafirma-compromisso-com-a-transparencia-publica/ (painel completo, inacessível: https://paineisanalytics.cnj.jus.br/single/?appid=c445d22f-feaf-4342-92f8-4818c91765dd&sheet=cf4ebee3-5678-46e2-8e20-cda91a069d40)",
+   "publicado_em": "2024-08-21",
+   "observacao": "Resultado FINAL (após impugnações), divulgado em 21/08/2024 na 2ª Reunião Preparatória do 18º ENPJ; preliminar em 14/06/2024. Máximo possível = 102% (100% dos itens + 2 pontos de organização em temas). Classificação por 6 categorias (Estadual, Federal, Trabalho, Militar Estadual, Eleitoral, Tribunal Superior e Conselho) e geral. O CNJ só publicou, em texto, os 11 órgãos com 102% (1º lugar empatado em suas categorias), o TJMMG (100,57%, maior da Militar Estadual) e o TRF2 (99,24%, maior da Federal); TJDFT (101,87%) vem de notícia do próprio TJDFT republicada no Portal do CNJ. Percentuais e posições dos demais órgãos estão apenas no painel Qlik (bloqueado). A notícia do resultado preliminar informou que os tribunais com sede no RS receberiam menção honrosa em razão da calamidade climática (sem lista nominal). Edição 2024 não previa certificado (Portaria 25/2024 não tem o artigo do certificado).",
+   "codigos": {
+    "_nota": "Itens do Anexo da portaria da edição (nº – tema: texto resumido (pontos)); 86 itens, soma 217 pontos. Não há valores por item nos 'detalhes' porque a avaliação item a item por tribunal só existe no painel Qlik (inacessível).",
+    "1": "Gestão: Planejamento Estratégico Institucional publicado evidenciando objetivos estratégicos, metas, indicadores de desempenho? (3 pt)",
+    "2": "Gestão: Os resultados do Planejamento Estratégico Institucional alcançados pelo órgão? (3 pt)",
+    "3": "Gestão: O registro das competências e responsabilidades do órgão? (3 pt)",
+    "4": "Gestão: Estrutura organizacional, demonstrada de forma textual ou gráfica, que apresente claramente a relação hierárquica entre as unidades? (2 pt)",
+    "5": "Gestão: Os atos normativos expedidos pelo órgão? (3 pt)",
+    "6": "Gestão: Os dados gerais para o acompanhamento de programas, ações e projetos? (3 pt)",
+    "7": "Gestão: Há campo/espaço Estatística na página principal do órgão, com vistas a reunir dados abertos, Painéis de Business Intelligence e Relatório... (3 pt)",
+    "8": "Gestão: O site dispõe de mecanismo que possibilite o acompanhamento dos respectivos procedimentos e processos administrativos instaurados que não... (3 pt)",
+    "9": "Audiências e Sessões: As audiências públicas, consultas públicas ou outras formas de participação popular? (1 pt)",
+    "10": "Audiências e Sessões: O calendário das sessões colegiadas? (3 pt)",
+    "11": "Audiências e Sessões: A pauta de julgamentos? (3 pt)",
+    "12": "Audiências e Sessões: O site transmite ao vivo, pela internet, as sessões dos órgãos colegiados? (3 pt)",
+    "13": "Audiências e Sessões: O órgão publica os vídeos das sessões dos colegiados? (3 pt)",
+    "14": "Audiências e Sessões: Resultados e atas das reuniões das comissões? (3 pt)",
+    "15": "SIC: Telefone das unidades e horários de atendimento? (1 pt)",
+    "16": "SIC: O campo denominado ‘Serviço de Informações ao Cidadão’ na página inicial? (3 pt)",
+    "17": "SIC: O sítio eletrônico tem uma dimensão denominada \"Carta de Serviços ao Cidadão\"? (1 pt)",
+    "18": "SIC: Há indicação do órgão ou unidade orgânica responsável pelo SIC? (3 pt)",
+    "19": "SIC: Existe indicação precisa no site de funcionamento de um Serviço de Informações ao Cidadão (SIC) a que o cidadão possa entregar pessoalmen... (2 pt)",
+    "20": "SIC: Existe indicação precisa no site de funcionamento de um Serviço de Informações ao Cidadão (SIC) no qual o cidadão possa enviar pedidos de... (3 pt)",
+    "21": "SIC: O site indica a possibilidade de acompanhamento posterior do pedido de acesso à informação? (2 pt)",
+    "22": "SIC: As Respostas às perguntas mais frequentes da sociedade (FAQ)? (1 pt)",
+    "23": "SIC: Relatório estatístico anual contendo a quantidade de pedidos de informação recebidos, atendidos e indeferidos, bem como informações genér... (1 pt)",
+    "24": "SIC: Link de acesso aos principais serviços de atendimento ao usuário? (PJE, Balcão Virtual, Primeiro Atendimento/Juizados Especiais) (3 pt)",
+    "25": "Ouvidoria: O site disponibiliza serviço que permita o registro de denúncias e reclamações? (3 pt)",
+    "26": "Ouvidoria: O site disponibiliza serviço que permita o acompanhamento de denúncias e reclamações? (2 pt)",
+    "27": "Ouvidoria: O site disponibiliza avaliação do serviço de registro de denúncias e reclamações? (2 pt)",
+    "28": "TIC: O órgão publica o Plano Diretor de Tecnologia da Informação e Comunicação – PDTIC vigente? (3 pt)",
+    "29": "TIC: O órgão publica o Plano de Contratações de Soluções de TIC vigente? (3 pt)",
+    "30": "TIC: O órgão possui Painel visual de informações relacionadas à Tecnologia da Informação e Comunicação, que permita ao usuário filtrar, consul... (3 pt)",
+    "31": "TIC: O portal (sítio) institucional possibilita a extração de relatórios em diversos formatos eletrônicos, preferencialmente abertos, e não pr... (2 pt)",
+    "32": "TIC: O portal (sítio) institucional possibilita o acesso automatizado por sistemas externos (ex: webservices ou api’s) em formatos abertos, es... (2 pt)",
+    "33": "Gestão Orçamentária: Mensalmente, os dados de sua gestão orçamentária e financeira, na forma do Anexo I da Resolução CNJ nº 102/2009? (Não se aplica ao CSJT) (3 pt)",
+    "34": "Gestão Orçamentária: Mensalmente, os dados de sua gestão orçamentária e financeira, na forma do Anexo II da Resolução CNJ nº 102/2009? (Não se aplica ao CSJT) (3 pt)",
+    "35": "Gestão Orçamentária: A íntegra do quadro de detalhamento da despesa da Proposta Orçamentária com a distribuição dos recursos por grau de jurisdição? (Não se a... (3 pt)",
+    "36": "Gestão Orçamentária: A íntegra do quadro de detalhamento da despesa da Lei Orçamentária com a distribuição dos recursos por grau de jurisdição? (Não se aplica... (3 pt)",
+    "37": "Gestão Orçamentária: O Mapa Demonstrativo da Execução Orçamentária do ano anterior, com indicação das despesas realizadas por grau de jurisdição? (Não se apli... (3 pt)",
+    "38": "Gestão Orçamentária: O ‘Relatório de Gestão Fiscal’? (Não se aplica ao CSJT) (3 pt)",
+    "39": "Gestão Orçamentária: O mapa anual dos precatórios? (Não se aplica a TREs, STM, TSE, CJF, CSJT, CNJ e TST) (3 pt)",
+    "40": "Gestão Orçamentária: A relação dos contratados, com os respectivos valores pagos nos últimos três anos, exceto os sigilosos, nos termos da legislação? (2 pt)",
+    "41": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos ‘Estudos Técnicos Preliminares da Contratação’, desde que não tenham sido considerados sigilosos? (2 pt)",
+    "42": "Licitações, Contratos e Instr. de Cooperação: A íntegra do Mapa Comparativo de Preços, documento que contém a informação conclusiva sobre o ‘Valor Estimado da Licitação’, desde que nã... (2 pt)",
+    "43": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos editais de licitação com os respectivos anexos (o anexo do edital inclui projeto básico ou termo de referência, minuta da a... (2 pt)",
+    "44": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos questionamentos apresentados entre a publicação do Edital e a abertura da sessão pública? (2 pt)",
+    "45": "Licitações, Contratos e Instr. de Cooperação: A íntegra das impugnações apresentadas entre a publicação do Edital e a abertura da sessão pública? (2 pt)",
+    "46": "Licitações, Contratos e Instr. de Cooperação: O nome do vencedor da licitação? (2 pt)",
+    "47": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos contratos firmados? (3 pt)",
+    "48": "Licitações, Contratos e Instr. de Cooperação: A integra dos instrumentos que substituem o contrato? (2 pt)",
+    "49": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos Termos Aditivos assinados? (3 pt)",
+    "50": "Licitações, Contratos e Instr. de Cooperação: A íntegra do Projeto Básico, Termo de Referência e documento similar, desde que não tenha sido considerado sigiloso? (3 pt)",
+    "51": "Licitações, Contratos e Instr. de Cooperação: A íntegra da autorização da dispensa ou inexigibilidade de licitação, desde que não tenha sido considerada sigilosa? (3 pt)",
+    "52": "Licitações, Contratos e Instr. de Cooperação: O órgão publica no sítio eletrônico a íntegra dos instrumentos de cooperação (convênios, termos de cooperação, de compromisso, protocolo... (3 pt)",
+    "53": "Gestão de Pessoas: O Anexo III-a da Resolução CNJ nº 102/2009? (3 pt)",
+    "54": "Gestão de Pessoas: O Anexo III-b da Resolução CNJ nº 102/2009? (3 pt)",
+    "55": "Gestão de Pessoas: O Anexo III-c da Resolução CNJ nº 102/2009? (3 pt)",
+    "56": "Gestão de Pessoas: Alínea “a” (3 pt)",
+    "57": "Gestão de Pessoas: Alínea “b” (3 pt)",
+    "58": "Gestão de Pessoas: Alínea “c” (2 pt)",
+    "59": "Gestão de Pessoas: Alínea “d” (3 pt)",
+    "60": "Gestão de Pessoas: Alínea “e” (Não se aplica a TRE's e TSE) (3 pt)",
+    "61": "Gestão de Pessoas: Alínea “f” (Não se aplica a TRE's e TSE) (3 pt)",
+    "62": "Gestão de Pessoas: Alínea “g” (2 pt)",
+    "63": "Gestão de Pessoas: Alínea “h” (3 pt)",
+    "64": "Gestão de Pessoas: O Anexo V da Resolução CNJ nº 102/2009? (2 pt)",
+    "65": "Gestão de Pessoas: O Anexo VI da Resolução CNJ nº 102/2009? (3 pt)",
+    "66": "Gestão de Pessoas: O Anexo VII da Resolução CNJ nº 102/2009? (2 pt)",
+    "67": "Gestão de Pessoas: Semestralmente, a Tabela de Lotação de Pessoal (TLP), na qual constem todas as unidades administrativas e judiciárias, com identificação... (1 pt)",
+    "68": "Gestão de Pessoas: A relação de membros e servidores que se encontram afastados para o exercício de funções em outros órgãos da Administração Pública? (2 pt)",
+    "69": "Gestão de Pessoas: A remuneração e os proventos de membros, servidores, ativo, aposentado, pensionista e colaboradores? (3 pt)",
+    "70": "Gestão de Pessoas: Mensalmente, as diárias e passagens concedidas, por nome e cargo do favorecido, além de data, destino, motivo da viagem e valor das diári... (3 pt)",
+    "71": "Gestão de Pessoas: O tribunal divulga os nomes dos servidores que atuam no regime de teletrabalho, com atualização mínima semestral? (2 pt)",
+    "72": "Gestão de Pessoas: O tribunal divulga na internet a relação dos profissionais ou órgãos cadastrados no Cadastro Eletrônico de Peritos e Órgãos Técnicos ou C... (2 pt)",
+    "73": "Auditoria e Prestação de Contas: Prestações de contas do ano anterior? (2 pt)",
+    "74": "Auditoria e Prestação de Contas: Relatório Anual das Atividades Exercidas? (3 pt)",
+    "75": "Auditoria e Prestação de Contas: Certificado de Auditoria contendo o Parecer do Órgão de Controle Interno (órgãos federais) e demais exigências da legislação de prestação... (3 pt)",
+    "76": "Auditoria e Prestação de Contas: Publicação da decisão quanto à regularidade das contas proferida pelo Órgão de Controle Externo? (1 pt)",
+    "77": "Auditoria e Prestação de Contas: Plano Anual de Auditoria (PAA)? (3 pt)",
+    "78": "Auditoria e Prestação de Contas: Plano Anual de Capacitação de Auditoria (PAC-Aud)? (3 pt)",
+    "79": "Sustentabilidade e Acessibilidade: O Plano de Logística Sustentável (PLS)? (3 pt)",
+    "80": "Sustentabilidade e Acessibilidade: O plano de ação do PLS? (3 pt)",
+    "81": "Sustentabilidade e Acessibilidade: O relatório anual de desempenho do PLS? (3 pt)",
+    "82": "Sustentabilidade e Acessibilidade: A composição e o contato da Comissão Gestora do PLS? (1 pt)",
+    "83": "Sustentabilidade e Acessibilidade: O órgão utiliza intérprete de linguagem brasileira de sinais em manifestações públicas? (3 pt)",
+    "84": "Sustentabilidade e Acessibilidade: O órgão usa legenda em manifestações públicas? (3 pt)",
+    "85": "Sustentabilidade e Acessibilidade: O órgão usa audiodescrição em manifestações públicas? (1 pt)",
+    "86": "Sustentabilidade e Acessibilidade: O portal (sítio) institucional permite o acesso ao conteúdo para pessoas com deficiência, em atendimento ao estabelecido pela Resolução C... (3 pt)"
+   },
+   "resultados": [
+    {
+     "tribunal": "TJAM",
+     "resultado": 102.0,
+     "maximo": null,
+     "classificacao": "pontuação máxima (100% dos itens + 2 pontos de organização)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TJBA",
+     "resultado": 102.0,
+     "maximo": null,
+     "classificacao": "pontuação máxima (100% dos itens + 2 pontos de organização)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TJGO",
+     "resultado": 102.0,
+     "maximo": null,
+     "classificacao": "pontuação máxima (100% dos itens + 2 pontos de organização)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TJPA",
+     "resultado": 102.0,
+     "maximo": null,
+     "classificacao": "pontuação máxima (100% dos itens + 2 pontos de organização)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TRT4",
+     "resultado": 102.0,
+     "maximo": null,
+     "classificacao": "pontuação máxima (100% dos itens + 2 pontos de organização)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TRT8",
+     "resultado": 102.0,
+     "maximo": null,
+     "classificacao": "pontuação máxima (100% dos itens + 2 pontos de organização)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TRT20",
+     "resultado": 102.0,
+     "maximo": null,
+     "classificacao": "pontuação máxima (100% dos itens + 2 pontos de organização)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TRE-AP",
+     "resultado": 102.0,
+     "maximo": null,
+     "classificacao": "pontuação máxima (100% dos itens + 2 pontos de organização)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TRE-CE",
+     "resultado": 102.0,
+     "maximo": null,
+     "classificacao": "pontuação máxima (100% dos itens + 2 pontos de organização)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TRE-MS",
+     "resultado": 102.0,
+     "maximo": null,
+     "classificacao": "pontuação máxima (100% dos itens + 2 pontos de organização)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TST",
+     "resultado": 102.0,
+     "maximo": null,
+     "classificacao": "pontuação máxima (100% dos itens + 2 pontos de organização)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Tribunal Superior e Conselho (empate no 1º lugar)",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TJMMG",
+     "resultado": 100.57,
+     "maximo": null,
+     "classificacao": "maior percentual da categoria Militar Estadual",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Militar Estadual",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TRF2",
+     "resultado": 99.24,
+     "maximo": null,
+     "classificacao": "maior percentual da Justiça Federal (1º lugar do ramo no relatório da 2ª Reunião Preparatória)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Federal",
+     "premiado": null,
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/quase-todos-os-tribunais-atendem-a-mais-de-90-dos-itens-do-ranking-da-transparencia-2024/ ; https://www.cnj.jus.br/wp-content/uploads/2024/10/relatorio-2a-reuniao-preparatoria-18-enpj.pdf"
+     }
+    },
+    {
+     "tribunal": "TJDFT",
+     "resultado": 101.87,
+     "maximo": null,
+     "classificacao": null,
+     "posicao": null,
+     "posicao_escopo": null,
+     "premiado": null,
+     "detalhes": {
+      "observação": "Percentual citado em notícia do TJDFT republicada no Portal do CNJ (Notícias do Judiciário, 22/05/2025); posição não informada.",
+      "fonte do número": "https://www.cnj.jus.br/13-anos-da-lai-tribunal-do-df-reafirma-compromisso-com-a-transparencia-publica/"
+     }
+    }
+   ]
+  },
+  {
+   "sigla": "TRANSP",
+   "ano": 2025,
+   "edicao": "Ranking da Transparência do Poder Judiciário 2025 (8ª edição) – Portaria Presidência CNJ nº 406, de 29/11/2024",
+   "indicador": "% de cumprimento dos itens aplicáveis (87 itens em 10 temas; avaliação de ofício pelo CNJ em abr-mai/2025)",
+   "unidade": "%",
+   "maximo": 100,
+   "fonte": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf (painel completo, inacessível: https://paineisanalytics.cnj.jus.br/single/?appid=e74d72f5-b27d-41b4-8827-d448ef713972&sheet=cf4ebee3-5678-46e2-8e20-cda91a069d40)",
+   "publicado_em": "2025-08-20",
+   "observacao": "Resultado FINAL (após impugnações), divulgado em 20/08/2025 na 2ª Reunião Preparatória do 19º ENPJ; preliminar em 06/06/2025. Sem bônus de organização (itens desorganizados simplesmente não pontuam): máximo 100%. O CNJ só publicou, em texto, a lista nominal dos 19 órgãos com 100% (empatados no 1º lugar de suas categorias; receberam certificado). Percentuais e posições dos demais estão apenas no painel Qlik (bloqueado). Divergência entre fontes do CNJ: relatório da 2ª Reunião Preparatória 2025 diz que 74 órgãos superaram 95%; o relatório de 2026 fala em 75 em 2025.",
+   "codigos": {
+    "_nota": "Itens do Anexo da portaria da edição (nº – tema: texto resumido (pontos)); 87 itens, soma 213 pontos. Não há valores por item nos 'detalhes' porque a avaliação item a item por tribunal só existe no painel Qlik (inacessível).",
+    "1": "Gestão: Planejamento Estratégico Institucional publicado evidenciando objetivos estratégicos, metas, indicadores de desempenho? (3 pt)",
+    "2": "Gestão: Os resultados do Planejamento Estratégico Institucional alcançados pelo órgão? (3 pt)",
+    "3": "Gestão: O registro das competências e responsabilidades do órgão? (3 pt)",
+    "4": "Gestão: Estrutura organizacional, demonstrada de forma textual ou gráfica, que apresente claramente a relação hierárquica entre as unidades? (2 pt)",
+    "5": "Gestão: Os atos normativos expedidos pelo órgão? (3 pt)",
+    "6": "Gestão: Os dados gerais para o acompanhamento de programas, ações e projetos? (3 pt)",
+    "7": "Gestão: Há campo/espaço Estatística na página principal do órgão, com vistas a reunir, no mínimo, os dados das metas, despesas e dados orçamentár... (3 pt)",
+    "8": "Gestão: O sítio eletrônico dispõe de mecanismo que possibilite o acompanhamento dos respectivos procedimentos e processos administrativos instaur... (3 pt)",
+    "9": "Audiências e Sessões: As audiências públicas, consultas públicas ou outras formas de participação popular? (1 pt)",
+    "10": "Audiências e Sessões: O calendário das sessões colegiadas? (3 pt)",
+    "11": "Audiências e Sessões: A pauta de julgamentos? (3 pt)",
+    "12": "Audiências e Sessões: O sítio eletrônico transmite ao vivo, pela internet, as sessões dos órgãos colegiados? (3 pt)",
+    "13": "Audiências e Sessões: O órgão publica os vídeos das sessões dos colegiados? (3 pt)",
+    "14": "Audiências e Sessões: Resultados e atas das reuniões das comissões? (3 pt)",
+    "15": "SIC: Telefone das unidades e horários de atendimento? (1 pt)",
+    "16": "SIC: O campo denominado ‘Serviço de Informações ao Cidadão’ na página inicial? (3 pt)",
+    "17": "SIC: O sítio eletrônico tem uma dimensão denominada \"Carta de Serviços ao Cidadão\"? (1 pt)",
+    "18": "SIC: Há indicação do órgão ou unidade orgânica responsável pelo SIC? (3 pt)",
+    "19": "SIC: Existe indicação precisa no sítio eletrônico de funcionamento de um Serviço de Informações ao Cidadão (SIC) a que o cidadão possa entrega... (2 pt)",
+    "20": "SIC: Existe indicação precisa no sítio eletrônico de funcionamento de um Serviço de Informações ao Cidadão (SIC) no qual o cidadão possa envia... (3 pt)",
+    "21": "SIC: O sítio eletrônico indica a possibilidade de acompanhamento posterior do pedido de acesso à informação? (2 pt)",
+    "22": "SIC: O tribunal informa a possibilidade de interposição de recurso contra o indeferimento de pedido de acesso à informação ou às razões da neg... (3 pt)",
+    "23": "SIC: As Respostas às perguntas mais frequentes da sociedade (FAQ)? (1 pt)",
+    "24": "SIC: Relatório estatístico anual contendo a quantidade de pedidos de informação recebidos, atendidos e indeferidos, bem como informações genér... (1 pt)",
+    "25": "SIC: Link de acesso aos principais serviços de atendimento ao usuário? (PJE, Balcão Virtual, Primeiro Atendimento/Juizados Especiais) (3 pt)",
+    "26": "Ouvidoria: O sítio eletrônico disponibiliza página da Ouvidoria, que permita o registro de denúncias, reclamações e outros tipos de manifestação? (3 pt)",
+    "27": "Ouvidoria: O sítio eletrônico indica a possibilidade de acompanhamento de manifestações registradas na Ouvidoria? (2 pt)",
+    "28": "Ouvidoria: O sítio eletrônico disponibiliza avaliação do serviço prestado pela Ouvidoria? (2 pt)",
+    "29": "TIC: O órgão publica o Plano Diretor de Tecnologia da Informação e Comunicação – PDTIC vigente? (3 pt)",
+    "30": "TIC: O órgão publica o Plano de Contratações de Soluções de TIC vigente? (3 pt)",
+    "31": "TIC: O órgão possui Painel visual de informações relacionadas à Tecnologia da Informação e Comunicação, que permita ao usuário filtrar, consul... (3 pt)",
+    "32": "TIC: O sítio eletrônico institucional possibilita a extração de relatórios em diversos formatos eletrônicos, preferencialmente abertos, e não... (2 pt)",
+    "33": "TIC: O sítio eletrônico institucional possibilita o acesso automatizado por sistemas externos (ex: webservices ou api’s) em formatos abertos,... (2 pt)",
+    "34": "Gestão Orçamentária e Financeira: Mensalmente, os dados de sua gestão orçamentária e financeira, na forma do Anexo I da Resolução CNJ nº 102/2009? (Não se aplica ao CSJT) (3 pt)",
+    "35": "Gestão Orçamentária e Financeira: Mensalmente, os dados de sua gestão orçamentária e financeira, na forma do Anexo II da Resolução CNJ nº 102/2009? (Não se aplica ao CSJT) (3 pt)",
+    "36": "Gestão Orçamentária e Financeira: A íntegra do quadro de detalhamento da despesa da Proposta Orçamentária com a distribuição dos recursos por grau de jurisdição? (Não se a... (3 pt)",
+    "37": "Gestão Orçamentária e Financeira: A íntegra do quadro de detalhamento da despesa da Lei Orçamentária com a distribuição dos recursos por grau de jurisdição? (Não se aplica... (3 pt)",
+    "38": "Gestão Orçamentária e Financeira: O Mapa Demonstrativo da Execução Orçamentária do ano anterior, com indicação das despesas realizadas por grau de jurisdição? (Não se apli... (3 pt)",
+    "39": "Gestão Orçamentária e Financeira: O ‘Relatório de Gestão Fiscal’? (Não se aplica ao CSJT) (3 pt)",
+    "40": "Gestão Orçamentária e Financeira: O mapa anual dos precatórios? (Não se aplica a TREs, STM, TSE, CJF, CSJT, CNJ e TST) (3 pt)",
+    "41": "Gestão Orçamentária e Financeira: A relação dos contratados, com os respectivos valores pagos nos últimos três anos, exceto os sigilosos, nos termos da legislação? (2 pt)",
+    "42": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos ‘Estudos Técnicos Preliminares da Contratação’, desde que não tenham sido considerados sigilosos? (2 pt)",
+    "43": "Licitações, Contratos e Instr. de Cooperação: A íntegra do Mapa Comparativo de Preços, documento que contém a informação conclusiva sobre o valor estimado da Licitação, Dispensa de Li... (2 pt)",
+    "44": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos editais de licitação com os respectivos anexos (o anexo do edital inclui projeto básico ou termo de referência, minuta da a... (2 pt)",
+    "45": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos pedidos de esclarecimento apresentados entre a publicação do Edital e a abertura da sessão pública? (2 pt)",
+    "46": "Licitações, Contratos e Instr. de Cooperação: A íntegra das impugnações apresentadas entre a publicação do Edital e a abertura da sessão pública? (2 pt)",
+    "47": "Licitações, Contratos e Instr. de Cooperação: O nome do vencedor da licitação? (2 pt)",
+    "48": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos contratos firmados? (3 pt)",
+    "49": "Licitações, Contratos e Instr. de Cooperação: A integra dos instrumentos que substituem o contrato? (2 pt)",
+    "50": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos Termos Aditivos assinados? (3 pt)",
+    "51": "Licitações, Contratos e Instr. de Cooperação: A íntegra do Projeto Básico, Termo de Referência e documento similar, desde que não tenha sido considerado sigiloso? (3 pt)",
+    "52": "Licitações, Contratos e Instr. de Cooperação: A íntegra da autorização da dispensa ou inexigibilidade de licitação, desde que não tenha sido considerada sigilosa? (3 pt)",
+    "53": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos instrumentos de cooperação (convênios, termos de cooperação, de compromisso, protocolo de intenções, acordos de cooperação... (3 pt)",
+    "54": "Gestão de Pessoas: O Anexo III-a da Resolução CNJ nº 102/2009 (estrutura remuneratória dos cargos efetivos)? (3 pt)",
+    "55": "Gestão de Pessoas: O Anexo III-b da Resolução CNJ nº 102/2009 (estrutura remuneratória dos cargos em comissão e das funções de confiança)? (3 pt)",
+    "56": "Gestão de Pessoas: O Anexo III-c da Resolução CNJ nº 102/2009 (estrutura remuneratória de membros da magistratura)? (3 pt)",
+    "57": "Gestão de Pessoas: Alínea “a” (cargos efetivos do quadro de pessoal do órgão) (2 pt)",
+    "58": "Gestão de Pessoas: Alínea “b” (cargos em comissão e funções de confiança do quadro de pessoal do órgão) (2 pt)",
+    "59": "Gestão de Pessoas: Alínea “c” (origem funcional dos(as) ocupantes de cargos em comissão e funções de confiança) (1 pt)",
+    "60": "Gestão de Pessoas: Alínea “d” (situação funcional dos(as) servidores(as) ativos(as) do quadro de pessoal do órgão) (1 pt)",
+    "61": "Gestão de Pessoas: Alínea “e” (cargos de magistrados(as) do quadro de pessoal do órgão) (Não se aplica a TRE's e TSE) (2 pt)",
+    "62": "Gestão de Pessoas: Alínea “f” (situação funcional dos(as) magistrados(as) ativos(as) do quadro de pessoal do órgão) (Não se aplica a TRE's e TSE) (2 pt)",
+    "63": "Gestão de Pessoas: Alínea “g” (magistrados(as) não integrantes do quadro próprio em exercício no órgão) (2 pt)",
+    "64": "Gestão de Pessoas: Alínea “h” (quantitativos de beneficiários(as) e dependentes de benefícios assistenciais) (3 pt)",
+    "65": "Gestão de Pessoas: O Anexo V da Resolução CNJ nº 102/2009 (divulgação da relação completa de membros da magistratura e demais agentes públicos, efetivos(as)... (1 pt)",
+    "66": "Gestão de Pessoas: O Anexo VI da Resolução CNJ nº 102/2009 (relação completa dos(as) empregados(as) de empresas contratadas, em exercício nos órgãos)? (3 pt)",
+    "67": "Gestão de Pessoas: O Anexo VII da Resolução CNJ nº 102/2009 (divulgação da relação completa de servidores(as) e/ou empregados(as) não integrantes do quadro... (1 pt)",
+    "68": "Gestão de Pessoas: A Tabela de Lotação de Pessoal (TLP) na qual constem todas as unidades administrativas e judiciárias, com identificação nominal dos(as) s... (1 pt)",
+    "69": "Gestão de Pessoas: A relação de membros e servidores(as) que se encontram afastados(as) para o exercício de funções em outros órgãos da Administração Pública? (2 pt)",
+    "70": "Gestão de Pessoas: A remuneração e os proventos de membros, servidores(as), ativo(a), aposentado(a), pensionista e colaboradores(as)? (3 pt)",
+    "71": "Gestão de Pessoas: Mensalmente, as diárias e passagens concedidas, por nome e cargo do(a) favorecido(a), além de data, destino, motivo da viagem e valor das... (3 pt)",
+    "72": "Gestão de Pessoas: O tribunal divulga os nomes dos(as) servidores(as) que atuam no regime de teletrabalho, com atualização mínima semestral? (2 pt)",
+    "73": "Gestão de Pessoas: O tribunal divulga no sítio eletrônico a relação dos(as) profissionais ou órgãos cadastrados no Cadastro Eletrônico de Peritos e Órgãos T... (2 pt)",
+    "74": "Auditoria e Prestação de Contas: Prestações de contas do ano anterior? (2 pt)",
+    "75": "Auditoria e Prestação de Contas: Publicação da decisão quanto à regularidade das contas proferida pelo Órgão de Controle Externo? (3 pt)",
+    "76": "Auditoria e Prestação de Contas: Certificado de Auditoria contendo o Parecer do Órgão de Controle Interno (órgãos federais) e demais exigências da legislação de prestação... (3 pt)",
+    "77": "Auditoria e Prestação de Contas: Plano Anual de Auditoria (PAA)? (1 pt)",
+    "78": "Auditoria e Prestação de Contas: Plano Anual de Capacitação de Auditoria (PAC-Aud)? (3 pt)",
+    "79": "Auditoria e Prestação de Contas: Relatório Anual das Atividades Exercidas? (3 pt)",
+    "80": "Sustentabilidade e Acessibilidade: O Plano de Logística Sustentável (PLS)? (3 pt)",
+    "81": "Sustentabilidade e Acessibilidade: O plano de ação do PLS? (3 pt)",
+    "82": "Sustentabilidade e Acessibilidade: O relatório anual de desempenho do PLS? (3 pt)",
+    "83": "Sustentabilidade e Acessibilidade: A composição e o contato da Comissão Gestora do PLS? (1 pt)",
+    "84": "Sustentabilidade e Acessibilidade: O órgão utiliza intérprete de Língua Brasileira de Sinais (Libras) em manifestações públicas? (3 pt)",
+    "85": "Sustentabilidade e Acessibilidade: O órgão disponibiliza o planejamento das ações de acessibilidade? (3 pt)",
+    "86": "Sustentabilidade e Acessibilidade: O órgão apresenta relatório anual de ações de acessibilidade? (3 pt)",
+    "87": "Sustentabilidade e Acessibilidade: O sítio eletrônico institucional permite o acesso ao conteúdo para pessoas com deficiência, em atendimento ao estabelecido pela Resolução... (3 pt)"
+   },
+   "resultados": [
+    {
+     "tribunal": "TJMA",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TJMT",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TJPA",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TJPE",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRE-MA",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRE-MS",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRE-RJ",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRE-RO",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRE-RR",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRE-SE",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TST",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Tribunal Superior e Conselho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRT2",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRT4",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRT6",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRT7",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRT8",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRT12",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRT18",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    },
+    {
+     "tribunal": "TRT19",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/ranking-da-transparencia-2025-tem-19-tribunais-com-pontuacao-maxima/ ; https://www.cnj.jus.br/wp-content/uploads/2025/10/relatorio-2a-reuniao-preparatoria-19-epnj-v2-2025-09-30.pdf"
+     }
+    }
+   ]
+  },
+  {
+   "sigla": "TRANSP",
+   "ano": 2026,
+   "edicao": "Ranking da Transparência do Poder Judiciário 2026 (9ª edição) – Portaria Presidência CNJ nº 468, de 17/12/2025",
+   "indicador": "% de cumprimento dos itens aplicáveis (83 itens em 11 temas; avaliação de ofício pelo CNJ em abr-mai/2026)",
+   "unidade": "%",
+   "maximo": 100,
+   "fonte": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/ (painel completo, inacessível: https://paineisanalytics.cnj.jus.br/single/?appid=46972d11-c429-4a66-aafa-e3b4790b9b9e&sheet=cf4ebee3-5678-46e2-8e20-cda91a069d40)",
+   "publicado_em": "2026-08-24",
+   "observacao": "Resultado FINAL, divulgado em 24/08/2026 na 2ª Reunião Preparatória do 20º ENPJ; preliminar em 25/06/2026 (20 órgãos com 100%, sem lista nominal). Máximo 100%, sem bônus. Lista nominal dos órgãos com 100% extraída do relatório da 2ª Reunião Preparatória (empatados no 1º lugar de suas categorias; certificado). Inconsistências nas fontes do CNJ: a notícia de 24/08/2026 fala em 44 órgãos com 100% (TRF2, 14 TJs, 12 TREs, 14 TRTs, TST e CSJT), mas o relatório nomeia 15 TJs, 14 TRTs + 1 TRT com resultado \"não divulgado nesta edição em razão de correção interna em curso\", 12 TREs, TRF2, TST e CSJT. Para o Prêmio CNJ de Qualidade: >=95% vale 80 pontos e 100% vale 100 pontos; 78 órgãos atingiram >=95%. Percentuais e posições dos órgãos abaixo de 100% estão apenas no painel Qlik (bloqueado).",
+   "codigos": {
+    "_nota": "Itens do Anexo da portaria da edição (nº – tema: texto resumido (pontos)); 83 itens, soma 202 pontos. Não há valores por item nos 'detalhes' porque a avaliação item a item por tribunal só existe no painel Qlik (inacessível).",
+    "1": "Gestão: Planejamento Estratégico Institucional publicado evidenciando objetivos estratégicos, metas, indicadores de desempenho? (3 pt)",
+    "2": "Gestão: Os resultados do Planejamento Estratégico Institucional alcançados pelo órgão? (3 pt)",
+    "3": "Gestão: Estrutura organizacional, demonstrada de forma textual ou gráfica, que apresente claramente a relação hierárquica entre as unidades? (1 pt)",
+    "4": "Gestão: Os atos normativos expedidos pelo órgão? (3 pt)",
+    "5": "Gestão: O portfólio de projetos e programas institucionais? (3 pt)",
+    "6": "Gestão: A execução e os recursos de projetos? (1 pt)",
+    "7": "Gestão: Campo/espaço Estatística na página principal, com vistas a reunir, no mínimo, os dados das metas, despesas e dados orçamentários, de recu... (3 pt)",
+    "8": "Gestão: O mecanismo que possibilite o acompanhamento dos respectivos procedimentos e processos administrativos instaurados que não se enquadrem n... (3 pt)",
+    "9": "Audiências e Sessões: Audiências públicas, consultas públicas ou outras formas de participação popular, em área específica no portal destinada à divulgação de... (1 pt)",
+    "10": "Audiências e Sessões: O calendário das sessões colegiadas? (3 pt)",
+    "11": "Audiências e Sessões: A pauta de julgamentos? (3 pt)",
+    "12": "Audiências e Sessões: A transmissão ao vivo, pela internet, das sessões dos órgãos colegiados e disponibiliza a íntegra da transmissão em vídeo ou áudio dos ví... (3 pt)",
+    "13": "Audiências e Sessões: Resultados e atas das reuniões das comissões? (3 pt)",
+    "14": "SIC: Informações sobre atendimento ao público, incluindo horários, locais, endereços e telefones de suas unidades? (1 pt)",
+    "15": "SIC: O campo denominado ‘Serviço de Informações ao Cidadão’ na página inicial? (3 pt)",
+    "16": "SIC: Uma dimensão denominada \"Carta de Serviços ao Cidadão\"? (1 pt)",
+    "17": "SIC: A indicação do órgão ou unidade orgânica responsável pelo SIC? (3 pt)",
+    "18": "SIC: A indicação precisa de funcionamento de um Serviço de Informações ao Cidadão (SIC) a que o cidadão possa entregar pessoalmente o pedido d... (2 pt)",
+    "19": "SIC: A indicação precisa de funcionamento de um Serviço de Informações ao Cidadão (SIC) no qual o cidadão possa enviar pedidos de informação d... (3 pt)",
+    "20": "SIC: A indicação no sítio eletrônico da possibilidade de acompanhamento posterior do pedido de acesso à informação? (2 pt)",
+    "21": "SIC: A informação da possibilidade de interposição de recurso contra o indeferimento de pedido de acesso à informação ou às razões da negativa... (3 pt)",
+    "22": "SIC: As Respostas às perguntas mais frequentes da sociedade (FAQ)? (1 pt)",
+    "23": "SIC: Relatório estatístico anual contendo a quantidade de pedidos de informação recebidos, atendidos e indeferidos, bem como informações genér... (1 pt)",
+    "24": "SIC: Link de acesso aos principais serviços de atendimento ao usuário? (PJE, Balcão Virtual, Primeiro Atendimento/Juizados Especiais) (3 pt)",
+    "25": "Ouvidoria: O sítio eletrônico disponibiliza página da Ouvidoria, que permita o registro de denúncias, reclamações e outros tipos de manifestação? (3 pt)",
+    "26": "Ouvidoria: O sítio eletrônico indica a possibilidade de acompanhamento de manifestações registradas na Ouvidoria? (2 pt)",
+    "27": "Ouvidoria: O sítio eletrônico disponibiliza avaliação do serviço prestado pela Ouvidoria? (2 pt)",
+    "28": "TIC: O órgão possui Painel visual de informações relacionadas à Tecnologia da Informação e Comunicação, que permita ao usuário filtrar, consul... (3 pt)",
+    "29": "TIC: O sítio eletrônico institucional possibilita a extração de relatórios em diversos formatos eletrônicos, preferencialmente abertos, e não... (2 pt)",
+    "30": "TIC: O sítio eletrônico institucional possibilita o acesso automatizado por sistemas externos (ex: webservices ou api’s) em formatos abertos,... (2 pt)",
+    "31": "Gestão Orçamentária e Financeira: Mensalmente, os dados de sua gestão orçamentária e financeira, na forma do Anexo I da Resolução CNJ nº 102/2009? (Não se aplica ao CSJT) (3 pt)",
+    "32": "Gestão Orçamentária e Financeira: Mensalmente, os dados de sua gestão orçamentária e financeira, na forma do Anexo II da Resolução CNJ nº 102/2009? (Não se aplica ao CSJT) (3 pt)",
+    "33": "Gestão Orçamentária e Financeira: A íntegra do quadro de detalhamento da despesa da Proposta Orçamentária com a distribuição dos recursos por grau de jurisdição? (Não se a... (3 pt)",
+    "34": "Gestão Orçamentária e Financeira: A íntegra do quadro de detalhamento da despesa da Lei Orçamentária com a distribuição dos recursos por grau de jurisdição? (Não se aplica... (3 pt)",
+    "35": "Gestão Orçamentária e Financeira: O Mapa Demonstrativo da Execução Orçamentária do ano anterior, com indicação das despesas realizadas por grau de jurisdição? (Não se apli... (3 pt)",
+    "36": "Gestão Orçamentária e Financeira: O ‘Relatório de Gestão Fiscal’? (Não se aplica ao CSJT) (3 pt)",
+    "37": "Gestão Orçamentária e Financeira: O mapa anual dos precatórios? (Não se aplica a TREs, STM, TSE, CJF, CSJT, CNJ e TST) (3 pt)",
+    "38": "Gestão Orçamentária e Financeira: A relação dos contratados, com os respectivos valores pagos nos últimos três anos, exceto os sigilosos, nos termos da legislação? (2 pt)",
+    "39": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos ‘Estudos Técnicos Preliminares da Contratação’, desde que não tenham sido considerados sigilosos? (3 pt)",
+    "40": "Licitações, Contratos e Instr. de Cooperação: A íntegra do Mapa Comparativo de Preços, documento que contém a informação conclusiva sobre o valor estimado da Licitação, Dispensa de Li... (3 pt)",
+    "41": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos editais de licitação com os respectivos anexos (o anexo do edital inclui projeto básico ou termo de referência, minuta da a... (2 pt)",
+    "42": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos pedidos de esclarecimento apresentados entre a publicação do Edital e a abertura da sessão pública? (2 pt)",
+    "43": "Licitações, Contratos e Instr. de Cooperação: A íntegra das impugnações apresentadas entre a publicação do Edital e a abertura da sessão pública? (2 pt)",
+    "44": "Licitações, Contratos e Instr. de Cooperação: O nome do vencedor da licitação? (2 pt)",
+    "45": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos contratos firmados? (3 pt)",
+    "46": "Licitações, Contratos e Instr. de Cooperação: A integra dos instrumentos que substituem o contrato? (3 pt)",
+    "47": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos Termos Aditivos assinados? (3 pt)",
+    "48": "Licitações, Contratos e Instr. de Cooperação: A íntegra do Projeto Básico, Termo de Referência e documento similar, desde que não tenha sido considerado sigiloso? (3 pt)",
+    "49": "Licitações, Contratos e Instr. de Cooperação: A íntegra da autorização da dispensa ou inexigibilidade de licitação, desde que não tenha sido considerada sigilosa? (3 pt)",
+    "50": "Licitações, Contratos e Instr. de Cooperação: A íntegra dos instrumentos de cooperação (convênios, termos de cooperação, de compromisso, protocolo de intenções, acordos de cooperação... (3 pt)",
+    "51": "Gestão de Pessoas: O Anexo III-a da Resolução CNJ nº 102/2009 (estrutura remuneratória dos cargos efetivos)? (3 pt)",
+    "52": "Gestão de Pessoas: O Anexo III-b da Resolução CNJ nº 102/2009 (estrutura remuneratória dos cargos em comissão e das funções de confiança)? (3 pt)",
+    "53": "Gestão de Pessoas: O Anexo III-c da Resolução CNJ nº 102/2009 (estrutura remuneratória de membros da magistratura)? (3 pt)",
+    "54": "Gestão de Pessoas: Alínea “a” (cargos efetivos do quadro de pessoal do órgão) (2 pt)",
+    "55": "Gestão de Pessoas: Alínea “b” (cargos em comissão e funções de confiança do quadro de pessoal do órgão) (2 pt)",
+    "56": "Gestão de Pessoas: Alínea “c” (origem funcional dos(as) ocupantes de cargos em comissão e funções de confiança) (1 pt)",
+    "57": "Gestão de Pessoas: Alínea “d” (situação funcional dos(as) servidores(as) ativos(as) do quadro de pessoal do órgão) (1 pt)",
+    "58": "Gestão de Pessoas: Alínea “e” (cargos de magistrados(as) do quadro de pessoal do órgão) (Não se aplica a TRE's e TSE) (2 pt)",
+    "59": "Gestão de Pessoas: Alínea “f” (situação funcional dos(as) magistrados(as) ativos(as) do quadro de pessoal do órgão) (Não se aplica a TRE's e TSE) (2 pt)",
+    "60": "Gestão de Pessoas: Alínea “g” (magistrados(as) não integrantes do quadro próprio em exercício no órgão) (2 pt)",
+    "61": "Gestão de Pessoas: Alínea “h” (quantitativos de beneficiários(as) e dependentes de benefícios assistenciais) (3 pt)",
+    "62": "Gestão de Pessoas: O Anexo V da Resolução CNJ nº 102/2009 (divulgação da relação completa de membros da magistratura e demais agentes públicos, efetivos(as)... (1 pt)",
+    "63": "Gestão de Pessoas: O Anexo VI da Resolução CNJ nº 102/2009 (relação completa dos(as) empregados(as) de empresas contratadas, em exercício nos órgãos)? (3 pt)",
+    "64": "Gestão de Pessoas: O Anexo VII da Resolução CNJ nº 102/2009 (divulgação da relação completa de servidores(as) e/ou empregados(as) não integrantes do quadro... (1 pt)",
+    "65": "Gestão de Pessoas: A Tabela de Lotação de Pessoal (TLP) na qual constem todas as unidades administrativas e judiciárias, com identificação nominal dos(as) s... (1 pt)",
+    "66": "Gestão de Pessoas: A relação de membros e servidores(as) que se encontram afastados(as) para o exercício de funções em outros órgãos da Administração Pública? (2 pt)",
+    "67": "Gestão de Pessoas: A remuneração e os proventos de membros, servidores(as), ativo(a), aposentado(a), pensionista e colaboradores(as)? (3 pt)",
+    "68": "Gestão de Pessoas: Mensalmente, as diárias e passagens concedidas, por nome e cargo do(a) favorecido(a), além de data, destino, motivo da viagem e valor das... (3 pt)",
+    "69": "Gestão de Pessoas: Os nomes dos(as) servidores(as) que atuam no regime de teletrabalho, com atualização mínima semestral? (2 pt)",
+    "70": "Gestão de Pessoas: No sítio eletrônico a relação dos(as) profissionais ou órgãos cadastrados no Cadastro Eletrônico de Peritos e Órgãos Técnicos ou Científi... (2 pt)",
+    "71": "Auditoria e Prestação de Contas: Prestações de contas do ano anterior? (3 pt)",
+    "72": "Auditoria e Prestação de Contas: Publicação da decisão quanto à regularidade das contas proferida pelo Órgão de Controle Externo? (3 pt)",
+    "73": "Auditoria e Prestação de Contas: Certificado de Auditoria contendo o Parecer do Órgão de Controle Interno (órgãos federais) e demais exigências da legislação de prestação... (3 pt)",
+    "74": "Auditoria e Prestação de Contas: Plano Anual de Auditoria (PAA)? (1 pt)",
+    "75": "Auditoria e Prestação de Contas: Plano Anual de Capacitação de Auditoria (PAC-Aud)? (1 pt)",
+    "76": "Auditoria e Prestação de Contas: Relatório Anual das Atividades Exercidas? (3 pt)",
+    "77": "Sustentabilidade: O Plano de Logística Sustentável (PLS)? (3 pt)",
+    "78": "Sustentabilidade: O plano de ação do PLS? (3 pt)",
+    "79": "Sustentabilidade: O relatório anual de desempenho do PLS? (3 pt)",
+    "80": "Acessibilidade: O órgão utiliza intérprete de Língua Brasileira de Sinais (Libras) em manifestações públicas? (3 pt)",
+    "81": "Acessibilidade: O órgão disponibiliza o planejamento das ações de acessibilidade? (3 pt)",
+    "82": "Acessibilidade: O órgão apresenta relatório anual de ações de acessibilidade? (3 pt)",
+    "83": "Acessibilidade: O sítio eletrônico institucional permite o acesso ao conteúdo para pessoas com deficiência, em atendimento ao estabelecido pela Resolução... (3 pt)"
+   },
+   "resultados": [
+    {
+     "tribunal": "TST",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Tribunal Superior e Conselho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJMA",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJPA",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJPE",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJGO",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJRS",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJCE",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJPB",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJPI",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJSE",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJAM",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJPR",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJRO",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJTO",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJRR",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TJAP",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Estadual (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT1",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT3",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT4",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT6",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT9",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT11",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT12",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT13",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT15",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT18",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT19",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT21",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT22",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRT24",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça do Trabalho (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-AC",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-BA",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-GO",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-MA",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-MT",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-PA",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-PB",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-PE",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-RO",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-RR",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-RN",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRE-RS",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Eleitoral (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    },
+    {
+     "tribunal": "TRF2",
+     "resultado": 100.0,
+     "maximo": null,
+     "classificacao": "100% de cumprimento (pontuação máxima)",
+     "posicao": 1,
+     "posicao_escopo": "segmento: Justiça Federal (empate no 1º lugar)",
+     "premiado": "Certificado do CNJ por cumprimento integral dos itens (art. 10 da Portaria)",
+     "detalhes": {
+      "fonte do número": "https://www.cnj.jus.br/wp-content/uploads/2026/07/relatorio-2a-reuniao-preparatoria-20-epnj-v2-2066-10-02.pdf ; https://www.cnj.jus.br/ranking-da-transparencia-tem-44-tribunais-com-100-de-cumprimento-de-exigencias/"
+     }
+    }
+   ]
   }
  ],
  "lacunas": {
@@ -37230,14 +39737,21 @@
    "2026: base CSV com porte/maturidade divergentes do Relatório Geral para vários TRTs; adotado o relatório.",
    "Não há premiação/selo no iGovTIC-JUD (campo premiado = null)."
   ],
+  "POPRUA": [
+   "2024: os blocos B1-B10 estão em codigos_detalhes só para documentar a metodologia; o relatório não publica a pontuação por bloco de cada tribunal (detalhes vazios).",
+   "2024: 13 dos 84 tribunais consultados não responderam ao questionário e não têm índice preliminar: TJES, TJPA, TJPI, TJRO, TJSP, TRF1, TRT22, TRE-AC, TRE-BA, TRE-MA, TRE-RN, TRE-RO, TRE-RR. Justiça Militar e Tribunais Superiores não foram consultados.",
+   "2025: não foi localizado resultado publicado do IPopRuaJud 2025 (1º ciclo oficial da Portaria 176/2025, situação em 31/5/2025, capacitações e mutirões de 1º/6/2024 a 31/5/2025), embora o art. 9º da Portaria preveja publicação anual no site do CNJ (média nacional/por segmento, classificação por tribunal, desempenho por item, evolução). Buscas no portal do CNJ (busca 'IPopRuaJud', páginas de notícias PopRuaJud, páginas do II e III Prêmio PopRuaJud) só retornaram a notícia de instituição do índice (20/6/2025) e a do III Prêmio (2026). O II Prêmio PopRuaJud (agosto/2025) não teve categoria ligada ao índice. Por isso não há edição 2025 no JSON.",
+   "Prêmio CNJ de Qualidade: o IPopRuaJud só passou a integrar o Prêmio a partir de 2026 (art. 9º, XXIII, até 20 pts: >=90% = 20; 70-89,9% = 10; 50-69,9% = 5); o regulamento de 2025 (Portaria 411/2024) não tem requisito equivalente (a única menção a pessoas em situação de rua é no requisito de reserva de vagas para mulheres em contratos terceirizados). A pontuação de cada tribunal no art. 9º, XXIII, do Prêmio 2026 só aparece no Painel de Resultados (premio-cnj-de-qualidade.cnj.jus.br, host bloqueado pelo proxy, HTTP 403); a página de fichas avaliativas 2026 não existe (404) e a lista em PDF (resultado-premio-cnj-de-qualidade-2026.pdf) traz apenas o percentual total por tribunal.",
+   "2026: o IPopRuaJud exato (%) e a faixa dos tribunais que não atingiram 100% não foram publicados em fonte acessível; também não há pontos por item (I.a, I.b, I.c, II, III, IV.a, IV.b, V) por tribunal.",
+   "Hosts bloqueados pelo proxy (não contornados): premio-cnj-de-qualidade.cnj.jus.br (painel de resultados), formularios.cnj.jus.br, bibliotecadigital.cnj.jus.br (Relatório de gestão do Programa Justiça Plural 2024-2025, que poderia trazer dados do índice) e cnj.jus.br sem 'www' (versão 10/2024 do relatório preliminar)."
+  ],
   "CONC": [
-   "ICoC anual de cada tribunal e valores dos indicadores (I–V em 2024; I–VII em 2025) não estão em nenhum PDF, planilha ou notícia do CNJ: só no painel do DPJ (justica-em-numeros.cnj.jus.br/conciliar-legal-2024/ e /conciliar-legal-2025/), host bloqueado pelo proxy e painel interativo. Por isso resultado=null e detalhes sem I..VII; só há posição (1º no segmento) para os 3 vencedores de cada edição. Nem o valor do ICoC dos vencedores foi divulgado em texto nas edições XV e XVI (na XIV, notícia de 17/04/2024, ele foi divulgado).",
-   "2026 (XVII): sem resultados até 10/12/2026 (apuração até 31/10/2026, XXI Semana em 3–6/11/2026, dados DataJud até 30/11/2026). resultados vazio.",
-   "XX Semana (2025): a notícia CNJ de 22/10/2026 diz que o TRT23 teve 'o maior índice de composição de conflitos entre os tribunais trabalhistas' (53,87%), mas a menção honrosa de ICoC da XX Semana na Justiça do Trabalho foi para o TRT19 (PDF de vencedores e notícia de 30/09/2026). A divergência não é explicada. Registrei os dois como publicados; o ICoC da Semana do TRT19 (2024 e 2025) não foi divulgado.",
-   "ICoC_SNC (Semana Nacional) não é o ICoC anual do prêmio: está em detalhes, não em resultado. Valores de 2024 (TRF6 73%, TJMA 52,4%) vêm da notícia CNJ de 16/10/2025; os de 2025 (TRF6 86,65%, TJGO 54,23%, TRT23 53,87%) vêm da notícia de 22/10/2026.",
-   "Ano das edições: segui o mapeamento do pedido (2024=XV, 2025=XVI, 2026=XVII = ano de apuração do ICoC). Pelo ano de publicação, XV saiu em 2025 (lista e cerimônia em 19/05/2025) e XVI em 2026 (20/08/2026; cerimônia em 30/09/2026). Se o critério for ano de publicação, 2024 seria a XIV edição (publicada em 17/04/2024): ICoC dos vencedores TRF1 57,71%, TJAL 61,28%, TRT18 63,68%; menções da XVIII Semana para TRT24, TJAC e TRF6 (https://www.cnj.jus.br/xiv-conciliar-e-legal-reconhece-boas-praticas-e-produtividade-da-justica-em-conciliacao/). Esses dados não foram postos em 'edicoes'.",
-   "Boas Práticas: incluí os prêmios da categoria Tribunal e também as práticas que o CNJ atribui a tribunais em outras categorias, cada uma marcada com a categoria. Não registrei menções honrosas de 2025 cujos agraciados são pessoas ou outros órgãos sem atribuição expressa a um tribunal: 'Protocolo de Intenções: Fim do Lixão de Oiapoque', do desembargador Jayme Henrique Ferreira, e 'Acordo Estrutural Brumadinho', de ministros do TST e juízes do trabalho. Também ficaram de fora as práticas de defensorias, procuradorias, MPs, OAB e universidades.",
-   "Fontes bloqueadas e não consultadas: painéis justica-em-numeros.cnj.jus.br, livro 'Conciliar é Legal: 15 anos' (bibliotecadigital.cnj.jus.br) e sites de tribunais (ex.: tjmt.jus.br, que pode trazer o ICoC do TJMT em 2025)."
+   "Ano = ano de publicação do resultado: 2024 = XIV (17/04/2024), 2025 = XV (19/05/2025), 2026 = XVI (20/08/2026). A XVII (Portaria 472/2026, apuração nov/2025–out/2026) ficou de fora porque não tinha resultado em 10/12/2026.",
+   "O ICoC anual de cada tribunal e os valores dos indicadores (I–VII na XIV, I–V na XV, I–VII na XVI) estão só nos painéis do DPJ (justica-em-numeros.cnj.jus.br/conciliar-legal-2023/, -2024/, -2025/), com host bloqueado pelo proxy e formato interativo. Não estão em PDF, planilha nem notícia. Por isso: só os 3 vencedores de cada edição têm posição (1º no segmento); só os vencedores da XIV têm 'resultado' (ICoC publicado na notícia); os vencedores da XV e da XVI têm resultado=null, porque o valor não foi divulgado em texto.",
+   "ICoC da Semana Nacional da Conciliação (menções honrosas) fica em detalhes.ICoC_SNC, não em resultado. Valores publicados: XIX Semana/2024 (edição 2025) com TRF6 73% e TJMA 52,4% (notícia CNJ de 16/10/2025); XX Semana/2025 (edição 2026) com TRF6 86,65%, TJGO 54,23% e TRT23 53,87% (notícia de 22/10/2026). Sem valor publicado: XVIII Semana (TRT24, TJAC, TRF6) e TRT19 nas edições 2025 e 2026.",
+   "XX Semana (edição 2026): a notícia CNJ de 22/10/2026 diz que o TRT23 teve 'o maior índice de composição de conflitos entre os tribunais trabalhistas' (53,87%), mas a menção honrosa de ICoC da XX Semana na Justiça do Trabalho foi para o TRT19 (PDF de vencedores e notícia de 30/09/2026). A divergência não é explicada; registrei os dois como publicados.",
+   "Boas Práticas: na XV e na XVI há categoria Tribunal (vencedores TRT3 e TJGO); na XIV as categorias eram temáticas. Também registrei práticas que o CNJ atribui a tribunais ou a magistrados em outras categorias, cada uma marcada como tal. Ficaram de fora menções a pessoas ou órgãos sem atribuição expressa a tribunal (XVI: 'Fim do Lixão de Oiapoque' e 'Acordo Estrutural Brumadinho'), além de práticas de defensorias, procuradorias, MPs, OAB, universidades e empresas.",
+   "Fontes bloqueadas e não consultadas: painéis justica-em-numeros.cnj.jus.br, livro 'Conciliar é Legal: 15 anos' (bibliotecadigital.cnj.jus.br) e sites de tribunais (ex.: tjmt.jus.br, que pode trazer o ICoC do TJMT na XVI)."
   ],
   "IPER": [
    "2024: 24 tribunais não constam da consolidação do Iper 2024 (não participaram/enviaram a documentação), sem resultado: STJ, TJCE, TJES, TJMMG, TJMSP, TJPR, TJRS, TRE-AC, TRE-AL, TRE-AM, TRE-GO, TRE-RR, TRE-RS, TRE-SE, TRT1, TRT15, TRT17, TRT18, TRT20, TRT21, TRT5, TRT6, TRT8, TRT9. A planilha de avaliação por critério traz para alguns deles apenas os itens apurados pelo CNJ via MPM (I a IV, X), sem pontuação total nem Iper; não foram incluídos.",
@@ -37245,6 +39759,22 @@
    "2025: TRE-SC e TRF6 constam com pontuação apenas nos itens apurados pelo CNJ (I-IV, X); incisos V a IX e XI em branco na fonte (não enviaram documentação; a notícia do CNJ fala em 89 tribunais participantes).",
    "2026: só há a planilha de consolidação (totais por inciso); não foram publicadas planilhas de avaliação por critério com subitens (a/b) nem os dados brutos (percentuais) como em 2024/2025.",
    "2024: a consolidação só traz subitens nas colunas da consolidação (IV.a, IV.b, V.a, V.b, IX.a, IX.b, X.a, X.b), sem total por inciso; os totais não foram calculados aqui."
+  ],
+  "VERDE": [
+   "Eixo II (produtividade ambiental, TJs e TRFs) em 2024, 2025 e 2026: o CNJ publicou o resultado por tribunal (IAD ambiental, % de antigos julgados / redução dos pendentes, tempo médio, nota padronizada e posição) apenas nos painéis https://justica-em-numeros.cnj.jus.br/juizo-verde-2024/, /juizo-verde-2025/ e /juizo-verde-2026/ (links 'Resultados' da página oficial do prêmio); o host justica-em-numeros.cnj.jus.br é bloqueado pelo proxy (HTTP 403) e não foi contornado. Não foi achado PDF/planilha equivalente em www.cnj.jus.br. Por isso só os vencedores (posicao 1 na categoria) estão registrados, sem valores.",
+   "Eixo I: o resultado de cada tribunal é o IDS do Balanço da Sustentabilidade de referência (8º Balanço/ano-base 2023 para 2024; 9º/2024 para 2025; 10º/2025 para 2026), que abrange todos os tribunais; aqui foram registrados só os premiados, para não duplicar o levantamento específico do IDS. Os valores completos estão nas tabelas de 'Resultados do IDS' dos Balanços (URLs nas fontes).",
+   "Boas Práticas: as práticas são avaliadas qualitativamente; não há nota publicada. Menções honrosas, se houve, não foram noticiadas.",
+   "Ações de produtividade dos premiados no eixo II: a notícia de 14/1/2026 traz números do TRF5 (ex.: julgados/casos novos de 101,54% no TRF-5, 2015-2024), mas não são os indicadores do prêmio e não foram usados.",
+   "Fontes de tribunais (ex.: notícia do TRF6, portal do TJRJ com documento 'premio-juizo-verde-2025') estão em hosts bloqueados pelo proxy e não foram consultadas."
+  ],
+  "TRANSP": [
+   "Resultado completo (percentual de todos os 94 órgãos, pontos obtidos/máximos, posição geral e por segmento) e avaliação item a item com justificativas só são publicados nos painéis Qlik (paineisanalytics.cnj.jus.br) das três edições; o host é bloqueado pelo proxy (403). Não há planilha/PDF de resultados em www.cnj.jus.br/wp-content/uploads para 2024, 2025 ou 2026 (páginas das edições linkam só portaria, glossário, planilha de itens e o painel).",
+   "2024: só 14 tribunais com percentual em fonte do CNJ (11 com 102%, TJMMG 100,57%, TRF2 99,24% e TJDFT 101,87% via notícia republicada); demais ~77 tribunais sem número. RS: menção honrosa anunciada no preliminar sem lista nominal.",
+   "2025: só os 19 órgãos com 100% são nominados; percentuais dos demais (inclusive os 74 acima de 95%) não localizados.",
+   "2026: só os 43 tribunais da lista (+ CSJT) com 100% são nominados; um TRT com 100% teve o nome omitido pelo CNJ (\"correção interna em curso\"), e há divergência de contagem entre notícia (14 TJs) e relatório (15 TJs nominados).",
+   "Posições: para órgãos com pontuação máxima registrou-se posicao=1 com empate no segmento; não há posição geral publicada em texto. Pontos obtidos/máximos por tribunal não publicados fora do painel.",
+   "Sites dos tribunais (ex.: tse.jus.br, tjgo.jus.br) com notícias sobre o próprio resultado estão bloqueados pelo proxy; números de terceiros não foram usados.",
+   "Edição 2024 regida pela Portaria CNJ nº 25/2024 (não pela 406/2024, que rege 2025)."
   ]
  }
 }

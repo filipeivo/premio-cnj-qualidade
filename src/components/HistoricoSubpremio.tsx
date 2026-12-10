@@ -34,7 +34,7 @@ export function HistoricoSubpremio({ sigla, nome, tribunalId }: { sigla: string;
                 <td>{r?.premiado ?? '—'}</td>
                 <td class="small">
                   {e.fonte ? <a href={e.fonte} target="_blank" rel="noopener">fonte</a> : '—'}{e.publicado_em && <span class="sub">{dataBR(e.publicado_em)}</span>}
-                  {det.length > 0 && <div><button class="btn ghost sm" onClick={() => setAberta(aberta === e.id ? null : e.id)}>{aberta === e.id ? 'ocultar' : `${det.length} critérios`}</button></div>}
+                  {det.length > 0 && <div><button class="btn ghost sm" onClick={() => setAberta(aberta === e.id ? null : e.id)}>{aberta === e.id ? 'ocultar detalhes' : `${det.length} detalhes`}</button></div>}
                 </td>
               </tr>
               {aberta === e.id && det.length > 0 && (
@@ -54,9 +54,9 @@ export function HistoricoSubpremio({ sigla, nome, tribunalId }: { sigla: string;
 function Detalhes({ edicao, det }: { edicao: SubpremioEdicao; det: [string, number | string | null][] }) {
   return (
     <div class="table-wrap"><table class="t">
-      <thead><tr><th>Critério ({edicao.ano})</th><th class="n">Valor</th></tr></thead>
+      <thead><tr><th>Detalhe ({edicao.ano})</th><th class="n">Valor</th></tr></thead>
       <tbody>{det.map(([k, v]) => (
-        <tr key={k}><td><b>{k}</b>{edicao.codigos?.[k] && <span class="sub">{edicao.codigos[k]}</span>}</td><td class="n num">{valor(v)}</td></tr>
+        <tr key={k}><td><b>{k}</b>{edicao.codigos?.[k] && <span class="sub">{edicao.codigos[k]}</span>}</td><td class="n num">{typeof v === 'string' && /^https?:\/\//.test(v) ? <a href={v} target="_blank" rel="noopener">fonte</a> : valor(v)}</td></tr>
       ))}</tbody>
     </table></div>
   );
