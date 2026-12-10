@@ -8,6 +8,7 @@ Planilha .xlsx (edições 2019–2021): aba BASE com Inciso, Alínea, Nome, Trib
 ele define quais itens cada linha cobre; sem o mapa, o requisito é achado pelo artigo e inciso.
 Formato do mapa: "<Inciso>|<Alínea>" → lista de códigos; ou {"regras": [{"contem": [trechos], "itens": [códigos], "alinea": "a)"}], "padrao": [...]}
 quando várias linhas da planilha têm o mesmo inciso/alínea (a 1ª regra cujos trechos aparecem no comentário/indicador vale);
+ou {"itens": [...], "letras": {"b": "c", ...}} quando as letras citadas no comentário da ficha diferem das alíneas da portaria;
 ou {"tipo": "penalidade" | "bonus"} para linhas de penalidade (art. 13) e ponto extra, que entram só no total; ou {"ignorar": "motivo"}.
 "_ignorar_tribunais": {"SIGLA": "motivo"} descarta linhas de órgãos que não concorrem. MAPA_RESULTADOS e AJUSTES_RESULTADOS
 (variáveis de ambiente) apontam outros arquivos, para teste.
@@ -154,7 +155,7 @@ def main():
         inc = (f"Art. {int(m.group(1))}{'º' if int(m.group(1)) < 10 else ''}, {m.group(2)}" + (f", {m.group(3)}" if m.group(3) else '')) if m else bruto
         req = por_art.get((int(m.group(1)), m.group(2))) if m else None
         al = row['Alínea'].strip() or '-'
-        cob, tipo = [], 'criterio'
+        cob, tipo, letras = [], 'criterio', {}
         if mapa is not None:
             ent = mapa.get(f"{row['Inciso']}|{row['Alínea']}")
             if isinstance(ent, dict) and 'ignorar' in ent:
@@ -179,6 +180,8 @@ def main():
                 ent = regra['itens'] if regra else ent.get('padrao')
                 if regra and regra.get('alinea'):
                     al = regra['alinea']
+            if isinstance(ent, dict) and 'itens' in ent:
+                letras, ent = ent.get('letras', {}), ent['itens']
             cods = ent
             req, cob = (item_req[cods[0]][0], [item_req[c][1] for c in cods]) if cods else (None, [])
         elif req:
@@ -232,6 +235,8 @@ def main():
             else:
                 tok = {i['item']: i for i in cob}
                 p = pontos_do_comentario(row['Comentário'], all((t or '').startswith('m') for t in tok))
+                if p and letras:
+                    p = {letras.get(t, t): v for t, v in p.items()}
                 if p and set(p) == set(tok) and all(p[t] <= mx(tok[t]) + 0.01 for t in p) and abs(sum(p.values()) - pontos) < 0.01:
                     desdobra, origem = {tok[t]['codigo']: (p[t], mx(tok[t])) for t in p}, 'comentario'
         st[f'desdobramento: {origem or "não (nível da ficha)"}'] += 1
@@ -278,7 +283,7 @@ def main():
     rel = [f'# Importação das fichas {ANO}', f'- Tribunais: {len(saida)}', f'- Linhas da ficha: {len(linhas)}'] + \
           [f'- {k}: {v}' for k, v in sorted(st.items())] + \
           ['', '## Linhas sem correspondência'] + [f'- {f}' for f in falhas] + \
-          ['', '## Totais oficiais (soma das linhas; penalidades não constam das fichas)', '| Tribunal | Pontos | Máximo | % |', '|---|---:|---:|---:|'] + \
+          ['', '## Totais oficiais (soma das linhas, com penalidades e pontos extras quando a planilha os traz)', '| Tribunal | Pontos | Máximo | % |', '|---|---:|---:|---:|'] + \
           [f'| {s} | {p:.2f} | {x:.2f} | {100 * p / x:.2f} |' for s, (p, x) in sorted(tot.items(), key=lambda t: -t[1][0] / t[1][1])]
     (SAIDA / f'relatorio_{ANO}.md').write_text('\n'.join(rel) + '\n', encoding='utf-8')
     print('\n'.join(rel[:12 + len(falhas)]))

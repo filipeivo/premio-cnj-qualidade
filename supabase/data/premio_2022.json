@@ -1027,14 +1027,13 @@
      "unidade_medida": "sim/não",
      "preenchimento": "manual",
      "pontos": {
-      "estadual": 10,
-      "federal": 10
+      "estadual": 10
      },
      "parametros": {},
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Resultado oficial: não aplicado aos TRFs (fichas: “a) Não se aplica”).",
      "ativo": true
     },
     {
@@ -1247,7 +1246,6 @@
      "unidade_medida": "sim/não",
      "preenchimento": "manual",
      "pontos": {
-      "estadual": 5,
       "federal": 5,
       "trabalho": 5,
       "eleitoral": 5
@@ -1256,7 +1254,7 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": "Impugnações (2022): o item (d) não é avaliado para tribunais sem servidores(as) do quadro efetivo na área de segurança; nesse caso não se exigem os cargos especializados na comissão do item (a).",
+     "nota": "Impugnações (2022): o item (d) não é avaliado para tribunais sem servidores(as) do quadro efetivo na área de segurança; nesse caso não se exigem os cargos especializados na comissão do item (a). Resultado oficial: desconsiderado pela Comissão para a Justiça Estadual (comentário nas fichas dos 27 TJs).",
      "ativo": true
     }
    ]
@@ -2739,7 +2737,7 @@
    "pagina_pdf": 39,
    "titulo": "Índices de Conciliação e de Composição de Conflitos",
    "normas": "Parametrização do Prêmio Conciliar é Legal",
-   "tribunais_texto": "TJs, TRTs e TRFs. O indicador III não se aplica aos TRFs; os indicadores III, VI e VIII não se aplicam aos TRTs.",
+   "tribunais_texto": "TJs, TRTs e TRFs. O indicador III não se aplica aos TRFs; os indicadores III, VI e VIII não se aplicam aos TRTs. No resultado oficial, o item (h) também foi aplicado aos TRTs.",
    "teto": null,
    "fonte_apuracao": "Prêmio Conciliar é Legal",
    "itens": [
@@ -2985,7 +2983,8 @@
      "preenchimento": "importacao",
      "pontos": {
       "estadual": 10,
-      "federal": 10
+      "federal": 10,
+      "trabalho": 10
      },
      "parametros": {
       "estadual": "a partir de 0,1%",
@@ -2994,7 +2993,7 @@
      "excecoes": {
       "TRF6": null
      },
-     "nota": "O texto traz também h.3 (Justiça do Trabalho a partir de 0,1%), mas a coluna “Tribunais” exclui o indicador VIII dos TRTs; adotada a exclusão (confere com o máximo de 425 pts da JT no eixo, divulgado pelo CNJ).",
+     "nota": "O texto traz também h.3 (Justiça do Trabalho a partir de 0,1%), mas a coluna “Tribunais” exclui o indicador VIII dos TRTs; adotada a exclusão (confere com o máximo de 425 pts da JT no eixo, divulgado pelo CNJ). Resultado oficial: aplicado também aos TRTs (limiar da Justiça do Trabalho no próprio item); a planilha de resultados traz o item para os 24 TRTs e os percentuais oficiais só fecham com ele.",
      "ativo": true
     },
     {
@@ -4544,14 +4543,13 @@
       "federal": 10,
       "trabalho": 10,
       "eleitoral": 10,
-      "militar": 10,
-      "superiores": 10
+      "militar": 10
      },
      "parametros": {},
      "excecoes": {
       "TRF6": null
      },
-     "nota": null,
+     "nota": "Resultado oficial: não avaliado nos Tribunais Superiores (a planilha não traz a linha c.6 e os percentuais oficiais do STJ e do TST só fecham sem o item).",
      "ativo": true
     },
     {
@@ -6480,28 +6478,28 @@
  ],
  "totais": {
   "estadual": {
-   "total": 2015,
+   "total": 2010,
    "por_eixo": {
-    "Governança": 485,
+    "Governança": 480,
     "Produtividade": 655,
     "Transparência": 120,
     "Dados e Tecnologia": 755
    }
   },
   "federal": {
-   "total": 1710,
+   "total": 1700,
    "por_eixo": {
-    "Governança": 395,
+    "Governança": 385,
     "Produtividade": 535,
     "Transparência": 120,
     "Dados e Tecnologia": 660
    }
   },
   "trabalho": {
-   "total": 1495,
+   "total": 1505,
    "por_eixo": {
     "Governança": 300,
-    "Produtividade": 425,
+    "Produtividade": 435,
     "Transparência": 120,
     "Dados e Tecnologia": 650
    }
@@ -6525,39 +6523,39 @@
    }
   },
   "STJ": {
-   "total": 1165,
+   "total": 1155,
    "por_eixo": {
     "Governança": 190,
     "Produtividade": 250,
     "Transparência": 120,
-    "Dados e Tecnologia": 605
+    "Dados e Tecnologia": 595
    }
   },
   "TST": {
-   "total": 1130,
+   "total": 1120,
    "por_eixo": {
     "Governança": 190,
     "Produtividade": 220,
     "Transparência": 120,
-    "Dados e Tecnologia": 600
+    "Dados e Tecnologia": 590
    }
   },
   "STM": {
-   "total": 1155,
+   "total": 1145,
    "por_eixo": {
     "Governança": 210,
     "Produtividade": 220,
     "Transparência": 120,
-    "Dados e Tecnologia": 605
+    "Dados e Tecnologia": 595
    }
   },
   "TSE": {
-   "total": 1035,
+   "total": 1025,
    "por_eixo": {
     "Governança": 190,
     "Produtividade": 120,
     "Transparência": 120,
-    "Dados e Tecnologia": 605
+    "Dados e Tecnologia": 595
    }
   }
  }

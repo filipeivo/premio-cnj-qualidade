@@ -39,6 +39,8 @@ Nenhum gestor/usuário acessa dados de outro tribunal (testado em `supabase/test
 14. `014_seed_2021.sql` – certame 2021 (Portaria CNJ 135/2021 com as Portarias 151/2021 e 262/2021): 42 requisitos, 135 itens (4 desconsiderados pela Comissão, inativos), Metas Nacionais 2020; grava o ID 2021 em 2022.
 15. `015_seed_2020.sql` – certame 2020 (Portaria CNJ 88/2020): 41 requisitos, 80 itens (4 inativos), Metas Nacionais 2019; grava o ID 2020 em 2021.
 16. `016_seed_2019.sql` – certame 2019 (Portaria CNJ 88/2019 com a errata do DJe 118/2019): 3 eixos (Governança, Produtividade, Transparência e Informação), 27 requisitos, 65 itens, selos Excelência, Melhor do Ano, Diamante, Ouro e Prata; grava o ID 2019 em 2020.
+17. `017_resultados_penalidades.sql` – `resultados_oficiais.tipo` (`criterio`, `penalidade`, `bonus`): penalidades do art. 13 e pontos extras entram só no total; nota negativa admitida quando a portaria prevê desconto no próprio requisito (2024, art. 10, XV – SEEU); o painel devolve o tipo.
+18. `018_correcoes_resultados_2022_2024.sql` – sincroniza em bancos existentes os critérios de 2022–2024 corrigidos pelo resultado oficial (itens retirados pela Comissão, ramos e tribunais sem o item, teto). Gerado por `scripts/gerar-sync-itens.py`.
 
 Os seeds 006, 007 e 010 a 016 são gerados por `scripts/gerar-seed-edicao.py <ano>` a partir de `supabase/data/premio_<ano>.json`; o mesmo script gera `supabase/data/premio_<ano>.xlsx` no formato da planilha-base.
 
@@ -153,6 +155,11 @@ máximo acima do previsto para o tribunal é reduzido, linha aplicável sem máx
 corrige linhas específicas (cada ajuste fica no campo `fonte`). Carregado: 2021 (89 tribunais, 6.537 linhas; reproduz os percentuais
 oficiais) e 2020 (90 tribunais, 3.038 linhas; 81 tribunais reproduzem o percentual oficial e 9 ficam até 1,9 p.p. abaixo, sem
 explicação publicada). A planilha de 2019 está corrompida (só 270 registros distintos, repetidos 9 vezes): 2019 tem só a estrutura.
+2022 a 2024 (planilhas do usuário): 2022 (89 tribunais, 6.926 linhas; reproduz a 1ª divulgação oficial — 14 recursos deferidos depois
+não constam da planilha), 2023 (90 tribunais, 4.712 linhas, com 1 penalidade; igual às 90 fichas oficiais) e 2024 (91 tribunais, 6.026
+linhas, com 36 penalidades e 2 pontos extras; os 73 premiados conferem com o resultado oficial; o CJF, que não concorre, foi ignorado).
+Nos mapas de 2024 as linhas sem alínea são separadas por regras sobre o texto do comentário, e a troca de letras do art. 9º, I nas
+fichas (b/e = cargos em comissão; c/f = funções comissionadas) é corrigida no desdobramento.
 
 ## Rodando localmente
 ```bash

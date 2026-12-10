@@ -1,0 +1,438 @@
+{
+ "Art. 5º, I|-": [
+  "2022.GOV.05.I.a",
+  "2022.GOV.05.I.b"
+ ],
+ "Art. 5º, II|-": [
+  "2022.GOV.05.II.a",
+  "2022.GOV.05.II.b"
+ ],
+ "Art. 5º, III|-": [
+  "2022.GOV.05.III.a",
+  "2022.GOV.05.III.b",
+  "2022.GOV.05.III.c",
+  "2022.GOV.05.III.d",
+  "2022.GOV.05.III.e",
+  "2022.GOV.05.III.f",
+  "2022.GOV.05.III.g"
+ ],
+ "Art. 5º, IV|-": [
+  "2022.GOV.05.IV.a",
+  "2022.GOV.05.IV.b",
+  "2022.GOV.05.IV.c",
+  "2022.GOV.05.IV.d",
+  "2022.GOV.05.IV.e"
+ ],
+ "Art. 5º, IX|-": [
+  "2022.GOV.05.IX.a",
+  "2022.GOV.05.IX.b",
+  "2022.GOV.05.IX.c",
+  "2022.GOV.05.IX.d"
+ ],
+ "Art. 5º, V|a)": [
+  "2022.GOV.05.V.a"
+ ],
+ "Art. 5º, V|b)": [
+  "2022.GOV.05.V.b"
+ ],
+ "Art. 5º, VI|-": [
+  "2022.GOV.05.VI.a",
+  "2022.GOV.05.VI.b",
+  "2022.GOV.05.VI.c",
+  "2022.GOV.05.VI.d"
+ ],
+ "Art. 5º, VII|-": [
+  "2022.GOV.05.VII.a",
+  "2022.GOV.05.VII.b",
+  "2022.GOV.05.VII.c",
+  "2022.GOV.05.VII.d"
+ ],
+ "Art. 5º, VIII|-": [
+  "2022.GOV.05.VIII"
+ ],
+ "Art. 5º, X|-": [
+  "2022.GOV.05.X.a",
+  "2022.GOV.05.X.b",
+  "2022.GOV.05.X.c1",
+  "2022.GOV.05.X.c2",
+  "2022.GOV.05.X.d"
+ ],
+ "Art. 5º, XI|-": [
+  "2022.GOV.05.XI.a",
+  "2022.GOV.05.XI.b"
+ ],
+ "Art. 5º, XII|-": [
+  "2022.GOV.05.XII.a",
+  "2022.GOV.05.XII.b"
+ ],
+ "Art. 5º, XIII|-": [
+  "2022.GOV.05.XIII.a",
+  "2022.GOV.05.XIII.b",
+  "2022.GOV.05.XIII.c"
+ ],
+ "Art. 5º, XIV|-": [
+  "2022.GOV.05.XIV"
+ ],
+ "Art. 5º, XIX|-": [
+  "2022.GOV.05.XIX"
+ ],
+ "Art. 5º, XV|-": [
+  "2022.GOV.05.XV"
+ ],
+ "Art. 5º, XVI|b)": [
+  "2022.GOV.05.XVI.b"
+ ],
+ "Art. 5º, XVII|-": [
+  "2022.GOV.05.XVII.a",
+  "2022.GOV.05.XVII.b"
+ ],
+ "Art. 5º, XVIII|a)": {
+  "regras": [
+   {
+    "contem": [
+     "acessibilidade"
+    ],
+    "itens": [
+     "2022.GOV.05.XVIII.a",
+     "2022.GOV.05.XVIII.b",
+     "2022.GOV.05.XVIII.c1",
+     "2022.GOV.05.XVIII.c2",
+     "2022.GOV.05.XVIII.c3"
+    ],
+    "alinea": "-"
+   }
+  ],
+  "padrao": [
+   "2022.GOV.05.XVIII.a",
+   "2022.GOV.05.XVIII.b",
+   "2022.GOV.05.XVIII.c1",
+   "2022.GOV.05.XVIII.c2",
+   "2022.GOV.05.XVIII.c3"
+  ]
+ },
+ "Art. 5º, XX|-": [
+  "2022.GOV.05.XX.a",
+  "2022.GOV.05.XX.b",
+  "2022.GOV.05.XX.c"
+ ],
+ "Art. 5º, XXI|-": [
+  "2022.GOV.05.XXI.a",
+  "2022.GOV.05.XXI.b"
+ ],
+ "Art. 6º, I|": [
+  "2022.PRO.06.I"
+ ],
+ "Art. 6º, II|-": [
+  "2022.PRO.06.II"
+ ],
+ "Art. 6º, III|-": [
+  "2022.PRO.06.III"
+ ],
+ "Art. 6º, IV|b)": [
+  "2022.PRO.06.IV.b"
+ ],
+ "Art. 6º, IV|a)": [
+  "2022.PRO.06.IV.a"
+ ],
+ "Art. 6º, IV|d)": [
+  "2022.PRO.06.IV.d"
+ ],
+ "Art. 6º, IV|e)": [
+  "2022.PRO.06.IV.e"
+ ],
+ "Art. 6º, IV|g)": [
+  "2022.PRO.06.IV.g"
+ ],
+ "Art. 6º, IV|h)": [
+  "2022.PRO.06.IV.h"
+ ],
+ "Art. 6º, IV|i)": [
+  "2022.PRO.06.IV.i"
+ ],
+ "Art. 6º, IV|c)": [
+  "2022.PRO.06.IV.c"
+ ],
+ "Art. 6º, IX|-": [
+  "2022.PRO.06.IX"
+ ],
+ "Art. 6º, V|": [
+  "2022.PRO.06.V.m1",
+  "2022.PRO.06.V.m2",
+  "2022.PRO.06.V.m3",
+  "2022.PRO.06.V.m4",
+  "2022.PRO.06.V.m5",
+  "2022.PRO.06.V.m6",
+  "2022.PRO.06.V.m7",
+  "2022.PRO.06.V.m8",
+  "2022.PRO.06.V.m9",
+  "2022.PRO.06.V.m11",
+  "2022.PRO.06.V.m12"
+ ],
+ "Art. 6º, VI|-": [
+  "2022.PRO.06.VI"
+ ],
+ "Art. 6º, VII|b)Tempo Médio -  Concessão ou Denegação de Medida Protetiva - VD  e feminicídio": {
+  "regras": [
+   {
+    "contem": [
+     "violência doméstica"
+    ],
+    "itens": [
+     "2022.PRO.06.VII.b"
+    ],
+    "alinea": "b)"
+   }
+  ],
+  "padrao": [
+   "2022.PRO.06.VII.b"
+  ]
+ },
+ "Art. 6º, VII|a) Tempo Médio -  julgamento de mérito - VD  e feminicídio": {
+  "regras": [
+   {
+    "contem": [
+     "violência doméstica"
+    ],
+    "itens": [
+     "2022.PRO.06.VII.a"
+    ],
+    "alinea": "a)"
+   }
+  ],
+  "padrao": [
+   "2022.PRO.06.VII.a"
+  ]
+ },
+ "Art. 6º, VIII|-": [
+  "2022.PRO.06.VIII"
+ ],
+ "Art. 6º, X|-": [
+  "2022.PRO.06.X"
+ ],
+ "Art. 6º, XI|a)": [
+  "2022.PRO.06.XI.a"
+ ],
+ "Art. 6º, XI|b.1)": [
+  "2022.PRO.06.XI.b1"
+ ],
+ "Art. 6º, XI|b.2)": [
+  "2022.PRO.06.XI.b2"
+ ],
+ "Art. 6º, XII|-": [
+  "2022.PRO.06.XII"
+ ],
+ "Art. 6º, XIII|-": [
+  "2022.PRO.06.XIII"
+ ],
+ "Art. 6º, XIV|b)": [
+  "2022.PRO.06.XIV.b"
+ ],
+ "Art. 6º, XIV|a)": [
+  "2022.PRO.06.XIV.a"
+ ],
+ "Art. 6º, XV|a)": [
+  "2022.PRO.06.XV.a"
+ ],
+ "Art. 6º, XV|b)": [
+  "2022.PRO.06.XV.b"
+ ],
+ "Art. 7º, I|-": [
+  "2022.TRA.07.I"
+ ],
+ "Art. 7º, II|": [
+  "2022.TRA.07.II"
+ ],
+ "Art. 8º, I|b.1)": [
+  "2022.DAT.08.I.b1"
+ ],
+ "Art. 8º, I|b.2)": [
+  "2022.DAT.08.I.b2"
+ ],
+ "Art. 8º, I|a.1)": [
+  "2022.DAT.08.I.a1"
+ ],
+ "Art. 8º, I|a.2)": [
+  "2022.DAT.08.I.a2"
+ ],
+ "Art. 8º, I|a.4)": [
+  "2022.DAT.08.I.a4"
+ ],
+ "Art. 8º, I|a.6)": [
+  "2022.DAT.08.I.a6"
+ ],
+ "Art. 8º, I|c.1)": [
+  "2022.DAT.08.I.c1"
+ ],
+ "Art. 8º, I|c.3)": [
+  "2022.DAT.08.I.c3"
+ ],
+ "Art. 8º, I|c.4)": [
+  "2022.DAT.08.I.c4"
+ ],
+ "Art. 8º, I|a.3)": [
+  "2022.DAT.08.I.a3"
+ ],
+ "Art. 8º, I|a.5)": [
+  "2022.DAT.08.I.a5"
+ ],
+ "Art. 8º, I|c.2)": [
+  "2022.DAT.08.I.c2"
+ ],
+ "Art. 8º, I|c.6)": [
+  "2022.DAT.08.I.c6"
+ ],
+ "Art. 8º, I|c.8)": [
+  "2022.DAT.08.I.c8"
+ ],
+ "Art. 8º, I|c.10)": [
+  "2022.DAT.08.I.c10"
+ ],
+ "Art. 8º, I|c.11)": [
+  "2022.DAT.08.I.c11"
+ ],
+ "Art. 8º, I|c.13)": [
+  "2022.DAT.08.I.c13"
+ ],
+ "Art. 8º, I|c.14)": [
+  "2022.DAT.08.I.c14"
+ ],
+ "Art. 8º, I|c.7)": [
+  "2022.DAT.08.I.c7"
+ ],
+ "Art. 8º, I|c.9)": [
+  "2022.DAT.08.I.c9"
+ ],
+ "Art. 8º, II|a5": [
+  "2022.DAT.08.II.a5"
+ ],
+ "Art. 8º, II|b5": [
+  "2022.DAT.08.II.b5"
+ ],
+ "Art. 8º, II|c5": [
+  "2022.DAT.08.II.c5"
+ ],
+ "Art. 8º, II|d5": [
+  "2022.DAT.08.II.d5"
+ ],
+ "Art. 8º, II|a1": [
+  "2022.DAT.08.II.a1"
+ ],
+ "Art. 8º, II|a2": [
+  "2022.DAT.08.II.a2"
+ ],
+ "Art. 8º, II|a3": [
+  "2022.DAT.08.II.a3"
+ ],
+ "Art. 8º, II|a4": [
+  "2022.DAT.08.II.a4"
+ ],
+ "Art. 8º, II|b1": [
+  "2022.DAT.08.II.b1"
+ ],
+ "Art. 8º, II|b2": [
+  "2022.DAT.08.II.b2"
+ ],
+ "Art. 8º, II|b3": [
+  "2022.DAT.08.II.b3"
+ ],
+ "Art. 8º, II|b4": [
+  "2022.DAT.08.II.b4"
+ ],
+ "Art. 8º, II|c1": [
+  "2022.DAT.08.II.c1"
+ ],
+ "Art. 8º, II|c2": [
+  "2022.DAT.08.II.c2"
+ ],
+ "Art. 8º, II|c3": [
+  "2022.DAT.08.II.c3"
+ ],
+ "Art. 8º, II|c4": [
+  "2022.DAT.08.II.c4"
+ ],
+ "Art. 8º, II|d1": [
+  "2022.DAT.08.II.d1"
+ ],
+ "Art. 8º, II|d2": [
+  "2022.DAT.08.II.d2"
+ ],
+ "Art. 8º, II|d3": [
+  "2022.DAT.08.II.d3"
+ ],
+ "Art. 8º, II|d4": [
+  "2022.DAT.08.II.d4"
+ ],
+ "Art. 8º, III|-": [
+  "2022.DAT.08.III.a",
+  "2022.DAT.08.III.b",
+  "2022.DAT.08.III.c",
+  "2022.DAT.08.III.d",
+  "2022.DAT.08.III.e",
+  "2022.DAT.08.III.f",
+  "2022.DAT.08.III.g"
+ ],
+ "Art. 8º, IV|g)": [
+  "2022.DAT.08.IV.g"
+ ],
+ "Art. 8º, IV|a)": [
+  "2022.DAT.08.IV.a"
+ ],
+ "Art. 8º, IV|b)": [
+  "2022.DAT.08.IV.b"
+ ],
+ "Art. 8º, IV|c)": [
+  "2022.DAT.08.IV.c"
+ ],
+ "Art. 8º, IV|d)": [
+  "2022.DAT.08.IV.d"
+ ],
+ "Art. 8º, IV|e)": [
+  "2022.DAT.08.IV.e"
+ ],
+ "Art. 8º, IV|f)": [
+  "2022.DAT.08.IV.f"
+ ],
+ "Art. 8º, IX|-": [
+  "2022.DAT.08.IX"
+ ],
+ "Art. 8º, V|a)": [
+  "2022.DAT.08.V.a"
+ ],
+ "Art. 8º, V|b)": [
+  "2022.DAT.08.V.b"
+ ],
+ "Art. 8º, V|c)": [
+  "2022.DAT.08.V.c"
+ ],
+ "Art. 8º, VI|c.1)": [
+  "2022.DAT.08.VI.c1"
+ ],
+ "Art. 8º, VI|c.2)": [
+  "2022.DAT.08.VI.c2"
+ ],
+ "Art. 8º, VI|a)": [
+  "2022.DAT.08.VI.a"
+ ],
+ "Art. 8º, VI|b)": [
+  "2022.DAT.08.VI.b"
+ ],
+ "Art. 8º, VIII|-": [
+  "2022.DAT.08.VIII"
+ ],
+ "Art. 8º, X|-": [
+  "2022.DAT.08.X"
+ ],
+ "Art. 8º, XI|-": [
+  "2022.DAT.08.XI"
+ ],
+ "Art. 8º, XII|-": [
+  "2022.DAT.08.XII"
+ ],
+ "Art. 8º, XIII|-": [
+  "2022.DAT.08.XIII"
+ ],
+ "Art. 8º, XIV|-": [
+  "2022.DAT.08.XIV.a",
+  "2022.DAT.08.XIV.b"
+ ]
+}

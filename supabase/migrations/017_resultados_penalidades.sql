@@ -7,10 +7,12 @@ alter table resultados_oficiais add constraint resultados_oficiais_tipo_check ch
 alter table resultados_oficiais drop constraint if exists resultados_oficiais_check;
 alter table resultados_oficiais drop constraint if exists resultados_oficiais_pontuacao_check;
 alter table resultados_oficiais drop constraint if exists resultados_oficiais_faixa_check;
+-- critério: até o máximo; nota negativa só quando a portaria prevê desconto no próprio requisito (ex.: 2024, art. 10, XV – SEEU)
 alter table resultados_oficiais add constraint resultados_oficiais_faixa_check check (
-     (tipo = 'criterio'   and pontuacao >= 0 and pontuacao <= pontuacao_maxima)
+     (tipo = 'criterio'   and pontuacao <= pontuacao_maxima)
   or (tipo = 'penalidade' and pontuacao <= 0 and pontuacao_maxima = 0)
   or (tipo = 'bonus'      and pontuacao >= 0 and pontuacao_maxima = 0));
+alter table resultados_oficiais_itens drop constraint if exists resultados_oficiais_itens_pontuacao_check;
 
 -- painel: devolve o tipo de cada linha oficial
 create or replace function painel(p_certame uuid, p_tribunal uuid) returns jsonb
