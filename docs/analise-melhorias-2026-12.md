@@ -16,7 +16,7 @@ gerado por `scripts/gerar-diagrama-er.py`.
 | Próximo ciclo | P1, P3, P7, D1, D4, U1, U2, U4, S7, S9, S10 (P4 já resolvido pela `028_medicao_por_tribunal`) | Migração `030_desempenho_integridade_auditoria.sql`; front (janelas, página do critério, perfil, telas do admin) |
 | Depois | D3, D5, D7, D8, D10, U5, U6, CI e testes; D9 em parte | Migração `031_consistencia_dominios_exclusao.sql`; testes em `supabase/tests/` e `src/lib/*.test.ts`; `.github/workflows/ci.yml` |
 | D2 | Exceções por tribunal ligadas pelo id | Migração `032_criterio_tribunais_por_id.sql`; cálculo do front e scripts de seed |
-| S9 (parte) | Cadastro aberto só com e-mail institucional (`.jus.br`) — **aguarda aplicação em produção** | Migração `036_cadastro_email_institucional.sql`; formulário de cadastro |
+| S9 (parte) | Cadastro aberto só com e-mail institucional (`.jus.br`) | Migração `036_cadastro_email_institucional.sql`; formulário de cadastro |
 
 Em cada aplicação em produção:
 - **Antes:** as funções e políticas que a migração substituía foram comparadas com as do repositório (todas idênticas, nada feito direto em produção foi sobrescrito), e os dados convertidos foram copiados.
