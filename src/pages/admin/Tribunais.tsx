@@ -6,6 +6,7 @@ import { getRamos, q } from '../../lib/data';
 import type { Perfil, Tribunal } from '../../lib/types';
 import { Btn, Erro, Field, Loading, Modal, toast } from '../../components/ui';
 import { Icon } from '../../components/icons';
+import { ArteCabecalho } from '../../components/ArteCabecalho';
 
 export default function AdminTribunais() {
   const { tribunais, recarregarBase, setTribunalId } = useApp();
@@ -25,7 +26,8 @@ export default function AdminTribunais() {
 
   return (
     <>
-      <div class="page-head">
+      <div class="page-head com-arte">
+        <ArteCabecalho nome="tribunais" />
         <div><h1>Tribunais</h1><p>{tribunais.length} tribunais cadastrados · cada tribunal acessa apenas os próprios dados</p></div>
         <div class="row">
           <input class="input sm" style={{ width: 220 }} placeholder="Filtrar" value={filtro} onInput={(e) => setFiltro((e.target as HTMLInputElement).value)} />

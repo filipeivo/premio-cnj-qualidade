@@ -13,6 +13,7 @@ import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, toast } from '..
 import { Sparkline } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
+import { ArteCabecalho } from '../components/ArteCabecalho';
 
 const FEEDBACK_MAX = 1000;
 
@@ -186,7 +187,8 @@ export default function MedicaoCiclo() {
   return (
     <>
       <div class="row" style={{ gap: 6 }}><a href="/medicao" class="btn ghost sm"><Icon n="voltar" />Medição do período</a></div>
-      <div class="page-head topo">
+      <div class="page-head topo com-arte">
+        <ArteCabecalho nome="medicao" />
         <div>
           <div class="row wrap" style={{ marginBottom: 6 }}>
             <span class="badge"><span class="dot" style={{ background: corSit }} />{titSituacao}</span>

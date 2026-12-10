@@ -3,6 +3,7 @@ import { useApp } from '../lib/app';
 import { sb, msgErro } from '../lib/supabase';
 import { Empty, Switch, toast } from '../components/ui';
 import { Icon } from '../components/icons';
+import { ArteCabecalho } from '../components/ArteCabecalho';
 
 export default function TribunalConfig() {
   const { tribunal, isGestor, recarregarBase } = useApp();
@@ -20,7 +21,7 @@ export default function TribunalConfig() {
 
   return (
     <>
-      <div class="page-head"><div><h1>Página pública</h1><p>{tribunal.nome}</p></div></div>
+      <div class="page-head com-arte"><ArteCabecalho nome="tribunal" /><div><h1>Página pública</h1><p>{tribunal.nome}</p></div></div>
       <div class="card stack" style={{ maxWidth: 760 }}>
         <div class="row between" style={{ alignItems: 'flex-start', gap: 16 }}>
           <div>

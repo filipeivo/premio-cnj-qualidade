@@ -7,6 +7,7 @@ import type { Certame, Eixo, Ramo, Selo, SeloFaixa } from '../../lib/types';
 import { Btn, Empty, Erro, Field, Loading, Modal, toast } from '../../components/ui';
 import { Icon } from '../../components/icons';
 import SelosCertame from './SelosCertame';
+import { ArteCabecalho } from '../../components/ArteCabecalho';
 
 export default function Certames() {
   const { recarregarBase } = useApp();
@@ -31,7 +32,8 @@ export default function Certames() {
 
   return (
     <>
-      <div class="page-head">
+      <div class="page-head com-arte">
+        <ArteCabecalho nome="certames" />
         <div><h1>Certames</h1><p>Edições anuais do Prêmio: período, regulamento, eixos e faixas de selo por ramo e porte</p></div>
         <button class="btn primary" onClick={() => setEdit({})}><Icon n="mais" />Novo certame</button>
       </div>

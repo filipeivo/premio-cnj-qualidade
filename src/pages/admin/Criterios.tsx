@@ -9,6 +9,7 @@ import { TIPO_INDICADOR } from '../../lib/indicador';
 import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, toast } from '../../components/ui';
 import { corSerie } from '../../components/charts/base';
 import { Icon } from '../../components/icons';
+import { ArteCabecalho } from '../../components/ArteCabecalho';
 
 export default function AdminCriterios() {
   const { certame } = useApp();
@@ -73,7 +74,8 @@ export default function AdminCriterios() {
 
   return (
     <>
-      <div class="page-head">
+      <div class="page-head com-arte">
+        <ArteCabecalho nome="regras" />
         <div><h1>Critérios · {certame.nome}</h1><p>Tabela fato do certame: regras, temporalidade, ramos sujeitos e pontuação máxima por ramo</p></div>
         <div class="row wrap">
           <button class="btn" onClick={exportar}><Icon n="download" />Exportar CSV</button>

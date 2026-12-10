@@ -6,6 +6,7 @@ import type { Convite, Perfil, Unidade, UnidadeResponsavel } from '../lib/types'
 import { dataBR, hojeISO, somarDias } from '../lib/format';
 import { Btn, Empty, Erro, Field, Loading, Modal, toast } from '../components/ui';
 import { Icon } from '../components/icons';
+import { ArteCabecalho } from '../components/ArteCabecalho';
 
 /** Responsável vigente numa data, a partir do histórico (o de início mais recente que cobre a data). */
 export function responsavelVigente(hist: UnidadeResponsavel[] | undefined, data = hojeISO()) {
@@ -39,7 +40,8 @@ export default function Unidades() {
 
   return (
     <>
-      <div class="page-head">
+      <div class="page-head com-arte">
+        <ArteCabecalho nome="unidades" />
         <div><h1>Unidades responsáveis</h1><p>{tribunal.sigla} · cada unidade pode ter 1 usuário com acesso aos critérios sob sua responsabilidade</p></div>
         <button class="btn primary" onClick={() => setEdit({})}><Icon n="mais" />Nova unidade</button>
       </div>

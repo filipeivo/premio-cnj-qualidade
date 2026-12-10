@@ -7,6 +7,7 @@ import { dataBR, PAPEL } from '../lib/format';
 import type { Convite, Papel, Perfil, StatusUsuario, Unidade } from '../lib/types';
 import { Btn, Empty, Erro, Field, Loading, Modal, toast } from '../components/ui';
 import { Icon } from '../components/icons';
+import { ArteCabecalho } from '../components/ArteCabecalho';
 
 export default function Usuarios() {
   const { tribunal, tribunais, isGestor, isAdmin, perfil: eu } = useApp();
@@ -51,7 +52,8 @@ export default function Usuarios() {
 
   return (
     <>
-      <div class="page-head">
+      <div class="page-head com-arte">
+        <ArteCabecalho nome="usuarios" />
         <div>
           <h1>{global ? 'Todos os usuários' : 'Usuários do tribunal'}</h1>
           <p>{global ? 'Aprovação de gestores, papéis e acessos de todos os tribunais' : `${tribunal?.sigla} · gestores ativos: ${gestoresAtivos}/2 · 1 usuário por unidade`}</p>

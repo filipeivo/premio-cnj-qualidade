@@ -9,6 +9,7 @@ import { Marca } from '../components/icons';
 import { TemaToggle } from '../components/Shell';
 import { Sparkline } from '../components/charts/charts';
 import { corSerie, useWidth, useTip, Tip, TipLinha, barPath } from '../components/charts/base';
+import { ArteCabecalho } from '../components/ArteCabecalho';
 
 interface Pub {
   id: string; sigla: string; nome: string; ramo: string; uf: string; porte?: string | null; final?: boolean; selo_id?: string | null; maximo: number; atual: number; expectativa: number;
@@ -51,7 +52,8 @@ export default function Publico() {
         <a class="btn sm" href="/entrar">Entrar</a>
       </header>
       <main class="content">
-        <div class="page-head">
+        <div class="page-head com-arte">
+          <ArteCabecalho nome="publico" />
           <div>
             <h1>Resultados consolidados dos tribunais</h1>
             <p>{certame ? `${certame.nome} · período ${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}` : ''} · exibidos apenas os tribunais cujo gestor liberou a publicação. Valores informados pelos próprios tribunais, sem caráter oficial.</p>

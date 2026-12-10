@@ -5,6 +5,7 @@ import { PAPEL } from '../lib/format';
 import { Btn, Field, toast } from '../components/ui';
 import { TrocaPerfil } from '../components/Shell';
 import { SecaoMfa } from '../components/Mfa';
+import { ArteCabecalho } from '../components/ArteCabecalho';
 
 export default function Perfil() {
   const { perfil, tribunal, tribunais, recarregarPerfil, papelAtivo, podeAlternar, podeUsuario, modoGestor, modoUsuario } = useApp();
@@ -34,7 +35,7 @@ export default function Perfil() {
 
   return (
     <>
-      <div class="page-head"><div><h1>Meu perfil</h1><p>{perfil.email} · {PAPEL[papelAtivo ?? perfil.papel]}{tribunal && papelAtivo !== 'admin' ? ` · ${tribunal.sigla}` : ''}</p></div></div>
+      <div class="page-head com-arte"><ArteCabecalho nome="perfil" /><div><h1>Meu perfil</h1><p>{perfil.email} · {PAPEL[papelAtivo ?? perfil.papel]}{tribunal && papelAtivo !== 'admin' ? ` · ${tribunal.sigla}` : ''}</p></div></div>
       {perfil.papel === 'admin' && perfil.status === 'ativo' && (
         <div class="card stack" style={{ maxWidth: 900, marginBottom: 16 }}>
           <h3>Perfil de acesso</h3>

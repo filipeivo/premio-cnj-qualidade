@@ -6,6 +6,7 @@ import { nomeCurtoCriterio, num, rotuloCriterio } from '../../lib/format';
 import type { Estrutura, SubPremio } from '../../lib/types';
 import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, toast } from '../../components/ui';
 import { Icon } from '../../components/icons';
+import { ArteCabecalho } from '../../components/ArteCabecalho';
 
 /** critérios próprios listados no card; os demais ficam em Critérios do certame */
 const MOSTRAR = 12;
@@ -26,7 +27,8 @@ export default function AdminSubpremios() {
 
   return (
     <>
-      <div class="page-head">
+      <div class="page-head com-arte">
+        <ArteCabecalho nome="subpremios" />
         <div><h1>Sub-prêmios · {certame.nome}</h1><p>Prêmios e rankings que medem critérios do Prêmio CNJ de Qualidade, com critérios e regras próprias</p></div>
         <button class="btn primary" onClick={() => setEdit({})}><Icon n="mais" />Novo sub-prêmio</button>
       </div>

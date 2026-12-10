@@ -13,6 +13,7 @@ import { Btn, CardRecolhivel, Empty, Erro, Field, Loading, Modal, NomeCriterio, 
 import { HistoricoPontuacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
+import { ArteCabecalho } from '../components/ArteCabecalho';
 
 export default function CriterioDetalhe() {
   const { params } = useRoute();
@@ -127,8 +128,9 @@ export default function CriterioDetalhe() {
         <a href="/criterios" class="btn ghost sm"><Icon n="voltar" />Critérios</a>
       </div>
 
-      <div class="page-head topo">
-        <div style={{ maxWidth: 900 }}>
+      <div class="page-head topo com-arte">
+        <ArteCabecalho nome="criterios" />
+        <div>
           <div class="row wrap" style={{ marginBottom: 6 }}>
             {eixo && <span class="badge"><span class="dot" style={{ background: corSerie(eixoI) }} />{eixo.nome}</span>}
             {sub && <span class="badge accent">Sub-prêmio: {sub.nome}</span>}
