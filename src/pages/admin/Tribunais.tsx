@@ -36,7 +36,7 @@ export default function AdminTribunais() {
       </div>
       <div class="card flush">
         <div class="table-wrap"><table class="t">
-          <thead><tr><th>Sigla</th><th>Nome</th><th>Ramo</th><th>UF</th><th class="n">Gestores</th><th class="n">Usuários</th><th class="n">Pendentes</th><th>Público</th><th /></tr></thead>
+          <thead><tr><th>Sigla</th><th>Nome</th><th>Ramo</th><th>UF</th><th class="n">Gestores</th><th class="n">Pontos Focais</th><th class="n">Pendentes</th><th>Público</th><th /></tr></thead>
           <tbody>{lista.map((t) => (
             <tr key={t.id} style={{ opacity: t.ativo ? 1 : 0.55 }}>
               <td><b>{t.sigla}</b></td><td>{t.nome}</td>

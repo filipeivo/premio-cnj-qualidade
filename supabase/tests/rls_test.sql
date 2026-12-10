@@ -347,3 +347,23 @@ reset role; reset request.jwt.claim.sub;
 insert into auth.users (id, email, raw_user_meta_data) values ('cccccccc-0000-0000-0000-000000000009','consultor@gmail.com','{"nome":"Consultor"}');
 \echo '--- convidado com e-mail de fora (esperado: conta criada pelo convite, pendente até abrir o link)'
 select email, status from perfis where id = 'cccccccc-0000-0000-0000-000000000009';
+
+\echo '=== 038 · ENVIO DA MEDIÇÃO COM CRITÉRIO DE COLETA AUTOMÁTICA'
+insert into criterios (id, certame_id, eixo_id, codigo, titulo) values ('33333333-3333-3333-3333-333333333336','11111111-1111-1111-1111-111111111111','22222222-2222-2222-2222-222222222222','Art. 6','Teste automático');
+insert into criterio_ramos values ('33333333-3333-3333-3333-333333333336','estadual',40);
+insert into acompanhamentos (tribunal_id, criterio_id, unidade_criterio_id, fonte)
+values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333336','44444444-0000-0000-0000-000000000001','tribunal');
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+\echo '--- critério automático sem medição (deve falhar: falta expectativa e feedback, não a pontuação)'
+select enviar_medicao_ciclo('55555555-0000-0000-0000-000000000001', (select id from tribunais where sigla='TJSC'), '44444444-0000-0000-0000-000000000001');
+\echo '--- unidade registra só a expectativa, sem nota da coleta (deve falhar: falta o feedback)'
+insert into medicoes_quinzenais (tribunal_id, criterio_id, data, ciclo_id, expectativa_final)
+values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333336', current_date, '55555555-0000-0000-0000-000000000001', 30);
+select enviar_medicao_ciclo('55555555-0000-0000-0000-000000000001', (select id from tribunais where sigla='TJSC'), '44444444-0000-0000-0000-000000000001');
+\echo '--- com o feedback, envia mesmo sem a nota da coleta (esperado: t)'
+update medicoes_quinzenais set feedback = 'aguardando a coleta' where criterio_id = '33333333-3333-3333-3333-333333333336';
+select enviar_medicao_ciclo('55555555-0000-0000-0000-000000000001', (select id from tribunais where sigla='TJSC'), '44444444-0000-0000-0000-000000000001') is not null as enviado;
+\echo '--- o critério volta a ser manual: a pontuação passa a ser exigida (deve falhar: falta pontuação)'
+update acompanhamentos set fonte = null where criterio_id = '33333333-3333-3333-3333-333333333336';
+select enviar_medicao_ciclo('55555555-0000-0000-0000-000000000001', (select id from tribunais where sigla='TJSC'), '44444444-0000-0000-0000-000000000001');
+reset role;

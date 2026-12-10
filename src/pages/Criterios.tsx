@@ -146,7 +146,7 @@ export default function Criterios() {
                         <select class={'select sm resp-select' + (respDe(r) ? '' : ' vazio')} value={respDe(r) ?? ''}
                           disabled={salvandoResp === r.criterio.id} aria-busy={salvandoResp === r.criterio.id}
                           aria-label={`Unidade responsável por ${r.criterio.codigo}`}
-                          title={(() => { const u = respDe(r) ? unidades.get(respDe(r) as string) : null; return u ? `${u.nome}${usuarioDa.get(u.id) ? ` — ${usuarioDa.get(u.id)}` : ' — sem usuário cadastrado'}` : 'Escolha a unidade responsável'; })()}
+                          title={(() => { const u = respDe(r) ? unidades.get(respDe(r) as string) : null; return u ? `${u.nome}${usuarioDa.get(u.id) ? ` — ${usuarioDa.get(u.id)}` : ' — sem Ponto Focal cadastrado'}` : 'Escolha a unidade responsável'; })()}
                           onChange={(e) => definirResponsavel(r, (e.target as HTMLSelectElement).value)}>
                           <option value="">definir…</option>
                           {[...unidades.values()].map((u) => <option value={u.id}>{u.sigla}{usuarioDa.get(u.id) ? ` · ${usuarioDa.get(u.id)}` : ''}</option>)}

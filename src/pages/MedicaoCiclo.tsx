@@ -98,10 +98,16 @@ export default function MedicaoCiclo() {
   const filtroUni = soUnidade ? minhaUni : unidadeSel || null;
   const itens = filtroUni ? itensTodos.filter((i) => i.unidade_id === filtroUni) : itensTodos;
   const editavel = (it: CicloItem) => isGestor || (abertoUnidade && !it.validado_em);
-  const exigido = (it: CicloItem) => it.fonte === 'manual' && !it.validado_em;
+  // todo critério não validado entra no envio; nos de coleta automática a nota vem do sistema e a unidade
+  // registra só a expectativa (ou o valor esperado) e o feedback
+  const exigido = (it: CicloItem) => !it.validado_em;
   // item com indicador por faixas: a unidade informa o valor (atual e esperado) e o banco calcula os pontos
   const porValor = (it: CicloItem) => { const c = crit.get(it.criterio_id); return !!c && indicadorCalcula(c); };
-  const faltaEm = (it: CicloItem, v: Valores) => (porValor(it) ? [v.vi, v.ve, v.f] : [v.p, v.e, v.f]).some(vazio);
+  const faltaEm = (it: CicloItem, v: Valores) => {
+    const auto = it.fonte !== 'manual';
+    const campos = porValor(it) ? [v.ve, v.f, ...(auto ? [] : [v.vi])] : [v.e, v.f, ...(auto ? [] : [v.p])];
+    return campos.some(vazio);
+  };
   const completo = (it: CicloItem) => { const l = linhas[it.criterio_id]; return !!l && !faltaEm(it, l.salvo); };
   const exigidos = itens.filter(exigido);
   const prontos = exigidos.filter(completo).length;
@@ -153,7 +159,7 @@ export default function MedicaoCiclo() {
     if (faltam.length) {
       setFaltando(new Set(faltam.map((i) => i.criterio_id)));
       setEnviando(false);
-      toast(`Preencha os valores (ou pontos), a expectativa e o feedback de ${faltam.length} critério(s) destacado(s).`, 'error');
+      toast(`Preencha o que falta em ${faltam.length} critério(s) destacado(s): valor atual (ou pontos), expectativa e feedback; nos de coleta automática, só a expectativa e o feedback.`, 'error');
       document.getElementById('item-' + faltam[0].criterio_id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
@@ -170,7 +176,7 @@ export default function MedicaoCiclo() {
     const { data, error } = await sb.rpc('lembrar_pendentes', { p_ciclo: ciclo.id, p_tribunal: tribunal.id });
     setLembrando(false);
     if (error) toast(msgErro(error), 'error');
-    else toast(data ? `${data} lembrete(s) na fila de envio.` : 'Nenhum lembrete novo: as unidades pendentes já foram lembradas hoje ou não têm usuário ativo.');
+    else toast(data ? `${data} lembrete(s) na fila de envio.` : 'Nenhum lembrete novo: as unidades pendentes já foram lembradas hoje ou não têm Ponto Focal ativo.');
   };
 
   // resumo por unidade (gestor)
@@ -247,7 +253,7 @@ export default function MedicaoCiclo() {
             <div class="prog-cell"><div class="bar-track"><div class="bar-fill" style={{ width: `${exigidos.length ? (prontos / exigidos.length) * 100 : 0}%`, background: 'var(--good)' }} /></div>
               <span class="num small muted" style={{ minWidth: 90, textAlign: 'right' }}>{prontos} de {exigidos.length}</span></div>
           </div>
-          <p class="small muted" style={{ maxWidth: 560 }}>Cada campo é salvo ao sair dele. Em cada critério informe o <b>valor atual do indicador</b> e o <b>valor esperado ao final</b> (o sistema calcula os pontos pelas faixas) ou, sem indicador, a <b>pontuação atual</b> e a <b>expectativa</b>; e o <b>feedback</b> do período. Depois clique em “Enviar medição”.</p>
+          <p class="small muted" style={{ maxWidth: 560 }}>Cada campo é salvo ao sair dele. Em cada critério informe o <b>valor atual do indicador</b> e o <b>valor esperado ao final</b> (o sistema calcula os pontos pelas faixas) ou, sem indicador, a <b>pontuação atual</b> e a <b>expectativa</b>; e o <b>feedback</b> do período. Nos critérios com coleta automática, o valor atual vem do sistema: informe a expectativa e o feedback. Depois clique em “Enviar medição”.</p>
         </div>
       )}
 
@@ -292,19 +298,19 @@ function ItemMedicao({ it, c, cor, linha, historico, unidade, editavel, falta, r
   const idBase = 'item-' + it.criterio_id;
   const estado = linha.estado === 'salvando' ? 'Salvando…' : linha.estado === 'erro' ? linha.erro
     : sujo(linha) ? 'Alteração não salva' : linha.salvoEm ? `Salvo em ${dataHoraBR(linha.salvoEm)}` : 'Ainda não registrado';
-  const marca = (v: string) => (falta && vazio(v) ? ' invalido' : '');
+  const marca = (v: string, coletado = false) => (falta && !coletado && vazio(v) ? ' invalido' : '');
   // prévia dos pontos pelo valor digitado (o banco grava o mesmo cálculo)
   const prevAtual = porValor ? enquadrar(c, ramo, it.maximo, normNumero(linha.vi)) : null;
   const prevEsperado = porValor ? enquadrar(c, ramo, it.maximo, normNumero(linha.ve)) : null;
   const campoValor = (campo: 'vi' | 've', rotulo: string, desabilitado: boolean, placeholder: string) => (
     <Field label={rotulo}>
       {ind?.tipo === 'sim_nao' ? (
-        <select class={'select' + marca(linha[campo])} value={normNumero(linha[campo]) == null ? '' : String(Number(normNumero(linha[campo]) ?? 0) >= 1 ? 1 : 0)} disabled={desabilitado}
+        <select class={'select' + marca(linha[campo], auto && campo === 'vi')} value={normNumero(linha[campo]) == null ? '' : String(Number(normNumero(linha[campo]) ?? 0) >= 1 ? 1 : 0)} disabled={desabilitado}
           onChange={(e) => { onChange(campo, (e.target as HTMLSelectElement).value); setTimeout(onBlur, 0); }}>
           <option value="">{desabilitado ? placeholder : 'Selecione'}</option><option value="1">Atendido</option><option value="0">Não atendido</option>
         </select>
       ) : (
-        <input class={'input num' + marca(linha[campo])} inputMode="decimal" value={linha[campo]} placeholder={placeholder} disabled={desabilitado}
+        <input class={'input num' + marca(linha[campo], auto && campo === 'vi')} inputMode="decimal" value={linha[campo]} placeholder={placeholder} disabled={desabilitado}
           onInput={(e) => onChange(campo, (e.target as HTMLInputElement).value)} onBlur={onBlur} />
       )}
     </Field>

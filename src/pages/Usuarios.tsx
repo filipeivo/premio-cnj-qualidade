@@ -56,18 +56,18 @@ export default function Usuarios() {
         <ArteCabecalho nome="usuarios" />
         <div>
           <h1>{global ? 'Todos os usuários' : 'Usuários do tribunal'}</h1>
-          <p>{global ? 'Aprovação de gestores, papéis e acessos de todos os tribunais' : `${tribunal?.sigla} · gestores ativos: ${gestoresAtivos}/2 · 1 usuário por unidade`}</p>
+          <p>{global ? 'Aprovação de gestores, papéis e acessos de todos os tribunais' : `${tribunal?.sigla} · gestores ativos: ${gestoresAtivos}/2 · 1 Ponto Focal por unidade`}</p>
         </div>
         <div class="row">
           <input class="input sm" style={{ width: 220 }} placeholder="Filtrar por nome, e-mail ou tribunal" value={filtro} onInput={(e) => setFiltro((e.target as HTMLInputElement).value)} />
           {isAdmin && <button class="btn primary" onClick={() => setConvGestor(true)}><Icon n="envelope" />Liberar gestor</button>}
-          {!global && <a class="btn" href="/unidades"><Icon n="predio" />Liberar usuário por unidade</a>}
+          {!global && <a class="btn" href="/unidades"><Icon n="predio" />Liberar Ponto Focal por unidade</a>}
         </div>
       </div>
 
       {pendentes.length > 0 && (
         <div class="card flush">
-          <div class="card-head"><div><h3>Aguardando aprovação ({pendentes.length})</h3><p>{isAdmin ? 'Gestores são aprovados pela administração; usuários de unidade pelo gestor do tribunal.' : 'Aprove e vincule cada servidor a uma unidade.'}</p></div></div>
+          <div class="card-head"><div><h3>Aguardando aprovação ({pendentes.length})</h3><p>{isAdmin ? 'Gestores são aprovados pela administração; Pontos Focais pelo gestor do tribunal.' : 'Aprove e vincule cada servidor a uma unidade.'}</p></div></div>
           <div class="table-wrap"><table class="t">
             <thead><tr><th>Nome</th>{global && <th>Tribunal</th>}<th>Perfil solicitado</th><th>Cadastro</th><th /></tr></thead>
             <tbody>{pendentes.map((p) => (

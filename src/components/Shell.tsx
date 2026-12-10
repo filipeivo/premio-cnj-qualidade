@@ -24,7 +24,7 @@ export function TrocaPerfil({ compacto = false }: { compacto?: boolean }) {
     setCarregando(false);
     if (erro) { toast(erro, 'error'); return; }
     toast(modo === 'gestor' ? `Você está vendo o sistema como Gestor do Prêmio do ${sigla}.`
-      : modo === 'usuario' ? `Você está vendo o sistema como usuário da unidade ${unidade} (${sigla}).`
+      : modo === 'usuario' ? `Você está vendo o sistema como Ponto Focal da unidade ${unidade} (${sigla}).`
       : 'Você voltou ao perfil de administrador.');
     route('/');
   };
@@ -35,7 +35,7 @@ export function TrocaPerfil({ compacto = false }: { compacto?: boolean }) {
         onChange={(e) => trocar((e.target as HTMLSelectElement).value as ModoPerfil)}>
         <option value="admin">Administrador</option>
         <option value="gestor">Gestor do Prêmio · {sigla}</option>
-        {podeUsuario && <option value="usuario">Usuário de unidade · {unidade}</option>}
+        {podeUsuario && <option value="usuario">Ponto Focal · {unidade}</option>}
       </select>
     </div>
   );
@@ -162,8 +162,8 @@ export function Shell({ children }: { children: ComponentChildren }) {
           <div class="grow" />
           {(modoGestor || modoUsuario) && (
             <button type="button" class="badge modo-gestor" onClick={voltarAdmin}
-              title={`Você está vendo o sistema como ${modoGestor ? 'Gestor do Prêmio' : `usuário da unidade ${perfil?.unidade?.sigla ?? ''}`}. Clique para voltar ao perfil de administrador.`}>
-              <span class="dot" />{modoGestor ? 'Visão de gestor' : `Visão de usuário · ${perfil?.unidade?.sigla ?? ''}`}<span class="acao">· voltar a administrador</span>
+              title={`Você está vendo o sistema como ${modoGestor ? 'Gestor do Prêmio' : `Ponto Focal da unidade ${perfil?.unidade?.sigla ?? ''}`}. Clique para voltar ao perfil de administrador.`}>
+              <span class="dot" />{modoGestor ? 'Visão de gestor' : `Visão de Ponto Focal · ${perfil?.unidade?.sigla ?? ''}`}<span class="acao">· voltar a administrador</span>
             </button>
           )}
           <TemaToggle />
