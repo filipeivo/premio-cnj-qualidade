@@ -73,20 +73,37 @@ function NavMedicao() {
   );
 }
 
+const CHAVE_MENU = 'menu-recolhido';
+const GAVETA = '(max-width: 900px)';
+
 export function Shell({ children }: { children: ComponentChildren }) {
   const { perfil, tribunal, tribunais, certames, certame, isAdmin, isGestor, papelAtivo, modoGestor, modoUsuario, alternarPerfil, setCertameId, setTribunalId, sair } = useApp();
   const { route } = useLocation();
+  // Celular/tablet (até 900 px): o menu é uma gaveta (aberto). Computador: o menu pode ser recolhido (lembrado no navegador).
   const [aberto, setAberto] = useState(false);
+  const [recolhido, setRecolhido] = useState(() => localStorage.getItem(CHAVE_MENU) === '1');
   const { path } = useLocation();
   useEffect(() => setAberto(false), [path]);
+  useEffect(() => {
+    if (!aberto) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setAberto(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [aberto]);
+  const gaveta = () => window.matchMedia(GAVETA).matches;
+  const alternarMenu = () => {
+    if (gaveta()) { setAberto((a) => !a); return; }
+    setRecolhido((r) => { localStorage.setItem(CHAVE_MENU, r ? '0' : '1'); return !r; });
+  };
+  const menuVisivel = gaveta() ? aberto : !recolhido;
   const voltarAdmin = async () => {
     const erro = await alternarPerfil('admin');
     if (erro) toast(erro, 'error'); else { toast('Você voltou ao perfil de administrador.'); route('/'); }
   };
 
   return (
-    <div class="app">
-      <aside class={'sidebar' + (aberto ? ' open' : '')} aria-label="Navegação principal">
+    <div class={'app' + (recolhido ? ' recolhido' : '')}>
+      <aside id="menu-lateral" class={'sidebar' + (aberto ? ' open' : '')} aria-label="Navegação principal">
         <div class="brand"><Marca /><div><b>Prêmio CNJ de Qualidade</b><span>Acompanhamento e gestão</span></div></div>
         <nav class="nav">
           <NavLink href="/" icone="painel">Painel</NavLink>
@@ -124,9 +141,12 @@ export function Shell({ children }: { children: ComponentChildren }) {
           <div class="small faint" style={{ paddingLeft: 10, fontSize: 11 }}>versão {__VERSAO__}</div>
         </div>
       </aside>
+      {aberto && <div class="sidebar-fundo" aria-hidden="true" onClick={() => setAberto(false)} />}
       <div class="main">
         <header class="topbar">
-          <button class="btn ghost icon menu-btn" aria-label="Abrir menu" onClick={() => setAberto(true)}><Icon n="menu" /></button>
+          <button class="btn ghost icon menu-btn" aria-controls="menu-lateral" aria-expanded={menuVisivel}
+            aria-label={menuVisivel ? 'Esconder menu lateral' : 'Mostrar menu lateral'} title={menuVisivel ? 'Esconder menu' : 'Mostrar menu'}
+            onClick={alternarMenu}><Icon n="menu" /></button>
           {isAdmin ? (
             <select class="select sm" style={{ width: 'auto', maxWidth: 220 }} aria-label="Tribunal em foco" value={tribunal?.id}
               onChange={(e) => setTribunalId((e.target as HTMLSelectElement).value)}>

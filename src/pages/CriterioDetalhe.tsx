@@ -65,7 +65,8 @@ export default function CriterioDetalhe() {
   const eixoI = est.eixos.findIndex((e) => e.id === c.eixo_id);
   const eixo = est.eixos[eixoI];
   const sub = c.subpremio_id ? est.subpremios.find((s) => s.id === c.subpremio_id) : null;
-  const subVinculado = est.subpremios.find((s) => s.criterio_id === c.id);
+  const subVinculado = est.subpremios.find((s) => s.criterio_id === c.id)
+    ?? (c.requisito_id ? est.subpremios.find((s) => !s.criterio_id && s.requisito_id === c.requisito_id) : undefined);
   const indicadoresSub = subVinculado ? res.subpremios.find((s) => s.id === subVinculado.id) : null;
   const uni = new Map(painel.unidades.map((u) => [u.id, u]));
   const todasUnidades = listaUni.data?.length ? listaUni.data : painel.unidades;
