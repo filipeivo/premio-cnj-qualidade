@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { sb, msgErro } from '../lib/supabase';
 import { getTribunais } from '../lib/data';
 import type { Tribunal } from '../lib/types';
-import type { Destaque, Selo } from '../landing/destaques';
+import { TRIBUNAIS, type Destaque, type Selo } from '../landing/destaques';
 import { Marca } from '../components/icons';
 import { Btn } from '../components/ui';
 import './landing.css';
@@ -62,7 +62,7 @@ export default function Landing() {
       </header>
       <main class="landing-main">
         <section class="landing-copy">
-          <p class="landing-eyebrow">27 Tribunais de Justiça · um só painel</p>
+          <p class="landing-eyebrow">{TRIBUNAIS.length} tribunais · um só painel</p>
           <h1>Qualidade que se mede <em>mês a mês</em>.</h1>
           <p class="landing-lead">
             Registre resultados, diagnósticos e planos de ação de cada critério do Prêmio CNJ de Qualidade e acompanhe
