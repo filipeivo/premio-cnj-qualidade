@@ -9,7 +9,8 @@ import json, pathlib, datetime, sys
 
 ANO = int(sys.argv[1]) if len(sys.argv) > 1 else 2026
 MIGRACAO = {2027: '010_detalha_2027.sql', 2026: '006_seed_2026.sql', 2025: '007_seed_2025.sql',
-            2024: '011_seed_2024.sql', 2023: '012_seed_2023.sql', 2022: '013_seed_2022.sql'}[ANO]
+            2024: '011_seed_2024.sql', 2023: '012_seed_2023.sql', 2022: '013_seed_2022.sql',
+            2021: '014_seed_2021.sql', 2020: '015_seed_2020.sql', 2019: '016_seed_2019.sql'}[ANO]
 raiz = pathlib.Path(__file__).resolve().parent.parent
 d = json.loads((raiz / f'supabase/data/premio_{ANO}.json').read_text(encoding='utf-8'))
 RAMOS = ['estadual', 'federal', 'trabalho', 'eleitoral', 'militar', 'superiores']
@@ -143,7 +144,8 @@ else:
         r0 = next(r for r in d['requisitos'] if r['eixo'] == nome)
         art = int(r0['artigo'])
         return f"Art. {art}{'º' if art < 10 else ''} · {r0['anexo']}"
-    EIXOS = [(nome, desc_eixo(nome), o) for o, nome in enumerate(['Governança', 'Produtividade', 'Transparência', 'Dados e Tecnologia'], 1)]
+    nomes_eixos = list(dict.fromkeys(r['eixo'] for r in d['requisitos']))  # na ordem da portaria (2019 tem 3 eixos)
+    EIXOS = [(nome, desc_eixo(nome), o) for o, nome in enumerate(nomes_eixos, 1)]
     for nome, desc, o in EIXOS:
         L.append(f"insert into eixos (certame_id, nome, descricao, ordem) values (v_cert, {q(nome)}, {q(desc)}, {o});")
 

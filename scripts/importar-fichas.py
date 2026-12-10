@@ -1,7 +1,11 @@
 """Importa as fichas avaliativas oficiais do Prêmio CNJ de Qualidade (CSV por tribunal) como RESULTADO FINAL.
 
 Uso:
-  python3 scripts/importar-fichas.py <ano> <arquivo.zip | pasta> [pasta_saida]
+  python3 scripts/importar-fichas.py <ano> <arquivo.zip | pasta | planilha.xlsx> [pasta_saida]
+
+Planilha .xlsx (edições 2019–2021): aba BASE com Inciso, Alínea, Nome, Tribunal, Máximo, Pontuação e Comentário; linhas sem máximo
+(“não se aplica”) e linhas repetidas são ignoradas. Se existir supabase/data/mapa_resultados_<ano>.json ({"<Inciso>|<Alínea>": [códigos]}),
+ele define quais itens cada linha cobre; sem o mapa, o requisito é achado pelo artigo e inciso.
 
 Gera, em pasta_saida (padrão: supabase/data/resultados_oficiais/, fora do controle de versão),
 arquivos SQL idempotentes em lotes de tribunais (resultados_<ano>_NN.sql) e um relatório.
@@ -20,7 +24,6 @@ ANO = int(sys.argv[1])
 ORIGEM = pathlib.Path(sys.argv[2])
 SAIDA = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else raiz / 'supabase/data/resultados_oficiais'
 LOTE = 12  # tribunais por arquivo SQL
-EIXO = {'9': 'GOV', '10': 'PRO', '11': 'TRA', '12': 'DAT'}
 SUP = {'STJ', 'TST', 'STM', 'TSE'}
 
 
@@ -34,8 +37,36 @@ def ramo(s):
 
 
 def numero(x):
+    if isinstance(x, (int, float)):
+        return float(x)
     x = (x or '').strip()
-    return float(x.replace('.', '').replace(',', '.')) if x else 0.0
+    if x in ('', '-'):
+        return 0.0
+    return float(x.replace('.', '').replace(',', '.'))
+
+
+def ler_xlsx():
+    """Aba BASE das planilhas de resultado (2019–2021): uma linha por tribunal × critério/alínea."""
+    from openpyxl import load_workbook
+    ws = load_workbook(ORIGEM, read_only=True, data_only=True)['BASE']
+    it = ws.iter_rows(values_only=True)
+    idx = {str(c).strip(): k for k, c in enumerate(next(it)) if c}
+    col = lambda r, *nomes: next((r[idx[n]] for n in nomes if n in idx), None)
+    txt = lambda v: '' if v is None else str(v).replace('_x000D_', '').strip()
+    vistos, linhas, ordem = set(), [], Counter()
+    for k, r in enumerate(it, 2):
+        sig, mx = txt(col(r, 'Tribunal')), col(r, 'Máximo')
+        if not sig or txt(mx) in ('', '-') or tuple(r) in vistos:
+            continue
+        vistos.add(tuple(r))
+        ordem[sig] += 1
+        com = txt(col(r, 'Comentário', 'Comentário Final'))
+        pt = col(r, 'Pontuação')
+        linhas.append({'Tribunal': sig, 'Inciso': txt(col(r, 'Inciso')), 'Alínea': txt(col(r, 'Alínea', 'Alinea')), 'Descrição': txt(col(r, 'Nome')),
+                       'Ordem': ordem[sig], 'Máximo': float(mx) if isinstance(mx, (int, float)) else numero(txt(mx)),
+                       'Pontuação': float(pt) if isinstance(pt, (int, float)) else numero(txt(pt)),
+                       'Comentário': '' if com in ('0', '-') else com, '_arquivo': ORIGEM.name, '_linha': k})
+    return linhas
 
 
 def ler_csvs():
@@ -83,16 +114,24 @@ def pontos_do_comentario(txt, metas):
 def main():
     d = json.loads((raiz / f'supabase/data/premio_{ANO}.json').read_text(encoding='utf-8'))
     reqs = {r['codigo']: r for r in d['requisitos']}
-    linhas = ler_csvs()
+    por_art = {(int(r['artigo']), r['inciso']): r for r in d['requisitos']}
+    item_req = {i['codigo']: (r, i) for r in d['requisitos'] for i in r['itens']}
+    p_mapa = raiz / f'supabase/data/mapa_resultados_{ANO}.json'
+    mapa = json.loads(p_mapa.read_text(encoding='utf-8')) if p_mapa.exists() else None
+    linhas = ler_xlsx() if ORIGEM.suffix.lower() == '.xlsx' else ler_csvs()
     st, falhas, saida = Counter(), [], {}
     for row in linhas:
         sig = row['Tribunal'].strip(); rm = ramo(sig)
-        inc = re.sub(r'\s+', ' ', row['Inciso'].strip())
-        m = re.match(r'^Art\. (\d+)º?, ([IVXL]+)(?:, ([a-z]))?$', inc)
-        req = reqs.get(f"{ANO}.{EIXO[m.group(1)]}.{m.group(1).zfill(2)}.{m.group(2)}") if m else None
+        bruto = re.sub(r'\s+', ' ', row['Inciso'].strip())
+        m = re.match(r'^Art\.?\s*(\d+)\s*[º°o]?\s*[-,]\s*([IVXL]+)(?:, ([a-z]))?$', bruto)
+        inc = (f"Art. {int(m.group(1))}{'º' if int(m.group(1)) < 10 else ''}, {m.group(2)}" + (f", {m.group(3)}" if m.group(3) else '')) if m else bruto
+        req = por_art.get((int(m.group(1)), m.group(2))) if m else None
         al = row['Alínea'].strip() or '-'
         cob = []
-        if req:
+        if mapa is not None:
+            cods = mapa.get(f"{row['Inciso']}|{row['Alínea']}")
+            req, cob = (item_req[cods[0]][0], [item_req[c][1] for c in cods]) if cods else (None, [])
+        elif req:
             itens = [i for i in req['itens'] if i.get('ativo', True)] or req['itens']
             tok = None if al == '-' else al.rstrip(')').replace('.', '')
             if m.group(3): tok = m.group(3) + (tok or '')
