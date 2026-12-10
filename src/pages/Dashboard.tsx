@@ -31,22 +31,29 @@ export default function Dashboard() {
   const itensOficiais = res.criterios.filter((r) => r.oficial && !r.oficial.conjunto).length;
   const conjuntos = new Set(res.criterios.filter((r) => r.oficial?.conjunto).map((r) => r.oficial!.linhaId)).size;
   const minhaUnidade = papelAtivo === 'usuario' ? perfil?.unidade_id ?? null : null;
-  const meus = minhaUnidade ? res.criterios.filter((r) => r.unidadeCriterio === minhaUnidade || r.unidadeInformacao === minhaUnidade) : [];
+  const meus = minhaUnidade ? res.criterios.filter((r) => r.unidadeCriterio === minhaUnidade) : [];
+  const soUnidade = papelAtivo === 'usuario';
 
   if (!res.criterios.length) {
     return (
       <>
-        <Cabecalho tribunal={tribunal.sigla} nome={tribunal.nome} certame={certame.nome} periodo={`${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}`} />
-        <Empty icone="regua">Este certame ainda não tem critérios para a {tribunal.ramo === 'estadual' ? 'Justiça Estadual' : 'justiça deste tribunal'}.</Empty>
+        <Cabecalho tribunal={tribunal.sigla} unidade={soUnidade ? perfil?.unidade?.sigla : undefined} nome={tribunal.nome} certame={certame.nome} periodo={`${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}`} />
+        <Empty icone="regua">{soUnidade ? 'Nenhum critério deste certame está sob responsabilidade da sua unidade.' : `Este certame ainda não tem critérios para a ${tribunal.ramo === 'estadual' ? 'Justiça Estadual' : 'justiça deste tribunal'}.`}</Empty>
       </>
     );
   }
 
   return (
     <>
-      <Cabecalho tribunal={tribunal.sigla} nome={tribunal.nome} certame={certame.nome}
+      <Cabecalho tribunal={tribunal.sigla} unidade={soUnidade ? perfil?.unidade?.sigla : undefined} nome={tribunal.nome} certame={certame.nome}
         periodo={`${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}`}
         extra={res.final ? 'Resultado final oficial (fichas avaliativas do CNJ)' : ultimaComp ? `Última competência registrada: ${mesLongo(ultimaComp)}` : 'Nenhuma medição registrada ainda'} />
+
+      {soUnidade && (
+        <div class="alert info small">
+          Visão da unidade {perfil?.unidade?.sigla}: somente os {res.criterios.length} critério(s) sob responsabilidade da sua unidade. Pontuação e máximos abaixo somam apenas esses itens.
+        </div>
+      )}
 
       {res.final && (
         <div class="alert info small">
@@ -74,7 +81,13 @@ export default function Dashboard() {
             <span class="sub">{pct(pE)} · meta somada {num(total.meta)}</span>
           </div>
         )}
-        <div class="card kpi">
+        {soUnidade ? (
+          <div class="card kpi">
+            <span class="label">Critérios da unidade</span>
+            <span class="value">{res.criterios.length}</span>
+            <span class="sub">{res.situacoes.concluido} concluído(s) · {res.situacoes.em_risco} em risco</span>
+          </div>
+        ) : <div class="card kpi">
           <span class="label">{res.final ? 'Selo pela pontuação final' : 'Selo hoje → projetado'}</span>
           <span style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 }}>
             <SeloChip selo={res.seloAtual} />
@@ -82,7 +95,7 @@ export default function Dashboard() {
               ? <span class="small faint">Limiar da categoria; a alternativa por colocação depende do ranking do segmento.</span>
               : <SeloChip selo={res.seloProjetado} vazio="Sem selo projetado" />}
           </span>
-        </div>
+        </div>}
         {res.final ? (
           <div class="card kpi">
             <span class="label">Resultado por item</span>
@@ -98,13 +111,13 @@ export default function Dashboard() {
         )}
       </div>
 
-      <div class="grid g3">
-        <div class="card">
+      <div class={soUnidade ? 'grid' : 'grid g3'}>
+        {!soUnidade && <div class="card">
           <div class="card-head"><div><h3>Medidor de selo</h3><p>Atual e projeção frente às faixas de selo do certame</p></div></div>
           <MedidorSelo atual={total.atual} expectativa={total.expectativa} max={total.max} selos={res.selos} />
-        </div>
+        </div>}
         {res.final ? (
-          <div class="card span2 flush">
+          <div class={soUnidade ? 'card flush' : 'card span2 flush'}>
             <div class="card-head"><div><h3>Resultado final por eixo</h3><p>Soma das linhas da ficha avaliativa oficial</p></div></div>
             <div class="table-wrap"><table class="t">
               <thead><tr><th>Eixo</th><th>Alcance</th><th class="n">Pontos</th><th class="n">%</th></tr></thead>
@@ -118,9 +131,9 @@ export default function Dashboard() {
             </table></div>
           </div>
         ) : (
-          <div class="card span2">
+          <div class={soUnidade ? 'card' : 'card span2'}>
             <div class="card-head"><div><h3>Trajetória mensal</h3><p>Pontuação acumulada por competência e perspectiva até o fim do certame</p></div></div>
-            <Trajetoria serie={res.serie} mesesCertame={mesesCertame} max={total.max} selos={res.selos} />
+            <Trajetoria serie={res.serie} mesesCertame={mesesCertame} max={total.max} selos={soUnidade ? [] : res.selos} />
           </div>
         )}
       </div>
@@ -191,11 +204,11 @@ export default function Dashboard() {
   );
 }
 
-function Cabecalho({ tribunal, nome, certame, periodo, extra }: { tribunal: string; nome: string; certame: string; periodo: string; extra?: string }) {
+function Cabecalho({ tribunal, unidade, nome, certame, periodo, extra }: { tribunal: string; unidade?: string; nome: string; certame: string; periodo: string; extra?: string }) {
   return (
     <div class="page-head">
       <div>
-        <h1>Painel · {tribunal}</h1>
+        <h1>Painel · {tribunal}{unidade ? ` · ${unidade}` : ''}</h1>
         <p>{nome} — {certame} ({periodo}){extra ? ` · ${extra}` : ''}</p>
       </div>
       <div class="row no-print">

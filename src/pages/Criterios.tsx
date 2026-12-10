@@ -6,16 +6,14 @@ import { invalidar, getPreenchimento } from '../lib/data';
 import { usePainel } from '../lib/usePainel';
 import { dataBR, mesCurto, num, SITUACAO, TEMPORALIDADE } from '../lib/format';
 import { rotuloPontuacao, type ResultadoCriterio } from '../lib/score';
-import { Empty, Erro, Loading, NomeCriterio, ProgressCell, Seg, toast } from '../components/ui';
+import { Empty, Erro, Loading, NomeCriterio, ProgressCell, toast } from '../components/ui';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
 
 export default function Criterios() {
-  const { perfil, isGestor, certame, papelAtivo, tribunal } = useApp();
-  const { est, res, painel, carregando, erro } = usePainel();
+  const { perfil, isGestor, certame, tribunal } = useApp();
+  const { est, res, painel, carregando, erro, soUnidade } = usePainel();
   const { route } = useLocation();
-  const souUsuario = papelAtivo === 'usuario';
-  const [escopo, setEscopo] = useState<'meus' | 'todos'>(souUsuario ? 'meus' : 'todos');
   const [aba, setAba] = useState<'premio' | 'sub'>('premio');
   const [busca, setBusca] = useState('');
   const [eixo, setEixo] = useState('');
@@ -42,14 +40,15 @@ export default function Criterios() {
   const lista = useMemo(() => {
     if (!res) return [];
     let l: ResultadoCriterio[] = aba === 'premio' ? res.criterios : res.subpremios.flatMap((s) => s.criterios);
-    if (escopo === 'meus' && perfil?.unidade_id) l = l.filter((r) => r.unidadeCriterio === perfil.unidade_id || r.unidadeInformacao === perfil.unidade_id);
+    // usuário de unidade: somente os itens em que a sua unidade é a responsável (o painel já vem filtrado)
+    if (soUnidade) l = l.filter((r) => !!perfil?.unidade_id && r.unidadeCriterio === perfil.unidade_id);
     if (eixo) l = l.filter((r) => r.criterio.eixo_id === eixo);
     if (sit) l = l.filter((r) => r.situacao === sit);
     if (uni) l = l.filter((r) => (uni === '-' ? !respDe(r) : respDe(r) === uni || r.unidadeInformacao === uni));
     const b = busca.trim().toLowerCase();
     if (b) l = l.filter((r) => [r.criterio.codigo, r.criterio.referencia, r.criterio.apelido, r.criterio.titulo, r.criterio.descricao, r.requisito?.titulo].join(' ').toLowerCase().includes(b));
     return l;
-  }, [res, aba, escopo, eixo, sit, uni, busca, perfil?.unidade_id, respLocal]);
+  }, [res, aba, soUnidade, eixo, sit, uni, busca, perfil?.unidade_id, respLocal]);
 
   const definirResponsavel = async (r: ResultadoCriterio, valor: string) => {
     if (!tribunal) return;
@@ -79,7 +78,6 @@ export default function Criterios() {
           <h1>{isGestor ? 'Critérios' : 'Meus critérios'}</h1>
           <p>{certame?.nome} · clique em um critério para ver o painel completo, registrar medições e o plano de ação{isGestor ? '; escolha a unidade responsável direto na coluna “Responsável”' : ''}</p>
         </div>
-        {souUsuario && <Seg label="Escopo" valor={escopo} onChange={setEscopo} opcoes={[['meus', 'Da minha unidade'], ['todos', 'Todos']]} />}
       </div>
 
       <div class="tabs" role="tablist">
@@ -100,11 +98,11 @@ export default function Criterios() {
           <option value="">Todas as situações</option>
           {Object.entries(SITUACAO).map(([k, v]) => <option value={k}>{v}</option>)}
         </select>
-        <select class="select sm" style={{ width: 'auto' }} value={uni} onChange={(e) => setUni((e.target as HTMLSelectElement).value)} aria-label="Unidade">
+        {!soUnidade && <select class="select sm" style={{ width: 'auto' }} value={uni} onChange={(e) => setUni((e.target as HTMLSelectElement).value)} aria-label="Unidade">
           <option value="">Todas as unidades</option>
           <option value="-">Sem unidade responsável</option>
           {[...unidades.values()].map((u) => <option value={u.id}>{u.sigla}</option>)}
-        </select>
+        </select>}
         <span class="small muted">{lista.length} critério(s)</span>
       </div>
 
@@ -161,7 +159,7 @@ export default function Criterios() {
           </table></div>
         ) : (
           <Empty icone="lista">
-            {escopo === 'meus' ? 'Nenhum critério atribuído à sua unidade. O gestor do Prêmio define as unidades responsáveis em cada critério.' : 'Nenhum critério encontrado com esses filtros.'}
+            {soUnidade && !busca && !eixo && !sit ? 'Nenhum critério atribuído à sua unidade. O gestor do Prêmio define as unidades responsáveis em cada critério.' : 'Nenhum critério encontrado com esses filtros.'}
           </Empty>
         )}
       </div>

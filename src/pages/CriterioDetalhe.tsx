@@ -42,7 +42,7 @@ export default function CriterioDetalhe() {
   if (erro) return <Erro msg={erro} />;
   if (carregando || !res || !est || !painel) return <Loading />;
   const r = res.criterios.find((x) => x.criterio.id === id) ?? res.subpremios.flatMap((s) => s.criterios).find((x) => x.criterio.id === id);
-  if (!r) return <Empty icone="regua">Critério não encontrado ou não aplicável ao ramo deste tribunal. <a href="/criterios">Voltar</a></Empty>;
+  if (!r) return <Empty icone="regua">{papelAtivo === 'usuario' ? 'Este critério não está sob responsabilidade da sua unidade.' : 'Critério não encontrado ou não aplicável ao ramo deste tribunal.'} <a href="/criterios">Voltar</a></Empty>;
 
   const c = r.criterio;
   const eixoI = est.eixos.findIndex((e) => e.id === c.eixo_id);
@@ -53,7 +53,7 @@ export default function CriterioDetalhe() {
   const uni = new Map(painel.unidades.map((u) => [u.id, u]));
   const acomp = det.data?.acomp ?? null;
   const meds = det.data?.meds ?? [];
-  const souResp = papelAtivo === 'usuario' && !!perfil?.unidade_id && (r.unidadeCriterio === perfil.unidade_id || r.unidadeInformacao === perfil.unidade_id);
+  const souResp = papelAtivo === 'usuario' && !!perfil?.unidade_id && r.unidadeCriterio === perfil.unidade_id;
   const podeEditar = isGestor || souResp;
   const podeManual = c.preenchimento === 'manual' || isGestor;
   const aposSalvar = () => { invalidar('painel:'); det.recarregar(); recarregar(); };

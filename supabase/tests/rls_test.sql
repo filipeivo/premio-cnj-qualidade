@@ -40,6 +40,8 @@ insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao) values (
 \echo '--- competência fora do certame (deve falhar)'
 insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333','2025-04-01',6);
 insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao, expectativa_final) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333334','2026-05-01',10,25);
+-- DGE é só a unidade da informação do critério B: isso não dá acesso ao usuário da DGE (018)
+update acompanhamentos set unidade_informacao_id='44444444-0000-0000-0000-000000000001' where criterio_id='33333333-3333-3333-3333-333333333334';
 reset role;
 -- usuário convidado se cadastra -> ativo automaticamente
 insert into auth.users (id,email,raw_user_meta_data) values ('cccccccc-0000-0000-0000-000000000001','U1@tjsc.jus.br','{"nome":"Servidor DGE"}');
@@ -59,10 +61,14 @@ update perfis set papel='admin' where id='bbbbbbbb-0000-0000-0000-000000000002';
 select definir_pagina_publica((select id from tribunais where sigla='TJSC'), true);
 reset role;
 
-\echo '=== VISÃO USUÁRIO DGE/TJSC (só critério A em detalhe; painel geral ok)'
+\echo '=== VISÃO USUÁRIO DGE/TJSC (só o critério A, em que a DGE é a responsável; esperado 1 em tudo)'
 set role authenticated; set request.jwt.claim.sub = 'cccccccc-0000-0000-0000-000000000001';
 select 'acomp' t, count(*) from acompanhamentos union all select 'medicoes', count(*) from medicoes union all select 'unidades', count(*) from unidades union all select 'perfis', count(*) from perfis;
-select jsonb_array_length(painel('11111111-1111-1111-1111-111111111111',(select id from tribunais where sigla='TJSC'))->'medicoes') as medicoes_no_painel;
+select jsonb_array_length(p->'acompanhamentos') as acomp_no_painel, jsonb_array_length(p->'medicoes') as medicoes_no_painel, jsonb_array_length(p->'unidades') as unidades_no_painel
+  from (select painel('11111111-1111-1111-1111-111111111111',(select id from tribunais where sigla='TJSC')) p) x;
+select count(*) as preenchimento from preenchimento_criterios('11111111-1111-1111-1111-111111111111',(select id from tribunais where sigla='TJSC'));
+\echo '--- histórico do critério B (não é da DGE; deve falhar)'
+select historico_criterio((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333334');
 insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao, expectativa_final) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333','2026-04-01',25,42);
 \echo '--- usuário grava no critério B (não é responsável; deve falhar)'
 insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333334','2026-06-01',6);
