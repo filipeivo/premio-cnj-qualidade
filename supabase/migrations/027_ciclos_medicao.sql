@@ -14,6 +14,8 @@
 --    Edge Function enviar-emails, que envia pelo SMTP do Gmail e marca cada e-mail como enviado.
 -- A medição do período grava em medicoes_quinzenais (data = data de referência do ciclo); a última do
 -- mês com pontuação alimenta medicoes (base do painel), como já faz o importador da planilha.
+-- Depende de 025_indicadores.sql: item com indicador por faixas recebe o VALOR (atual e esperado) e o
+-- banco calcula pontuação e expectativa; a cópia para medicoes leva o valor junto.
 -- =====================================================================
 
 -- ---------- Fonte da medição ----------
@@ -185,11 +187,16 @@ begin
      and q.data >= v_comp and q.data < (v_comp + interval '1 month') and q.pontuacao is not null
    order by q.data desc limit 1;
   if r.id is null then return null; end if;
-  insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao, expectativa_final, feedback, origem, registrado_por)
-  values (r.tribunal_id, r.criterio_id, v_comp, r.pontuacao, r.expectativa_final, left(r.feedback, 200), r.origem, r.registrado_por)
+  -- leva também o valor do indicador (025_indicadores): o trigger de medicoes recalcula os mesmos pontos pelas faixas
+  insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao, expectativa_final, feedback, origem, registrado_por,
+                        valor_indicador, valor_esperado, ajuste_manual, justificativa_ajuste)
+  values (r.tribunal_id, r.criterio_id, v_comp, r.pontuacao, r.expectativa_final, left(r.feedback, 200), r.origem, r.registrado_por,
+          r.valor_indicador, r.valor_esperado, r.ajuste_manual, r.justificativa_ajuste)
   on conflict (tribunal_id, criterio_id, competencia) do update
     set pontuacao = excluded.pontuacao, expectativa_final = excluded.expectativa_final, feedback = excluded.feedback,
-        origem = excluded.origem, registrado_por = excluded.registrado_por;
+        origem = excluded.origem, registrado_por = excluded.registrado_por,
+        valor_indicador = excluded.valor_indicador, valor_esperado = excluded.valor_esperado,
+        ajuste_manual = excluded.ajuste_manual, justificativa_ajuste = excluded.justificativa_ajuste;
   return null;
 end $$;
 drop trigger if exists trg_medicoes_quinzenais_mensal on medicoes_quinzenais;

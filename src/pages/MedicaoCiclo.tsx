@@ -7,6 +7,7 @@ import { sb, msgErro } from '../lib/supabase';
 import { q, invalidar } from '../lib/data';
 import { dataBR, dataHoraBR, FONTE_CURTA, num, situacaoCiclo, somarDias } from '../lib/format';
 import { normNumero } from '../lib/planilha';
+import { enquadrar, fmtValor, indicadorCalcula, textoProxima } from '../lib/indicador';
 import type { CicloItem, Criterio, MedicaoCicloDados, MedicaoQuinzenal } from '../lib/types';
 import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, toast } from '../components/ui';
 import { Sparkline } from '../components/charts/charts';
@@ -15,10 +16,18 @@ import { Icon } from '../components/icons';
 
 const FEEDBACK_MAX = 1000;
 
-/** Valores digitados de um item (texto, como no campo) e o último estado gravado. */
-interface Linha { p: string; e: string; f: string; salvo: { p: string; e: string; f: string }; estado: 'ok' | 'salvando' | 'erro'; erro?: string; salvoEm?: string }
+/** Valores digitados de um item (texto, como no campo) e o último estado gravado.
+ *  p/e = pontos (atual e expectativa); vi/ve = valor do indicador (atual e esperado), quando o item tem faixas:
+ *  aí o banco calcula pontuação e expectativa (pts/exp = o que ficou gravado). */
+type Valores = { p: string; e: string; vi: string; ve: string; f: string };
+interface Linha extends Valores {
+  salvo: Valores; pts: number | null; exp: number | null; ajuste: boolean;
+  estado: 'ok' | 'salvando' | 'erro'; erro?: string; salvoEm?: string;
+}
 const txt = (v: number | null | undefined) => (v == null ? '' : String(v).replace('.', ','));
-const sujo = (l: Linha) => l.p !== l.salvo.p || l.e !== l.salvo.e || l.f !== l.salvo.f;
+const CAMPOS: (keyof Valores)[] = ['p', 'e', 'vi', 've', 'f'];
+const sujo = (l: Linha) => CAMPOS.some((k) => l[k] !== l.salvo[k]);
+const vazio = (v: string) => v.trim() === '';
 
 /** Medição do período: todos os critérios da unidade numa só tela, com o histórico de cada um. */
 export default function MedicaoCiclo() {
@@ -51,8 +60,9 @@ export default function MedicaoCiclo() {
     const novo: Record<string, Linha> = {};
     for (const it of dados.itens) {
       const m = dados.medicoes.find((x) => x.criterio_id === it.criterio_id && x.data === ref);
-      const v = { p: txt(m?.pontuacao), e: txt(m?.expectativa_final), f: m?.feedback ?? '' };
-      novo[it.criterio_id] = { ...v, salvo: { ...v }, estado: 'ok', salvoEm: m?.updated_at };
+      const v: Valores = { p: txt(m?.pontuacao), e: txt(m?.expectativa_final), vi: txt(m?.valor_indicador), ve: txt(m?.valor_esperado), f: m?.feedback ?? '' };
+      novo[it.criterio_id] = { ...v, salvo: { ...v }, pts: m?.pontuacao ?? null, exp: m?.expectativa_final ?? null, ajuste: !!m?.ajuste_manual,
+        estado: 'ok', salvoEm: m?.updated_at };
     }
     setLinhas(novo);
   }, [dados]);
@@ -88,10 +98,10 @@ export default function MedicaoCiclo() {
   const itens = filtroUni ? itensTodos.filter((i) => i.unidade_id === filtroUni) : itensTodos;
   const editavel = (it: CicloItem) => isGestor || (abertoUnidade && !it.validado_em);
   const exigido = (it: CicloItem) => it.fonte === 'manual' && !it.validado_em;
-  const completo = (it: CicloItem) => {
-    const l = linhas[it.criterio_id];
-    return !!l && l.salvo.p.trim() !== '' && l.salvo.e.trim() !== '' && l.salvo.f.trim() !== '';
-  };
+  // item com indicador por faixas: a unidade informa o valor (atual e esperado) e o banco calcula os pontos
+  const porValor = (it: CicloItem) => { const c = crit.get(it.criterio_id); return !!c && indicadorCalcula(c); };
+  const faltaEm = (it: CicloItem, v: Valores) => (porValor(it) ? [v.vi, v.ve, v.f] : [v.p, v.e, v.f]).some(vazio);
+  const completo = (it: CicloItem) => { const l = linhas[it.criterio_id]; return !!l && !faltaEm(it, l.salvo); };
   const exigidos = itens.filter(exigido);
   const prontos = exigidos.filter(completo).length;
   const envioDe = (u: string | null) => (u ? dados.envios.find((e) => e.unidade_id === u) ?? null : null);
@@ -100,25 +110,35 @@ export default function MedicaoCiclo() {
   const salvar = async (it: CicloItem): Promise<boolean> => {
     const l = linhasRef.current[it.criterio_id];
     if (!l || !sujo(l)) return true;
-    const pont = normNumero(l.p), exp = normNumero(l.e);
-    const erro = (it.fonte === 'manual' && l.p.trim() && pont == null) || (l.e.trim() && exp == null) ? 'Use apenas números (ex.: 42,5).'
-      : (pont != null && (pont < 0 || pont > it.maximo)) || (exp != null && (exp < 0 || exp > it.maximo)) ? `Os valores vão de 0 a ${num(it.maximo)} pontos.`
+    const ind = porValor(it), manual = it.fonte === 'manual';
+    const pont = normNumero(l.p), exp = normNumero(l.e), vi = normNumero(l.vi), ve = normNumero(l.ve);
+    const naoNum = ind ? ((manual && !vazio(l.vi) && vi == null) || (!vazio(l.ve) && ve == null))
+      : ((manual && !vazio(l.p) && pont == null) || (!vazio(l.e) && exp == null));
+    const erro = naoNum ? 'Use apenas números (ex.: 42,5).'
+      : !ind && ((pont != null && (pont < 0 || pont > it.maximo)) || (exp != null && (exp < 0 || exp > it.maximo))) ? `Os valores vão de 0 a ${num(it.maximo)} pontos.`
       : l.f.length > FEEDBACK_MAX ? `O feedback tem no máximo ${FEEDBACK_MAX} caracteres.` : '';
     if (erro) { setLinhas((x) => ({ ...x, [it.criterio_id]: { ...x[it.criterio_id], estado: 'erro', erro } })); return false; }
     setLinhas((x) => ({ ...x, [it.criterio_id]: { ...x[it.criterio_id], estado: 'salvando', erro: undefined } }));
     const reg: Record<string, unknown> = {
-      tribunal_id: tribunal.id, criterio_id: it.criterio_id, data: ref, ciclo_id: ciclo.id,
-      expectativa_final: exp, feedback: l.f.trim() || null,
+      tribunal_id: tribunal.id, criterio_id: it.criterio_id, data: ref, ciclo_id: ciclo.id, feedback: l.f.trim() || null,
     };
-    // critério automático: a pontuação vem da coleta (a unidade não envia o campo)
-    if (it.fonte === 'manual') { reg.pontuacao = pont; reg.origem = 'manual'; }
-    const { error } = await sb.from('medicoes_quinzenais').upsert(reg, { onConflict: 'tribunal_id,criterio_id,data' });
+    // com indicador: valores (o banco calcula os pontos); sem: pontos. Critério automático: o valor/pontuação
+    // atual vem da coleta e a unidade não envia o campo.
+    if (ind) { reg.valor_esperado = ve; if (manual) reg.valor_indicador = vi; } else reg.expectativa_final = exp;
+    if (manual) { reg.origem = 'manual'; if (!ind) reg.pontuacao = pont; }
+    const { data: gravado, error } = await sb.from('medicoes_quinzenais').upsert(reg, { onConflict: 'tribunal_id,criterio_id,data' })
+      .select('pontuacao, expectativa_final, ajuste_manual').single();
     if (error) {
       setLinhas((x) => ({ ...x, [it.criterio_id]: { ...x[it.criterio_id], estado: 'erro', erro: msgErro(error) } }));
       return false;
     }
     invalidar('painel:');
-    setLinhas((x) => ({ ...x, [it.criterio_id]: { ...x[it.criterio_id], salvo: { p: l.p, e: l.e, f: l.f }, estado: 'ok', erro: undefined, salvoEm: new Date().toISOString() } }));
+    const g = gravado as { pontuacao: number | null; expectativa_final: number | null; ajuste_manual?: boolean } | null;
+    const pts = g?.pontuacao == null ? null : Number(g.pontuacao), expG = g?.expectativa_final == null ? null : Number(g.expectativa_final);
+    // sem indicador, os pontos digitados são os gravados; com indicador, guarda os calculados pelo banco
+    const salvo: Valores = { p: ind ? txt(pts) : l.p, e: ind ? txt(expG) : l.e, vi: l.vi, ve: l.ve, f: l.f };
+    setLinhas((x) => ({ ...x, [it.criterio_id]: { ...x[it.criterio_id], ...(ind ? { p: salvo.p, e: salvo.e } : {}), salvo, pts, exp: expG,
+      ajuste: !!g?.ajuste_manual, estado: 'ok', erro: undefined, salvoEm: new Date().toISOString() } }));
     setFaltando((s) => { if (!s.has(it.criterio_id)) return s; const n = new Set(s); n.delete(it.criterio_id); return n; });
     return true;
   };
@@ -128,14 +148,11 @@ export default function MedicaoCiclo() {
     setEnviando(true);
     const oks = await Promise.all(itens.filter((it) => editavel(it)).map((it) => salvar(it)));
     if (oks.some((ok) => !ok)) { setEnviando(false); toast('Corrija os campos destacados antes de enviar.', 'error'); return; }
-    const faltam = exigidos.filter((it) => {
-      const l = linhasRef.current[it.criterio_id];
-      return !l || !l.p.trim() || !l.e.trim() || !l.f.trim();
-    });
+    const faltam = exigidos.filter((it) => { const l = linhasRef.current[it.criterio_id]; return !l || faltaEm(it, l); });
     if (faltam.length) {
       setFaltando(new Set(faltam.map((i) => i.criterio_id)));
       setEnviando(false);
-      toast(`Preencha pontuação, expectativa e feedback de ${faltam.length} critério(s) destacado(s).`, 'error');
+      toast(`Preencha os valores (ou pontos), a expectativa e o feedback de ${faltam.length} critério(s) destacado(s).`, 'error');
       document.getElementById('item-' + faltam[0].criterio_id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
@@ -228,7 +245,7 @@ export default function MedicaoCiclo() {
             <div class="prog-cell"><div class="bar-track"><div class="bar-fill" style={{ width: `${exigidos.length ? (prontos / exigidos.length) * 100 : 0}%`, background: 'var(--good)' }} /></div>
               <span class="num small muted" style={{ minWidth: 90, textAlign: 'right' }}>{prontos} de {exigidos.length}</span></div>
           </div>
-          <p class="small muted" style={{ maxWidth: 520 }}>Cada campo é salvo ao sair dele. Em todos os critérios manuais, informe a <b>pontuação atual</b>, a <b>expectativa de pontuação final</b> e o <b>feedback</b> do período; depois clique em “Enviar medição”.</p>
+          <p class="small muted" style={{ maxWidth: 560 }}>Cada campo é salvo ao sair dele. Em cada critério informe o <b>valor atual do indicador</b> e o <b>valor esperado ao final</b> (o sistema calcula os pontos pelas faixas) ou, sem indicador, a <b>pontuação atual</b> e a <b>expectativa</b>; e o <b>feedback</b> do período. Depois clique em “Enviar medição”.</p>
         </div>
       )}
 
@@ -245,7 +262,7 @@ export default function MedicaoCiclo() {
             <ItemMedicao key={it.criterio_id} it={it} c={crit.get(it.criterio_id)!} cor={corSerie(eixoIdx.get(crit.get(it.criterio_id)!.eixo_id ?? '') ?? 8)}
               linha={linhas[it.criterio_id]} historico={dados.medicoes.filter((m) => m.criterio_id === it.criterio_id && m.data < ref)}
               unidade={!filtroUni ? unidades.get(it.unidade_id)?.sigla : undefined}
-              editavel={editavel(it)} falta={faltando.has(it.criterio_id)}
+              editavel={editavel(it)} falta={faltando.has(it.criterio_id)} ramo={tribunal.ramo}
               onChange={(campo, v) => setLinhas((x) => ({ ...x, [it.criterio_id]: { ...x[it.criterio_id], [campo]: v } }))}
               onBlur={() => salvar(it)} />
           ))}
@@ -258,19 +275,39 @@ export default function MedicaoCiclo() {
   );
 }
 
-function ItemMedicao({ it, c, cor, linha, historico, unidade, editavel, falta, onChange, onBlur }: {
+function ItemMedicao({ it, c, cor, linha, historico, unidade, editavel, falta, ramo, onChange, onBlur }: {
   it: CicloItem; c: Criterio; cor: string; linha: Linha | undefined; historico: MedicaoQuinzenal[]; unidade?: string;
-  editavel: boolean; falta: boolean; onChange: (campo: 'p' | 'e' | 'f', v: string) => void; onBlur: () => void;
+  editavel: boolean; falta: boolean; ramo: string; onChange: (campo: keyof Valores, v: string) => void; onBlur: () => void;
 }) {
   if (!linha) return null;
   const auto = it.fonte !== 'manual';
+  const ind = c.criterio_indicadores ?? null;
+  const porValor = indicadorCalcula(c);
   const ult = historico.slice(0, 3);
   const serie = [...historico].reverse().map((m) => m.pontuacao).filter((v): v is number => v != null).map(Number);
-  const atual = normNumero(linha.p);
-  if (atual != null) serie.push(atual);
+  const atualPts = porValor ? linha.pts : normNumero(linha.p);
+  if (atualPts != null) serie.push(atualPts);
   const idBase = 'item-' + it.criterio_id;
   const estado = linha.estado === 'salvando' ? 'Salvando…' : linha.estado === 'erro' ? linha.erro
     : sujo(linha) ? 'Alteração não salva' : linha.salvoEm ? `Salvo em ${dataHoraBR(linha.salvoEm)}` : 'Ainda não registrado';
+  const marca = (v: string) => (falta && vazio(v) ? ' invalido' : '');
+  // prévia dos pontos pelo valor digitado (o banco grava o mesmo cálculo)
+  const prevAtual = porValor ? enquadrar(c, ramo, it.maximo, normNumero(linha.vi)) : null;
+  const prevEsperado = porValor ? enquadrar(c, ramo, it.maximo, normNumero(linha.ve)) : null;
+  const campoValor = (campo: 'vi' | 've', rotulo: string, desabilitado: boolean, placeholder: string) => (
+    <Field label={rotulo}>
+      {ind?.tipo === 'sim_nao' ? (
+        <select class={'select' + marca(linha[campo])} value={normNumero(linha[campo]) == null ? '' : String(Number(normNumero(linha[campo]) ?? 0) >= 1 ? 1 : 0)} disabled={desabilitado}
+          onChange={(e) => { onChange(campo, (e.target as HTMLSelectElement).value); setTimeout(onBlur, 0); }}>
+          <option value="">{desabilitado ? placeholder : 'Selecione'}</option><option value="1">Atendido</option><option value="0">Não atendido</option>
+        </select>
+      ) : (
+        <input class={'input num' + marca(linha[campo])} inputMode="decimal" value={linha[campo]} placeholder={placeholder} disabled={desabilitado}
+          onInput={(e) => onChange(campo, (e.target as HTMLInputElement).value)} onBlur={onBlur} />
+      )}
+    </Field>
+  );
+  const unidadeInd = ind && ind.tipo !== 'sim_nao' && ind.unidade ? ` (${ind.unidade})` : '';
   return (
     <div id={idBase} class={'med-item' + (falta ? ' falta' : '')}>
       <div class="med-crit">
@@ -279,10 +316,11 @@ function ItemMedicao({ it, c, cor, linha, historico, unidade, editavel, falta, o
           <a href={'/criterios/' + c.id}><NomeCriterio c={c} /></a>
         </div>
         <p class="small muted med-titulo" title={c.titulo}>{c.titulo}</p>
+        {ind && <p class="small med-ind" title={ind.formula ?? undefined}><b>Indicador:</b> {ind.nome}{unidadeInd}</p>}
         <div class="row wrap" style={{ gap: 6 }}>
           <span class="badge">máx. {num(it.maximo)} pts</span>
           {unidade && <span class="badge accent">{unidade}</span>}
-          {auto && <span class="badge" title="A pontuação vem da coleta automática; a unidade registra a expectativa e o feedback.">Fonte: {FONTE_CURTA[it.fonte]}</span>}
+          {auto && <span class="badge" title="O valor atual vem da coleta automática; a unidade registra a expectativa e o feedback.">Fonte: {FONTE_CURTA[it.fonte]}</span>}
           {it.validado_em && <span class="badge validado"><Icon n="check" />Validado</span>}
         </div>
       </div>
@@ -295,7 +333,7 @@ function ItemMedicao({ it, c, cor, linha, historico, unidade, editavel, falta, o
           <ul class="med-hist-lista">
             {ult.map((m) => (
               <li key={m.id}>
-                <span class="nowrap"><b>{dataBR(m.data).slice(0, 5)}</b> · {num(m.pontuacao)} pts{m.expectativa_final != null ? ` · exp. ${num(m.expectativa_final)}` : ''}</span>
+                <span class="nowrap"><b>{dataBR(m.data).slice(0, 5)}</b> · {m.valor_indicador != null && ind ? `${fmtValor(Number(m.valor_indicador), ind)} → ` : ''}{num(m.pontuacao)} pts{m.expectativa_final != null ? ` · exp. ${num(m.expectativa_final)}` : ''}</span>
                 {m.feedback && <span class="med-fb" title={m.feedback}>{m.feedback}</span>}
               </li>
             ))}
@@ -303,19 +341,33 @@ function ItemMedicao({ it, c, cor, linha, historico, unidade, editavel, falta, o
         ) : <p class="small faint">Sem medições anteriores.</p>}
       </div>
       <div class="med-campos">
-        <div class="grid g2" style={{ gap: 10 }}>
-          <Field label={auto ? 'Pontuação atual (coleta)' : 'Pontuação atual'}>
-            <input id={idBase + '-p'} class={'input num' + (falta && !linha.p.trim() && !auto ? ' invalido' : '')} inputMode="decimal"
-              value={auto ? (linha.p || '') : linha.p} placeholder={auto ? 'aguardando coleta' : '0'} disabled={!editavel || auto}
-              onInput={(e) => onChange('p', (e.target as HTMLInputElement).value)} onBlur={onBlur} />
-          </Field>
-          <Field label="Expectativa final">
-            <input class={'input num' + (falta && !linha.e.trim() ? ' invalido' : '')} inputMode="decimal" value={linha.e} placeholder="0" disabled={!editavel}
-              onInput={(e) => onChange('e', (e.target as HTMLInputElement).value)} onBlur={onBlur} />
-          </Field>
-        </div>
+        {porValor ? (
+          <>
+            <div class="grid g2" style={{ gap: 10 }}>
+              {campoValor('vi', auto ? 'Valor atual (coleta)' : 'Valor atual', !editavel || auto, auto ? 'aguardando coleta' : '0')}
+              {campoValor('ve', 'Valor esperado ao final', !editavel, '0')}
+            </div>
+            <div class="grid g2 med-calc" style={{ gap: 10 }}>
+              <span>{linha.ajuste ? <>= <b>{num(linha.pts)} pts</b> (ajuste do gestor)</> : prevAtual ? <>= <b>{num(prevAtual.pontos)} pts</b></> : <span class="faint">pontos calculados pelas faixas</span>}
+                {!linha.ajuste && prevAtual && textoProxima(prevAtual, ind) && <span class="sub faint">{textoProxima(prevAtual, ind)}</span>}</span>
+              <span>{prevEsperado ? <>= <b>{num(prevEsperado.pontos)} pts</b> esperados</> : <span class="faint">expectativa calculada pelas faixas</span>}</span>
+            </div>
+          </>
+        ) : (
+          <div class="grid g2" style={{ gap: 10 }}>
+            <Field label={auto ? 'Pontuação atual (coleta)' : 'Pontuação atual'}>
+              <input id={idBase + '-p'} class={'input num' + (auto ? '' : marca(linha.p))} inputMode="decimal"
+                value={linha.p} placeholder={auto ? 'aguardando coleta' : '0'} disabled={!editavel || auto}
+                onInput={(e) => onChange('p', (e.target as HTMLInputElement).value)} onBlur={onBlur} />
+            </Field>
+            <Field label="Expectativa final (pts)">
+              <input class={'input num' + marca(linha.e)} inputMode="decimal" value={linha.e} placeholder="0" disabled={!editavel}
+                onInput={(e) => onChange('e', (e.target as HTMLInputElement).value)} onBlur={onBlur} />
+            </Field>
+          </div>
+        )}
         <Field label={`Feedback do período (${linha.f.length}/${FEEDBACK_MAX})`}>
-          <textarea class={'textarea' + (falta && !linha.f.trim() ? ' invalido' : '')} rows={3} maxLength={FEEDBACK_MAX} value={linha.f} disabled={!editavel}
+          <textarea class={'textarea' + marca(linha.f)} rows={3} maxLength={FEEDBACK_MAX} value={linha.f} disabled={!editavel}
             placeholder="O que mudou desde a última medição, causas e próximos passos."
             onInput={(e) => onChange('f', (e.target as HTMLTextAreaElement).value)} onBlur={onBlur} />
         </Field>

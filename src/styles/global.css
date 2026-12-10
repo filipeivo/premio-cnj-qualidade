@@ -420,3 +420,6 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .input.invalido, .textarea.invalido { border-color: var(--critical); }
 @media (max-width: 1100px) { .med-item { grid-template-columns: 1fr 1fr; } .med-campos { grid-column: 1 / -1; } }
 @media (max-width: 700px) { .med-item { grid-template-columns: 1fr; } }
+.med-ind { margin: 0; color: var(--text-2); }
+.med-calc { font-size: 12.5px; color: var(--text-2); margin-top: -2px; }
+.med-calc .sub { display: block; font-size: 11.5px; }
