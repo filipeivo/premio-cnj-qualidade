@@ -51,13 +51,21 @@ export function Icon({ n, ...p }: { n: keyof typeof P | string } & SVGAttributes
   );
 }
 
-/** Marca: diamante facetado (símbolo do selo máximo). */
+/* Marca: ramos de louro em volta de um diamante facetado (o selo máximo do prêmio).
+   O ramo direito é o esquerdo espelhado; a cor dos louros segue o tema (--marca-louro ou --accent). */
+const LOURO = 'M298 333Q399 308 420 206Q319 231 298 333ZM233 401Q312 338 282 242Q203 305 233 401ZM174 333Q134 435 216 508Q256 406 174 333ZM245 423Q332 414 361 332Q274 341 245 423ZM274 428Q212 490 250 569Q312 507 274 428ZM120 465Q135 583 248 619Q233 501 120 465ZM343 706Q363 605 277 549Q257 650 343 706ZM325 716Q264 604 136 609Q197 721 325 716ZM481 781Q463 671 356 639Q374 749 481 781ZM471 801Q370 703 236 744Q337 842 471 801Z';
+const DIAMANTE_CLARO = 'M402 392L501 392L440 468ZM393 397L335 474L432 474ZM337 485L435 485L500 674ZM622 392L523 392L584 468ZM631 397L689 474L592 474ZM687 485L589 485L524 674Z';
+const DIAMANTE_ESCURO = 'M512 397L449 474L575 474ZM447 485L577 485L512 677Z';
+
 export function Marca({ size = 30 }: { size?: number }) {
   return (
-    <svg class="brand-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#0c0a2b" />
-      <path d="M16 5.5 25.5 13 16 26.5 6.5 13Z" fill="none" stroke="#8f88ff" stroke-width="1.8" stroke-linejoin="round" />
-      <path d="M6.5 13h19M12 13l4 13.5L20 13M11.2 6.6 12 13M20.8 6.6 20 13" stroke="#ffb829" stroke-width="1.1" fill="none" />
+    <svg class="brand-mark" width={size} height={size} viewBox="112 112 800 800" aria-hidden="true">
+      <g class="brand-louro">
+        <path d={LOURO} />
+        <path d={LOURO} transform="matrix(-1 0 0 1 1024 0)" />
+      </g>
+      <path d={DIAMANTE_CLARO} fill="#ffb829" />
+      <path d={DIAMANTE_ESCURO} fill="#db990b" />
     </svg>
   );
 }

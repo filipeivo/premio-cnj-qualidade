@@ -30,7 +30,7 @@ export function usePainel() {
   const res = useMemo(() => {
     if (!est || !st.data || !tribunal) return null;
     const porte = porteNaEdicao(est, tribunal.id, tribunal.porte);
-    const r: Resultado = calcular(est, { ramo: tribunal.ramo, sigla: tribunal.sigla, porte }, st.data.painel,
+    const r: Resultado = calcular(est, { ramo: tribunal.ramo, id: tribunal.id, sigla: tribunal.sigla, porte }, st.data.painel,
       soUnidade ? null : st.data.concedido);
     return r;
   }, [est, st.data, soUnidade, tribunal?.id, tribunal?.ramo, tribunal?.sigla, tribunal?.porte]);

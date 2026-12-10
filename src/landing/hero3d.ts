@@ -1,5 +1,5 @@
 // Cena 3D da página de entrada: constelação do Brasil formada por partículas triangulares,
-// os 27 Tribunais de Justiça conectados a Brasília e os símbolos do Prêmio (diamante, ouro, prata).
+// as 27 capitais (sedes dos tribunais) conectadas a Brasília e os símbolos do Prêmio (diamante, ouro, prata).
 import {
   AdditiveBlending, AmbientLight, BufferAttribute, BufferGeometry, Color, CylinderGeometry, DirectionalLight,
   EdgesGeometry, Group, LatheGeometry, LineBasicMaterial, LineLoop, LineSegments, Mesh, MeshStandardMaterial,
@@ -8,9 +8,11 @@ import {
 } from 'three';
 import brasil from '../data/brasil.json';
 import { CAPITAIS, dentro } from '../data/capitais';
+import { sorteador, type Destaque } from './destaques';
 
 export interface Hero { destroy: () => void }
-export interface HeroOpts { onDestaque?: (i: number, x: number, y: number) => void }
+/** `seq` muda a cada novo destaque (dois tribunais seguidos podem estar no mesmo ponto do mapa). */
+export interface HeroOpts { onDestaque?: (d: Destaque, seq: number, x: number, y: number) => void }
 
 const ESCALA = 0.105;
 const proj = (lon: number, lat: number) => [(lon + 53) * ESCALA, (lat + 14.5) * ESCALA] as const;
@@ -241,14 +243,15 @@ export function iniciarHero(canvas: HTMLCanvasElement, opts: HeroOpts = {}): Her
   const onMove = (e: PointerEvent) => { alvo.x = (e.clientX / window.innerWidth - 0.5) * 0.35; alvo.y = (e.clientY / window.innerHeight - 0.5) * 0.25; };
   window.addEventListener('pointermove', onMove);
 
-  // destaque rotativo de tribunais (rótulo HTML)
-  let destaque = 0, ultimoDest = 0;
+  // destaque de tribunais em ordem aleatória (rótulo HTML com sigla e selo)
+  const proximo = sorteador();
+  let destaque = proximo(), seq = 0, ultimoDest = 0;
   const v = new Vector3();
   const emitirDestaque = () => {
     if (!opts.onDestaque) return;
-    v.copy(nos[destaque]).applyMatrix4(mapa.matrixWorld).project(camera);
+    v.copy(nos[destaque.no]).applyMatrix4(mapa.matrixWorld).project(camera);
     const r = canvas.getBoundingClientRect();
-    opts.onDestaque(destaque, r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height);
+    opts.onDestaque(destaque, seq, r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height);
   };
 
   let raf = 0, t0 = performance.now(), vivo = true;
@@ -262,7 +265,7 @@ export function iniciarHero(canvas: HTMLCanvasElement, opts: HeroOpts = {}): Her
     diamante.rotation.y = t * 0.6; diamante.position.y += Math.sin(t * 1.1) * 0.0015;
     ouro.rotation.y = Math.sin(t * 0.7) * 0.9; ouro.position.y += Math.cos(t * 0.9) * 0.0012;
     prata.rotation.y = Math.cos(t * 0.6) * 0.9 + 0.4; prata.position.y += Math.sin(t * 0.8 + 1) * 0.0012;
-    if (t > 2.6 && t - ultimoDest > 1.9) { ultimoDest = t; destaque = (destaque + 7) % nos.length; uni.uDest.value = destaque; }
+    if (t > 2.6 && t - ultimoDest > 1.9) { ultimoDest = t; destaque = proximo(); seq++; uni.uDest.value = destaque.no; }
     renderer.render(scene, camera);
     if (t > 2.6) emitirDestaque();
     raf = requestAnimationFrame(frame);

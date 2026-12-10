@@ -55,7 +55,7 @@ export function seloPara(selos: Selo[], p: number): Selo | null {
   return ord.find((s) => (s.faixa ? p > Number(s.percentual_minimo) : p >= Number(s.percentual_minimo))) ?? null;
 }
 
-export interface TribunalRef { ramo: string; sigla?: string | null; porte?: string | null }
+export interface TribunalRef { ramo: string; id?: string | null; sigla?: string | null; porte?: string | null }
 
 /** Porte do tribunal na edição (tribunal_portes); sem registro, o porte cadastrado no tribunal. */
 export function porteNaEdicao(est: Pick<Estrutura, 'portes'>, tribunalId: string | undefined, porteAtual?: string | null): string | null {
@@ -76,7 +76,8 @@ export function selosDoTribunal(est: Pick<Estrutura, 'selos' | 'selo_faixas'>, t
 
 /** Pontuação máxima do critério para o tribunal: exceção por sigla prevalece sobre o ramo (null = não se aplica). */
 export function maxCriterio(c: Criterio, t: TribunalRef): number | null {
-  const exc = t.sigla ? c.criterio_tribunais?.find((x) => x.tribunal_sigla === t.sigla) : undefined;
+  // exceção do tribunal: pelo id (032); a sigla só vale para banco ainda sem a 032
+  const exc = c.criterio_tribunais?.find((x) => (t.id && x.tribunal_id === t.id) || (t.sigla && x.tribunal_sigla === t.sigla));
   if (exc) return exc.pontuacao_maxima == null ? null : Number(exc.pontuacao_maxima);
   const r = c.criterio_ramos.find((x) => x.ramo === t.ramo);
   return r ? Number(r.pontuacao_maxima) : null;

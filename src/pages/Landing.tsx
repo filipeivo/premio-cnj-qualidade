@@ -2,13 +2,26 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { sb, msgErro } from '../lib/supabase';
 import { getTribunais } from '../lib/data';
 import type { Tribunal } from '../lib/types';
-import { CAPITAIS } from '../data/capitais';
+import { TRIBUNAIS, type Destaque, type Selo } from '../landing/destaques';
 import { Marca } from '../components/icons';
 import { Btn } from '../components/ui';
 import './landing.css';
 import { Captcha, CHAVE_CAPTCHA } from '../components/Captcha';
 
 type Aba = 'entrar' | 'cadastrar' | 'recuperar';
+
+/** Certames cadastrados na plataforma (Prêmio CNJ de Qualidade 2019 a 2027, supabase/migrations). */
+const CERTAMES = 9;
+
+// Selo na frente da sigla do tribunal destacado no mapa (sem atributo style: a CSP bloqueia estilos inline).
+const medalha = (cor: string, aro: string) =>
+  `<circle cx="8" cy="8" r="6.5" fill="${cor}"/><circle cx="8" cy="8" r="3.8" fill="none" stroke="${aro}" stroke-width="1.1"/>`;
+const ICONE_SELO: Record<Selo, string> = Object.fromEntries(Object.entries({
+  Excelência: '<path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4l-4.2 2.4 1-4.6L1.3 6l4.7-.5z" fill="#c9a7ff"/>',
+  Diamante: '<path d="M4.2 2.5h7.6L15 6.4 8 14.3 1 6.4z" fill="#8fe3ff"/><path d="M1 6.4h14M5.9 2.5 5 6.4l3 7.9 3-7.9-.9-3.9" fill="none" stroke="#2f7fa3" stroke-width=".8"/>',
+  Ouro: medalha('#ffb829', '#a86f00'),
+  Prata: medalha('#d5d9e3', '#7d8494'),
+}).map(([selo, svg]) => [selo, `<i class="selo" title="${selo}"><svg viewBox="0 0 16 16" aria-hidden="true">${svg}</svg></i>`])) as Record<Selo, string>;
 
 export default function Landing() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -19,13 +32,12 @@ export default function Landing() {
   useEffect(() => {
     getTribunais().then(setTribunais).catch(() => {});
     let destruir: (() => void) | null = null, vivo = true;
-    const onDestaque = (i: number, x: number, y: number) => {
+    const onDestaque = (d: Destaque, seq: number, x: number, y: number) => {
       const el = rotulo.current;
       if (!el) return;
-      const c = CAPITAIS[i];
-      if (el.dataset.i !== String(i)) {
-        el.dataset.i = String(i);
-        el.innerHTML = `<b>${c[0]}</b><span>${c[2]} · ${c[1]}</span>`;
+      if (el.dataset.seq !== String(seq)) {
+        el.dataset.seq = String(seq);
+        el.innerHTML = (d.selo ? ICONE_SELO[d.selo] : '') + `<b>${d.sigla}</b>`;
         el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
       }
       // mantém o rótulo dentro da tela
@@ -53,11 +65,11 @@ export default function Landing() {
       </header>
       <main class="landing-main">
         <section class="landing-copy">
-          <p class="landing-eyebrow">27 Tribunais de Justiça · um só painel</p>
-          <h1>Qualidade que se mede <em>mês a mês</em>.</h1>
+          <p class="landing-eyebrow">{TRIBUNAIS.length} tribunais, {CERTAMES} certames do CNJ e 1 só painel</p>
+          <h1>Sistema de Avaliação e <em>Gestão de Desempenho</em></h1>
           <p class="landing-lead">
-            Registre resultados, diagnósticos e planos de ação de cada critério do Prêmio CNJ de Qualidade e acompanhe
-            a perspectiva de <span class="hl-d">Diamante</span>, <span class="hl-o">Ouro</span> ou <span class="hl-p">Prata</span> do seu tribunal.
+            Registre as medições, diagnósticos e planos de ação de cada critério do Prêmio CNJ de Qualidade e correlatos
+            e faça a gestão dos resultados do seu Tribunal.
           </p>
         </section>
         <section class="landing-card" aria-label="Acesso">

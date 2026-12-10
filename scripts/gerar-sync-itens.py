@@ -36,7 +36,7 @@ for cod in codigos:
                 L.append(f"  insert into criterio_ramos (criterio_id, ramo, pontuacao_maxima, parametros) values (v_k, {q(ramo)}, {n(pts)}, {q(i['parametros'].get(ramo))});")
             for sig, v in i['excecoes'].items():
                 motivo = 'Não se aplica a este tribunal.' if v is None else 'Pontuação máxima específica do tribunal.'
-                L.append(f"  insert into criterio_tribunais (criterio_id, tribunal_sigla, pontuacao_maxima, motivo) values (v_k, {q(sig)}, {n(v)}, {q(motivo)});")
+                L.append(f"  insert into criterio_tribunais (criterio_id, tribunal_id, pontuacao_maxima, motivo) values (v_k, (select id from tribunais where sigla = {q(sig)}), {n(v)}, {q(motivo)});")
             L.append('end if;')
         if r['codigo'] == cod and not any(i['codigo'] == cod for i in r['itens']):
             achou = True
