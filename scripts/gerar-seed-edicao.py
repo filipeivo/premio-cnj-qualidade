@@ -109,10 +109,10 @@ if ANO == 2027:
           '   and (a.unidade_criterio_id is not null or a.unidade_informacao_id is not null)',
           '   and not exists (select 1 from acompanhamentos x where x.criterio_id = novo.id and x.tribunal_id = a.tribunal_id)',
           ' order by novo.id, a.tribunal_id, (velho.item is null), velho.codigo;',
-          '-- critérios do registro anterior (um por requisito) que não existem no registro por item',
+          '-- critérios do registro anterior (um por requisito) que não existem no registro por item (os critérios internos dos sub-prêmios ficam)',
           f"update criterios k set ativo = false, nota = 'Registro anterior (um critério por requisito), substituído pelos itens em 010_detalha_2027.' "
-          f"where k.certame_id = v_cert and k.codigo <> all({lista}) and {uso};",
-          f"delete from criterios k where k.certame_id = v_cert and k.codigo <> all({lista}) and not {uso};",
+          f"where k.certame_id = v_cert and k.subpremio_id is null and k.codigo <> all({lista}) and {uso};",
+          f"delete from criterios k where k.certame_id = v_cert and k.subpremio_id is null and k.codigo <> all({lista}) and not {uso};",
           "delete from requisitos r where r.certame_id = v_cert and r.codigo <> all(array[" + ', '.join(q(r['codigo']) for r in d['requisitos']) +
           "]) and not exists (select 1 from criterios k where k.requisito_id = r.id);",
           'end $$;']
