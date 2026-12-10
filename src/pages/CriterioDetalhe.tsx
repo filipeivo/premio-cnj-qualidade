@@ -34,6 +34,13 @@ export default function CriterioDetalhe() {
 
   const [editAcomp, setEditAcomp] = useState(false);
   const [editMed, setEditMed] = useState<Partial<Medicao> | null>(null);
+  // card "Responsáveis e histórico": recolhido por padrão; a escolha fica salva no navegador
+  const [histAberto, setHistAberto] = useState(() => { try { return localStorage.getItem('criterio.historico') === 'aberto'; } catch { return false; } });
+  const alternarHist = () => setHistAberto((v) => { try { localStorage.setItem('criterio.historico', v ? 'recolhido' : 'aberto'); } catch { /* */ } return !v; });
+  const anosHist = (() => {
+    const anos = [...(hist.data?.itens ?? []), ...(hist.data?.requisitos ?? [])].map((h) => h.ano);
+    return anos.length ? `histórico ${Math.min(...anos)}–${Math.max(...anos)}` : '';
+  })();
 
   if (erro) return <Erro msg={erro} />;
   if (carregando || !res || !est || !painel) return <Loading />;
@@ -86,24 +93,9 @@ export default function CriterioDetalhe() {
         </div>
       )}
 
-      <div class="grid g3">
-        <div class="card span2">
-          <div class="card-head"><div><h3>Pontuação mensal</h3><p>Medições por competência, expectativa de pontuação final e meta</p></div></div>
-          <CriterioMensal r={r} meses={mesesCertame} />
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>Responsáveis e histórico</h3></div>
-          <dl class="dl">
-            <dt>Unidade do critério</dt><dd>{r.unidadeCriterio ? `${uni.get(r.unidadeCriterio)?.sigla} — ${uni.get(r.unidadeCriterio)?.nome}` : <span class="faint">não definida</span>}</dd>
-            <dt>Unidade da informação</dt><dd>{r.unidadeInformacao ? `${uni.get(r.unidadeInformacao)?.sigla} — ${uni.get(r.unidadeInformacao)?.nome}` : <span class="faint">não definida</span>}</dd>
-            <dt>Unidade de medida</dt><dd>{c.unidade_medida}</dd>
-            <dt>Ano anterior (informado)</dt><dd>{acomp?.pontuacao_ano_anterior != null ? num(acomp.pontuacao_ano_anterior) + ' pts' : <span class="faint">—</span>}</dd>
-            {c.codigo_anterior && <><dt>ID no ano anterior</dt><dd class="num">{c.codigo_anterior}</dd></>}
-            {(hist.data?.itens ?? []).map((h) => <><dt>Item · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo}</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
-            {(hist.data?.requisitos ?? []).filter((h) => h.codigo !== r.requisito?.codigo).map((h) => <><dt>Requisito · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo} · {h.itens} item(ns)</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
-            {acomp && <><dt>Atualizado em</dt><dd>{dataHoraBR(acomp.updated_at)}</dd></>}
-          </dl>
-        </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Pontuação mensal</h3><p>Medições por competência, expectativa de pontuação final e meta</p></div></div>
+        <CriterioMensal r={r} meses={mesesCertame} />
       </div>
 
       <div class="grid g2">
@@ -183,6 +175,36 @@ export default function CriterioDetalhe() {
             </tbody>
           </table></div>
         ) : <Empty icone="calendario">{podeEditar || acomp ? 'Nenhuma medição registrada.' : 'Os feedbacks deste critério são visíveis apenas para o gestor e a unidade responsável.'}</Empty>}
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 id="resp-hist-titulo">Responsáveis e histórico</h3>
+            <p>{[r.unidadeCriterio ? `Unidade do critério: ${uni.get(r.unidadeCriterio)?.sigla}` : 'Unidade do critério não definida', anosHist].filter(Boolean).join(' · ')}</p>
+          </div>
+          <button type="button" class="btn ghost sm" aria-expanded={histAberto} aria-controls="resp-hist" onClick={alternarHist}>
+            <Icon n={histAberto ? 'menos' : 'mais'} />{histAberto ? 'Recolher' : 'Expandir'}
+          </button>
+        </div>
+        {histAberto && (
+          <div id="resp-hist" class="grid g2" role="region" aria-labelledby="resp-hist-titulo">
+            <dl class="dl">
+              <dt>Unidade do critério</dt><dd>{r.unidadeCriterio ? `${uni.get(r.unidadeCriterio)?.sigla} — ${uni.get(r.unidadeCriterio)?.nome}` : <span class="faint">não definida</span>}</dd>
+              <dt>Unidade da informação</dt><dd>{r.unidadeInformacao ? `${uni.get(r.unidadeInformacao)?.sigla} — ${uni.get(r.unidadeInformacao)?.nome}` : <span class="faint">não definida</span>}</dd>
+              <dt>Unidade de medida</dt><dd>{c.unidade_medida}</dd>
+              <dt>Ano anterior (informado)</dt><dd>{acomp?.pontuacao_ano_anterior != null ? num(acomp.pontuacao_ano_anterior) + ' pts' : <span class="faint">—</span>}</dd>
+              {c.codigo_anterior && <><dt>ID no ano anterior</dt><dd class="num">{c.codigo_anterior}</dd></>}
+              {acomp && <><dt>Atualizado em</dt><dd>{dataHoraBR(acomp.updated_at)}</dd></>}
+            </dl>
+            {(hist.data?.itens?.length || hist.data?.requisitos?.length) ? (
+              <dl class="dl">
+                {(hist.data?.itens ?? []).map((h) => <><dt>Item · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo}</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
+                {(hist.data?.requisitos ?? []).filter((h) => h.codigo !== r.requisito?.codigo).map((h) => <><dt>Requisito · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo} · {h.itens} item(ns)</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
+              </dl>
+            ) : <p class="small faint">Sem histórico de edições anteriores.</p>}
+          </div>
+        )}
       </div>
 
       {editAcomp && tribunal && (
