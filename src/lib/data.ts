@@ -40,6 +40,12 @@ export const getPainel = (certameId: string, tribunalId: string) =>
   memo(`painel:${certameId}:${tribunalId}`, () =>
     q<Painel>(sb.rpc('painel', { p_certame: certameId, p_tribunal: tribunalId })));
 
+/** Se diagnóstico e plano de ação de cada critério foram preenchidos (sem o texto). */
+export const getPreenchimento = (certameId: string, tribunalId: string) =>
+  memo(`painel:preenchimento:${certameId}:${tribunalId}`, () =>
+    q<{ criterio_id: string; diagnostico: boolean; plano_acao: boolean }[]>(
+      sb.rpc('preenchimento_criterios', { p_certame: certameId, p_tribunal: tribunalId })));
+
 export const getUnidades = (tribunalId: string) =>
   memo('unidades:' + tribunalId, () => q<Unidade[]>(sb.from('unidades').select('*').eq('tribunal_id', tribunalId).order('sigla')));
 

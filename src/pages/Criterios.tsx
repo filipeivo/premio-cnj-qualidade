@@ -2,11 +2,11 @@ import { useMemo, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useApp, useAsync } from '../lib/app';
 import { sb, msgErro } from '../lib/supabase';
-import { invalidar } from '../lib/data';
+import { invalidar, getPreenchimento } from '../lib/data';
 import { usePainel } from '../lib/usePainel';
 import { dataBR, mesCurto, num, SITUACAO, TEMPORALIDADE } from '../lib/format';
 import { rotuloPontuacao, type ResultadoCriterio } from '../lib/score';
-import { Empty, Erro, Loading, NomeCriterio, ProgressCell, Seg, StatusSituacao, toast } from '../components/ui';
+import { Empty, Erro, Loading, NomeCriterio, ProgressCell, Seg, toast } from '../components/ui';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
 
@@ -31,6 +31,9 @@ export default function Criterios() {
     return (data ?? []) as { nome: string; unidade_id: string | null }[];
   }, [isGestor, tribunal?.id]);
   const usuarioDa = new Map((usuariosUnidade.data ?? []).filter((u) => u.unidade_id).map((u) => [u.unidade_id as string, u.nome]));
+  // situação do preenchimento: diagnóstico e plano (RPC, só sim/não) + medições do painel
+  const preench = useAsync(async () => (certame && tribunal ? getPreenchimento(certame.id, tribunal.id).catch(() => []) : []), [certame?.id, tribunal?.id]);
+  const preenchDe = new Map((preench.data ?? []).map((x) => [x.criterio_id, x]));
   const respDe = (r: ResultadoCriterio) => (r.criterio.id in respLocal ? respLocal[r.criterio.id] : r.unidadeCriterio);
 
   const unidades = new Map((painel?.unidades ?? []).map((u) => [u.id, u]));
@@ -139,7 +142,14 @@ export default function Criterios() {
                     ) : (
                       <td class="nowrap">{respDe(r) ? unidades.get(respDe(r) as string)?.sigla ?? '—' : <span class="faint">definir</span>}</td>
                     )}
-                    <td><StatusSituacao s={r.situacao} /></td>
+                    <td title={`Situação: ${SITUACAO[r.situacao]}`}>
+                      <Preenchimento itens={[
+                        ['Diagnóstico', !!preenchDe.get(r.criterio.id)?.diagnostico],
+                        ['Plano de Ação', !!preenchDe.get(r.criterio.id)?.plano_acao],
+                        ['Pontuação Atual', r.medicoes.length > 0 || !!r.oficial],
+                        ['Expectativa Final', r.medicoes.some((m) => m.expectativa_final != null)],
+                      ]} />
+                    </td>
                     <td><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} cor={ei >= 0 ? corSerie(ei) : undefined} /></td>
                     <td class="n num nowrap">{(() => { const rot = rotuloPontuacao(r, num); return <>{rot.valor}{rot.sub && <span class="sub">{rot.sub}</span>}</>; })()}</td>
                     <td class="n num">{r.oficial ? <span class="badge">final CNJ</span> : num(r.expectativa)}{r.meta != null && <span class="sub">meta {num(r.meta)}</span>}</td>
@@ -157,5 +167,18 @@ export default function Criterios() {
       </div>
       <p class="small faint">Período do certame: {certame ? `${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}` : '—'}</p>
     </>
+  );
+}
+
+/** Itens do acompanhamento já preenchidos (✅) ou pendentes (círculo vazio), em letra pequena. */
+function Preenchimento({ itens }: { itens: [string, boolean][] }) {
+  return (
+    <ul class="preench" aria-label="Preenchimento do acompanhamento">
+      {itens.map(([rotulo, ok]) => (
+        <li class={ok ? 'ok' : ''} key={rotulo}>
+          <span class="preench-ic" role="img" aria-label={ok ? 'preenchido' : 'pendente'}>{ok ? '✅' : ''}</span>{rotulo}
+        </li>
+      ))}
+    </ul>
   );
 }
