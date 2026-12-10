@@ -283,6 +283,12 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .t td.n, .t th.n { text-align: right; }
 .t .sub, .dl .sub { display: block; font-size: 12px; color: var(--text-2); }
 
+/* certames: eixos ao lado da matriz de selos por categoria */
+.certame-partes { grid-template-columns: minmax(220px, 1fr) minmax(0, 2.2fr); align-items: start; }
+@media (max-width: 1100px) { .certame-partes { grid-template-columns: 1fr; } }
+.t td.cel-faixa { cursor: pointer; }
+.t td.cel-faixa:hover, .t td.cel-faixa:focus-visible { background: var(--hover); outline: none; }
+
 .alert { padding: 10px 14px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; }
 .alert.error { border-color: color-mix(in srgb, var(--danger) 40%, transparent); background: var(--danger-soft); color: var(--danger); }
 .alert.ok { border-color: color-mix(in srgb, var(--good) 40%, transparent); background: color-mix(in srgb, var(--good) 8%, transparent); color: var(--success-text); }
