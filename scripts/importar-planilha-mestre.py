@@ -11,6 +11,9 @@ O que é gravado (as unidades responsáveis já atribuídas NÃO são alteradas)
                    diagnostico         ← "Avaliação da Situação Atual (C)", pontuação no diagnóstico (A), stakeholders (E),
                                          observação da MATRIZ, "DIAGNÓSTICO FINAL" e o histórico quinzenal integral das medições
                    plano_acao          ← "Plano de Ação (D)" + "PLANO DE AÇÃO PRÊMIO <ano+1>"
+                   stakeholders        ← "Stakeholders (E)" do diagnóstico + "Stakeholders" da MATRIZ, só os nomes que
+                                         correspondem a unidades cadastradas (ver UNIDADE_ALIAS); sem a unidade responsável;
+                                         acrescenta aos já marcados, sem apagar; critério validado não é alterado
                    situacao            ← última medição: = máxima → concluído; abaixo da máxima → em risco
                    pontuacao_ano_anterior ← MATRIZ "Resultado <ano-1>"
   medicoes         uma por mês (a última medição quinzenal do mês): pontuação, expectativa e o report (até 200 caracteres)
@@ -33,6 +36,9 @@ GRAU_ROTULO = {'1G': '1º grau', '2G': '2º grau'}
 META_ITEM = {'Meta 1': 'm1', 'Meta 2': 'm2', 'Meta 3': 'm3', 'Meta 4': 'm4', 'Meta 5': 'm5', 'Meta 8': 'm8',
              'Meta 9': 'm9', 'Meta 10': 'm10', 'Meta 11': 'm11'}
 FEEDBACK_MAX = 200
+# Nome usado na planilha → sigla da unidade cadastrada (mesmas equivalências usadas ao definir os responsáveis:
+# ASPLAN e DOF foram atribuídas à DPF; Grupo de Tabelas, à DGJ). Nome sem unidade cadastrada fica só no texto.
+UNIDADE_ALIAS = {'ASPLAN': 'DPF', 'DOF': 'DPF', 'NA-GP': 'GP-NA', 'GRUPO DE TABELAS': 'DGJ', 'OUVIDORIA': 'OUV'}
 PLACEHOLDER = re.compile(r'^\s*\[\s*Preencha', re.I)
 
 
@@ -86,6 +92,7 @@ def col(cab, prefixo):
 M = {'eixo': col(cab_mat, 'Eixo'), 'art': col(cab_mat, 'Art'), 'inciso': col(cab_mat, 'Inciso'), 'item': col(cab_mat, 'Item'),
      'apelido': col(cab_mat, 'APELIDO'), 'pts': col(cab_mat, f'Pontuação {ANO}'), 'res_ant': col(cab_mat, f'Resultado {ANO - 1}'),
      'unid': col(cab_mat, 'Unidade Resp'), 'obs': col(cab_mat, 'Dignóstico inicial')}
+M['stake'] = next(i for i, c in enumerate(cab_mat) if c.strip() == 'Stakeholders')
 D = {'plano': col(cab_dia, 'Plano de Ação'), 'situacao': col(cab_dia, 'Avaliação da'), 'expect': col(cab_dia, 'Expectativa'),
      'stake': col(cab_dia, 'Stakeholders'), 'atual': col(cab_dia, 'Pontuação')}
 
@@ -394,16 +401,51 @@ for cod in ITENS:
         situacao = 'concluido' if ult['pontuacao'] >= mx else 'em_risco'
     else:
         situacao = None
-    registros[cod] = {'meta': meta, 'diagnostico': '\n\n'.join(diagnostico) or None, 'plano': plano or None,
+    nomes = []
+    for p in ps:
+        for bruto in ((diag.get(p[0]) or [None] * 10)[D['stake']], matriz[p[0]][M['stake']]):
+            if bruto in (None, '', 0, '0'):
+                continue
+            for t in re.split(r'[;,/\n]', str(bruto).replace('\xa0', ' ')):
+                t = re.sub(r'\s*-\s*', '-', t.strip())
+                if t and t not in nomes:
+                    nomes.append(t)
+    registros[cod] = {'stake_nomes': nomes, 'meta': meta, 'diagnostico': '\n\n'.join(diagnostico) or None, 'plano': plano or None,
                       'situacao': situacao, 'anterior': anterior, 'medicoes': medicoes, 'partes': [p[0] for p in ps]}
 
 for cod, txt in SEM_LINHA.items():
     if cod in ITENS and cod not in registros:
-        registros[cod] = {'meta': None, 'diagnostico': txt, 'plano': None, 'situacao': 'concluido', 'anterior': None,
+        registros[cod] = {'stake_nomes': [], 'meta': None, 'diagnostico': txt, 'plano': None, 'situacao': 'concluido', 'anterior': None,
                           'medicoes': [], 'partes': []}
 
 # ---------------------------------------------------------------- SQL
 q = lambda s: 'null' if s is None else "'" + str(s).replace("'", "''") + "'"
+arr = lambda xs: "array[" + ', '.join(q(x) for x in xs) + "]::text[]" if xs else "'{}'::text[]"
+
+
+def sql_stakeholders():
+    vals = []
+    for cod, r in registros.items():
+        nomes = [UNIDADE_ALIAS.get(n.upper(), n) for n in r['stake_nomes']]
+        if nomes:
+            vals.append(f"  ({q(cod)}, {arr(list(dict.fromkeys(nomes)))})")
+    if not vals:
+        return ''
+    return f"""
+-- Stakeholders: nomes da planilha que correspondem a siglas de unidades do tribunal; sem a unidade responsável;
+-- acrescenta aos já marcados (não apaga); critério validado pelo gestor não é alterado.
+update acompanhamentos ac set stakeholders = (
+         select coalesce(array_agg(distinct x), '{{}}') from unnest(ac.stakeholders || array(
+           select u.id from unidades u
+            where u.tribunal_id = ac.tribunal_id and upper(u.sigla) = any(select upper(n) from unnest(v.siglas) n)
+              and u.id is distinct from ac.unidade_criterio_id)) x)
+  from (values
+{',\n'.join(vals)}
+  ) as v(codigo, siglas), criterios k, certames c, tribunais t
+ where c.ano = {ANO} and k.certame_id = c.id and k.codigo = v.codigo and k.subpremio_id is null
+   and t.sigla = {q(SIGLA)} and ac.tribunal_id = t.id and ac.criterio_id = k.id and ac.validado_em is null;
+"""
+
 n = lambda v: 'null' if v is None else (str(int(v)) if float(v).is_integer() else f'{v:.2f}')
 acomp_vals, med_vals = [], []
 for cod, r in registros.items():
@@ -453,12 +495,14 @@ begin
   on conflict (tribunal_id, criterio_id, competencia) do update set
     pontuacao = excluded.pontuacao, expectativa_final = excluded.expectativa_final, feedback = excluded.feedback, origem = 'importacao';
 end $$;
+{sql_stakeholders()}
 commit;
 """
 
 saida = RAIZ / 'supabase/data/acompanhamentos'
 saida.mkdir(parents=True, exist_ok=True)
 (saida / f'{ANO}_{SIGLA}.sql').write_text(sql, encoding='utf-8')
+(saida / f'{ANO}_{SIGLA}_stakeholders.sql').write_text(f'-- Só os stakeholders (ver {ANO}_{SIGLA}.sql)\nbegin;\n{sql_stakeholders()}commit;\n', encoding='utf-8')
 (saida / f'{ANO}_{SIGLA}.json').write_text(json.dumps(registros, ensure_ascii=False, indent=1, default=str), encoding='utf-8')
 
 # ---------------------------------------------------------------- relatório
@@ -472,6 +516,10 @@ rel = [f'# Importação da PLANILHA_MESTRE · {SIGLA} · Prêmio {ANO}', '',
 rel += [f'| {a} | {b} | {c} |' for a, b, c in mapa_relatorio]
 rel += ['', '## Itens do sistema (Justiça Estadual) sem linha na planilha', '']
 rel += [f'- {c} ({ITENS[c].get("apelido")})' for c in sem_planilha] or ['- nenhum']
+todos_nomes = sorted({n for r in registros.values() for n in r['stake_nomes']}, key=str.lower)
+rel += ['', '## Stakeholders: nomes da planilha', '', 'Equivalências: ' + ', '.join(f'{a} → {b}' for a, b in UNIDADE_ALIAS.items()) + '.',
+        'Só viram tag os nomes iguais à sigla de uma unidade cadastrada (ou com equivalência); os demais ficam apenas no texto do diagnóstico.', '']
+rel += [f'- {n}' + (f' → {UNIDADE_ALIAS[n.upper()]}' if n.upper() in UNIDADE_ALIAS else '') for n in todos_nomes]
 rel += ['', '## Resultado por item (última medição)', '', '| Código | Máx. | Pontos | Expectativa | Meta | Situação | Ano anterior |', '|---|--:|--:|--:|--:|---|--:|']
 for cod, r in registros.items():
     u = r['medicoes'][-1] if r['medicoes'] else {}

@@ -135,7 +135,7 @@ python3 scripts/importar-planilha-mestre.py 2025 TJSC PLANILHA_MESTRE.xlsx
 O script gera SQL idempotente e um relatório em `supabase/data/acompanhamentos/` (fora do controle de versão: dados internos do tribunal).
 Grava meta (expectativa final do diagnóstico), diagnóstico (situação, stakeholders, diagnóstico final e histórico quinzenal integral),
 plano de ação (inclui o plano para a edição seguinte), situação, resultado do ano anterior e uma medição por mês (a última quinzena do mês,
-com o report em até 200 caracteres). Não altera as unidades responsáveis. Itens divididos em 1º/2º grau na planilha são somados no item oficial;
+com o report em até 200 caracteres) e os stakeholders (só nomes iguais à sigla de uma unidade cadastrada ou com equivalência, sem a unidade responsável; acrescenta sem apagar e não mexe em critério validado). Não altera as unidades responsáveis. Itens divididos em 1º/2º grau na planilha são somados no item oficial;
 os que a planilha junta são repartidos (VII.b, VIII.b e PIDs → art. 12, VIII, b), com a regra registrada no diagnóstico.
 Carregado: TJSC 2025 (144 itens, 715 medições de 03/2025 a 07/2025).
 
