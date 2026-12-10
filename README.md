@@ -41,6 +41,7 @@ Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unid
 14. `014_apelido_criterios.sql` – apelido curto (de preferência até 3 palavras) de cada item de 2022 a 2027, exibido como **Apelido (código)** em listas, painel, detalhe e gráficos. Base: coluna APELIDO das matrizes do TJSC; 2027 e 2022–2024 herdam o apelido do item equivalente (`codigo_anterior`), e os itens sem equivalente têm apelido próprio. Gerado por `scripts/gerar-apelidos.py` a partir de `supabase/data/apelidos_criterios.csv`.
 
 18. `018_visao_por_unidade.sql` – visão restrita do usuário de unidade (e do admin no modo usuário): RLS e funções `painel`, `preenchimento_criterios` e `historico_criterio` devolvem só os itens em que a unidade é a responsável pelo critério; resultados oficiais, unidades e responsáveis idem. Gestor e admin continuam vendo o tribunal inteiro.
+19. `019_stakeholders.sql` – stakeholders do critério: `acompanhamentos.stakeholders` (unidades do próprio tribunal, sem repetição; unidade excluída sai da lista) e a RPC `unidades_do_tribunal` (só sigla e nome), usada para escolher as unidades no diagnóstico.
 
 > `005_alternar_perfil.sql` (admin vinculado a um tribunal pode alternar para o perfil de gestor) e `005_historico_granularidade.sql` vieram de branches paralelas; ambas já estão aplicadas e são independentes.
 

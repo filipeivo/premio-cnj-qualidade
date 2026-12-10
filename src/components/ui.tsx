@@ -1,5 +1,5 @@
 import type { ComponentChildren, ButtonHTMLAttributes } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from './icons';
 import { SITUACAO } from '../lib/format';
 import type { Criterio, Selo, Situacao } from '../lib/types';
@@ -35,19 +35,25 @@ export function Toasts() {
 export function Modal({ titulo, onClose, children, rodape, largo }: {
   titulo: string; onClose: () => void; children: ComponentChildren; rodape?: ComponentChildren; largo?: boolean;
 }) {
+  const fundo = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const f = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    // Esc fecha apenas o modal mais acima (um popup pode abrir sobre outro)
+    const f = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const abertos = document.querySelectorAll('.modal-back');
+      if (abertos[abertos.length - 1] === fundo.current) onClose();
+    };
     document.addEventListener('keydown', f);
     const ov = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', f); document.body.style.overflow = ov; };
   }, []);
   return (
-    <div class="modal-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div class="modal-back" ref={fundo} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div class={'modal' + (largo ? ' lg' : '')} role="dialog" aria-modal="true" aria-label={titulo}>
         <div class="modal-head">
           <h2>{titulo}</h2>
-          <button class="btn ghost icon" onClick={onClose} aria-label="Fechar"><Icon n="x" /></button>
+          <button type="button" class="btn ghost icon" onClick={onClose} aria-label="Fechar"><Icon n="x" /></button>
         </div>
         <div class="modal-body">{children}</div>
         {rodape && <div class="modal-foot">{rodape}</div>}
@@ -180,5 +186,19 @@ export function CardRecolhivel({ id, titulo, rotulo, sub, acoes, inicial = true,
       </div>
       {aberto && <div id={id + '-corpo'} class="card-corpo">{children}</div>}
     </section>
+  );
+}
+
+// ---------- Unidades como tags (ex.: stakeholders) ----------
+export function TagsUnidades({ ids, unidades, vazio }: {
+  ids: string[]; unidades: Map<string, { sigla: string; nome: string }>; vazio?: ComponentChildren;
+}) {
+  const lista = ids.map((id) => ({ id, u: unidades.get(id) }))
+    .sort((a, b) => (a.u?.sigla ?? '').localeCompare(b.u?.sigla ?? '', 'pt-BR'));
+  if (!lista.length) return <span class="faint small">{vazio ?? 'Nenhuma unidade'}</span>;
+  return (
+    <ul class="tags" role="list">
+      {lista.map(({ id, u }) => <li key={id} class="badge accent" title={u?.nome}>{u?.sigla ?? 'unidade removida'}</li>)}
+    </ul>
   );
 }

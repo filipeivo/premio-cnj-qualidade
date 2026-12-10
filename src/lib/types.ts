@@ -79,6 +79,7 @@ export interface Acompanhamento {
   unidade_criterio_id: string | null; unidade_informacao_id: string | null;
   meta_pontuacao: number | null; diagnostico: string | null; plano_acao: string | null;
   situacao: Situacao; pontuacao_ano_anterior: number | null; updated_at: string;
+  stakeholders?: string[] | null;   // unidades que participam do fomento do critério
 }
 export interface Medicao {
   id: string; tribunal_id: string; criterio_id: string; competencia: string;

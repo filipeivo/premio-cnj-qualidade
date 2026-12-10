@@ -3,10 +3,10 @@ import { useRoute } from 'preact-iso';
 import { useApp, useAsync } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { sb, msgErro } from '../lib/supabase';
-import { q, invalidar } from '../lib/data';
+import { q, invalidar, getUnidadesTribunal } from '../lib/data';
 import { competenciaAtual, dataHoraBR, mesLongo, num, pct, SITUACAO, TEMPORALIDADE } from '../lib/format';
 import type { Acompanhamento, Historico, Medicao, Situacao } from '../lib/types';
-import { Btn, CardRecolhivel, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, toast } from '../components/ui';
+import { Btn, CardRecolhivel, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, TagsUnidades, toast } from '../components/ui';
 import { CriterioMensal } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
@@ -32,6 +32,9 @@ export default function CriterioDetalhe() {
     return q<Historico>(sb.rpc('historico_criterio', { p_tribunal: tribunal.id, p_criterio: id }));
   }, [tribunal?.id, id]);
 
+  // todas as unidades do tribunal (sigla e nome): stakeholders podem ser de qualquer unidade
+  const listaUni = useAsync(async () => (tribunal ? getUnidadesTribunal(tribunal.id).catch(() => []) : []), [tribunal?.id]);
+
   const [editAcomp, setEditAcomp] = useState(false);
   const [editMed, setEditMed] = useState<Partial<Medicao> | null>(null);
   const anosHist = (() => {
@@ -51,6 +54,8 @@ export default function CriterioDetalhe() {
   const subVinculado = est.subpremios.find((s) => s.criterio_id === c.id);
   const indicadoresSub = subVinculado ? res.subpremios.find((s) => s.id === subVinculado.id) : null;
   const uni = new Map(painel.unidades.map((u) => [u.id, u]));
+  const todasUnidades = listaUni.data?.length ? listaUni.data : painel.unidades;
+  const uniTodas = new Map(todasUnidades.map((u) => [u.id, u]));
   const acomp = det.data?.acomp ?? null;
   const meds = det.data?.meds ?? [];
   const souResp = papelAtivo === 'usuario' && !!perfil?.unidade_id && r.unidadeCriterio === perfil.unidade_id;
@@ -114,7 +119,13 @@ export default function CriterioDetalhe() {
           </div>
           {det.carregando ? <Loading /> : restrito
             ? <p class="muted">Detalhes visíveis apenas para o gestor e a unidade responsável.</p>
-            : <p class="prose">{acomp?.diagnostico || <span class="faint">Diagnóstico não registrado</span>}</p>}
+            : <>
+              <div style={{ marginBottom: 16 }}>
+                <span class="campo-rotulo">Stakeholders</span>
+                <TagsUnidades ids={acomp?.stakeholders ?? []} unidades={uniTodas} vazio="Nenhum stakeholder marcado" />
+              </div>
+              <p class="prose">{acomp?.diagnostico || <span class="faint">Diagnóstico não registrado</span>}</p>
+            </>}
         </CardRecolhivel>
         <CardRecolhivel id="plano" rotulo="plano de ação" titulo={<h3>Plano de ação</h3>} sub="Para atingimento da meta" acoes={btnEditar}>
           <div class="destaque" style={{ '--cor': 'var(--s7)' }}>
@@ -202,7 +213,7 @@ export default function CriterioDetalhe() {
       </CardRecolhivel>
 
       {editAcomp && tribunal && (
-        <FormAcompanhamento tribunalId={tribunal.id} criterioId={c.id} max={r.max} acomp={acomp} unidades={painel.unidades} gestor={isGestor}
+        <FormAcompanhamento tribunalId={tribunal.id} criterioId={c.id} max={r.max} acomp={acomp} unidades={painel.unidades} todasUnidades={todasUnidades} gestor={isGestor}
           onClose={() => setEditAcomp(false)} onSaved={() => { setEditAcomp(false); aposSalvar(); }} />
       )}
       {editMed && tribunal && (
@@ -253,10 +264,15 @@ function proximaCompetencia(meds: Medicao[], meses: string[]): string {
   return [...ate].reverse().find((m) => !usados.has(m)) ?? ate[ate.length - 1] ?? meses[0];
 }
 
-function FormAcompanhamento({ tribunalId, criterioId, max, acomp, unidades, gestor, onClose, onSaved }: {
+type UnidadeResumo = { id: string; sigla: string; nome: string };
+
+function FormAcompanhamento({ tribunalId, criterioId, max, acomp, unidades, todasUnidades, gestor, onClose, onSaved }: {
   tribunalId: string; criterioId: string; max: number; acomp: Acompanhamento | null;
-  unidades: { id: string; sigla: string; nome: string }[]; gestor: boolean; onClose: () => void; onSaved: () => void;
+  unidades: UnidadeResumo[]; todasUnidades: UnidadeResumo[]; gestor: boolean; onClose: () => void; onSaved: () => void;
 }) {
+  const [stake, setStake] = useState<string[]>(acomp?.stakeholders ?? []);
+  const [escolhendo, setEscolhendo] = useState(false);
+  const mapaUni = new Map(todasUnidades.map((u) => [u.id, u]));
   const [f, setF] = useState({
     unidade_criterio_id: acomp?.unidade_criterio_id ?? '', unidade_informacao_id: acomp?.unidade_informacao_id ?? '',
     meta_pontuacao: acomp?.meta_pontuacao?.toString() ?? '', situacao: acomp?.situacao ?? 'nao_iniciado' as Situacao,
@@ -274,6 +290,7 @@ function FormAcompanhamento({ tribunalId, criterioId, max, acomp, unidades, gest
     const ant = f.pontuacao_ano_anterior === '' ? null : Number(f.pontuacao_ano_anterior.replace(',', '.'));
     const dados: Record<string, unknown> = {
       meta_pontuacao: meta, situacao: f.situacao, diagnostico: f.diagnostico || null, plano_acao: f.plano_acao || null, pontuacao_ano_anterior: ant,
+      stakeholders: stake,
     };
     if (gestor) { dados.unidade_criterio_id = f.unidade_criterio_id || null; dados.unidade_informacao_id = f.unidade_informacao_id || null; }
     setSalvando(true);
@@ -315,9 +332,55 @@ function FormAcompanhamento({ tribunalId, criterioId, max, acomp, unidades, gest
           </Field>
         </div>
         {!unidades.length && gestor && <div class="alert info small">Cadastre as unidades do tribunal em <a href="/unidades">Unidades</a> para atribuir responsáveis.</div>}
+        <div>
+          <span class="campo-rotulo" id="stake-rotulo">Stakeholders</span>
+          <div class="campo-tags">
+            <TagsUnidades ids={stake} unidades={mapaUni} vazio="Nenhuma unidade marcada como stakeholder" />
+            <button type="button" class="btn sm" aria-describedby="stake-rotulo" onClick={() => setEscolhendo(true)}>
+              <Icon n="usuarios" />Stakeholders{stake.length ? ` (${stake.length})` : ''}
+            </button>
+          </div>
+        </div>
         <Field label="Diagnóstico inicial"><textarea class="textarea" rows={4} value={f.diagnostico} onInput={set('diagnostico')} /></Field>
         <Field label="Plano de ação para atingimento da meta"><textarea class="textarea" rows={5} value={f.plano_acao} onInput={set('plano_acao')} /></Field>
       </form>
+      {escolhendo && <EscolherStakeholders unidades={todasUnidades} marcadas={stake}
+        onClose={() => setEscolhendo(false)} onOk={(ids) => { setStake(ids); setEscolhendo(false); }} />}
+    </Modal>
+  );
+}
+
+/** Popup com todas as unidades do tribunal: clicar marca ou desmarca; OK aplica a seleção. */
+function EscolherStakeholders({ unidades, marcadas, onClose, onOk }: {
+  unidades: UnidadeResumo[]; marcadas: string[]; onClose: () => void; onOk: (ids: string[]) => void;
+}) {
+  const [sel, setSel] = useState<Set<string>>(() => new Set(marcadas));
+  const [filtro, setFiltro] = useState('');
+  const alternar = (id: string) => setSel((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const f = filtro.trim().toLowerCase();
+  const visiveis = [...unidades].sort((a, b) => a.sigla.localeCompare(b.sigla, 'pt-BR'))
+    .filter((u) => !f || `${u.sigla} ${u.nome}`.toLowerCase().includes(f));
+  return (
+    <Modal titulo="Stakeholders do critério" onClose={onClose} largo
+      rodape={<>
+        <span class="small muted" style={{ marginRight: 'auto' }}>{sel.size} unidade(s) marcada(s)</span>
+        {sel.size > 0 && <button type="button" class="btn ghost" onClick={() => setSel(new Set())}>Limpar</button>}
+        <button type="button" class="btn" onClick={onClose}>Cancelar</button>
+        <button type="button" class="btn primary" onClick={() => onOk(unidades.filter((u) => sel.has(u.id)).map((u) => u.id))}>OK</button>
+      </>}>
+      <p class="small muted">Marque as unidades que participam do fomento deste critério. Clique de novo para desmarcar.</p>
+      <input class="input" placeholder="Filtrar por sigla ou nome" aria-label="Filtrar unidades" value={filtro}
+        onInput={(e) => setFiltro((e.target as HTMLInputElement).value)} />
+      {visiveis.length ? (
+        <div class="lista-check" role="group" aria-label="Unidades do tribunal">
+          {visiveis.map((u) => (
+            <label key={u.id} class={sel.has(u.id) ? 'marcada' : ''}>
+              <input type="checkbox" checked={sel.has(u.id)} onChange={() => alternar(u.id)} />
+              <span><b>{u.sigla}</b><small>{u.nome}</small></span>
+            </label>
+          ))}
+        </div>
+      ) : <p class="small faint">Nenhuma unidade encontrada.</p>}
     </Modal>
   );
 }

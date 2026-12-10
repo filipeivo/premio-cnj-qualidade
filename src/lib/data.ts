@@ -46,6 +46,11 @@ export const getPreenchimento = (certameId: string, tribunalId: string) =>
     q<{ criterio_id: string; diagnostico: boolean; plano_acao: boolean }[]>(
       sb.rpc('preenchimento_criterios', { p_certame: certameId, p_tribunal: tribunalId })));
 
+/** Sigla e nome de todas as unidades do tribunal (para escolher stakeholders; também para o usuário de unidade). */
+export const getUnidadesTribunal = (tribunalId: string) =>
+  memo('unidades-lista:' + tribunalId, () =>
+    q<{ id: string; sigla: string; nome: string }[]>(sb.rpc('unidades_do_tribunal', { p_tribunal: tribunalId })));
+
 export const getUnidades = (tribunalId: string) =>
   memo('unidades:' + tribunalId, () => q<Unidade[]>(sb.from('unidades').select('*').eq('tribunal_id', tribunalId).order('sigla')));
 
