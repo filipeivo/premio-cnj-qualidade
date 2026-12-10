@@ -62,6 +62,24 @@ export interface Criterio {
   referencia?: string | null; item?: string | null; apelido?: string | null; comprovacao?: string | null;
   periodo_inicio?: string | null; periodo_fim?: string | null; periodo_texto?: string | null; nota?: string | null;
   codigo_anterior?: string | null; criterio_anterior_id?: string | null; serie?: string | null;
+  /** indicador do item e faixas de pontuação (025_indicadores) */
+  criterio_indicadores?: CriterioIndicador | null; criterio_faixas?: CriterioFaixa[];
+}
+/** O que o item mede e como o valor vira pontuação.
+ *  faixas = valor enquadrado nas faixas · sim_nao = 1 atendido / 0 não atendido · manual = regra composta, a unidade informa os pontos. */
+export type TipoIndicador = 'faixas' | 'sim_nao' | 'manual';
+export interface CriterioIndicador {
+  criterio_id: string; nome: string; unidade: string; tipo: TipoIndicador;
+  sentido: 'maior_melhor' | 'menor_melhor' | null; casas_decimais: number;
+  formula: string | null; fonte: string | null; observacao: string | null;
+  revisado_em: string | null; revisado_por: string | null; updated_at: string;
+}
+/** Faixa de pontuação: valor entre mínimo e máximo (null = sem limite) vale `pontos` (null = máximo do item no tribunal).
+ *  ramo null = faixa geral; havendo faixas do ramo do tribunal, só elas valem. */
+export interface CriterioFaixa {
+  id: string; criterio_id: string; ramo: string | null;
+  minimo: number | null; minimo_incluso: boolean; maximo: number | null; maximo_incluso: boolean;
+  pontos: number | null; ordem: number;
 }
 export interface Unidade {
   id: string; tribunal_id: string; nome: string; sigla: string;
@@ -97,12 +115,17 @@ export interface Acompanhamento {
   validado_em?: string | null;      // validação do gestor do Prêmio (bloqueia a unidade)
   validado_por?: string | null;
 }
-export interface Medicao {
+/** Valor do indicador registrado na medição; sem ajuste manual, o banco calcula pontuação e expectativa pelas faixas. */
+export interface ValorIndicador {
+  valor_indicador?: number | null; valor_esperado?: number | null; pontuacao_calculada?: number | null;
+  ajuste_manual?: boolean; justificativa_ajuste?: string | null;
+}
+export interface Medicao extends ValorIndicador {
   id: string; tribunal_id: string; criterio_id: string; competencia: string;
   pontuacao: number; expectativa_final: number | null; feedback: string | null;
   origem: Preenchimento; registrado_por: string | null; created_at: string; updated_at: string;
 }
-export interface MedicaoQuinzenal {
+export interface MedicaoQuinzenal extends ValorIndicador {
   id: string; tribunal_id: string; criterio_id: string; data: string;
   pontuacao: number | null; expectativa_final: number | null; feedback: string | null;
   origem: Preenchimento; updated_at: string;
