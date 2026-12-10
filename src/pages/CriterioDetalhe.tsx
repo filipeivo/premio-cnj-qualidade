@@ -201,8 +201,8 @@ export default function CriterioDetalhe() {
           : r.medicoes.map((md) => ({ data: md.competencia, quinzenal: false, pontuacao: md.pontuacao, expectativa: md.expectativa_final }))} />
       </CardRecolhivel>
 
-      <CardRecolhivel id="medicoes" rotulo="medições e feedbacks" flush
-        titulo={<h3>{quinz.length ? 'Medições quinzenais e feedbacks' : 'Medições mensais e feedbacks'}</h3>}
+      <CardRecolhivel id="medicoes" rotulo="histórico de medições" flush
+        titulo={<h3>Histórico de medições</h3>}
         sub={quinz.length ? `${quinz.length} medição(ões) quinzenal(is)` : `${meds.length} registro(s)`}
         acoes={podeEditar && (podeManual
           ? <button class="btn primary sm" onClick={() => setEditMed({ competencia: proximaCompetencia(meds, mesesCertame) })}><Icon n="mais" />Registrar medição</button>
