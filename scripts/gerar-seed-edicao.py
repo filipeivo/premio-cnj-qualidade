@@ -48,7 +48,7 @@ def sql_itens(r, eixo):
                 out.append(f"insert into criterio_ramos (criterio_id, ramo, pontuacao_maxima, parametros) values (v_k, {q(ramo)}, {n(i['pontos'][ramo])}, {q(i['parametros'].get(ramo))});")
         for sigla, v in i['excecoes'].items():
             motivo = 'Não se aplica a este tribunal.' if v is None else 'Pontuação máxima específica do tribunal.'
-            out.append(f"insert into criterio_tribunais (criterio_id, tribunal_sigla, pontuacao_maxima, motivo) values (v_k, {q(sigla)}, {n(v)}, {q(motivo)});")
+            out.append(f"insert into criterio_tribunais (criterio_id, tribunal_id, pontuacao_maxima, motivo) values (v_k, (select id from tribunais where sigla = {q(sigla)}), {n(v)}, {q(motivo)});")
         if r['fonte_apuracao'] and len(r['itens']) == 1:
             out.append(f"update subpremios set criterio_id = v_k where certame_id = v_cert and nome = {q(r['fonte_apuracao'])};")
     if r['fonte_apuracao'] and len(r['itens']) > 1:
@@ -169,7 +169,7 @@ else:
                     L.append(f"insert into criterio_ramos (criterio_id, ramo, pontuacao_maxima, parametros) values (v_k, {q(ramo)}, {n(i['pontos'][ramo])}, {q(i['parametros'].get(ramo))});")
             for sigla, v in i['excecoes'].items():
                 motivo = 'Não se aplica a este tribunal.' if v is None else 'Pontuação máxima específica do tribunal.'
-                L.append(f"insert into criterio_tribunais (criterio_id, tribunal_sigla, pontuacao_maxima, motivo) values (v_k, {q(sigla)}, {n(v)}, {q(motivo)});")
+                L.append(f"insert into criterio_tribunais (criterio_id, tribunal_id, pontuacao_maxima, motivo) values (v_k, (select id from tribunais where sigla = {q(sigla)}), {n(v)}, {q(motivo)});")
             if r['fonte_apuracao'] and len(r['itens']) == 1:
                 L.append(f"update subpremios set criterio_id = v_k where certame_id = v_cert and nome = {q(r['fonte_apuracao'])};")
     L.append('end $$;')

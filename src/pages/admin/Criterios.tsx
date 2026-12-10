@@ -114,7 +114,7 @@ export default function AdminCriterios() {
                   <td class="nowrap" style={{ textAlign: 'right' }}>
                     <button class="btn ghost sm icon" aria-label="Editar" onClick={() => setEdit(c)}><Icon n="lapis" /></button>
                     <button class="btn ghost sm icon danger" aria-label="Excluir" onClick={async () => {
-                      if (!confirm(`Excluir ${c.codigo}? Todas as medições e acompanhamentos deste critério em todos os tribunais serão apagados.`)) return;
+                      if (!confirm(`Excluir ${c.codigo}? Só é possível se nenhum tribunal tiver acompanhamento, medição ou resultado oficial dele; nesse caso, edite o critério e desmarque “Ativo”.`)) return;
                       const { error } = await sb.from('criterios').delete().eq('id', c.id);
                       if (error) toast(msgErro(error), 'error'); else { toast('Critério excluído.'); atualizar(); }
                     }}><Icon n="lixo" /></button>
@@ -166,9 +166,10 @@ async function importarCriterios(dados: Celula[][], est: Estrutura, ramos: Ramo[
     const id = (data as { id: string }).id;
     const linhasRamo = ramos.map((r) => ({ ramo: r.codigo, p: normNumero(l[col(r.codigo)] ?? null) })).filter((x) => col(x.ramo) >= 0);
     if (linhasRamo.length) {
-      await sb.from('criterio_ramos').delete().eq('criterio_id', id);
-      const ins = linhasRamo.filter((x) => x.p != null).map((x) => ({ criterio_id: id, ramo: x.ramo, pontuacao_maxima: x.p }));
-      if (ins.length) { const { error: e2 } = await sb.from('criterio_ramos').insert(ins); if (e2) throw new Error(`${codigo}: ${msgErro(e2)}`); }
+      // uma transação: grava os ramos com valor (mantém os parâmetros de cada ramo) e remove os demais (030)
+      const ramosCrit = linhasRamo.filter((x) => x.p != null).map((x) => ({ ramo: x.ramo, pontuacao_maxima: x.p }));
+      const { error: e2 } = await sb.rpc('salvar_ramos_criterio', { p_criterio: id, p_ramos: ramosCrit });
+      if (e2) throw new Error(`${codigo}: ${msgErro(e2)}`);
     }
     n++;
   }
@@ -213,10 +214,10 @@ function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio
     const r = c.id ? await sb.from('criterios').update(dados).eq('id', c.id).select('id').single() : await sb.from('criterios').insert(dados).select('id').single();
     if (r.error) { setSalvando(false); setErro(msgErro(r.error)); return; }
     const id = (r.data as { id: string }).id;
-    const ins = Object.entries(pts).filter(([, v]) => v !== '' && normNumero(v) != null).map(([ramo, v]) => ({ criterio_id: id, ramo, pontuacao_maxima: normNumero(v) }));
-    const d = await sb.from('criterio_ramos').delete().eq('criterio_id', id);
-    const i2 = ins.length ? await sb.from('criterio_ramos').insert(ins) : { error: null };
-    if (d.error || i2.error) { setSalvando(false); setErro(msgErro(d.error || i2.error)); return; }
+    const ramosCrit = Object.entries(pts).filter(([, v]) => v !== '' && normNumero(v) != null).map(([ramo, v]) => ({ ramo, pontuacao_maxima: normNumero(v) }));
+    // uma transação; os parâmetros de cada ramo (regra própria do segmento) são mantidos (030)
+    const d = await sb.rpc('salvar_ramos_criterio', { p_criterio: id, p_ramos: ramosCrit });
+    if (d.error) { setSalvando(false); setErro(msgErro(d.error)); return; }
     const e3 = await salvarIndicador(id);
     setSalvando(false);
     if (e3) setErro(e3); else { toast('Critério salvo.'); onSaved(); }
@@ -226,34 +227,35 @@ function FormCriterio({ c, est, ramos, onClose, onSaved }: { c: Partial<Criterio
   const salvarIndicador = async (id: string): Promise<string | null> => {
     if (!ind.ativo) {
       if (!ind0) return null;
-      const r1 = await sb.from('criterio_faixas').delete().eq('criterio_id', id);
-      const r2 = await sb.from('criterio_indicadores').delete().eq('criterio_id', id);
-      return r1.error || r2.error ? msgErro(r1.error || r2.error) : null;
+      const r0 = await sb.rpc('salvar_indicador', { p_criterio: id, p_indicador: null, p_faixas: null });
+      return r0.error ? msgErro(r0.error) : null;
     }
     if (!ind.nome.trim()) return 'Informe o nome do indicador.';
     let linhas: Record<string, unknown>[] = [];
-    if (ind.tipo === 'sim_nao') linhas = [{ criterio_id: id, ramo: null, minimo: 1, minimo_incluso: true, maximo: 1, maximo_incluso: true, pontos: null, ordem: 1 }];
+    if (ind.tipo === 'sim_nao') linhas = [{ ramo: null, minimo: 1, minimo_incluso: true, maximo: 1, maximo_incluso: true, pontos: null, ordem: 1 }];
     if (ind.tipo === 'faixas') {
       for (const [i, f] of faixas.entries()) {
         const mi = normNumero(f.minimo), ma = normNumero(f.maximo), p = f.pontos.trim() === '' ? null : normNumero(f.pontos);
         if ((f.minimo && mi == null) || (f.maximo && ma == null) || (f.pontos.trim() && p == null)) return `Faixa ${i + 1}: número inválido.`;
         if (mi == null && ma == null) return `Faixa ${i + 1}: informe o limite inferior, o superior ou ambos.`;
         if (mi != null && ma != null && mi > ma) return `Faixa ${i + 1}: o limite inferior é maior que o superior.`;
-        linhas.push({ criterio_id: id, ramo: f.ramo || null, minimo: mi, minimo_incluso: f.minIncl, maximo: ma, maximo_incluso: f.maxIncl, pontos: p, ordem: i + 1 });
+        linhas.push({ ramo: f.ramo || null, minimo: mi, minimo_incluso: f.minIncl, maximo: ma, maximo_incluso: f.maxIncl, pontos: p, ordem: i + 1 });
       }
       if (!linhas.length) return 'Cadastre ao menos uma faixa (ou mude o tipo do indicador).';
     }
     const casas = Math.min(4, Math.max(0, Number(ind.casas) || 0));
-    const r1 = await sb.from('criterio_indicadores').upsert({
-      criterio_id: id, nome: ind.nome.trim(), unidade: ind.tipo === 'sim_nao' ? 'sim/não' : ind.unidade.trim() || '%', tipo: ind.tipo,
-      sentido: ind.tipo === 'manual' ? null : ind.tipo === 'sim_nao' ? 'maior_melhor' : ind.sentido, casas_decimais: ind.tipo === 'sim_nao' ? 0 : casas,
-      fonte: ind.fonte.trim() || null, formula: ind.formula.trim() || null, observacao: ind.observacao.trim() || null,
-      revisado_em: ind.revisado ? ind0?.revisado_em ?? new Date().toISOString() : null, revisado_por: ind.revisado ? ind0?.revisado_por ?? perfil?.id ?? null : null,
-    }, { onConflict: 'criterio_id' });
+    // indicador e faixas numa transação (030)
+    const r1 = await sb.rpc('salvar_indicador', {
+      p_criterio: id,
+      p_indicador: {
+        nome: ind.nome.trim(), unidade: ind.tipo === 'sim_nao' ? 'sim/não' : ind.unidade.trim() || '%', tipo: ind.tipo,
+        sentido: ind.tipo === 'manual' ? null : ind.tipo === 'sim_nao' ? 'maior_melhor' : ind.sentido, casas_decimais: ind.tipo === 'sim_nao' ? 0 : casas,
+        fonte: ind.fonte.trim() || null, formula: ind.formula.trim() || null, observacao: ind.observacao.trim() || null,
+        revisado: ind.revisado, revisado_em: ind.revisado ? ind0?.revisado_em ?? null : null, revisado_por: ind.revisado ? ind0?.revisado_por ?? perfil?.id ?? null : null,
+      },
+      p_faixas: linhas,
+    });
     if (r1.error) return msgErro(r1.error);
-    const r2 = await sb.from('criterio_faixas').delete().eq('criterio_id', id);
-    if (r2.error) return msgErro(r2.error);
-    if (linhas.length) { const r3 = await sb.from('criterio_faixas').insert(linhas); if (r3.error) return msgErro(r3.error); }
     const r4 = await sb.rpc('recalcular_indicador', { p_criterio: id });
     if (r4.error) return msgErro(r4.error);
     if (Number(r4.data) > 0) toast(`${r4.data} medição(ões) recalculada(s) pelas novas faixas.`);

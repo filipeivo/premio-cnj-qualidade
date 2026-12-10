@@ -24,6 +24,10 @@ Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unid
 **Administrador que também é gestor ou usuário:** vinculando o admin a um tribunal (Administração › Todos os usuários › campo *Tribunal*), ele passa a contar como um dos 2 gestores desse tribunal; vinculando-o também a uma unidade (campo *Unidade*), pode ver o sistema como usuário dela — esse vínculo é só de visualização e não ocupa a vaga da unidade. A troca fica em **Ver como: Administrador | Gestor | Usuário de unidade**; no modo escolhido o próprio banco aplica as permissões daquele perfil (`perfis.perfil_ativo`).
 
 ## Estrutura do banco (`supabase/migrations`)
+Diagrama das tabelas e relacionamentos: [`docs/esquema-banco.png`](docs/esquema-banco.png) (ou `.svg`), gerado por
+`python3 scripts/gerar-diagrama-er.py` (requer Graphviz); ao criar tabela ou chave estrangeira, acrescente-a no script e confira
+com `--conferir` contra a lista de FKs do banco.
+
 1. `001_schema.sql` – tabelas, validações (pontuação ≤ máxima do ramo, competência dentro do certame, limites de usuários)
 2. `002_security.sql` – RLS, cadastro via trigger em `auth.users`, RPCs (`painel`, `resultados_publicos`, aprovações, `copiar_certame`)
 3. `003_seed_base.sql` – ramos da Justiça e os 27 TJs
@@ -56,7 +60,12 @@ Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unid
 24. `024_validacao_quatro_itens.sql` – a validação passa a exigir os 4 itens da coluna Situação da lista: Diagnóstico, Plano de Ação, Pontuação Atual e Expectativa Final (antes: Situação Atual no lugar da Expectativa). Na tela, o gestor valida no canto superior direito da página do critério (“Incompleto” enquanto faltar algo; “Validado” com a data depois); a lista mostra só o ✓ Validado.
 27. `027_ciclos_medicao.sql` – **medição do período** e **fonte de cada critério**. `criterios.fonte` (manual, DataJud ou sistema do tribunal, definida pelo admin) e `acompanhamentos.fonte` (o gestor troca para `tribunal`); `certames.medicao_periodicidade` (quinzenal: dia 15 e último dia do mês; mensal: último dia) e `medicao_prazo_dias`; `ciclos_medicao` (gerados por `gerar_ciclos_medicao`), `ciclo_envios`, `ciclo_reaberturas`; regras em `medicoes_quinzenais` (a unidade só registra no período aberto, na data de referência, e não digita a pontuação de critério automático) e cópia da última medição do mês para `medicoes`; fila `emails_fila` + rotina diária `processar_ciclos_medicao` (pg_cron) e Edge Function `enviar-emails` (Gmail). RPCs `medicao_ciclo`, `ciclos_tribunal`, `enviar_medicao_ciclo`, `reabrir_ciclo`, `lembrar_pendentes`.
 28. `028_medicao_por_tribunal.sql` – a medição do período passa a ser **do gestor de cada tribunal**: `medicao_config` (periodicidade, prazo e primeira medição por certame e tribunal) e `ciclos_medicao.tribunal_id`; RPC `configurar_medicao` (gera de novo os períodos futuros sem medição) e remoção de `certames.medicao_*`. O gestor pode trocar a fonte de um critério para qualquer opção (`acompanhamentos.fonte`).
-29. `029_subpremios_criterios_2027.sql` – **critérios próprios dos sub-prêmios de 2027**, pelas normas vigentes em 10/12/2026 (IDS, iGov-TIC-JUD, IPopRuaJud, Conciliar é Legal, Iper, Juízo Verde e Ranking da Transparência): critérios internos (`criterios.subpremio_id`, código `2027.<SIGLA>.<item>`), pontuação ou peso por ramo e exceções por tribunal; atualiza descrição, regras e link de cada sub-prêmio. Gerado por `scripts/gerar-subpremios.py 2027` a partir de `supabase/data/subpremios_2027.json`; relatório com normas, critérios por segmento e máximos por tribunal em `docs/subpremios-criterios-2027.md`. A 010 passou a preservar os critérios internos dos sub-prêmios ao limpar critérios antigos.
+29. `029_seguranca_convites_medicao.sql` – correções de segurança da [análise de 12/2026](docs/analise-melhorias-2026-12.md): **convite por e-mail** (a conta do convite nasce sem senha pela Edge Function `convidar`; o perfil é ativado quando a pessoa abre o link; cadastro com senha para e-mail convidado é recusado; `verificar_convite` só diz se há convite); a **unidade não grava `medicoes` direto** (só pela Medição do período; gestor e admin continuam livres); a quinzenal usa o máximo do item **para o tribunal** (`criterio_tribunais`); `disparar_emails` envia o segredo da função de e-mails; `convites_guard` também em alterações; `responsavel_vigente`, `fonte_efetiva`, `ciclo_aberto`, `vincular_historico` e `pontuar_indicador` deixam de ser chamáveis pelo app; índices das colunas usadas pela RLS e pelas exclusões.
+30. `030_desempenho_integridade_auditoria.sql` – **RLS sem função por linha** (as políticas comparam com valores calculados uma vez por consulta: de 24,6 s para ~10 ms ao listar 112 mil medições); **página pública** calculada em conjunto (3,1 s → 0,6 s, mesmo resultado) e em cache por 10 minutos (`resultados_publicos_cache`); `acompanhamento_stakeholders` e `resultados_oficiais_cobertura` no lugar dos arrays de ids; **unidade do mesmo tribunal por FK composta**; responsáveis sem sobreposição por restrição de exclusão (`btree_gist`); `salvar_acompanhamento` (acompanhamento + stakeholders numa transação, recusa se outra pessoa salvou antes); RPCs do admin `salvar_ramos_criterio` (mantém os parâmetros do ramo), `salvar_indicador` e `ativar_certame`; **verificação em duas etapas exigível dos admins** (`definir_mfa_admin`); **auditoria** (`auditoria`, `historico_alteracoes`) e limpeza da fila de e-mails após 180 dias.
+31. `031_consistencia_dominios_exclusao.sql` – colunas derivadas mantidas pelo banco (eixo do item = eixo do requisito; porte atual = porte da edição mais recente; e-mail do perfil = e-mail do Auth); feedback da medição mensal sem corte em 200 caracteres; `perfil_ativo` do tipo `papel_t`; **excluir critério, tribunal ou certame com dados é recusado** (inativar em vez de excluir).
+32. `032_criterio_tribunais_por_id.sql` – exceções por tribunal (`criterio_tribunais`) ligadas por `tribunal_id`, como as demais tabelas (antes, pela sigla); `max_criterio_tribunal`, `calcular_resultados_publicos` e `copiar_certame` passam a usar o id. Os scripts de seed geram SQL no formato novo.
+33. `033_subpremios_criterios_2027.sql` – **critérios próprios dos sub-prêmios de 2027**, pelas normas vigentes em 10/12/2026 (IDS, iGov-TIC-JUD, IPopRuaJud, Conciliar é Legal, Iper, Juízo Verde e Ranking da Transparência): critérios internos (`criterios.subpremio_id`, código `2027.<SIGLA>.<item>`), pontuação ou peso por ramo e exceções por tribunal; atualiza descrição, regras e link de cada sub-prêmio. Gerado por `scripts/gerar-subpremios.py 2027` (exceções por `tribunal_id`, após a 032) a partir de `supabase/data/subpremios_2027.json`; relatório com normas, critérios por segmento e máximos por tribunal em `docs/subpremios-criterios-2027.md`. A 010 passou a preservar os critérios internos dos sub-prêmios ao limpar critérios antigos.
+34. `034_subpremio_requisito.sql` – sub-prêmio vinculado ao **requisito** que apura (`subpremios.requisito_id`), para os que medem vários itens (Conciliar é Legal, Juízo Verde, iGov-TIC-JUD): o card do sub-prêmio mostra o requisito e os itens, e os critérios próprios aparecem no detalhe de cada item. Vínculo por `requisitos.fonte_apuracao` = nome do sub-prêmio, em todas as edições; o gatilho `trg_requisitos_vincula_subpremio` liga as próximas (copiar_certame e seeds).
 
 25. `025_indicadores.sql` – **indicador de cada item**: `criterio_indicadores` (nome, unidade, tipo `faixas` | `sim_nao` | `manual`, sentido, casas decimais, fonte, observação, conferência) e `criterio_faixas` (faixas de pontuação por ramo: mínimo/máximo com inclusão, pontos; pontos vazios = máximo do item). As medições mensais e quinzenais ganham `valor_indicador`, `valor_esperado`, `pontuacao_calculada`, `ajuste_manual` e `justificativa_ajuste`: sem ajuste, o banco calcula a pontuação e a expectativa pela faixa (`pontuar_indicador`); com ajuste, vale a pontuação informada, com justificativa obrigatória. `recalcular_indicador` (admin) refaz as medições depois de mudar faixas; `copiar_certame` leva indicador e faixas para a nova edição.
 26. `026_indicadores_2027.sql` – indicador e faixas dos 148 itens de 2027 (102 por faixas, 44 sim/não, 2 manuais), gerados por `scripts/gerar-indicadores.py 2027` a partir das regras e dos parâmetros por ramo de `supabase/data/premio_2027.json`; registro conferível em `supabase/data/indicadores_2027.json`.
@@ -211,8 +220,16 @@ Cada unidade tem um histórico de responsáveis (`unidade_responsaveis`: nome, e
 `trocar_responsavel_unidade`); o banco não aceita períodos sobrepostos. `unidades.responsavel` e
 `email_responsavel` são preenchidos automaticamente com o responsável vigente (compatibilidade).
 
+## Convites (gestor e usuário de unidade)
+O admin libera gestores (**Usuários › Liberar gestor**) e o gestor libera um usuário por unidade (**Unidades › Liberar usuário**).
+O app grava o convite e chama a Edge Function `convidar`, que envia pelo Supabase Auth o e-mail **Aceitar convite**
+(`auth.admin.inviteUserByEmail`). A conta nasce sem senha e o perfil fica pendente; quando a pessoa abre o link
+(`/confirmar?type=invite`), informa o nome e escolhe a senha, o banco ativa o perfil e encerra o convite. O cadastro pela página
+de entrada com um e-mail convidado é recusado (quem não tem acesso à caixa de e-mail não pode escolher a senha da conta).
+**Convites abertos** (em Usuários) mostra se o e-mail já foi enviado e tem **Enviar/Reenviar**.
+
 ## E-mails de autenticação
-Os links de confirmação de cadastro e de redefinição de senha apontam para `/confirmar?token_hash=…&type=…`
+Os links de confirmação de cadastro, de convite e de redefinição de senha apontam para `/confirmar?token_hash=…&type=…`
 (modelos em Supabase › Authentication › Emails). A página só valida o link quando a pessoa clica no botão —
 os filtros de segurança de e-mail dos tribunais abrem os links automaticamente e, com o link padrão do Supabase
 (`{{ .ConfirmationURL }}`), gastariam o link de uso único antes da pessoa.
@@ -224,6 +241,15 @@ npm install
 npm run dev
 ```
 
+## Testes
+- `npm test` – cálculo da pontuação e do indicador (`src/lib/*.test.ts`, Vitest) e a **equivalência app × banco** (`score.ts` contra
+  `resultados_publicos`), que usa a fixture gerada pelo teste do banco.
+- `npm run test:banco` – com um Postgres 15+ acessível pelo `psql` (`PGHOST`, `PGUSER`, `PGPASSWORD`): cria um banco vazio, simula
+  o mínimo do Supabase (`supabase/tests/supabase_stub.sql`), aplica todas as migrações, roda `supabase/tests/rls_test.sql` e compara
+  a saída com `supabase/tests/rls_test.esperado`; gera também a fixture da equivalência. Mudança de comportamento desejada:
+  `ATUALIZAR=1 npm run test:banco` e confira o diff da referência no commit.
+- **CI** (`.github/workflows/ci.yml`): a cada push e pull request roda tipos e build, o teste do banco (Postgres 17) e o Vitest.
+
 ## Medição do período (quinzenal ou mensal)
 1. **Gestor do Prêmio › Medição do período › Configurar medição**: periodicidade (quinzenal: dia 15 e último dia do mês; mensal: todo mês no dia da primeira medição), prazo em dias e data da primeira medição. Os períodos são gerados até o fim do certame; dá para ajustar o prazo de cada um.
 2. **Fonte da medição**: o administrador define o padrão em **Administração › Critérios do certame** (Manual, DataJud ou Sistema do tribunal); o gestor pode alterar no seu tribunal em **Medição do período › Fonte dos critérios**.
@@ -232,6 +258,40 @@ npm run dev
 5. A medição grava em `medicoes_quinzenais` (data = data de referência); a última do mês vira a medição mensal do painel.
 
 Implantação: aplicar `025_indicadores.sql` a `028_medicao_por_tribunal.sql`; publicar `supabase/functions/enviar-emails` com os segredos `SMTP_USER` e `SMTP_PASS` (senha de app do Gmail do sistema; porta 465) e gravar em `config_sistema` as chaves `emails_url` (URL da função) e `emails_chave` (chave anon).
+
+### Implantação da 029 (segurança), nesta ordem
+1. Supabase › Authentication › Emails › **Invite user**: link
+   `{{ .SiteURL }}/confirmar?token_hash={{ .TokenHash }}&type=invite` e assunto “Convite: Prêmio CNJ de Qualidade”.
+   Em URL Configuration, o endereço do app (e `/confirmar`) precisa estar em *Redirect URLs*.
+2. Publique `supabase/functions/convidar` (usa só os segredos padrão; `APP_URL` opcional).
+3. Gere um segredo longo (`openssl rand -hex 32`) e grave-o no banco:
+   `insert into config_sistema values ('emails_segredo', '<valor>') on conflict (chave) do update set valor = excluded.valor;`
+   (ou no Vault, com o nome `emails_segredo`).
+4. Aplique `029_seguranca_convites_medicao.sql` e publique o front desta versão logo em seguida.
+5. Grave o mesmo valor no segredo `EMAILS_SEGREDO` da função `enviar-emails` e publique-a de novo (sem o segredo, ela recusa as
+   chamadas). Teste o Gmail com
+   `curl -H "Authorization: Bearer <anon>" -H "x-emails-segredo: <valor>" "<url da função>?verificar=1"`.
+6. Convites abertos criados antes da 029 não têm e-mail enviado: use **Enviar** em Usuários › Convites abertos.
+7. Cabeçalhos (`vercel.json`): a CSP libera `https://*.supabase.co`; com domínio próprio no Supabase, acrescente-o em `connect-src`.
+
+### Implantação da 030 e da 031
+1. Aplique `030_desempenho_integridade_auditoria.sql` e `031_consistencia_dominios_exclusao.sql` (nesta ordem) e publique o front
+   desta versão logo em seguida (ele grava o acompanhamento por `salvar_acompanhamento` e lê os stakeholders da tabela nova).
+   A 030 cria a extensão `btree_gist` e o agendamento `limpar-emails` (pg_cron).
+2. Os scripts `importar-fichas.py` e `importar-planilha-mestre.py` desta versão já gravam nas tabelas novas; SQL gerado por
+   versões anteriores (com `criterios`/`stakeholders` em arrays) não roda mais.
+3. Verificação em duas etapas: cada pessoa ativa em **Meu perfil**; o admin, depois de ativar a sua e entrar com o código, pode
+   marcar **Exigir dos administradores** (sem a segunda etapa, as funções de admin ficam bloqueadas pelo banco).
+4. CAPTCHA (opcional, Cloudflare Turnstile): crie o site no Turnstile; em Supabase › Authentication › Attack Protection ligue o
+   CAPTCHA com a chave secreta; defina `VITE_TURNSTILE_SITE_KEY` na Vercel e acrescente `https://challenges.cloudflare.com` em
+   `script-src` e `frame-src` da CSP (`vercel.json`). Com ele ligado, entrar, cadastrar e recuperar a senha exigem o desafio.
+
+### Implantação da 032
+Publique primeiro o front desta versão (o cálculo aceita a exceção pelo id e, até a migração, pela sigla) e depois aplique
+`032_criterio_tribunais_por_id.sql`. A migração recusa a conversão se houver sigla sem tribunal cadastrado.
+
+> Desde a 029, **função nova não é executável por `anon`/`authenticated`**: toda RPC precisa de `grant execute … to authenticated`
+> explícito (e a função usada em política de RLS também, para o papel que consulta).
 
 ## Formas de registro da medição
 Não há importação por planilha. A pontuação de cada critério entra por uma de três fontes, definida no critério (administrador) e ajustável pelo gestor:

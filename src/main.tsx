@@ -10,6 +10,7 @@ import { Shell, TemaToggle } from './components/Shell';
 import { Loading, Toasts } from './components/ui';
 import { NovaVersao } from './lib/versao';
 import { Marca } from './components/icons';
+import { AvisoMfaAdmin, TelaCodigoMfa } from './components/Mfa';
 import Dashboard from './pages/Dashboard';
 
 const Landing = lazy(() => import('./pages/Landing'));
@@ -66,7 +67,7 @@ function TelaStatus({ titulo, texto }: { titulo: string; texto: string }) {
 }
 
 function Rotas() {
-  const { pronto, session, perfil, isAdmin, papelAtivo } = useApp();
+  const { pronto, session, perfil, isAdmin, papelAtivo, aal } = useApp();
   const { path } = useLocation();
 
   if (!configurado) return <TelaStatus titulo="Configuração pendente" texto="Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY para conectar a plataforma ao banco de dados." />;
@@ -79,6 +80,8 @@ function Rotas() {
     guardarDestino(path);
     return <Redirecionar para="/entrar" />;
   }
+  // conta com autenticador cadastrado: depois da senha, o código do aplicativo (sessão aal2)
+  if (aal && aal.proximo === 'aal2' && aal.atual !== 'aal2') return <TelaCodigoMfa />;
   if (path === '/entrar') return <Redirecionar para={destinoGuardado()} />;
   if (!perfil) return <Loading texto="Carregando perfil…" />;
   if (perfil.status === 'pendente') {
@@ -112,7 +115,7 @@ function Rotas() {
     );
   }
   rotas.push(<Route default component={NaoEncontrado} />);
-  return <Shell key={papelAtivo ?? ''}><Router>{rotas}</Router></Shell>;
+  return <Shell key={papelAtivo ?? ''}><AvisoMfaAdmin /><Router>{rotas}</Router></Shell>;
 }
 
 function App() {

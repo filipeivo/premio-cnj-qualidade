@@ -2,13 +2,23 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { sb, msgErro } from '../lib/supabase';
 import { getTribunais } from '../lib/data';
 import type { Tribunal } from '../lib/types';
-import { CAPITAIS } from '../data/capitais';
+import { TRIBUNAIS, type Destaque, type Selo } from '../landing/destaques';
 import { Marca } from '../components/icons';
 import { Btn } from '../components/ui';
 import './landing.css';
+import { Captcha, CHAVE_CAPTCHA } from '../components/Captcha';
 
 type Aba = 'entrar' | 'cadastrar' | 'recuperar';
-interface Convite { papel: 'gestor' | 'usuario'; tribunal: string; unidade: string | null }
+
+// Selo na frente da sigla do tribunal destacado no mapa (sem atributo style: a CSP bloqueia estilos inline).
+const medalha = (cor: string, aro: string) =>
+  `<circle cx="8" cy="8" r="6.5" fill="${cor}"/><circle cx="8" cy="8" r="3.8" fill="none" stroke="${aro}" stroke-width="1.1"/>`;
+const ICONE_SELO: Record<Selo, string> = Object.fromEntries(Object.entries({
+  Excelência: '<path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4l-4.2 2.4 1-4.6L1.3 6l4.7-.5z" fill="#c9a7ff"/>',
+  Diamante: '<path d="M4.2 2.5h7.6L15 6.4 8 14.3 1 6.4z" fill="#8fe3ff"/><path d="M1 6.4h14M5.9 2.5 5 6.4l3 7.9 3-7.9-.9-3.9" fill="none" stroke="#2f7fa3" stroke-width=".8"/>',
+  Ouro: medalha('#ffb829', '#a86f00'),
+  Prata: medalha('#d5d9e3', '#7d8494'),
+}).map(([selo, svg]) => [selo, `<i class="selo" title="${selo}"><svg viewBox="0 0 16 16" aria-hidden="true">${svg}</svg></i>`])) as Record<Selo, string>;
 
 export default function Landing() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -19,13 +29,12 @@ export default function Landing() {
   useEffect(() => {
     getTribunais().then(setTribunais).catch(() => {});
     let destruir: (() => void) | null = null, vivo = true;
-    const onDestaque = (i: number, x: number, y: number) => {
+    const onDestaque = (d: Destaque, seq: number, x: number, y: number) => {
       const el = rotulo.current;
       if (!el) return;
-      const c = CAPITAIS[i];
-      if (el.dataset.i !== String(i)) {
-        el.dataset.i = String(i);
-        el.innerHTML = `<b>${c[0]}</b><span>${c[2]} · ${c[1]}</span>`;
+      if (el.dataset.seq !== String(seq)) {
+        el.dataset.seq = String(seq);
+        el.innerHTML = (d.selo ? ICONE_SELO[d.selo] : '') + `<b>${d.sigla}</b>`;
         el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
       }
       // mantém o rótulo dentro da tela
@@ -53,7 +62,7 @@ export default function Landing() {
       </header>
       <main class="landing-main">
         <section class="landing-copy">
-          <p class="landing-eyebrow">27 Tribunais de Justiça · um só painel</p>
+          <p class="landing-eyebrow">{TRIBUNAIS.length} tribunais · um só painel</p>
           <h1>Qualidade que se mede <em>mês a mês</em>.</h1>
           <p class="landing-lead">
             Registre resultados, diagnósticos e planos de ação de cada critério do Prêmio CNJ de Qualidade e acompanhe
@@ -82,16 +91,22 @@ function FormEntrar({ irPara }: { irPara: (a: Aba) => void }) {
   const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const [rodada, setRodada] = useState(0);
   const entrar = async (e: Event) => {
-    e.preventDefault(); setErro(''); setCarregando(true);
-    const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: senha });
+    e.preventDefault(); setErro('');
+    if (CHAVE_CAPTCHA && !captcha) { setErro('Confirme que você não é um robô.'); return; }
+    setCarregando(true);
+    const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: senha, options: { captchaToken: captcha ?? undefined } });
     setCarregando(false);
+    setRodada((n) => n + 1);
     if (error) setErro(msgErro(error));
   };
   return (
     <form class="landing-form" onSubmit={entrar}>
       <label><span>E-mail institucional</span><input type="email" autocomplete="email" required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></label>
       <label><span>Senha</span><input type="password" autocomplete="current-password" required value={senha} onInput={(e) => setSenha((e.target as HTMLInputElement).value)} /></label>
+      <Captcha onToken={setCaptcha} reiniciar={rodada} />
       {erro && <div class="landing-erro" role="alert">{erro}</div>}
       <Btn class="landing-btn" type="submit" carregando={carregando}>Entrar</Btn>
       <button type="button" class="landing-mini" onClick={() => irPara('recuperar')}>Esqueci minha senha</button>
@@ -101,16 +116,19 @@ function FormEntrar({ irPara }: { irPara: (a: Aba) => void }) {
 
 function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a: Aba) => void }) {
   const [f, setF] = useState({ nome: '', email: '', senha: '', senha2: '', papel: 'gestor', tribunal_id: '' });
-  const [convite, setConvite] = useState<Convite | null>(null);
+  const [convite, setConvite] = useState(false);   // e-mail com convite: entra pelo link do e-mail, não por aqui
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const [rodada, setRodada] = useState(0);
   const [erro, setErro] = useState('');
   const [ok, setOk] = useState('');
   const [carregando, setCarregando] = useState(false);
   const set = (k: keyof typeof f) => (e: Event) => setF({ ...f, [k]: (e.target as HTMLInputElement).value });
 
-  const checarConvite = async () => {
-    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) { setConvite(null); return; }
+  const checarConvite = async (): Promise<boolean> => {
+    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) { setConvite(false); return false; }
     const { data } = await sb.rpc('verificar_convite', { p_email: f.email.trim() });
-    setConvite((data as Convite) ?? null);
+    setConvite(data === true);
+    return data === true;
   };
 
   const cadastrar = async (e: Event) => {
@@ -118,13 +136,17 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
     if (f.nome.trim().length < 3) return setErro('Informe seu nome completo.');
     if (f.senha.length < 8) return setErro('A senha deve ter pelo menos 8 caracteres.');
     if (f.senha !== f.senha2) return setErro('As senhas não conferem.');
-    if (!convite && !f.tribunal_id) return setErro('Selecione o seu tribunal.');
     setCarregando(true);
+    if (await checarConvite()) { setCarregando(false); return; }
+    if (!f.tribunal_id) { setCarregando(false); return setErro('Selecione o seu tribunal.'); }
+    if (CHAVE_CAPTCHA && !captcha) { setCarregando(false); return setErro('Confirme que você não é um robô.'); }
     const { data, error } = await sb.auth.signUp({
       email: f.email.trim(), password: f.senha,
-      options: { data: { nome: f.nome.trim(), papel: f.papel, tribunal_id: f.tribunal_id }, emailRedirectTo: location.origin + '/' },
+      options: { data: { nome: f.nome.trim(), papel: f.papel, tribunal_id: f.tribunal_id }, emailRedirectTo: location.origin + '/',
+                 captchaToken: captcha ?? undefined },
     });
     setCarregando(false);
+    setRodada((n) => n + 1);
     if (error) return setErro(msgErro(error));
     if (!data.session) setOk('Cadastro recebido! Confirme o e-mail enviado para você e depois faça login.');
   };
@@ -135,7 +157,8 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
       <label><span>Nome completo</span><input required autocomplete="name" value={f.nome} onInput={set('nome')} /></label>
       <label><span>E-mail institucional</span><input type="email" required autocomplete="email" value={f.email} onInput={set('email')} onBlur={checarConvite} /></label>
       {convite ? (
-        <div class="landing-ok">Cadastro liberado pelo {convite.tribunal}{convite.unidade ? ` para a unidade ${convite.unidade}` : ' como gestor do Prêmio'}. Seu acesso será ativado automaticamente.</div>
+        <div class="landing-ok" role="status">Este e-mail recebeu um convite do Prêmio. Abra o link <b>Aceitar convite</b> enviado para ele e defina sua senha por lá.
+          Não encontrou? Veja a caixa de spam ou peça ao gestor do Prêmio para reenviar o convite.</div>
       ) : (
         <>
           <div class="landing-seg" role="radiogroup" aria-label="Perfil">
@@ -153,12 +176,15 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
             : 'O gestor do Prêmio do seu tribunal aprovará o cadastro e vinculará sua unidade.'}</p>
         </>
       )}
-      <div class="landing-2">
-        <label><span>Senha</span><input type="password" required autocomplete="new-password" minLength={8} value={f.senha} onInput={set('senha')} /></label>
-        <label><span>Confirmar senha</span><input type="password" required autocomplete="new-password" value={f.senha2} onInput={set('senha2')} /></label>
-      </div>
-      {erro && <div class="landing-erro" role="alert">{erro}</div>}
-      <Btn class="landing-btn" type="submit" carregando={carregando}>Criar cadastro</Btn>
+      {!convite && <>
+        <div class="landing-2">
+          <label><span>Senha</span><input type="password" required autocomplete="new-password" minLength={8} value={f.senha} onInput={set('senha')} /></label>
+          <label><span>Confirmar senha</span><input type="password" required autocomplete="new-password" value={f.senha2} onInput={set('senha2')} /></label>
+        </div>
+        <Captcha onToken={setCaptcha} reiniciar={rodada} />
+        {erro && <div class="landing-erro" role="alert">{erro}</div>}
+        <Btn class="landing-btn" type="submit" carregando={carregando}>Criar cadastro</Btn>
+      </>}
     </form>
   );
 }
@@ -168,10 +194,15 @@ function FormRecuperar({ irPara }: { irPara: (a: Aba) => void }) {
   const [msg, setMsg] = useState('');
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const [rodada, setRodada] = useState(0);
   const enviar = async (e: Event) => {
-    e.preventDefault(); setMsg(''); setErro(''); setCarregando(true);
-    const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: location.origin + '/perfil' });
+    e.preventDefault(); setMsg(''); setErro('');
+    if (CHAVE_CAPTCHA && !captcha) { setErro('Confirme que você não é um robô.'); return; }
+    setCarregando(true);
+    const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: location.origin + '/perfil', captchaToken: captcha ?? undefined });
     setCarregando(false);
+    setRodada((n) => n + 1);
     if (error) setErro(msgErro(error));
     else setMsg('Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.');
   };
@@ -179,6 +210,7 @@ function FormRecuperar({ irPara }: { irPara: (a: Aba) => void }) {
     <form class="landing-form" onSubmit={enviar}>
       <p class="landing-nota">Informe seu e-mail para receber o link de redefinição de senha.</p>
       <label><span>E-mail</span><input type="email" required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></label>
+      <Captcha onToken={setCaptcha} reiniciar={rodada} />
       {msg && <div class="landing-ok" role="status">{msg}</div>}
       {erro && <div class="landing-erro" role="alert">{erro}</div>}
       <Btn class="landing-btn" type="submit" carregando={carregando}>Enviar link</Btn>

@@ -1,0 +1,302 @@
+--- cadastro sem tribunal (deve falhar)
+ERROR:  Selecione um tribunal válido para o cadastro.
+--- perfis criados
+     email      | papel  |  status  
+----------------+--------+----------
+ admin@x.com    | admin  | ativo
+ g1@tjsc.jus.br | gestor | pendente
+ g2@tjsp.jus.br | gestor | pendente
+(3 rows)
+
+ aprovar_usuario 
+-----------------
+ 
+(1 row)
+
+ aprovar_usuario 
+-----------------
+ 
+(1 row)
+
+--- gestor SC tenta criar unidade no TJSP (deve falhar)
+ERROR:  new row violates row-level security policy for table "unidades"
+--- segundo convite para mesma unidade (deve falhar)
+ERROR:  Já existe um convite aberto para esta unidade.
+--- gestor tenta convidar gestor (deve falhar)
+ERROR:  new row violates row-level security policy for table "convites"
+--- pontuação acima do máximo (deve falhar)
+ERROR:  Pontuação (60.00) acima da máxima do critério (50.00).
+--- competência fora do certame (deve falhar)
+ERROR:  Competência fora do período do certame (01/2026 a 12/2026).
+--- cadastro com senha num e-mail convidado (deve falhar: só pelo link do convite, 029)
+ERROR:  Este e-mail recebeu um convite: entre pelo link enviado por e-mail.
+--- convidado antes de abrir o link (esperado: pendente, convite aberto)
+  status  | convites_abertos 
+----------+------------------
+ pendente |                1
+(1 row)
+
+--- usuário convidado depois de abrir o link (esperado: ativo, com unidade, convite usado)
+     email      |  papel  | status | tem_unidade | convites_abertos 
+----------------+---------+--------+-------------+------------------
+ U1@tjsc.jus.br | usuario | ativo  | t           |                0
+(1 row)
+
+=== VISÃO GESTOR SP (não pode ver nada do TJSC)
+    t     | count 
+----------+-------
+ unidades |     0
+ acomp    |     0
+ medicoes |     0
+ perfis   |     1
+ convites |     0
+(5 rows)
+
+--- painel do TJSC (deve falhar)
+ERROR:  Acesso negado a este tribunal.
+--- gestor SP grava medição no TJSC (deve falhar)
+ERROR:  new row violates row-level security policy for table "medicoes"
+--- gestor SP tenta se promover a admin (deve falhar)
+ERROR:  permission denied for table perfis
+--- gestor SP tenta liberar página pública do TJSC (deve falhar)
+ERROR:  Apenas o gestor do tribunal pode alterar a página pública.
+=== VISÃO USUÁRIO DGE/TJSC (só o critério A, em que a DGE é a responsável; esperado 1 em tudo)
+    t     | count 
+----------+-------
+ acomp    |     1
+ medicoes |     1
+ unidades |     1
+ perfis   |     1
+(4 rows)
+
+ acomp_no_painel | medicoes_no_painel | unidades_no_painel 
+-----------------+--------------------+--------------------
+               1 |                  1 |                  1
+(1 row)
+
+ preenchimento 
+---------------
+             1
+(1 row)
+
+--- histórico do critério B (não é da DGE; deve falhar)
+ERROR:  Acesso negado a este critério.
+--- usuário grava a medição mensal direto (deve falhar: só pela Medição do período, 029)
+ERROR:  A unidade registra a medição na tela “Medição do período”, dentro do prazo; a medição mensal é gerada a partir dela.
+--- usuário grava no critério B (não é responsável; deve falhar)
+ERROR:  new row violates row-level security policy for table "medicoes"
+--- usuário troca unidade responsável (deve falhar)
+ERROR:  Somente o gestor pode alterar as unidades responsáveis.
+=== GESTOR SC libera página pública; ANON lê resultados
+ definir_pagina_publica 
+------------------------
+ 
+(1 row)
+
+ sigla | atual |  exp  |  max  | meses 
+-------+-------+-------+-------+-------
+ TJSC  | 30.00 | 65.00 | 80.00 |    12
+(1 row)
+
+--- anon lê medicoes/perfis (deve vir 0 / erro)
+ count 
+-------
+     0
+(1 row)
+
+ count 
+-------
+     0
+(1 row)
+
+    plano_acao    
+------------------
+ plano do usuario
+(1 row)
+
+=== VALIDAÇÃO PELO GESTOR (020)
+--- usuário tenta validar (deve falhar)
+ERROR:  Apenas o gestor do Prêmio pode validar critérios.
+--- gestor valida o critério B, sem plano de ação (deve falhar listando o que falta)
+ERROR:  Para validar, preencha: Plano de Ação.
+--- critério A: diagnóstico, plano, pontuação e expectativa preenchidos (valida)
+ validado 
+----------
+ t
+(1 row)
+
+--- usuário altera plano e medição do critério validado (devem falhar)
+ERROR:  Critério validado pelo gestor do Prêmio em DD/MM/AAAA: alterações bloqueadas.
+ERROR:  Critério validado pelo gestor do Prêmio em DD/MM/AAAA: medições bloqueadas.
+ desfazer_validacao 
+--------------------
+ 
+(1 row)
+
+=== 029 · CONVITES, MEDIÇÃO MENSAL, PERMISSÕES, MÁXIMO NA QUINZENAL
+--- gestor desvia o convite para unidade de outro tribunal (deve falhar)
+ERROR:  A unidade não pertence ao tribunal.
+--- anon: verificar_convite só diz se há convite (esperado: t, f)
+ com_convite | sem_convite 
+-------------+-------------
+ t           | f
+(1 row)
+
+--- usuário chama responsavel_vigente e vincular_historico (devem falhar: sem permissão)
+ERROR:  permission denied for function responsavel_vigente
+ERROR:  permission denied for function vincular_historico
+--- usuário registra a medição do período (passa e vira a medição mensal)
+--- usuário altera a medição mensal gerada (deve falhar)
+ERROR:  A unidade registra a medição na tela “Medição do período”, dentro do prazo; a medição mensal é gerada a partir dela.
+--- medição mensal gerada pelo período (esperado: 30 / 45)
+ pontuacao | expectativa_final 
+-----------+-------------------
+     30.00 |             45.00
+(1 row)
+
+--- quinzenal acima do máximo do tribunal (deve falhar: máxima 25)
+ERROR:  Pontuação ou expectativa acima da máxima do critério (25.00).
+--- quinzenal dentro do máximo do tribunal (passa)
+--- gestor grava a medição mensal direto (passa)
+=== 030 · GRAVAÇÃO COM VERSÃO, STAKEHOLDERS, FK COMPOSTA, MFA, AUDITORIA, RPCs DO ADMIN, CACHE PÚBLICO
+--- usuário salva diagnóstico e stakeholder (DTI) com a versão atual (passa)
+ diagnostico  |               stakeholders               
+--------------+------------------------------------------
+ diag revisto | ["44444444-0000-0000-0000-000000000002"]
+(1 row)
+
+--- mesma tela salva de novo com a versão antiga (deve falhar: alterado por outra pessoa)
+ERROR:  Este critério foi alterado por Servidor DGE em DD/MM/AAAA às HH:MM. Recarregue a página para ver a versão atual antes de salvar.
+--- usuário edita critério B, de outra unidade (deve falhar)
+ERROR:  Sem permissão para editar este critério.
+--- usuário lê o histórico de alterações (deve falhar: só gestor)
+ERROR:  Apenas o gestor do Prêmio vê o histórico de alterações.
+--- gestor põe unidade de outro tribunal como responsável (deve falhar)
+ERROR:  Unidade responsável pelo critério não pertence ao tribunal.
+--- gestor grava stakeholder de outro tribunal direto na tabela (deve falhar: FK composta)
+ERROR:  insert or update on table "acompanhamento_stakeholders" violates foreign key constraint "acompanhamento_stakeholders_unidade_id_tribunal_id_fkey"
+--- histórico de alterações do critério A visto pelo gestor (esperado: a alteração do usuário, com o nome)
+     quem     |           tabela            | operacao |                                                    depois                                                     
+--------------+-----------------------------+----------+---------------------------------------------------------------------------------------------------------------
+ Servidor DGE | acompanhamento_stakeholders | INSERT   | {"unidade_id": "44444444-0000-0000-0000-000000000002", "criterio_id": "33333333-3333-3333-3333-333333333333"}
+ Servidor DGE | acompanhamentos             | UPDATE   | {"diagnostico": "diag revisto"}
+ Servidor DGE | acompanhamentos             | UPDATE   | {"plano_acao": "plano do usuario"}
+(3 rows)
+
+--- gestor chama RPC de admin (deve falhar)
+ERROR:  Apenas administradores.
+--- admin liga a exigência de MFA sem estar numa sessão aal2 (deve falhar)
+ERROR:  Ative a verificação em duas etapas em Meu perfil e entre com ela antes de exigi-la dos administradores.
+--- MFA exigido: admin em sessão aal1 / aal2 (esperado: f, t)
+ aal1 
+------
+ f
+(1 row)
+
+ aal2 
+------
+ t
+(1 row)
+
+--- admin (aal2): ramos do critério A mantêm os parâmetros; certame de teste vira o ativo
+ salvar_ramos_criterio 
+-----------------------
+                     2
+(1 row)
+
+   ramo   | pontuacao_maxima |  parametros   
+----------+------------------+---------------
+ estadual |            60.00 | regra do ramo
+ federal  |            40.00 | 
+(2 rows)
+
+ ativar_certame 
+----------------
+ 
+(1 row)
+
+ ano  
+------
+ 2099
+(1 row)
+
+--- página pública em cache; liberar/ocultar a página derruba o cache (esperado: 1, 0)
+ calculou 
+----------
+ t
+(1 row)
+
+ cache 
+-------
+     1
+(1 row)
+
+ cache_depois 
+--------------
+            0
+(1 row)
+
+--- anon lê o cache ou a auditoria direto (devem vir 0 / sem permissão)
+ERROR:  permission denied for table resultados_publicos_cache
+ERROR:  permission denied for table auditoria
+=== 031 · CONSISTÊNCIA, FEEDBACK, perfil_ativo, EXCLUSÃO PROTEGIDA
+--- critério com eixo diferente do requisito: o banco corrige (esperado: Governança); requisito muda de eixo e o item acompanha (Produtividade)
+    nome    
+------------
+ Governança
+(1 row)
+
+     nome      
+---------------
+ Produtividade
+(1 row)
+
+--- porte da edição mais recente vira o porte do tribunal (esperado: pequeno)
+  porte  
+---------
+ pequeno
+(1 row)
+
+--- troca de e-mail no Auth chega ao perfil (esperado: novo@tjsc.jus.br)
+      email       
+------------------
+ novo@tjsc.jus.br
+(1 row)
+
+ admin_definir_perfil 
+----------------------
+ 
+(1 row)
+
+--- admin passa a ver como gestor e volta (esperado: gestor/t, admin/f)
+ usar_perfil 
+-------------
+ 
+(1 row)
+
+ perfil_ativo | atuando_como_gestor 
+--------------+---------------------
+ gestor       | t
+(1 row)
+
+ usar_perfil 
+-------------
+ 
+(1 row)
+
+ perfil_ativo | atuando_como_gestor 
+--------------+---------------------
+ admin        | f
+(1 row)
+
+--- admin exclui critério com medições (deve falhar: inativar em vez de excluir)
+ERROR:  update or delete on table "criterios" violates foreign key constraint "acompanhamentos_criterio_id_fkey" on table "acompanhamentos"
+--- admin exclui critério sem uso (passa)
+--- admin exclui o tribunal com dados (deve falhar)
+ERROR:  new row for relation "perfis" violates check constraint "perfis_check"
+--- feedback de 500 caracteres na mensal (esperado: 500)
+ length 
+--------
+    500
+(1 row)
+

@@ -2,7 +2,9 @@
 // Chamada pela rotina diária (pg_cron → disparar_emails) e pelas ações do gestor (reabrir, lembrar pendentes).
 // Reserva um lote em emails_fila (reservar_emails), envia pelo SMTP do Gmail na porta 465 (a 587 é bloqueada nas
 // Edge Functions) e marca cada e-mail como enviado; falhas ficam com o erro e voltam a ser tentadas (até 5 vezes).
-// Segredos da função: SMTP_USER (e-mail do Gmail), SMTP_PASS (senha de app do Gmail), APP_URL (opcional).
+// Segredos da função: SMTP_USER (e-mail do Gmail), SMTP_PASS (senha de app do Gmail), EMAILS_SEGREDO (o mesmo valor
+// de config_sistema.emails_segredo ou do Vault "emails_segredo", enviado por disparar_emails no header
+// x-emails-segredo) e APP_URL (opcional). Sem o segredo certo, a função não faz nada: a chave anon é pública.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import nodemailer from 'npm:nodemailer@6.9.16';
 
@@ -66,7 +68,19 @@ function montar(e: Email): { assunto: string; texto: string; html: string } {
 
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
 
+/** Comparação em tempo constante (não revela, pelo tempo de resposta, quantos caracteres do segredo conferem). */
+function iguais(a: string, b: string): boolean {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  let d = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return d === 0;
+}
+
 Deno.serve(async (req) => {
+  const segredo = Deno.env.get('EMAILS_SEGREDO') ?? '';
+  if (segredo.length < 32) return json({ erro: 'Defina o segredo EMAILS_SEGREDO da função (32 caracteres ou mais).' }, 500);
+  if (!iguais(req.headers.get('x-emails-segredo') ?? '', segredo)) return json({ erro: 'Não autorizado.' }, 401);
+
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
   const user = Deno.env.get('SMTP_USER'), pass = Deno.env.get('SMTP_PASS');
   if (!user || !pass) return json({ erro: 'Defina os segredos SMTP_USER e SMTP_PASS da função.' }, 500);
@@ -74,7 +88,7 @@ Deno.serve(async (req) => {
   // ?verificar=1: só confere o login no Gmail, sem enviar nada
   if (new URL(req.url).searchParams.has('verificar')) {
     const t = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
-    try { await t.verify(); return json({ smtp: 'ok', conta: user }); }
+    try { await t.verify(); return json({ smtp: 'ok' }); }
     catch (err) { return json({ smtp: 'falhou', erro: String((err as Error)?.message ?? err).slice(0, 300) }, 502); }
     finally { t.close(); }
   }

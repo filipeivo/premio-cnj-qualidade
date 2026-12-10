@@ -1,7 +1,7 @@
 \set ON_ERROR_STOP 0
 \set QUIET 1
 -- certame de teste
-insert into certames (id, ano, nome, data_inicio, data_fim, ativo) values ('11111111-1111-1111-1111-111111111111', 2026, 'Teste', '2026-01-01', '2026-12-31', true);
+insert into certames (id, ano, nome, data_inicio, data_fim, ativo) values ('11111111-1111-1111-1111-111111111111', 2099, 'Teste', '2026-01-01', '2026-12-31', false);
 insert into eixos (id, certame_id, nome, ordem) values ('22222222-2222-2222-2222-222222222222','11111111-1111-1111-1111-111111111111','Governança',1);
 insert into criterios (id, certame_id, eixo_id, codigo, titulo) values ('33333333-3333-3333-3333-333333333333','11111111-1111-1111-1111-111111111111','22222222-2222-2222-2222-222222222222','Art. 1','Teste A'),
  ('33333333-3333-3333-3333-333333333334','11111111-1111-1111-1111-111111111111','22222222-2222-2222-2222-222222222222','Art. 2','Teste B');
@@ -42,11 +42,21 @@ insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao) values (
 insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao, expectativa_final) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333334','2026-05-01',10,25);
 -- DGE é só a unidade da informação do critério B: isso não dá acesso ao usuário da DGE (018)
 update acompanhamentos set unidade_informacao_id='44444444-0000-0000-0000-000000000001' where criterio_id='33333333-3333-3333-3333-333333333334';
-reset role;
--- usuário convidado se cadastra -> ativo automaticamente
+reset role; reset request.jwt.claim.sub;   -- operações do Supabase Auth rodam sem usuário no JWT
+\echo '--- cadastro com senha num e-mail convidado (deve falhar: só pelo link do convite, 029)'
+insert into auth.users (email,encrypted_password,raw_user_meta_data) values ('u1@tjsc.jus.br','$2a$10$hash', jsonb_build_object('nome','Intruso','tribunal_id',(select id from tribunais where sigla='TJSC')));
+-- convite enviado pela Edge Function "convidar" (inviteUserByEmail): conta sem senha; o Auth grava invited_at
 insert into auth.users (id,email,raw_user_meta_data) values ('cccccccc-0000-0000-0000-000000000001','U1@tjsc.jus.br','{"nome":"Servidor DGE"}');
-\echo '--- usuário convidado'
-select email, papel, status, unidade_id is not null as tem_unidade from perfis where id='cccccccc-0000-0000-0000-000000000001';
+update auth.users set invited_at = now() where id = 'cccccccc-0000-0000-0000-000000000001';
+\echo '--- convidado antes de abrir o link (esperado: pendente, convite aberto)'
+select p.status, (select count(*) from convites c where lower(c.email) = 'u1@tjsc.jus.br' and c.usado_em is null) as convites_abertos
+  from perfis p where p.id='cccccccc-0000-0000-0000-000000000001';
+-- a pessoa abre o link: o Auth confirma o e-mail
+update auth.users set email_confirmed_at = now() where id = 'cccccccc-0000-0000-0000-000000000001';
+\echo '--- usuário convidado depois de abrir o link (esperado: ativo, com unidade, convite usado)'
+select email, papel, status, unidade_id is not null as tem_unidade,
+       (select count(*) from convites c where lower(c.email) = 'u1@tjsc.jus.br' and c.usado_em is null) as convites_abertos
+  from perfis where id='cccccccc-0000-0000-0000-000000000001';
 
 \echo '=== VISÃO GESTOR SP (não pode ver nada do TJSC)'
 set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000002';
@@ -69,6 +79,7 @@ select jsonb_array_length(p->'acompanhamentos') as acomp_no_painel, jsonb_array_
 select count(*) as preenchimento from preenchimento_criterios('11111111-1111-1111-1111-111111111111',(select id from tribunais where sigla='TJSC'));
 \echo '--- histórico do critério B (não é da DGE; deve falhar)'
 select historico_criterio((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333334');
+\echo '--- usuário grava a medição mensal direto (deve falhar: só pela Medição do período, 029)'
 insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao, expectativa_final) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333','2026-04-01',25,42);
 \echo '--- usuário grava no critério B (não é responsável; deve falhar)'
 insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333334','2026-06-01',6);
@@ -106,3 +117,153 @@ reset role;
 set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
 select desfazer_validacao((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333');
 reset role;
+
+\echo '=== 029 · CONVITES, MEDIÇÃO MENSAL, PERMISSÕES, MÁXIMO NA QUINZENAL'
+-- unidade de outro tribunal (para tentar desviar um convite) e convite aberto para a DTI do TJSC
+insert into unidades (id, tribunal_id, nome, sigla) values ('44444444-0000-0000-0000-000000000009',(select id from tribunais where sigla='TJSP'),'Unidade SP','USP');
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+insert into convites (email, papel, tribunal_id, unidade_id) values ('u2@tjsc.jus.br','usuario',(select id from tribunais where sigla='TJSC'),'44444444-0000-0000-0000-000000000002');
+\echo '--- gestor desvia o convite para unidade de outro tribunal (deve falhar)'
+update convites set unidade_id = '44444444-0000-0000-0000-000000000009' where email = 'u2@tjsc.jus.br';
+reset role;
+
+set role anon; reset request.jwt.claim.sub;
+\echo '--- anon: verificar_convite só diz se há convite (esperado: t, f)'
+select verificar_convite('U2@tjsc.jus.br') as com_convite, verificar_convite('ninguem@tjsc.jus.br') as sem_convite;
+reset role;
+
+set role authenticated; set request.jwt.claim.sub = 'cccccccc-0000-0000-0000-000000000001';
+\echo '--- usuário chama responsavel_vigente e vincular_historico (devem falhar: sem permissão)'
+select responsavel_vigente('44444444-0000-0000-0000-000000000009');
+select vincular_historico();
+reset role;
+
+-- período de medição aberto hoje no certame de teste
+insert into ciclos_medicao (id, certame_id, tribunal_id, data_referencia, abre_em, fecha_em)
+values ('55555555-0000-0000-0000-000000000001','11111111-1111-1111-1111-111111111111',(select id from tribunais where sigla='TJSC'), current_date, current_date, current_date + 2);
+set role authenticated; set request.jwt.claim.sub = 'cccccccc-0000-0000-0000-000000000001';
+\echo '--- usuário registra a medição do período (passa e vira a medição mensal)'
+insert into medicoes_quinzenais (tribunal_id, criterio_id, data, ciclo_id, pontuacao, expectativa_final, feedback)
+values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333', current_date, '55555555-0000-0000-0000-000000000001', 30, 45, 'medido no período');
+\echo '--- usuário altera a medição mensal gerada (deve falhar)'
+update medicoes set pontuacao = 50 where criterio_id = '33333333-3333-3333-3333-333333333333' and competencia = date_trunc('month', current_date)::date;
+reset role;
+\echo '--- medição mensal gerada pelo período (esperado: 30 / 45)'
+select pontuacao, expectativa_final from medicoes
+ where criterio_id = '33333333-3333-3333-3333-333333333333' and competencia = date_trunc('month', current_date)::date;
+
+-- exceção do TJSC no critério A: máximo 25 (o ramo estadual tem 50)
+insert into criterio_tribunais (criterio_id, tribunal_id, pontuacao_maxima, motivo) values ('33333333-3333-3333-3333-333333333333',(select id from tribunais where sigla='TJSC'),25,'teste');
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+\echo '--- quinzenal acima do máximo do tribunal (deve falhar: máxima 25)'
+insert into medicoes_quinzenais (tribunal_id, criterio_id, data, pontuacao) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333','2026-02-15',40);
+\echo '--- quinzenal dentro do máximo do tribunal (passa)'
+insert into medicoes_quinzenais (tribunal_id, criterio_id, data, pontuacao) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333','2026-02-15',20);
+\echo '--- gestor grava a medição mensal direto (passa)'
+insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333','2026-02-01',20);
+reset role;
+
+\echo '=== 030 · GRAVAÇÃO COM VERSÃO, STAKEHOLDERS, FK COMPOSTA, MFA, AUDITORIA, RPCs DO ADMIN, CACHE PÚBLICO'
+-- versão lida pela "tela" do usuário DGE
+select updated_at as versao_a from acompanhamentos where criterio_id = '33333333-3333-3333-3333-333333333333' \gset
+set role authenticated; set request.jwt.claim.sub = 'cccccccc-0000-0000-0000-000000000001';
+\echo '--- usuário salva diagnóstico e stakeholder (DTI) com a versão atual (passa)'
+select (r->>'diagnostico') as diagnostico, r->'stakeholders' as stakeholders
+  from salvar_acompanhamento((select id from tribunais where sigla='TJSC'), '33333333-3333-3333-3333-333333333333',
+       '{"diagnostico": "diag revisto"}', array['44444444-0000-0000-0000-000000000002']::uuid[], :'versao_a') r;
+\echo '--- mesma tela salva de novo com a versão antiga (deve falhar: alterado por outra pessoa)'
+select salvar_acompanhamento((select id from tribunais where sigla='TJSC'), '33333333-3333-3333-3333-333333333333',
+       '{"plano_acao": "outro"}', null, :'versao_a');
+\echo '--- usuário edita critério B, de outra unidade (deve falhar)'
+select salvar_acompanhamento((select id from tribunais where sigla='TJSC'), '33333333-3333-3333-3333-333333333334', '{"diagnostico": "x"}', null, null);
+\echo '--- usuário lê o histórico de alterações (deve falhar: só gestor)'
+select count(*) from historico_alteracoes((select id from tribunais where sigla='TJSC'), '33333333-3333-3333-3333-333333333333');
+reset role;
+
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+\echo '--- gestor põe unidade de outro tribunal como responsável (deve falhar)'
+update acompanhamentos set unidade_criterio_id = '44444444-0000-0000-0000-000000000009' where criterio_id = '33333333-3333-3333-3333-333333333334';
+\echo '--- gestor grava stakeholder de outro tribunal direto na tabela (deve falhar: FK composta)'
+insert into acompanhamento_stakeholders values ((select id from tribunais where sigla='TJSC'), '33333333-3333-3333-3333-333333333334', '44444444-0000-0000-0000-000000000009');
+\echo '--- histórico de alterações do critério A visto pelo gestor (esperado: a alteração do usuário, com o nome)'
+select quem, tabela, operacao, depois - 'tribunal_id' as depois from historico_alteracoes((select id from tribunais where sigla='TJSC'), '33333333-3333-3333-3333-333333333333')
+ where tabela in ('acompanhamentos', 'acompanhamento_stakeholders') and quem = 'Servidor DGE' order by tabela collate "C", depois::text collate "C";
+\echo '--- gestor chama RPC de admin (deve falhar)'
+select ativar_certame('11111111-1111-1111-1111-111111111111');
+reset role;
+
+-- MFA dos administradores
+set role authenticated; set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000000000001';
+\echo '--- admin liga a exigência de MFA sem estar numa sessão aal2 (deve falhar)'
+select definir_mfa_admin(true);
+reset role;
+insert into config_sistema values ('mfa_admin', 'obrigatorio') on conflict (chave) do update set valor = excluded.valor;
+set role authenticated; set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000000000001';
+\echo '--- MFA exigido: admin em sessão aal1 / aal2 (esperado: f, t)'
+select is_admin() as aal1;
+set request.jwt.claims = '{"aal": "aal2"}';
+select is_admin() as aal2;
+\echo '--- admin (aal2): ramos do critério A mantêm os parâmetros; certame de teste vira o ativo'
+reset role;
+update criterio_ramos set parametros = 'regra do ramo' where criterio_id = '33333333-3333-3333-3333-333333333333';
+set role authenticated;
+select salvar_ramos_criterio('33333333-3333-3333-3333-333333333333', '[{"ramo": "estadual", "pontuacao_maxima": 60}, {"ramo": "federal", "pontuacao_maxima": 40}]');
+select ramo, pontuacao_maxima, parametros from criterio_ramos where criterio_id = '33333333-3333-3333-3333-333333333333' order by ramo;
+select ativar_certame('11111111-1111-1111-1111-111111111111');
+select ano from certames where ativo;
+reset role; reset request.jwt.claims;
+update config_sistema set valor = 'opcional' where chave = 'mfa_admin';
+
+\echo '--- página pública em cache; liberar/ocultar a página derruba o cache (esperado: 1, 0)'
+set role anon; reset request.jwt.claim.sub;
+select jsonb_array_length(resultados_publicos('11111111-1111-1111-1111-111111111111')) >= 0 as calculou;
+reset role;
+select count(*) as cache from resultados_publicos_cache where certame_id = '11111111-1111-1111-1111-111111111111';
+update tribunais set pagina_publica = false where sigla = 'TJSC';
+select count(*) as cache_depois from resultados_publicos_cache;
+\echo '--- anon lê o cache ou a auditoria direto (devem vir 0 / sem permissão)'
+set role anon;
+select count(*) from resultados_publicos_cache;
+select count(*) from auditoria;
+reset role;
+
+\echo '=== 031 · CONSISTÊNCIA, FEEDBACK, perfil_ativo, EXCLUSÃO PROTEGIDA'
+-- D3: eixo do critério segue o do requisito; porte do tribunal segue a edição mais recente; e-mail do perfil segue o Auth
+insert into eixos (id, certame_id, nome, ordem) values ('22222222-2222-2222-2222-222222222223','11111111-1111-1111-1111-111111111111','Produtividade',2);
+insert into requisitos (id, certame_id, eixo_id, codigo, titulo) values ('66666666-0000-0000-0000-000000000001','11111111-1111-1111-1111-111111111111','22222222-2222-2222-2222-222222222222','2099.GOV.01.I','Req teste');
+insert into criterios (id, certame_id, requisito_id, eixo_id, codigo, titulo) values ('33333333-3333-3333-3333-333333333335','11111111-1111-1111-1111-111111111111','66666666-0000-0000-0000-000000000001','22222222-2222-2222-2222-222222222223','Art. 3','Teste C');
+\echo '--- critério com eixo diferente do requisito: o banco corrige (esperado: Governança); requisito muda de eixo e o item acompanha (Produtividade)'
+select e.nome from criterios k join eixos e on e.id = k.eixo_id where k.id = '33333333-3333-3333-3333-333333333335';
+update requisitos set eixo_id = '22222222-2222-2222-2222-222222222223' where id = '66666666-0000-0000-0000-000000000001';
+select e.nome from criterios k join eixos e on e.id = k.eixo_id where k.id = '33333333-3333-3333-3333-333333333335';
+\echo '--- porte da edição mais recente vira o porte do tribunal (esperado: pequeno)'
+insert into tribunal_portes (certame_id, tribunal_id, porte) values ('11111111-1111-1111-1111-111111111111', (select id from tribunais where sigla='TJSC'), 'pequeno')
+  on conflict (certame_id, tribunal_id) do update set porte = excluded.porte;
+select porte from tribunais where sigla = 'TJSC';
+\echo '--- troca de e-mail no Auth chega ao perfil (esperado: novo@tjsc.jus.br)'
+update auth.users set email = 'novo@tjsc.jus.br' where id = 'cccccccc-0000-0000-0000-000000000001';
+select email from perfis where id = 'cccccccc-0000-0000-0000-000000000001';
+
+-- D7: perfil_ativo com papel_t, troca de perfil do admin continua funcionando
+set role authenticated; set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000000000001';
+select admin_definir_perfil('aaaaaaaa-0000-0000-0000-000000000001', 'admin', (select id from tribunais where sigla='TJSC'), 'ativo');
+\echo '--- admin passa a ver como gestor e volta (esperado: gestor/t, admin/f)'
+select usar_perfil('gestor');
+select perfil_ativo, atuando_como_gestor from perfis where id = 'aaaaaaaa-0000-0000-0000-000000000001';
+select usar_perfil('admin');
+select perfil_ativo, atuando_como_gestor from perfis where id = 'aaaaaaaa-0000-0000-0000-000000000001';
+\echo '--- admin exclui critério com medições (deve falhar: inativar em vez de excluir)'
+delete from criterios where id = '33333333-3333-3333-3333-333333333333';
+\echo '--- admin exclui critério sem uso (passa)'
+delete from criterios where id = '33333333-3333-3333-3333-333333333335';
+\echo '--- admin exclui o tribunal com dados (deve falhar)'
+delete from tribunais where sigla = 'TJSC';
+reset role;
+
+-- D5: feedback longo da medição do período chega inteiro à mensal
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+insert into medicoes_quinzenais (tribunal_id, criterio_id, data, ciclo_id, pontuacao, expectativa_final, feedback)
+values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333334', current_date, '55555555-0000-0000-0000-000000000001', 10, 20, repeat('x', 500));
+reset role;
+\echo '--- feedback de 500 caracteres na mensal (esperado: 500)'
+select length(feedback) from medicoes where criterio_id = '33333333-3333-3333-3333-333333333334' and competencia = date_trunc('month', current_date)::date;

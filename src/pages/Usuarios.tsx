@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useApp, useAsync } from '../lib/app';
-import { sb, msgErro } from '../lib/supabase';
+import { sb, msgErro, enviarConvite } from '../lib/supabase';
 import { q } from '../lib/data';
 import { dataBR, PAPEL } from '../lib/format';
 import type { Convite, Papel, Perfil, StatusUsuario, Unidade } from '../lib/types';
@@ -32,8 +32,15 @@ export default function Usuarios() {
   const trib = new Map(tribunais.map((t) => [t.id, t]));
   const uni = new Map(unidades.map((u) => [u.id, u]));
   const visiveis = perfis.filter((p) => !filtro || (p.nome + p.email + (trib.get(p.tribunal_id ?? '')?.sigla ?? '')).toLowerCase().includes(filtro.toLowerCase()));
-  const pendentes = visiveis.filter((p) => p.status === 'pendente');
+  // conta criada pelo convite e ainda não aceita: aparece no convite ("aguardando aceite"), não na aprovação
+  const convidados = new Set(convites.map((c) => c.email.toLowerCase()));
+  const aguardandoAceite = new Set(perfis.filter((p) => p.status === 'pendente' && convidados.has(p.email.toLowerCase())).map((p) => p.email.toLowerCase()));
+  const pendentes = visiveis.filter((p) => p.status === 'pendente' && !aguardandoAceite.has(p.email.toLowerCase()));
   const demais = visiveis.filter((p) => p.status !== 'pendente');
+  const reenviar = async (c: Convite) => {
+    const falha = await enviarConvite(c.id);
+    if (falha) toast(`Convite não enviado: ${falha}`, 'error'); else { toast(`Convite enviado para ${c.email}.`); st.recarregar(); }
+  };
   const gestoresAtivos = tribunal ? perfis.filter((p) => p.tribunal_id === tribunal.id && (p.papel === 'gestor' || p.papel === 'admin') && p.status === 'ativo').length : 0;
   const podeGerir = (p: Perfil) => isAdmin || (p.papel === 'usuario' && p.id !== eu?.id);
 
@@ -106,16 +113,18 @@ export default function Usuarios() {
       </div>
 
       <div class="card flush">
-        <div class="card-head"><div><h3>Cadastros liberados (convites abertos)</h3><p>E-mails autorizados que ainda não concluíram o cadastro</p></div></div>
+        <div class="card-head"><div><h3>Convites abertos</h3><p>Só quem abre o link enviado ao e-mail entra; o convite se encerra quando a pessoa o aceita</p></div></div>
         {convites.length ? (
           <div class="table-wrap"><table class="t">
-            <thead><tr><th>E-mail</th>{global && <th>Tribunal</th>}<th>Papel</th><th>Unidade</th><th>Liberado em</th><th /></tr></thead>
+            <thead><tr><th>E-mail</th>{global && <th>Tribunal</th>}<th>Papel</th><th>Unidade</th><th>Liberado em</th><th>Situação</th><th /></tr></thead>
             <tbody>{convites.map((c) => (
               <tr key={c.id}>
                 <td>{c.email}</td>{global && <td>{trib.get(c.tribunal_id)?.sigla}</td>}
                 <td>{PAPEL[c.papel]}</td><td>{c.unidade_id ? uni.get(c.unidade_id)?.sigla ?? '—' : '—'}</td>
                 <td class="small muted">{dataBR(c.created_at)}</td>
-                <td style={{ textAlign: 'right' }}>
+                <td class="small">{aguardandoAceite.has(c.email.toLowerCase()) ? 'E-mail enviado; aguardando aceite' : <span class="faint">E-mail ainda não enviado</span>}</td>
+                <td class="nowrap" style={{ textAlign: 'right' }}>
+                  <button class="btn ghost sm" onClick={() => reenviar(c)}>{aguardandoAceite.has(c.email.toLowerCase()) ? 'Reenviar' : 'Enviar'}</button>
                   <button class="btn ghost sm danger" onClick={async () => {
                     const { error } = await sb.from('convites').delete().eq('id', c.id);
                     if (error) toast(msgErro(error), 'error'); else { toast('Convite cancelado.'); st.recarregar(); }
@@ -209,14 +218,18 @@ function FormConviteGestor({ onClose, onDone }: { onClose: () => void; onDone: (
   const ok = async () => {
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) { toast('Informe um e-mail válido.', 'error'); return; }
     setSalvando(true);
-    const { error } = await sb.from('convites').insert({ email: email.trim(), papel: 'gestor', tribunal_id: trib });
+    const { data, error } = await sb.from('convites').insert({ email: email.trim(), papel: 'gestor', tribunal_id: trib }).select('id').single();
+    if (error) { setSalvando(false); toast(msgErro(error), 'error'); return; }
+    const falha = await enviarConvite((data as { id: string }).id);
     setSalvando(false);
-    if (error) toast(msgErro(error), 'error'); else { toast('Gestor liberado. O cadastro será ativado automaticamente.'); onDone(); }
+    if (falha) toast(`Convite registrado, mas o e-mail não foi enviado (${falha}). Use “Enviar” em Convites abertos.`, 'error');
+    else toast(`Convite enviado para ${email.trim()}.`);
+    onDone();
   };
   return (
     <Modal titulo="Liberar cadastro de gestor" onClose={onClose}
-      rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={ok}>Liberar</Btn></>}>
-      <p class="muted">Ao se cadastrar com este e-mail, o gestor terá o acesso ativado imediatamente (limite de 2 gestores ativos por tribunal).</p>
+      rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={ok}>Enviar convite</Btn></>}>
+      <p class="muted">O gestor recebe neste e-mail o link <b>Aceitar convite</b>; ao abri-lo e definir a senha, o acesso é ativado (limite de 2 gestores ativos por tribunal).</p>
       <div class="grid g2">
         <Field label="E-mail"><input class="input" type="email" value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></Field>
         <Field label="Tribunal"><select class="select" value={trib} onChange={(e) => setTrib((e.target as HTMLSelectElement).value)}>

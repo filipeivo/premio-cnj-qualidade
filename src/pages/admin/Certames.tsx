@@ -76,11 +76,17 @@ function FormCertame({ c, onClose, onSaved }: { c: Partial<Certame>; onClose: ()
   const salvar = async (e: Event) => {
     e.preventDefault(); setErro('');
     setSalvando(true);
-    if (f.ativo) await sb.from('certames').update({ ativo: false }).neq('id', c.id ?? '00000000-0000-0000-0000-000000000000');
-    const dados = { ano: Number(f.ano), nome: f.nome.trim(), portaria: f.portaria.trim() || null, url_regulamento: f.url_regulamento.trim() || null, data_inicio: f.data_inicio, data_fim: f.data_fim, ativo: f.ativo };
-    const { error } = c.id ? await sb.from('certames').update(dados).eq('id', c.id) : await sb.from('certames').insert(dados);
+    // ativar é uma operação à parte (ativar_certame troca o certame ativo numa transação, 030)
+    const dados = { ano: Number(f.ano), nome: f.nome.trim(), portaria: f.portaria.trim() || null, url_regulamento: f.url_regulamento.trim() || null, data_inicio: f.data_inicio, data_fim: f.data_fim,
+      ...(f.ativo ? {} : { ativo: false }) };
+    const r = c.id ? await sb.from('certames').update(dados).eq('id', c.id).select('id').single() : await sb.from('certames').insert(dados).select('id').single();
+    if (r.error) { setSalvando(false); setErro(msgErro(r.error)); return; }
+    if (f.ativo && !c.ativo) {
+      const a = await sb.rpc('ativar_certame', { p_certame: (r.data as { id: string }).id });
+      if (a.error) { setSalvando(false); setErro(msgErro(a.error)); return; }
+    }
     setSalvando(false);
-    if (error) setErro(msgErro(error)); else { toast('Certame salvo.'); onSaved(); }
+    toast('Certame salvo.'); onSaved();
   };
   return (
     <Modal titulo={c.id ? 'Editar certame' : 'Novo certame'} onClose={onClose}
