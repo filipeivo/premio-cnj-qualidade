@@ -35,6 +35,11 @@ export function msgErro(e: unknown): string {
   if (/Signups not allowed/i.test(m)) return 'Novos cadastros estão desativados no momento.';
   if (/weak password|Password should contain/i.test(m)) return 'Senha fraca. Use uma senha mais longa, com letras e números.';
   if (/unidade_responsaveis_check/i.test(m)) return 'A data de fim não pode ser anterior à data de início.';
+  // Papel "usuario" é exibido como "Ponto Focal" (as mensagens do banco ainda usam "usuário")
+  if (/Usuário de unidade precisa estar vinculado/i.test(m)) return 'O Ponto Focal precisa estar vinculado a uma unidade.';
+  if (/Esta unidade já possui um usuário ativo/i.test(m)) return 'Esta unidade já possui um Ponto Focal ativo.';
+  if (/atuar como gestor ou usuário/i.test(m)) return 'Vincule seu usuário a um tribunal para atuar como gestor ou Ponto Focal.';
+  if (/ver o sistema como usuário dela/i.test(m)) return 'Vincule seu usuário a uma unidade para ver o sistema como Ponto Focal dela.';
   return m;
 }
 

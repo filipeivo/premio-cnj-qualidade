@@ -34,7 +34,7 @@ interface Teste {
 }
 
 const CAMPOS: { campo: string; obrig: string; desc: string; exemplo: string }[] = [
-  { campo: 'tribunal', obrig: 'sim', desc: 'Sigla do tribunal', exemplo: 'TJSC' },
+  { campo: 'tribunal', obrig: 'não', desc: 'Sigla do tribunal; se vier, é conferida com o tribunal da integração', exemplo: 'TJSC' },
   { campo: 'criterio', obrig: 'sim', desc: 'ID do item no certame ou a referência legal', exemplo: '2027.GOV.09.III ou Art. 9º, III' },
   { campo: 'data_referencia', obrig: 'sim', desc: 'Data da apuração (AAAA-MM-DD ou DD/MM/AAAA)', exemplo: '2027-01-15' },
   { campo: 'valor_indicador', obrig: 'itens com faixas', desc: 'Valor medido; o sistema calcula os pontos pelas faixas (sim/não: 1 ou 0)', exemplo: '77,5' },
@@ -79,9 +79,11 @@ export function IntegracaoTribunal() {
   const todosItens = [...res.criterios, ...res.subpremios.flatMap((s) => s.criterios)].filter((r) => !r.foraDaBase);
   const baixarModelo = () => {
     const base = itensTribunal.length ? itensTribunal : todosItens;
+    // só as colunas obrigatórias; "pontuacao" só aparece se algum item não tiver faixas
+    const comPontos = base.some((r) => !indicadorCalcula(r.criterio));
     baixarCSV(`view-premio-cnj-${tribunal.sigla.toLowerCase()}-modelo.csv`, [
-      CAMPOS.map((c) => c.campo),
-      ...base.map((r) => [tribunal.sigla, r.criterio.codigo, hojeISO(), indicadorCalcula(r.criterio) ? '' : null, indicadorCalcula(r.criterio) ? null : '', '', '', '', '']),
+      ['criterio', 'data_referencia', 'valor_indicador', ...(comPontos ? ['pontuacao'] : [])],
+      ...base.map((r) => [r.criterio.codigo, hojeISO(), '', ...(comPontos ? [''] : [])]),
     ]);
   };
   const baixarLista = () => baixarCSV(`criterios-${tribunal.sigla.toLowerCase()}-${certame.ano}.csv`, [
@@ -112,7 +114,7 @@ export function IntegracaoTribunal() {
 
       <section class="card stack">
         <div class="card-head"><div class="card-titulo"><h3>1. Tabela padronizada (contrato v1)</h3>
-          <p>O tribunal cria, no seu sistema ou data warehouse (EPROC, PJe, SAJ…), uma view com uma linha por critério e data de apuração, com estas colunas. Os nomes podem ser outros: o sistema reconhece sinônimos e você ajusta a correspondência no teste.</p></div></div>
+          <p>O tribunal cria, no seu sistema ou data warehouse (EPROC, PJe, SAJ…), uma view com uma linha por critério e data de apuração. Bastam 3 colunas: <code>criterio</code>, <code>data_referencia</code> e <code>valor_indicador</code> (ou <code>pontuacao</code>, nos itens sem faixas); as demais são opcionais. Os nomes podem ser outros (ex.: <code>id_criterio</code>, <code>data_medicao</code>, <code>valor</code>): o sistema reconhece sinônimos e você ajusta a correspondência no teste.</p></div></div>
         <div class="table-wrap"><table class="t">
           <thead><tr><th>Coluna</th><th>Obrigatória</th><th>Conteúdo</th><th>Exemplo</th></tr></thead>
           <tbody>{CAMPOS.map((c) => <tr key={c.campo}><td class="nowrap"><code>{c.campo}</code></td><td class="nowrap">{c.obrig}</td><td>{c.desc}</td><td class="nowrap small muted">{c.exemplo}</td></tr>)}</tbody>

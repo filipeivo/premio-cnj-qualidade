@@ -452,3 +452,16 @@ ERROR:  Cadastro só com e-mail institucional (jus.br).
  consultor@gmail.com | pendente
 (1 row)
 
+=== 038 · ENVIO DA MEDIÇÃO COM CRITÉRIO DE COLETA AUTOMÁTICA
+--- critério automático sem medição (deve falhar: falta expectativa e feedback, não a pontuação)
+ERROR:  Falta preencher: Art. 6 (expectativa, feedback).
+--- unidade registra só a expectativa, sem nota da coleta (deve falhar: falta o feedback)
+ERROR:  Falta preencher: Art. 6 (feedback).
+--- com o feedback, envia mesmo sem a nota da coleta (esperado: t)
+ enviado 
+---------
+ t
+(1 row)
+
+--- o critério volta a ser manual: a pontuação passa a ser exigida (deve falhar: falta pontuação)
+ERROR:  Falta preencher: Art. 6 (pontuação).

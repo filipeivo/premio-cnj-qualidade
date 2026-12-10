@@ -61,7 +61,7 @@ export const SITUACAO: Record<string, string> = {
   nao_iniciado: 'Não iniciado', em_andamento: 'Em andamento', em_risco: 'Em risco',
   concluido: 'Concluído', nao_se_aplica: 'Não se aplica',
 };
-export const PAPEL: Record<string, string> = { admin: 'Administrador', gestor: 'Gestor do Prêmio', usuario: 'Usuário de unidade' };
+export const PAPEL: Record<string, string> = { admin: 'Administrador', gestor: 'Gestor do Prêmio', usuario: 'Ponto Focal' };
 
 /** Fonte da pontuação na medição do período. */
 export const FONTE: Record<string, string> = { manual: 'Manual (unidade)', datajud: 'DataJud', tribunal: 'Sistema do tribunal' };
