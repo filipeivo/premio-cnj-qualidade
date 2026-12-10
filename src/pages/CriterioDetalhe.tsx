@@ -23,7 +23,9 @@ export default function CriterioDetalhe() {
   const det = useAsync(async () => {
     if (!tribunal) return null;
     const [acomp, meds, quinz] = await Promise.all([
-      q<Acompanhamento | null>(sb.from('acompanhamentos').select('*').eq('tribunal_id', tribunal.id).eq('criterio_id', id).maybeSingle()),
+      q<(Acompanhamento & { acompanhamento_stakeholders?: { unidade_id: string }[] }) | null>(sb.from('acompanhamentos')
+        .select('*, acompanhamento_stakeholders(unidade_id)').eq('tribunal_id', tribunal.id).eq('criterio_id', id).maybeSingle())
+        .then((a) => (a ? { ...a, stakeholders: (a.acompanhamento_stakeholders ?? []).map((s) => s.unidade_id) } : null)),
       q<Medicao[]>(sb.from('medicoes').select('*').eq('tribunal_id', tribunal.id).eq('criterio_id', id).order('competencia', { ascending: false })),
       q<MedicaoQuinzenal[]>(sb.from('medicoes_quinzenais').select('*').eq('tribunal_id', tribunal.id).eq('criterio_id', id).order('data', { ascending: false }))
         .catch(() => [] as MedicaoQuinzenal[]),
@@ -36,6 +38,12 @@ export default function CriterioDetalhe() {
     if (!tribunal) return null;
     return q<Historico>(sb.rpc('historico_criterio', { p_tribunal: tribunal.id, p_criterio: id }));
   }, [tribunal?.id, id]);
+
+  // trilha de auditoria do critério (só gestor e admin)
+  const alteracoes = useAsync(async () => {
+    if (!tribunal || !isGestor) return null;
+    return q<Alteracao[]>(sb.rpc('historico_alteracoes', { p_tribunal: tribunal.id, p_criterio: id, p_limite: 100 })).catch(() => null);
+  }, [tribunal?.id, id, isGestor]);
 
   // todas as unidades do tribunal (sigla e nome): stakeholders podem ser de qualquer unidade
   const listaUni = useAsync(async () => (tribunal ? getUnidadesTribunal(tribunal.id).catch(() => []) : []), [tribunal?.id]);
@@ -87,7 +95,7 @@ export default function CriterioDetalhe() {
   // a unidade registra pela tela "Medição do período"; aqui, só o gestor lança ou corrige medições
   const podeManual = isGestor;
   const fonte = acomp?.fonte ?? c.fonte ?? 'manual';
-  const aposSalvar = () => { invalidar('painel:'); det.recarregar(); recarregar(); };
+  const aposSalvar = () => { invalidar('painel:'); det.recarregar(); recarregar(); alteracoes.recarregar(); };
   const pendencias = pendenciasValidacao({
     diagnostico: !!acomp?.diagnostico?.trim(), plano: !!acomp?.plano_acao?.trim(),
     pontuacao: meds.length > 0 || !!r.oficial || (painel.oficiais ?? []).some((o) => o.criterios.includes(c.id)),
@@ -283,6 +291,13 @@ export default function CriterioDetalhe() {
         </div>
       </CardRecolhivel>
 
+      {isGestor && alteracoes.data && (
+        <CardRecolhivel id="alteracoes" rotulo="histórico de alterações" flush inicial={false}
+          titulo={<h3>Histórico de alterações</h3>} sub="Quem alterou o acompanhamento, os stakeholders e as medições deste critério (últimas 100)">
+          {alteracoes.data.length ? <TabelaAlteracoes linhas={alteracoes.data} unidades={todasUnidades} /> : <Empty icone="calendario">Nenhuma alteração registrada desde a ativação da auditoria.</Empty>}
+        </CardRecolhivel>
+      )}
+
       {editAcomp && tribunal && (
         <FormAcompanhamento tribunalId={tribunal.id} criterioId={c.id} max={r.max} acomp={acomp} unidades={painel.unidades} todasUnidades={todasUnidades} gestor={isGestor}
           onClose={() => setEditAcomp(false)} onSaved={() => { setEditAcomp(false); aposSalvar(); }} />
@@ -385,42 +400,80 @@ function FormAcompanhamento({ tribunalId, criterioId, max, acomp, unidades, toda
   tribunalId: string; criterioId: string; max: number; acomp: Acompanhamento | null;
   unidades: UnidadeResumo[]; todasUnidades: UnidadeResumo[]; gestor: boolean; onClose: () => void; onSaved: () => void;
 }) {
-  const [stake, setStake] = useState<string[]>(acomp?.stakeholders ?? []);
+  const inicialStake = acomp?.stakeholders ?? [];
+  const [stake, setStake] = useState<string[]>(inicialStake);
   const [escolhendo, setEscolhendo] = useState(false);
   const mapaUni = new Map(todasUnidades.map((u) => [u.id, u]));
-  const [f, setF] = useState({
+  const inicial = {
     unidade_criterio_id: acomp?.unidade_criterio_id ?? '', unidade_informacao_id: acomp?.unidade_informacao_id ?? '',
     meta_pontuacao: acomp?.meta_pontuacao?.toString() ?? '', situacao: acomp?.situacao ?? 'nao_iniciado' as Situacao,
     diagnostico: acomp?.diagnostico ?? '', plano_acao: acomp?.plano_acao ?? '',
     pontuacao_ano_anterior: acomp?.pontuacao_ano_anterior?.toString() ?? '',
-  });
+  };
+  const [f, setF] = useState(inicial);
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState('');
+  const [conflito, setConflito] = useState(false);
   const set = (k: keyof typeof f) => (e: Event) => setF({ ...f, [k]: (e.target as HTMLInputElement).value });
 
+  // rascunho no navegador: o texto digitado sobrevive a uma janela fechada sem querer, a uma queda ou a um conflito
+  const chaveRascunho = `rascunho:acomp:${tribunalId}:${criterioId}`;
+  const estado = JSON.stringify({ f, stake: [...stake].sort() });
+  const sujo = estado !== JSON.stringify({ f: inicial, stake: [...inicialStake].sort() });
+  const [rascunho, setRascunho] = useState<{ em: string; f: typeof f; stake: string[] } | null>(() => {
+    try {
+      const r = JSON.parse(localStorage.getItem(chaveRascunho) ?? 'null');
+      return r && JSON.stringify({ f: r.f, stake: [...r.stake].sort() }) !== estado ? r : null;
+    } catch { return null; }
+  });
+  useEffect(() => {
+    if (rascunho) return;   // não sobrescreve o rascunho antigo antes de a pessoa decidir
+    try { if (sujo) localStorage.setItem(chaveRascunho, JSON.stringify({ em: new Date().toISOString(), f, stake })); } catch { /* */ }
+  }, [estado]);
+  const descartarRascunho = () => { try { localStorage.removeItem(chaveRascunho); } catch { /* */ } setRascunho(null); };
+  const fechar = () => { if (!conflito) descartarRascunho(); onClose(); };
+
   const salvar = async (e: Event) => {
-    e.preventDefault(); setErro('');
+    e.preventDefault(); setErro(''); setConflito(false);
     const meta = f.meta_pontuacao === '' ? null : Number(f.meta_pontuacao.replace(',', '.'));
     if (meta != null && (Number.isNaN(meta) || meta < 0 || meta > max)) { setErro(`A meta deve estar entre 0 e ${num(max)}.`); return; }
     const ant = f.pontuacao_ano_anterior === '' ? null : Number(f.pontuacao_ano_anterior.replace(',', '.'));
     const dados: Record<string, unknown> = {
       meta_pontuacao: meta, situacao: f.situacao, diagnostico: f.diagnostico || null, plano_acao: f.plano_acao || null, pontuacao_ano_anterior: ant,
-      stakeholders: stake,
     };
     if (gestor) { dados.unidade_criterio_id = f.unidade_criterio_id || null; dados.unidade_informacao_id = f.unidade_informacao_id || null; }
     setSalvando(true);
-    const { error } = acomp
-      ? await sb.from('acompanhamentos').update(dados).eq('id', acomp.id)
-      : await sb.from('acompanhamentos').insert({ ...dados, tribunal_id: tribunalId, criterio_id: criterioId });
+    // uma transação: acompanhamento + stakeholders; recusa se outra pessoa salvou depois que a tela abriu (030)
+    const { error } = await sb.rpc('salvar_acompanhamento', {
+      p_tribunal: tribunalId, p_criterio: criterioId, p_dados: dados, p_stakeholders: stake, p_versao: acomp?.updated_at ?? null,
+    });
     setSalvando(false);
-    if (error) setErro(msgErro(error)); else { toast('Acompanhamento salvo.'); onSaved(); }
+    if (error) {
+      const emConflito = (error as { hint?: string }).hint === 'conflito_versao';
+      setConflito(emConflito);
+      if (emConflito) try { localStorage.setItem(chaveRascunho, JSON.stringify({ em: new Date().toISOString(), f, stake })); } catch { /* */ }
+      setErro(msgErro(error));
+      return;
+    }
+    descartarRascunho();
+    toast('Acompanhamento salvo.');
+    onSaved();
   };
 
   return (
-    <Modal titulo="Diagnóstico, meta e plano de ação" onClose={onClose} largo
-      rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={salvar}>Salvar</Btn></>}>
+    <Modal titulo="Diagnóstico, meta e plano de ação" onClose={fechar} largo sujo={sujo && !conflito}
+      rodape={<><button class="btn" onClick={fechar}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={salvar}>Salvar</Btn></>}>
       <form onSubmit={salvar} class="stack">
-        {erro && <div class="alert error">{erro}</div>}
+        {rascunho && (
+          <div class="alert info small rascunho" role="status">
+            <span>Há um rascunho não salvo deste critério, de {dataHoraBR(rascunho.em)}.</span>
+            <button type="button" class="btn sm" onClick={() => { setF(rascunho.f); setStake(rascunho.stake); setRascunho(null); }}>Recuperar</button>
+            <button type="button" class="btn sm ghost" onClick={descartarRascunho}>Descartar</button>
+          </div>
+        )}
+        {erro && <div class="alert error">{erro}{conflito && <>
+          <br />Seu texto ficou guardado como rascunho neste navegador: feche, recarregue a página e use <b>Recuperar</b> para reaproveitá-lo.
+          <div style={{ marginTop: 8 }}><button type="button" class="btn sm" onClick={() => location.reload()}>Recarregar a página</button></div></>}</div>}
         <div class="grid g2">
           <Field label="Unidade responsável pelo critério" dica={gestor ? undefined : 'Definida pelo gestor do Prêmio'}>
             <select class="select" value={f.unidade_criterio_id} onChange={set('unidade_criterio_id')} disabled={!gestor}>
@@ -536,6 +589,9 @@ function FormMedicao({ tribunalId, criterio, ramo, max, med, meses, existentes, 
   const eValor = calcula ? enquadrar(criterio, ramo, max, nValor) : null;
   const eEsperado = calcula ? enquadrar(criterio, ramo, max, nEsperado) : null;
   const manual = !calcula || ajuste;   // pontuação digitada (sem faixas, regra composta ou ajuste)
+  const sujo = pont !== (med.pontuacao?.toString() ?? '') || exp !== (med.expectativa_final?.toString() ?? '') || fb !== (med.feedback ?? '')
+    || valor !== txt(med.valor_indicador) || esperado !== txt(med.valor_esperado) || ajuste !== !!med.ajuste_manual
+    || just !== (med.justificativa_ajuste ?? '');
 
   const salvar = async (e: Event) => {
     e.preventDefault(); setErro('');
@@ -575,7 +631,7 @@ function FormMedicao({ tribunalId, criterio, ramo, max, med, meses, existentes, 
   );
 
   return (
-    <Modal titulo={med.id ? 'Editar medição' : 'Registrar medição mensal'} onClose={onClose}
+    <Modal titulo={med.id ? 'Editar medição' : 'Registrar medição mensal'} onClose={onClose} sujo={sujo}
       rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={salvar}>Salvar</Btn></>}>
       <form onSubmit={salvar} class="stack">
         {erro && <div class="alert error">{erro}</div>}
@@ -618,10 +674,58 @@ function FormMedicao({ tribunalId, criterio, ramo, max, med, meses, existentes, 
             <textarea class="textarea" rows={2} value={just} onInput={(e) => setJust((e.target as HTMLTextAreaElement).value)} />
           </Field>
         )}
-        <Field label={`Feedback (${fb.length}/200)`}>
-          <textarea class="textarea" maxLength={200} rows={3} value={fb} onInput={(e) => setFb((e.target as HTMLTextAreaElement).value)} placeholder="Ex.: dados extraídos do DataJud; aguardando validação da unidade." />
+        <Field label={`Feedback (${fb.length}/1000)`}>
+          <textarea class="textarea" maxLength={1000} rows={3} value={fb} onInput={(e) => setFb((e.target as HTMLTextAreaElement).value)} placeholder="Ex.: dados extraídos do DataJud; aguardando validação da unidade." />
         </Field>
       </form>
     </Modal>
+  );
+}
+
+interface Alteracao { em: string; quem: string; tabela: string; operacao: 'INSERT' | 'UPDATE' | 'DELETE'; antes: Record<string, unknown> | null; depois: Record<string, unknown> | null }
+
+const NOME_TABELA: Record<string, string> = {
+  acompanhamentos: 'Acompanhamento', acompanhamento_stakeholders: 'Stakeholder', medicoes: 'Medição mensal', medicoes_quinzenais: 'Medição do período',
+};
+const NOME_CAMPO: Record<string, string> = {
+  diagnostico: 'diagnóstico', plano_acao: 'plano de ação', meta_pontuacao: 'meta', situacao: 'situação', pontuacao: 'pontuação',
+  expectativa_final: 'expectativa', feedback: 'feedback', valor_indicador: 'valor do indicador', valor_esperado: 'valor esperado',
+  unidade_criterio_id: 'unidade responsável', unidade_informacao_id: 'unidade da informação', validado_em: 'validação',
+  pontuacao_ano_anterior: 'pontuação anterior', fonte: 'fonte', ajuste_manual: 'ajuste manual', justificativa_ajuste: 'justificativa',
+};
+const OCULTOS = new Set(['id', 'tribunal_id', 'criterio_id', 'registrado_por', 'validado_por', 'ciclo_id', 'origem', 'pontuacao_calculada']);
+
+/** Tabela da trilha de auditoria: data, quem, o quê e os campos alterados (valor novo; o anterior no título). */
+function TabelaAlteracoes({ linhas, unidades }: { linhas: Alteracao[]; unidades: { id: string; sigla: string }[] }) {
+  const sigla = (v: unknown) => unidades.find((u) => u.id === v)?.sigla ?? null;
+  const valor = (k: string, v: unknown) => {
+    if (v == null || v === '') return '—';
+    if (k.endsWith('unidade_id') || k.startsWith('unidade_')) return sigla(v) ?? String(v).slice(0, 8);
+    if (k === 'situacao') return SITUACAO[v as Situacao] ?? String(v);
+    const t = typeof v === 'string' ? v : JSON.stringify(v);
+    return t.length > 140 ? t.slice(0, 140) + '…' : t;
+  };
+  const resumo = (l: Alteracao) => {
+    const base = l.operacao === 'DELETE' ? l.antes : l.depois;
+    if (!base) return '';
+    if (l.tabela === 'acompanhamento_stakeholders') return `${l.operacao === 'DELETE' ? 'removido' : 'incluído'}: ${valor('unidade_id', base.unidade_id)}`;
+    return Object.entries(base).filter(([k]) => !OCULTOS.has(k))
+      .map(([k, v]) => `${NOME_CAMPO[k] ?? k}: ${valor(k, v)}`).join(' · ');
+  };
+  const titulo = (l: Alteracao) => (l.operacao === 'UPDATE' && l.antes
+    ? 'Antes: ' + Object.entries(l.antes).filter(([k]) => !OCULTOS.has(k)).map(([k, v]) => `${NOME_CAMPO[k] ?? k}: ${valor(k, v)}`).join(' · ')
+    : undefined);
+  return (
+    <div class="table-wrap"><table class="t auditoria">
+      <thead><tr><th>Quando</th><th>Quem</th><th>O quê</th><th>Alteração</th></tr></thead>
+      <tbody>{linhas.map((l, i) => (
+        <tr key={i}>
+          <td class="nowrap small">{dataHoraBR(l.em)}</td>
+          <td class="small">{l.quem}</td>
+          <td class="small nowrap">{NOME_TABELA[l.tabela] ?? l.tabela}<span class="sub faint">{l.operacao === 'INSERT' ? 'inclusão' : l.operacao === 'UPDATE' ? 'alteração' : 'exclusão'}</span></td>
+          <td class="mudancas" title={titulo(l)}>{resumo(l)}</td>
+        </tr>
+      ))}</tbody>
+    </table></div>
   );
 }

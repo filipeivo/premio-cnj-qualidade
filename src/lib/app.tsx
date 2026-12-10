@@ -25,6 +25,10 @@ interface AppCtx {
   modoUsuario: boolean;             // admin atuando como usuário da sua unidade
   alternarPerfil: (modo: ModoPerfil) => Promise<string | null>;
   recarregarPerfil: () => Promise<void>;
+  aal: { atual: string | null; proximo: string | null } | null;   // nível de autenticação (aal2 = com verificação em duas etapas)
+  recarregarAal: () => Promise<void>;
+  mfaAdminExigido: boolean;         // a administração exige verificação em duas etapas dos admins (030)
+  recarregarMfaAdmin: () => void;
   recarregarBase: () => Promise<void>;
   sair: () => Promise<void>;
 }
@@ -45,6 +49,18 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
   const [certames, setCertames] = useState<Certame[]>([]);
   const [certameId, setCertameIdState] = useState<string | null>(ls.get('certame'));
   const [tribunalSel, setTribunalSel] = useState<string | null>(ls.get('tribunal'));
+  const [aal, setAal] = useState<{ atual: string | null; proximo: string | null } | null>(null);
+  const [mfaAdminExigido, setMfaAdminExigido] = useState(false);
+
+  const carregarAal = useCallback(async (s: Session | null) => {
+    if (!s) { setAal(null); return; }
+    const { data } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    setAal(data ? { atual: data.currentLevel, proximo: data.nextLevel } : null);
+  }, []);
+  const carregarMfaAdmin = useCallback(async () => {
+    const { data } = await sb.rpc('mfa_admin_exigido');
+    setMfaAdminExigido(data === true);
+  }, []);
 
   const carregarPerfil = useCallback(async (s: Session | null) => {
     if (!s) { setPerfil(null); return; }
@@ -65,19 +81,22 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
       const { data } = await sb.auth.getSession();
       if (!vivo) return;
       setSession(data.session);
-      await Promise.all([carregarPerfil(data.session), recarregarBase().catch(() => {})]);
+      await Promise.all([carregarPerfil(data.session), carregarAal(data.session), recarregarBase().catch(() => {})]);
       if (vivo) setPronto(true);
     })();
     const { data: sub } = sb.auth.onAuthStateChange((ev, s) => {
       setSession(s);
-      if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'USER_UPDATED') {
+      if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'USER_UPDATED' || ev === 'MFA_CHALLENGE_VERIFIED') {
         invalidar();
         // evita deadlock do cliente: executa fora do callback
-        setTimeout(() => { carregarPerfil(s); recarregarBase().catch(() => {}); }, 0);
+        setTimeout(() => { carregarPerfil(s); carregarAal(s); recarregarBase().catch(() => {}); }, 0);
       }
     });
     return () => { vivo = false; sub.subscription.unsubscribe(); };
   }, []);
+
+  // admin: saber se a verificação em duas etapas é exigida (para avisar quando a sessão não a tem)
+  useEffect(() => { if (perfil?.papel === 'admin') carregarMfaAdmin().catch(() => {}); }, [perfil?.id, perfil?.papel]);
 
   const ativo = perfil?.status === 'ativo';
   const ehAdmin = !!(ativo && perfil?.papel === 'admin');
@@ -111,6 +130,10 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
     setCertameId: (id) => { ls.set('certame', id); setCertameIdState(id); },
     setTribunalId: (id) => { ls.set('tribunal', id); setTribunalSel(id); },
     recarregarPerfil: () => carregarPerfil(session),
+    aal,
+    recarregarAal: async () => { const { data } = await sb.auth.getSession(); await carregarAal(data.session); invalidar(); await carregarPerfil(data.session); },
+    mfaAdminExigido,
+    recarregarMfaAdmin: () => { carregarMfaAdmin().catch(() => {}); },
     recarregarBase,
     sair: async () => { await sb.auth.signOut(); setPerfil(null); },
   };

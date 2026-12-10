@@ -6,6 +6,7 @@ import { CAPITAIS } from '../data/capitais';
 import { Marca } from '../components/icons';
 import { Btn } from '../components/ui';
 import './landing.css';
+import { Captcha, CHAVE_CAPTCHA } from '../components/Captcha';
 
 type Aba = 'entrar' | 'cadastrar' | 'recuperar';
 
@@ -81,16 +82,22 @@ function FormEntrar({ irPara }: { irPara: (a: Aba) => void }) {
   const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const [rodada, setRodada] = useState(0);
   const entrar = async (e: Event) => {
-    e.preventDefault(); setErro(''); setCarregando(true);
-    const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: senha });
+    e.preventDefault(); setErro('');
+    if (CHAVE_CAPTCHA && !captcha) { setErro('Confirme que você não é um robô.'); return; }
+    setCarregando(true);
+    const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: senha, options: { captchaToken: captcha ?? undefined } });
     setCarregando(false);
+    setRodada((n) => n + 1);
     if (error) setErro(msgErro(error));
   };
   return (
     <form class="landing-form" onSubmit={entrar}>
       <label><span>E-mail institucional</span><input type="email" autocomplete="email" required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></label>
       <label><span>Senha</span><input type="password" autocomplete="current-password" required value={senha} onInput={(e) => setSenha((e.target as HTMLInputElement).value)} /></label>
+      <Captcha onToken={setCaptcha} reiniciar={rodada} />
       {erro && <div class="landing-erro" role="alert">{erro}</div>}
       <Btn class="landing-btn" type="submit" carregando={carregando}>Entrar</Btn>
       <button type="button" class="landing-mini" onClick={() => irPara('recuperar')}>Esqueci minha senha</button>
@@ -101,6 +108,8 @@ function FormEntrar({ irPara }: { irPara: (a: Aba) => void }) {
 function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a: Aba) => void }) {
   const [f, setF] = useState({ nome: '', email: '', senha: '', senha2: '', papel: 'gestor', tribunal_id: '' });
   const [convite, setConvite] = useState(false);   // e-mail com convite: entra pelo link do e-mail, não por aqui
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const [rodada, setRodada] = useState(0);
   const [erro, setErro] = useState('');
   const [ok, setOk] = useState('');
   const [carregando, setCarregando] = useState(false);
@@ -121,11 +130,14 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
     setCarregando(true);
     if (await checarConvite()) { setCarregando(false); return; }
     if (!f.tribunal_id) { setCarregando(false); return setErro('Selecione o seu tribunal.'); }
+    if (CHAVE_CAPTCHA && !captcha) { setCarregando(false); return setErro('Confirme que você não é um robô.'); }
     const { data, error } = await sb.auth.signUp({
       email: f.email.trim(), password: f.senha,
-      options: { data: { nome: f.nome.trim(), papel: f.papel, tribunal_id: f.tribunal_id }, emailRedirectTo: location.origin + '/' },
+      options: { data: { nome: f.nome.trim(), papel: f.papel, tribunal_id: f.tribunal_id }, emailRedirectTo: location.origin + '/',
+                 captchaToken: captcha ?? undefined },
     });
     setCarregando(false);
+    setRodada((n) => n + 1);
     if (error) return setErro(msgErro(error));
     if (!data.session) setOk('Cadastro recebido! Confirme o e-mail enviado para você e depois faça login.');
   };
@@ -160,6 +172,7 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
           <label><span>Senha</span><input type="password" required autocomplete="new-password" minLength={8} value={f.senha} onInput={set('senha')} /></label>
           <label><span>Confirmar senha</span><input type="password" required autocomplete="new-password" value={f.senha2} onInput={set('senha2')} /></label>
         </div>
+        <Captcha onToken={setCaptcha} reiniciar={rodada} />
         {erro && <div class="landing-erro" role="alert">{erro}</div>}
         <Btn class="landing-btn" type="submit" carregando={carregando}>Criar cadastro</Btn>
       </>}
@@ -172,10 +185,15 @@ function FormRecuperar({ irPara }: { irPara: (a: Aba) => void }) {
   const [msg, setMsg] = useState('');
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const [rodada, setRodada] = useState(0);
   const enviar = async (e: Event) => {
-    e.preventDefault(); setMsg(''); setErro(''); setCarregando(true);
-    const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: location.origin + '/perfil' });
+    e.preventDefault(); setMsg(''); setErro('');
+    if (CHAVE_CAPTCHA && !captcha) { setErro('Confirme que você não é um robô.'); return; }
+    setCarregando(true);
+    const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: location.origin + '/perfil', captchaToken: captcha ?? undefined });
     setCarregando(false);
+    setRodada((n) => n + 1);
     if (error) setErro(msgErro(error));
     else setMsg('Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.');
   };
@@ -183,6 +201,7 @@ function FormRecuperar({ irPara }: { irPara: (a: Aba) => void }) {
     <form class="landing-form" onSubmit={enviar}>
       <p class="landing-nota">Informe seu e-mail para receber o link de redefinição de senha.</p>
       <label><span>E-mail</span><input type="email" required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></label>
+      <Captcha onToken={setCaptcha} reiniciar={rodada} />
       {msg && <div class="landing-ok" role="status">{msg}</div>}
       {erro && <div class="landing-erro" role="alert">{erro}</div>}
       <Btn class="landing-btn" type="submit" carregando={carregando}>Enviar link</Btn>

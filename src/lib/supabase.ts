@@ -18,6 +18,8 @@ export function msgErro(e: unknown): string {
   if (/Password should be at least/i.test(m)) return 'A senha deve ter pelo menos 8 caracteres.';
   if (/row-level security/i.test(m)) return 'Você não tem permissão para esta operação.';
   if (/duplicate key/i.test(m)) return 'Registro já existente (duplicado).';
+  if (/update or delete on table .* violates foreign key constraint/i.test(m))
+    return 'Não é possível excluir: o registro está em uso (acompanhamentos, medições ou resultados oficiais de algum tribunal). Inative-o em vez de excluir.';
   if (/Database error saving new user/i.test(m)) return 'Não foi possível concluir o cadastro. Se você recebeu um convite, entre pelo link enviado por e-mail; senão, verifique o tribunal selecionado.';
   if (/Failed to fetch|NetworkError/i.test(m)) return 'Falha de conexão. Verifique sua internet.';
   // Mensagens do Supabase Auth (chegam em inglês)
