@@ -622,6 +622,8 @@ TOC = []   # (nível, id, título)
 
 
 def h(nivel, ident, titulo, classe=""):
+    import re
+    titulo = re.sub(r"^((?:\d+|A)(?:\.\d+)*) ", r"\1. ", titulo)   # "4.1 Título" -> "4.1. Título"
     TOC.append((nivel, ident, titulo))
     return f'<h{nivel} id="{ident}" class="{classe}">{e(titulo)}</h{nivel}>'
 
@@ -1186,7 +1188,7 @@ def apendice_a():
             rq27 = RQ27_DE.get(c)
             tot = sum((it["pontos"].get("estadual") or 0) for it in rq["itens"])
             out.append(f'<div class="ap" id="ap-{c}">')
-            out.append(f'<h4>{ROT[c][0]} · {e(rq["referencia"])} – {e(rq["titulo"])}</h4>')
+            out.append(f'<h4>{ROT[c][0]}. {e(rq["referencia"])} – {e(rq["titulo"])}</h4>')
             meta = [f"Código: {c}", f"Pontuação (Justiça Estadual): {tot}", f"Normas: {e(rq.get('normas') or '–')}"]
             if rq27:
                 meta.append(f"2027: {rq27['codigo']} ({pts27(rq27)} pts)")
