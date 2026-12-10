@@ -57,6 +57,7 @@ Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unid
 27. `027_ciclos_medicao.sql` – **medição do período** e **fonte de cada critério**. `criterios.fonte` (manual, DataJud ou sistema do tribunal, definida pelo admin) e `acompanhamentos.fonte` (o gestor troca para `tribunal`); `certames.medicao_periodicidade` (quinzenal: dia 15 e último dia do mês; mensal: último dia) e `medicao_prazo_dias`; `ciclos_medicao` (gerados por `gerar_ciclos_medicao`), `ciclo_envios`, `ciclo_reaberturas`; regras em `medicoes_quinzenais` (a unidade só registra no período aberto, na data de referência, e não digita a pontuação de critério automático) e cópia da última medição do mês para `medicoes`; fila `emails_fila` + rotina diária `processar_ciclos_medicao` (pg_cron) e Edge Function `enviar-emails` (Gmail). RPCs `medicao_ciclo`, `ciclos_tribunal`, `enviar_medicao_ciclo`, `reabrir_ciclo`, `lembrar_pendentes`.
 
 25. `025_indicadores.sql` – **indicador de cada item**: `criterio_indicadores` (nome, unidade, tipo `faixas` | `sim_nao` | `manual`, sentido, casas decimais, fonte, observação, conferência) e `criterio_faixas` (faixas de pontuação por ramo: mínimo/máximo com inclusão, pontos; pontos vazios = máximo do item). As medições mensais e quinzenais ganham `valor_indicador`, `valor_esperado`, `pontuacao_calculada`, `ajuste_manual` e `justificativa_ajuste`: sem ajuste, o banco calcula a pontuação e a expectativa pela faixa (`pontuar_indicador`); com ajuste, vale a pontuação informada, com justificativa obrigatória. `recalcular_indicador` (admin) refaz as medições depois de mudar faixas; `copiar_certame` leva indicador e faixas para a nova edição.
+28. `028_coleta_datajud.sql` – `datajud_coletas`: cada execução do coletor da API Pública do DataJud (verificação da chave ou coleta), com o valor de cada indicador e se foi gravado na medição. Escrita só pela chave de serviço; leitura pelos membros do tribunal. Ver “Coleta automática pela API Pública do DataJud”.
 26. `026_indicadores_2027.sql` – indicador e faixas dos 148 itens de 2027 (102 por faixas, 44 sim/não, 2 manuais), gerados por `scripts/gerar-indicadores.py 2027` a partir das regras e dos parâmetros por ramo de `supabase/data/premio_2027.json`; registro conferível em `supabase/data/indicadores_2027.json`.
 
 > `020a` a `020e` vieram de uma branch paralela (com os números 014 a 018, já usados aqui) e estão aplicadas no banco; ficam entre 020 e 021 porque 021 e 022 usam `resultados_oficiais.tipo` (020d) e os certames 2019–2021 (020a–020c).
@@ -236,6 +237,28 @@ Modelo CSV em **Importar resultados › Baixar modelo**. Colunas: `codigo; compe
 (aceita .xlsx, .csv ou colar do Excel; competência em `2026-08`, `08/2026` ou `ago/2026`).
 Nos itens com indicador por faixas basta o valor: a pontuação e a expectativa saem das faixas (sim/não aceita `1/0`, `sim/não`, `atendido`).
 `pontuacao` e `expectativa_final` só são necessárias nos itens sem faixas (tipo `manual` ou sem indicador).
+
+## Coleta automática pela API Pública do DataJud
+**Pronta e desligada**: em 10/12/2026 a chave pública publicada pelo CNJ respondia 401 (*api key has been invalidated*).
+`scripts/coletar-datajud.py` mede pela API Pública 8 itens do art. 12 (I, a.1, a.2, a.3, c.1, c.5 e d.2; III, a e b), validando
+classes, assuntos, movimentos e complementos tabelados pela TPU oficial (`supabase/data/tpu/tpu.json`, gerado por
+`scripts/gerar-tpu.py` a partir do dump do SGT/CNJ). Os demais itens do DataJud dependem de dados que a API Pública não publica
+(partes, sigilosos, CPF do magistrado, classe do movimento, complementos identificadores) ou da parametrização do CNJ
+(`python3 scripts/coletar-datajud.py itens` lista cada um com o motivo). Os valores são aproximações: a API não traz processos sigilosos.
+```bash
+python3 scripts/coletar-datajud.py verificar --tribunal TJSC          # testa a chave (sai com 3 se não vale)
+python3 scripts/coletar-datajud.py coletar --tribunal TJSC --saida rel.json   # amostra aleatória de 100 mil processos
+python3 -m unittest discover -s scripts/tests                          # testes do coletor (sem rede)
+```
+Com `--gravar` (variáveis `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`) a execução fica em `datajud_coletas` e, nos critérios cuja
+fonte é **DataJud**, o valor do indicador entra na medição do período aberto (a pontuação sai das faixas). Critérios com fonte Manual
+não são alterados. A chave pode ser trocada sem mexer no código: variável `DATAJUD_API_KEY` ou `config_sistema.datajud_api_key`.
+O agendamento está em `.github/workflows/coleta-datajud.yml` (diário; só coleta com período aberto e uma vez por período).
+**Para ligar quando a API voltar:** (1) teste a chave com `verificar` (ou rode o workflow manualmente, que por padrão só verifica);
+(2) no GitHub, crie os segredos `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` e as variáveis `DATAJUD_TRIBUNAIS` (ex.: `TJSC`) e
+`DATAJUD_COLETA_ATIVA=true`; (3) em Administração › Critérios do certame, defina a fonte **DataJud** nos 8 itens; (4) confira a
+primeira coleta com o Painel de Qualidade de Dados do CNJ. A situação aparece no cartão do indicador de cada item e em
+Medição do período › Fonte dos critérios.
 
 ## Indicador e pontuação automática
 Cada item tem um **indicador** (o que se mede e em que unidade) e **faixas de pontuação** por ramo, cadastrados em

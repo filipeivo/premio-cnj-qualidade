@@ -9,6 +9,8 @@ import { pendenciasValidacao } from '../lib/validacao';
 import { normNumero } from '../lib/planilha';
 import { enquadrar, faixasDoRamo, fmtValor, indicadorCalcula, pontosDaFaixa, rotuloFaixa, textoProxima, TIPO_INDICADOR } from '../lib/indicador';
 import type { Acompanhamento, Criterio, CriterioIndicador, Historico, Medicao, MedicaoQuinzenal, Situacao } from '../lib/types';
+import { coletavelDatajud, useColetaDatajud } from '../lib/datajud';
+import { ColetaDoItem } from '../components/ColetaDatajud';
 import { Btn, CardRecolhivel, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, TagsUnidades, toast } from '../components/ui';
 import { HistoricoPontuacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
@@ -39,6 +41,10 @@ export default function CriterioDetalhe() {
 
   // todas as unidades do tribunal (sigla e nome): stakeholders podem ser de qualquer unidade
   const listaUni = useAsync(async () => (tribunal ? getUnidadesTribunal(tribunal.id).catch(() => []) : []), [tribunal?.id]);
+
+  // coleta automática pela API Pública do DataJud (só itens que ela permite medir)
+  const itemColetavel = !!est?.criterios.find((x) => x.id === id && coletavelDatajud(x.codigo));
+  const coleta = useColetaDatajud(tribunal?.id, itemColetavel);
 
   const [editAcomp, setEditAcomp] = useState(false);
   const [validando, setValidando] = useState(false);
@@ -170,7 +176,7 @@ export default function CriterioDetalhe() {
         {certame?.url_regulamento && <p style={{ marginTop: 12 }}><a href={certame.url_regulamento} target="_blank" rel="noopener">Regulamento oficial <Icon n="externo" style={{ width: 12, height: 12 }} /></a></p>}
       </CardRecolhivel>
 
-      {ind && <CartaoIndicador c={c} ind={ind} ramo={tribunal?.ramo} max={r.max}
+      {ind && <CartaoIndicador c={c} ind={ind} ramo={tribunal?.ramo} max={r.max} fonte={fonte} coleta={coleta.data}
         ultimo={ultimoValor ? { valor: ultimoValor.valor!, data: ultimoValor.data, quinzenal: ultimoValor.quinzenal, esperado: ultimoValor.esperado } : null} />}
 
       {r.oficial && <CartaoOficial r={r} />}
@@ -296,9 +302,10 @@ export default function CriterioDetalhe() {
 }
 
 /** Indicador do item: valor mais recente, faixa em que caiu, próxima faixa e a tabela de faixas do ramo. */
-function CartaoIndicador({ c, ind, ramo, max, ultimo }: {
+function CartaoIndicador({ c, ind, ramo, max, ultimo, fonte, coleta }: {
   c: Criterio; ind: CriterioIndicador; ramo: string | undefined; max: number;
   ultimo: { valor: number; data: string; quinzenal: boolean; esperado: number | null } | null;
+  fonte: string; coleta: Parameters<typeof ColetaDoItem>[0]['dados'];
 }) {
   const faixas = faixasDoRamo(c, ramo);
   const e = ultimo ? enquadrar(c, ramo, max, ultimo.valor) : null;
@@ -334,6 +341,7 @@ function CartaoIndicador({ c, ind, ramo, max, ultimo }: {
         {ind.fonte && <><dt>Onde obter o valor</dt><dd>{ind.fonte}</dd></>}
       </dl>
       {ind.observacao && <div class="alert info small" style={{ marginTop: 8 }}>{ind.observacao}</div>}
+      <ColetaDoItem codigo={c.codigo} dados={coleta} ind={ind} fonte={fonte} />
       {!ind.revisado_em && <p class="small faint" style={{ marginTop: 8 }}>Faixas extraídas do texto do regulamento; ainda não conferidas pelo administrador.</p>}
     </CardRecolhivel>
   );

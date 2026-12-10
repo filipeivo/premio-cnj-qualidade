@@ -8,6 +8,8 @@ import { dataBR, FONTE, FONTE_CURTA } from '../lib/format';
 import type { CicloResumo, FonteMedicao } from '../lib/types';
 import { Empty, Erro, Loading, NomeCriterio, Seg, toast } from '../components/ui';
 import { Icon } from '../components/icons';
+import { PainelColetaDatajud } from '../components/ColetaDatajud';
+import { useColetaDatajud } from '../lib/datajud';
 
 /** Medição do período: lista dos períodos (quinzenais ou mensais) e, para o gestor, a fonte de cada critério. */
 export default function Medicao() {
@@ -125,6 +127,7 @@ function FontesCriterios() {
   const [local, setLocal] = useState<Record<string, 'tribunal' | null>>({});
   const [filtro, setFiltro] = useState('');
   const [salvando, setSalvando] = useState<string | null>(null);
+  const coleta = useColetaDatajud(tribunal?.id);
 
   if (erro || st.erro) return <Erro msg={erro || st.erro || ''} />;
   if (carregando || st.carregando || !res || !painel || !tribunal) return <Loading />;
@@ -157,6 +160,7 @@ function FontesCriterios() {
         coletar automaticamente do próprio sistema (EPROC, PJe, SAGE, data warehouse). Nos critérios automáticos, a unidade não digita a pontuação:
         registra só a expectativa e o feedback. A leitura da tabela padronizada do tribunal será ligada na etapa de integração.
       </div>
+      {coleta.data !== null && !coleta.carregando && <PainelColetaDatajud dados={coleta.data} />}
       <div class="row wrap">
         <input class="input sm" style={{ width: 260 }} placeholder="Filtrar critérios ou unidade" value={filtro} onInput={(e) => setFiltro((e.target as HTMLInputElement).value)} />
         <span class="badge">Manual: {cont.manual}</span><span class="badge">DataJud: {cont.datajud}</span><span class="badge">Sistema do tribunal: {cont.tribunal}</span>

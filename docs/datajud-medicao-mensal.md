@@ -122,3 +122,24 @@ Verificação feita em 10/12/2026 sobre os itens de `supabase/data/premio_2027.j
 - Itens com nota de apuração em data fixa (`temporalidade = unica`) só se fecham no fim do período. Nos itens de casos novos
   trienais (art. 9º, I), o DataJud entra só com anos já encerrados e basta uma apuração.
 - O painel de qualidade conta movimentos e partes, mas vários itens do art. 12, I contam **processos**: os percentuais podem diferir.
+
+## Coleta pela API Pública: pronta e desligada (10/12/2026)
+
+A coleta automática está implementada e aguarda a API voltar a aceitar a chave pública do CNJ. Os comandos e o passo a passo
+para ligar estão no README, em “Coleta automática pela API Pública do DataJud”.
+
+| Item | Pts (Est.) | Medido pela API Pública |
+|---|---:|---|
+| `DAT.12.I.a1` assuntos válidos | 10 | sim: assunto na TPU, folha ou nível 3+ |
+| `DAT.12.I.a2` movimentos válidos e de último nível | 10 | sim: movimento na TPU e folha (sem as exceções da parametrização) |
+| `DAT.12.I.a3` complementos tabelados válidos | 10 | sim: complemento exigido pela TPU com valor da tabela |
+| `DAT.12.I.c1` remessa com complemento | 10 | sim: `motivo_da_remessa` válido nos movimentos 123 e 982 |
+| `DAT.12.I.c5` sessão do júri com complemento | 10 | sim: `situacao_da_audiencia` válida no movimento 313 |
+| `DAT.12.I.d2` órgão julgador do movimento | 10 | só o preenchimento (a validade no MPM não é pública) |
+| `DAT.12.III.a` unidades com 100% de classes válidas | 10 | sim, por órgão julgador, processos eletrônicos |
+| `DAT.12.III.b` unidades com 99% de assuntos válidos | 10 | sim, por órgão julgador, processos eletrônicos |
+
+Mudou em relação à estimativa inicial: c.2 (classe anterior e nova) e c.3 (tema da suspensão) usam complementos **identificadores**,
+que a API Pública não publica (ela só traz os complementos tabelados); c.4 (medidas protetivas) tramita em sigilo. Os indicadores de
+produtividade (tempos, pendentes líquidos, conciliação, IAD, Metas) dependem da parametrização do CNJ e ficam para uma segunda etapa,
+a ser conferida com o Painel de Estatísticas quando a API voltar.

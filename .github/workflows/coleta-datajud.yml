@@ -1,0 +1,53 @@
+# Coleta automática dos indicadores do Prêmio pela API Pública do DataJud (scripts/coletar-datajud.py).
+# DESLIGADA até a API voltar a aceitar a chave pública do CNJ. Para ligar, em Settings › Secrets and variables › Actions:
+#   variáveis: DATAJUD_COLETA_ATIVA = true · DATAJUD_TRIBUNAIS = TJSC (siglas separadas por espaço)
+#              DATAJUD_API_KEY = chave publicada em datajud-wiki.cnj.jus.br/api-publica/acesso (opcional)
+#   segredos:  SUPABASE_URL · SUPABASE_SERVICE_ROLE_KEY
+# Roda todo dia; o script só coleta quando há período de medição aberto e ainda não coletado.
+name: Coleta DataJud (API Pública)
+
+on:
+  schedule:
+    - cron: '23 10 * * *'   # 07:23 em Brasília
+  workflow_dispatch:
+    inputs:
+      tribunais: { description: 'Siglas (espaço entre elas)', required: false, default: '' }
+      apenas_verificar: { description: 'Só testar a chave da API', type: boolean, default: true }
+
+permissions:
+  contents: read
+
+jobs:
+  coletar:
+    if: github.event_name == 'workflow_dispatch' || vars.DATAJUD_COLETA_ATIVA == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DATAJUD_API_KEY: ${{ vars.DATAJUD_API_KEY }}
+      TRIBUNAIS: ${{ inputs.tribunais || vars.DATAJUD_TRIBUNAIS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Testes do coletor
+        run: python3 -m unittest discover -s scripts/tests
+      - name: Coleta
+        run: |
+          [ -n "$TRIBUNAIS" ] || { echo "Defina a variável DATAJUD_TRIBUNAIS (ex.: TJSC)."; exit 1; }
+          GRAVAR=""; [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_SERVICE_ROLE_KEY" ] && GRAVAR="--gravar"
+          falhou=0
+          for t in $TRIBUNAIS; do
+            if [ "${{ inputs.apenas_verificar }}" = "true" ]; then
+              python3 scripts/coletar-datajud.py verificar --tribunal "$t" $GRAVAR || echo "::warning::$t: chave da API Pública não aceita"
+            else
+              rc=0; python3 scripts/coletar-datajud.py coletar --tribunal "$t" $GRAVAR --saida "coleta-$t.json" || rc=$?
+              [ $rc -eq 3 ] && echo "::warning::$t: chave da API Pública não aceita (coleta adiada)"
+              [ $rc -ne 0 ] && [ $rc -ne 3 ] && falhou=1
+            fi
+          done
+          exit $falhou
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: relatorios-coleta-datajud, path: 'coleta-*.json', if-no-files-found: ignore, retention-days: 90 }

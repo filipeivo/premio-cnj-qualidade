@@ -9,3 +9,4 @@ dist
 supabase/data/resultados_oficiais/
 # acompanhamento importado das planilhas internas dos tribunais (não versionar)
 supabase/data/acompanhamentos/
+__pycache__/
