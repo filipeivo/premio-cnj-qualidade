@@ -14,8 +14,6 @@ export interface Tribunal {
 export interface Certame {
   id: string; ano: number; nome: string; portaria: string | null; url_regulamento: string | null;
   data_inicio: string; data_fim: string; ativo: boolean; observacoes?: string | null;
-  /** medição do período: quinzenal (dia 15 e último dia do mês) ou mensal (último dia), aberta por N dias */
-  medicao_periodicidade?: 'quinzenal' | 'mensal'; medicao_prazo_dias?: number;
 }
 export interface Selo {
   id: string; certame_id: string; nome: string; percentual_minimo: number; ordem: number;
@@ -120,7 +118,7 @@ export interface Acompanhamento {
   stakeholders?: string[] | null;   // unidades que participam do fomento do critério
   validado_em?: string | null;      // validação do gestor do Prêmio (bloqueia a unidade)
   validado_por?: string | null;
-  fonte?: 'tribunal' | null;        // escolha do gestor; null = fonte padrão do critério
+  fonte?: FonteMedicao | null;      // escolha do gestor; null = fonte padrão do critério
 }
 /** Valor do indicador registrado na medição; sem ajuste manual, o banco calcula pontuação e expectativa pelas faixas. */
 export interface ValorIndicador {
@@ -147,7 +145,13 @@ export interface CicloMedicao {
 /** Período com a situação no tribunal (RPC ciclos_tribunal). */
 export interface CicloResumo {
   id: string; data_referencia: string; abre_em: string; fecha_em: string;
-  unidades: number; enviados: number; reaberto_ate: string | null;
+  unidades: number; enviados: number; medicoes?: number; reaberto_ate: string | null;
+}
+/** Medição do período no tribunal, definida pelo gestor: quinzenal (dia 15 e último dia do mês) ou mensal
+ *  (todo mês no dia da primeira medição), aberta por N dias a partir da data de referência. */
+export interface MedicaoConfig {
+  certame_id: string; tribunal_id: string; periodicidade: 'quinzenal' | 'mensal'; prazo_dias: number; inicio: string;
+  atualizado_em: string; atualizado_por_nome?: string | null;
 }
 export interface CicloItem {
   criterio_id: string; unidade_id: string; fonte: FonteMedicao; fonte_padrao: FonteMedicao;

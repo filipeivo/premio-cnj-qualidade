@@ -1,5 +1,5 @@
 import { sb } from './supabase';
-import type { Certame, CicloResumo, Criterio, Eixo, Estrutura, Painel, Ramo, Requisito, Selo, SeloConcedido, SeloFaixa, SubPremio, Tribunal, TribunalPorte, Unidade } from './types';
+import type { Certame, CicloResumo, Criterio, MedicaoConfig, Eixo, Estrutura, Painel, Ramo, Requisito, Selo, SeloConcedido, SeloFaixa, SubPremio, Tribunal, TribunalPorte, Unidade } from './types';
 
 const cache = new Map<string, Promise<unknown>>();
 function memo<T>(k: string, f: () => Promise<T>): Promise<T> {
@@ -85,6 +85,6 @@ export const getUnidades = (tribunalId: string) =>
 /** Períodos de medição do certame com a situação no tribunal (gestor: envios das unidades; unidade: o seu). */
 export const getCiclosTribunal = (certameId: string, tribunalId: string) =>
   memo(`painel:ciclos:${certameId}:${tribunalId}`, () =>
-    q<{ hoje: string; ciclos: CicloResumo[] }>(sb.rpc('ciclos_tribunal', { p_certame: certameId, p_tribunal: tribunalId })));
+    q<{ hoje: string; config: MedicaoConfig | null; ciclos: CicloResumo[] }>(sb.rpc('ciclos_tribunal', { p_certame: certameId, p_tribunal: tribunalId })));
 
 export { q };
