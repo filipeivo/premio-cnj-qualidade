@@ -1,0 +1,164 @@
+{
+ "Art5-I|": [
+  "2020.GOV.05.I"
+ ],
+ "Art5-II|": [
+  "2020.GOV.05.II"
+ ],
+ "Art5-III|": [
+  "2020.GOV.05.III.a",
+  "2020.GOV.05.III.b",
+  "2020.GOV.05.III.c",
+  "2020.GOV.05.III.d",
+  "2020.GOV.05.III.e",
+  "2020.GOV.05.III.f",
+  "2020.GOV.05.III.g"
+ ],
+ "Art5-IV|": [
+  "2020.GOV.05.IV.a",
+  "2020.GOV.05.IV.b",
+  "2020.GOV.05.IV.c",
+  "2020.GOV.05.IV.d",
+  "2020.GOV.05.IV.e",
+  "2020.GOV.05.IV.f"
+ ],
+ "Art5-V|": [
+  "2020.GOV.05.V.a",
+  "2020.GOV.05.V.b",
+  "2020.GOV.05.V.c",
+  "2020.GOV.05.V.d",
+  "2020.GOV.05.V.e"
+ ],
+ "Art5-VI|": [
+  "2020.GOV.05.VI"
+ ],
+ "Art5-VII|": [
+  "2020.GOV.05.VII.a",
+  "2020.GOV.05.VII.b",
+  "2020.GOV.05.VII.c"
+ ],
+ "Art5-VIII|": [
+  "2020.GOV.05.VIII"
+ ],
+ "Art5-IX|": [
+  "2020.GOV.05.IX.a",
+  "2020.GOV.05.IX.b"
+ ],
+ "Art5-X|": [
+  "2020.GOV.05.X"
+ ],
+ "Art5-XI|": [
+  "2020.GOV.05.XI.a",
+  "2020.GOV.05.XI.b",
+  "2020.GOV.05.XI.c",
+  "2020.GOV.05.XI.d",
+  "2020.GOV.05.XI.e"
+ ],
+ "Art5-XII|": [
+  "2020.GOV.05.XII"
+ ],
+ "Art6-I|": [
+  "2020.PRO.06.I"
+ ],
+ "Art6-II|": [
+  "2020.PRO.06.II"
+ ],
+ "Art6-III|": [
+  "2020.PRO.06.III"
+ ],
+ "Art6-IV|": [
+  "2020.PRO.06.IV"
+ ],
+ "Art6-V|": [
+  "2020.PRO.06.V.m1",
+  "2020.PRO.06.V.m2",
+  "2020.PRO.06.V.m3",
+  "2020.PRO.06.V.m4",
+  "2020.PRO.06.V.m5",
+  "2020.PRO.06.V.m6",
+  "2020.PRO.06.V.m7",
+  "2020.PRO.06.V.m8"
+ ],
+ "Art6-VI|": [
+  "2020.PRO.06.VI"
+ ],
+ "Art6-VII|": [
+  "2020.PRO.06.VII.a",
+  "2020.PRO.06.VII.b",
+  "2020.PRO.06.VII.c"
+ ],
+ "Art6-VIII|": [
+  "2020.PRO.06.VIII"
+ ],
+ "Art6-IX|": [
+  "2020.PRO.06.IX"
+ ],
+ "Art6-X|": [
+  "2020.PRO.06.X"
+ ],
+ "Art6-XI|": [
+  "2020.PRO.06.XI.a",
+  "2020.PRO.06.XI.b1",
+  "2020.PRO.06.XI.b2"
+ ],
+ "Art6-XIII|": [
+  "2020.PRO.06.XII"
+ ],
+ "Art7-I|": [
+  "2020.TRA.07.I"
+ ],
+ "Art7-II|": [
+  "2020.TRA.07.II"
+ ],
+ "Art7-III|": [
+  "2020.TRA.07.III"
+ ],
+ "Art8-I|": [
+  "2020.DAT.08.I.a",
+  "2020.DAT.08.I.b"
+ ],
+ "Art8-II|": [
+  "2020.DAT.08.II"
+ ],
+ "Art8-III|": [
+  "2020.DAT.08.III"
+ ],
+ "Art8-IV|": [
+  "2020.DAT.08.IV"
+ ],
+ "Art8-V|": [
+  "2020.DAT.08.V"
+ ],
+ "Art8-VI|": [
+  "2020.DAT.08.VI.c",
+  "2020.DAT.08.VI.d"
+ ],
+ "Art8-VII|": [
+  "2020.DAT.08.VII.b",
+  "2020.DAT.08.VII.c"
+ ],
+ "Art8-VIII|": [
+  "2020.DAT.08.VIII"
+ ],
+ "Art8-IX|": [
+  "2020.DAT.08.IX"
+ ],
+ "Art8-X|": [
+  "2020.DAT.08.X"
+ ],
+ "Art8-XI|": [
+  "2020.DAT.08.XI.a",
+  "2020.DAT.08.XI.b",
+  "2020.DAT.08.XI.c",
+  "2020.DAT.08.XI.d"
+ ],
+ "Art8-XII|": [
+  "2020.DAT.08.XII"
+ ],
+ "Art8-XIII|": [
+  "2020.DAT.08.XIII"
+ ],
+ "Art8-XIV|": [
+  "2020.DAT.08.XIV"
+ ]
+}

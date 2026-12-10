@@ -6,6 +6,9 @@ Uso:
 Planilha .xlsx (edições 2019–2021): aba BASE com Inciso, Alínea, Nome, Tribunal, Máximo, Pontuação e Comentário; linhas sem máximo
 (“não se aplica”) e linhas repetidas são ignoradas. Se existir supabase/data/mapa_resultados_<ano>.json ({"<Inciso>|<Alínea>": [códigos]}),
 ele define quais itens cada linha cobre; sem o mapa, o requisito é achado pelo artigo e inciso.
+Verificação com a portaria (só planilhas): máximo da linha acima do previsto para o tribunal é reduzido ao da portaria; linha sem
+máximo na planilha, mas aplicável pela portaria, entra com pontuação 0; supabase/data/ajustes_resultados_<ano>.json corrige
+linhas específicas. Todo ajuste fica registrado no campo fonte.
 
 Gera, em pasta_saida (padrão: supabase/data/resultados_oficiais/, fora do controle de versão),
 arquivos SQL idempotentes em lotes de tribunais (resultados_<ano>_NN.sql) e um relatório.
@@ -56,16 +59,17 @@ def ler_xlsx():
     vistos, linhas, ordem = set(), [], Counter()
     for k, r in enumerate(it, 2):
         sig, mx = txt(col(r, 'Tribunal')), col(r, 'Máximo')
-        if not sig or txt(mx) in ('', '-') or tuple(r) in vistos:
+        if not sig or tuple(r) in vistos:
             continue
         vistos.add(tuple(r))
         ordem[sig] += 1
+        vazio = txt(mx) in ('', '-')
         com = txt(col(r, 'Comentário', 'Comentário Final'))
         pt = col(r, 'Pontuação')
         linhas.append({'Tribunal': sig, 'Inciso': txt(col(r, 'Inciso')), 'Alínea': txt(col(r, 'Alínea', 'Alinea')), 'Descrição': txt(col(r, 'Nome')),
-                       'Ordem': ordem[sig], 'Máximo': float(mx) if isinstance(mx, (int, float)) else numero(txt(mx)),
+                       'Ordem': ordem[sig], 'Máximo': float(mx) if isinstance(mx, (int, float)) else (0.0 if vazio else numero(txt(mx))),
                        'Pontuação': float(pt) if isinstance(pt, (int, float)) else numero(txt(pt)),
-                       'Comentário': '' if com in ('0', '-') else com, '_arquivo': ORIGEM.name, '_linha': k})
+                       'Comentário': '' if com in ('0', '-') else com, '_arquivo': ORIGEM.name, '_linha': k, '_xlsx': True, '_vazio': vazio})
     return linhas
 
 
@@ -119,6 +123,9 @@ def main():
     p_mapa = raiz / f'supabase/data/mapa_resultados_{ANO}.json'
     mapa = json.loads(p_mapa.read_text(encoding='utf-8')) if p_mapa.exists() else None
     linhas = ler_xlsx() if ORIGEM.suffix.lower() == '.xlsx' else ler_csvs()
+    p_aj = raiz / f'supabase/data/ajustes_resultados_{ANO}.json'
+    ajustes = {(a['tribunal'], a['inciso'], a.get('alinea', '')): a for a in json.loads(p_aj.read_text(encoding='utf-8'))['ajustes']} if p_aj.exists() else {}
+    fmt = lambda v: str(int(v)) if float(v).is_integer() else str(round(v, 2)).replace('.', ',')
     st, falhas, saida = Counter(), [], {}
     for row in linhas:
         sig = row['Tribunal'].strip(); rm = ramo(sig)
@@ -153,6 +160,24 @@ def main():
         # só os itens que o regulamento aplica a este tribunal (ex.: Metas que não existem no segmento ficam de fora)
         cob = [i for i in cob if mx_modelo(i) is not None] or cob
         maximo, pontos = numero(row['Máximo']), numero(row['Pontuação'])
+        fonte = row['_arquivo']
+        if row.get('_xlsx'):
+            ativos = [i for i in cob if i.get('ativo', True) and mx_modelo(i) is not None]
+            jm = float(sum(mx(i) for i in ativos)) if ativos else None
+            aj = ajustes.get((sig, row['Inciso'], row['Alínea']))
+            if aj:
+                fonte += f" · máximo {fmt(maximo)} → {fmt(aj['maximo'])}: {aj['motivo']}"
+                maximo = float(aj['maximo']); st['máximo ajustado (arquivo de ajustes)'] += 1
+            elif row['_vazio']:
+                if not jm:
+                    continue
+                maximo, pontos = jm, 0.0
+                fonte += ' · sem máximo na planilha; incluída com pontuação 0 porque a portaria aplica o critério ao tribunal'
+                st['linha incluída pela portaria'] += 1
+            elif (jm is None and maximo > 0) or (jm is not None and maximo > jm + 0.001):
+                novo = jm or 0.0
+                fonte += f' · máximo da planilha ({fmt(maximo)}) acima do previsto na portaria para o tribunal; ajustado para {fmt(novo)}'
+                maximo = novo; st['máximo ajustado à portaria'] += 1
         desdobra, origem = None, None
         if len(cob) == 1:
             desdobra, origem = {cob[0]['codigo']: (pontos, maximo)}, 'ficha'
@@ -170,7 +195,7 @@ def main():
         saida.setdefault(sig, []).append(dict(
             inciso=inc, alinea=al, descricao=row['Descrição'].strip(), ordem=int(row.get('Ordem') or row['_linha']),
             maximo=maximo, pontos=pontos, comentario=row['Comentário'].strip() or None, req=req['codigo'] if req else None,
-            itens=[i['codigo'] for i in cob], desdobra=desdobra, origem=origem, fonte=row['_arquivo']))
+            itens=[i['codigo'] for i in cob], desdobra=desdobra, origem=origem, fonte=fonte))
 
     q = lambda s: 'null' if s is None else "'" + str(s).replace("'", "''") + "'"
     n = lambda v: str(int(v)) if float(v).is_integer() else repr(round(v, 2))

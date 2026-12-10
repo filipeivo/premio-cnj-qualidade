@@ -1,0 +1,83 @@
+{
+ "edicao": 2020,
+ "descricao": "Ajustes de máximo por tribunal na planilha de resultados 2020, para reproduzir a pontuação relativa oficial (Vencedores do Prêmio CNJ de Qualidade 2020).",
+ "ajustes": [
+  {
+   "tribunal": "TJAC",
+   "inciso": "Art5-XI",
+   "alinea": "",
+   "maximo": 35.0,
+   "motivo": "alínea (e) do art. 5º, XI não se aplica ao tribunal (sem sistema próprio de notas técnicas), conforme o comentário da ficha"
+  },
+  {
+   "tribunal": "TJBA",
+   "inciso": "Art5-XI",
+   "alinea": "",
+   "maximo": 35.0,
+   "motivo": "alínea (e) do art. 5º, XI tratada como não aplicável: inferido do percentual oficial divulgado pelo CNJ (máximo efetivo 10 pontos menor), sem comentário na ficha"
+  },
+  {
+   "tribunal": "TJMA",
+   "inciso": "Art5-XI",
+   "alinea": "",
+   "maximo": 35.0,
+   "motivo": "alínea (e) do art. 5º, XI não se aplica ao tribunal (sem sistema próprio de notas técnicas), conforme o comentário da ficha"
+  },
+  {
+   "tribunal": "TJPB",
+   "inciso": "Art5-XI",
+   "alinea": "",
+   "maximo": 35.0,
+   "motivo": "alínea (e) do art. 5º, XI não se aplica ao tribunal (sem sistema próprio de notas técnicas), conforme o comentário da ficha"
+  },
+  {
+   "tribunal": "TJRJ",
+   "inciso": "Art5-XI",
+   "alinea": "",
+   "maximo": 35.0,
+   "motivo": "alínea (e) do art. 5º, XI não se aplica ao tribunal (sem sistema próprio de notas técnicas), conforme o comentário da ficha"
+  },
+  {
+   "tribunal": "TJRO",
+   "inciso": "Art5-XI",
+   "alinea": "",
+   "maximo": 35.0,
+   "motivo": "alínea (e) do art. 5º, XI não se aplica ao tribunal (sem sistema próprio de notas técnicas), conforme o comentário da ficha"
+  },
+  {
+   "tribunal": "TJSC",
+   "inciso": "Art5-XI",
+   "alinea": "",
+   "maximo": 35.0,
+   "motivo": "alínea (e) do art. 5º, XI não se aplica ao tribunal (sem sistema próprio de notas técnicas), conforme o comentário da ficha"
+  },
+  {
+   "tribunal": "TJSP",
+   "inciso": "Art5-XI",
+   "alinea": "",
+   "maximo": 35.0,
+   "motivo": "alínea (e) do art. 5º, XI tratada como não aplicável: inferido do percentual oficial divulgado pelo CNJ (máximo efetivo 10 pontos menor), sem comentário na ficha"
+  },
+  {
+   "tribunal": "TJTO",
+   "inciso": "Art5-XI",
+   "alinea": "",
+   "maximo": 35.0,
+   "motivo": "alínea (e) do art. 5º, XI não se aplica ao tribunal (sem sistema próprio de notas técnicas), conforme o comentário da ficha"
+  },
+  {
+   "tribunal": "TRF1",
+   "inciso": "Art5-XI",
+   "alinea": "",
+   "maximo": 35.0,
+   "motivo": "alínea (e) do art. 5º, XI não se aplica ao tribunal (sem sistema próprio de notas técnicas), conforme o comentário da ficha"
+  },
+  {
+   "tribunal": "TRF2",
+   "inciso": "Art5-XI",
+   "alinea": "",
+   "maximo": 35.0,
+   "motivo": "alínea (e) do art. 5º, XI não se aplica ao tribunal (sem sistema próprio de notas técnicas), conforme o comentário da ficha"
+  }
+ ]
+}
