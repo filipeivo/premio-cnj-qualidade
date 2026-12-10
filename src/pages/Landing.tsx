@@ -10,8 +10,10 @@ import { Captcha, CHAVE_CAPTCHA } from '../components/Captcha';
 
 type Aba = 'entrar' | 'cadastrar' | 'recuperar';
 
-/** Certames cadastrados na plataforma (Prêmio CNJ de Qualidade 2019 a 2027, supabase/migrations). */
-const CERTAMES = 9;
+/** Certames do CNJ acompanhados: o Prêmio CNJ de Qualidade e os 7 subprêmios do certame ativo (2027): IDS,
+    iGov-TIC-JUD, IPopRuaJud, Conciliar é Legal, Equidade Racial (Iper), Juízo Verde e Ranking da Transparência.
+    Ao mudar os subprêmios (tabela subpremios), atualize este número. */
+const CERTAMES = 8;
 
 // Selo na frente da sigla do tribunal destacado no mapa (sem atributo style: a CSP bloqueia estilos inline).
 const medalha = (cor: string, aro: string) =>
