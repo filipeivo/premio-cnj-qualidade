@@ -12,6 +12,8 @@ export interface ResultadoCriterio {
   medicoes: PainelMed[];
   unidadeCriterio: string | null;
   unidadeInformacao: string | null;
+  validadoEm: string | null;          // validado pelo gestor do Prêmio (data e hora)
+  validadoPor: string | null;
   requisito: Requisito | null;
   parametros: string | null;          // regra específica do ramo do tribunal
   foraDaBase: boolean;                // "não se aplica" (ou não avaliado no resultado oficial): sai da pontuação máxima
@@ -130,6 +132,8 @@ export function calcular(est: Estrutura, tribunal: TribunalRef | string, painel:
       medicoes: meds,
       unidadeCriterio: a?.unidade_criterio_id ?? null,
       unidadeInformacao: a?.unidade_informacao_id ?? null,
+      validadoEm: a?.validado_em ?? null,
+      validadoPor: a?.validado_por_nome ?? null,
       requisito: c.requisito_id ? reqs.get(c.requisito_id) ?? null : null,
       parametros: c.criterio_ramos.find((x) => x.ramo === t.ramo)?.parametros ?? null,
       foraDaBase: final ? (!of || (of.conjunto ? of.linhaMaximo === 0 : of.maximo === 0)) : a?.situacao === 'nao_se_aplica',

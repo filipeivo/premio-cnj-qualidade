@@ -5,6 +5,7 @@ import { usePainel } from '../lib/usePainel';
 import { sb, msgErro } from '../lib/supabase';
 import { q, invalidar, getUnidadesTribunal } from '../lib/data';
 import { competenciaAtual, dataHoraBR, mesLongo, num, pct, SITUACAO, TEMPORALIDADE } from '../lib/format';
+import { pendenciasValidacao } from '../lib/validacao';
 import type { Acompanhamento, Historico, Medicao, Situacao } from '../lib/types';
 import { Btn, CardRecolhivel, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, TagsUnidades, toast } from '../components/ui';
 import { CriterioMensal } from '../components/charts/charts';
@@ -36,6 +37,7 @@ export default function CriterioDetalhe() {
   const listaUni = useAsync(async () => (tribunal ? getUnidadesTribunal(tribunal.id).catch(() => []) : []), [tribunal?.id]);
 
   const [editAcomp, setEditAcomp] = useState(false);
+  const [validando, setValidando] = useState(false);
   const [editMed, setEditMed] = useState<Partial<Medicao> | null>(null);
   const anosHist = (() => {
     const anos = [...(hist.data?.itens ?? []), ...(hist.data?.requisitos ?? [])].map((h) => h.ano);
@@ -59,9 +61,26 @@ export default function CriterioDetalhe() {
   const acomp = det.data?.acomp ?? null;
   const meds = det.data?.meds ?? [];
   const souResp = papelAtivo === 'usuario' && !!perfil?.unidade_id && r.unidadeCriterio === perfil.unidade_id;
-  const podeEditar = isGestor || souResp;
+  // validado pelo gestor: a unidade não altera mais nada (o banco também bloqueia)
+  const validadoEm = acomp?.validado_em ?? r.validadoEm;
+  const bloqueado = !!validadoEm && !isGestor;
+  const podeEditar = (isGestor || souResp) && !bloqueado;
   const podeManual = c.preenchimento === 'manual' || isGestor;
   const aposSalvar = () => { invalidar('painel:'); det.recarregar(); recarregar(); };
+  const pendencias = pendenciasValidacao({
+    diagnostico: !!acomp?.diagnostico?.trim(), plano: !!acomp?.plano_acao?.trim(), situacao: acomp?.situacao ?? r.situacao,
+    pontuacao: meds.length > 0 || !!r.oficial || (painel.oficiais ?? []).some((o) => o.criterios.includes(c.id)),
+  });
+  const alterarValidacao = async (validar: boolean) => {
+    if (!tribunal) return;
+    if (!validar && !confirm('Desfazer a validação? A unidade responsável voltará a poder alterar o critério.')) return;
+    setValidando(true);
+    const { error } = await sb.rpc(validar ? 'validar_criterio' : 'desfazer_validacao', { p_tribunal: tribunal.id, p_criterio: c.id });
+    setValidando(false);
+    if (error) { toast(msgErro(error), 'error'); return; }
+    toast(validar ? 'Critério validado. A unidade não pode mais alterá-lo.' : 'Validação desfeita.');
+    aposSalvar();
+  };
 
   // pontos em destaque: última medição (acompanhamento); sem medição, o valor do painel
   const ultMed = r.medicoes.length ? r.medicoes[r.medicoes.length - 1] : null;
@@ -81,7 +100,7 @@ export default function CriterioDetalhe() {
 
       <CardRecolhivel id="nome" rotulo="nome do critério"
         titulo={<h1>{c.apelido?.trim() || c.codigo}{c.apelido?.trim() && <span class="muted" style={{ fontWeight: 400 }}> ({c.codigo})</span>}</h1>}
-        acoes={<StatusSituacao s={r.situacao} />}>
+        acoes={<>{validadoEm && <span class="badge validado"><Icon n="check" />Validado</span>}<StatusSituacao s={r.situacao} /></>}>
         <div class="row wrap" style={{ marginBottom: 8 }}>
           {eixo && <span class="badge"><span class="dot" style={{ background: corSerie(eixoI) }} />{eixo.nome}</span>}
           {sub && <span class="badge accent">Sub-prêmio: {sub.nome}</span>}
@@ -92,6 +111,20 @@ export default function CriterioDetalhe() {
         <p>{c.titulo}</p>
         {(c.referencia || r.requisito) && (
           <p class="muted" style={{ marginTop: 4 }}>{c.referencia}{r.requisito && r.requisito.titulo !== c.titulo ? ` · ${r.requisito.titulo}` : ''}{r.requisito?.normas && r.requisito.normas !== '—' ? ` · ${r.requisito.normas}` : ''}</p>
+        )}
+        {validadoEm ? (
+          <div class="alert ok small row wrap" style={{ marginTop: 12, justifyContent: 'space-between', gap: 8 }}>
+            <span>Validado pelo gestor do Prêmio em <b>{dataHoraBR(validadoEm)}</b>{r.validadoPor ? ` por ${r.validadoPor}` : ''}.
+              {isGestor ? ' A unidade responsável não pode mais alterar este critério.' : ' Alterações bloqueadas: para reabrir, fale com o gestor do Prêmio.'}</span>
+            {isGestor && <Btn class="btn sm" carregando={validando} onClick={() => alterarValidacao(false)}>Desfazer validação</Btn>}
+          </div>
+        ) : isGestor && (
+          <div class="alert small row wrap" style={{ marginTop: 12, justifyContent: 'space-between', gap: 8 }}>
+            <span>{pendencias.length ? <>Para validar, falta preencher: <b>{pendencias.join(', ')}</b>.</> : 'Diagnóstico, plano de ação, situação e pontuação preenchidos: pronto para validar.'}</span>
+            <Btn class="btn sm validar" style={{ marginTop: 0 }} carregando={validando} disabled={pendencias.length > 0} onClick={() => alterarValidacao(true)}>
+              <Icon n="check" />Validar critério
+            </Btn>
+          </div>
         )}
       </CardRecolhivel>
 

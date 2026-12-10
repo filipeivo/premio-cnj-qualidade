@@ -35,7 +35,7 @@ export default function Importar() {
     if (r.criterio.referencia && !porCodigo.has(normCodigo(r.criterio.referencia))) porCodigo.set(normCodigo(r.criterio.referencia), r);
     porCodigo.set(normCodigo(r.criterio.codigo), r);
   }
-  const podeNo = (r: ResultadoCriterio) => isGestor || (!!perfil?.unidade_id && r.unidadeCriterio === perfil.unidade_id);
+  const podeNo = (r: ResultadoCriterio) => isGestor || (!!perfil?.unidade_id && r.unidadeCriterio === perfil.unidade_id && !r.validadoEm);
   const importaveis = todos.filter((r) => r.criterio.preenchimento === 'importacao' && podeNo(r));
   const atual = competenciaAtual();
 

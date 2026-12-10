@@ -86,3 +86,23 @@ select x->>'sigla' sigla, x->>'atual' atual, x->>'expectativa' exp, x->>'maximo'
 select count(*) from medicoes; select count(*) from perfis;
 reset role;
 select plano_acao from acompanhamentos where criterio_id='33333333-3333-3333-3333-333333333333';
+
+\echo '=== VALIDAÇÃO PELO GESTOR (020)'
+set role authenticated; set request.jwt.claim.sub = 'cccccccc-0000-0000-0000-000000000001';
+\echo '--- usuário tenta validar (deve falhar)'
+select validar_criterio((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333');
+reset role;
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+\echo '--- gestor valida com situação "não iniciado" (deve falhar listando o que falta)'
+select validar_criterio((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333');
+update acompanhamentos set situacao='em_andamento' where criterio_id='33333333-3333-3333-3333-333333333333';
+select validar_criterio((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333') is not null as validado;
+reset role;
+set role authenticated; set request.jwt.claim.sub = 'cccccccc-0000-0000-0000-000000000001';
+\echo '--- usuário altera plano e medição do critério validado (devem falhar)'
+update acompanhamentos set plano_acao='depois da validação' where criterio_id='33333333-3333-3333-3333-333333333333';
+insert into medicoes (tribunal_id, criterio_id, competencia, pontuacao) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333','2026-07-01',30);
+reset role;
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+select desfazer_validacao((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333');
+reset role;

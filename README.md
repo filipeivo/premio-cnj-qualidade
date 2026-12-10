@@ -16,7 +16,7 @@ sub-prêmios, painéis gráficos e página pública opcional.
 | Perfil | Pode |
 |---|---|
 | Administrador | Tudo: certames, critérios (tabela fato), sub-prêmios, tribunais, aprovação de gestores |
-| Gestor do Prêmio (até 2 por tribunal) | Unidades, usuários (1 por unidade), acompanhamento e medições de todos os critérios do seu tribunal, página pública |
+| Gestor do Prêmio (até 2 por tribunal) | Unidades, usuários (1 por unidade), acompanhamento e medições de todos os critérios do seu tribunal, **validação** de cada critério (bloqueia a unidade; pode desfazer), página pública |
 | Usuário de unidade | Vê e edita **somente** os critérios em que sua unidade é a responsável pelo critério; o painel, a lista, os resultados oficiais e o histórico mostram só esses itens. Ser apenas a “unidade da informação” não dá acesso |
 
 Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unidade acessa itens de outra unidade (testado em `supabase/tests/rls_test.sql`).
@@ -42,6 +42,7 @@ Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unid
 
 18. `018_visao_por_unidade.sql` – visão restrita do usuário de unidade (e do admin no modo usuário): RLS e funções `painel`, `preenchimento_criterios` e `historico_criterio` devolvem só os itens em que a unidade é a responsável pelo critério; resultados oficiais, unidades e responsáveis idem. Gestor e admin continuam vendo o tribunal inteiro.
 19. `019_stakeholders.sql` – stakeholders do critério: `acompanhamentos.stakeholders` (unidades do próprio tribunal, sem repetição; unidade excluída sai da lista) e a RPC `unidades_do_tribunal` (só sigla e nome), usada para escolher as unidades no diagnóstico.
+20. `020_validacao_gestor.sql` – validação do critério pelo gestor: com diagnóstico, plano de ação, situação atual (≠ não iniciado) e pontuação (medição ou resultado oficial), `validar_criterio` grava data/hora e autor (`validado_em`, `validado_por`); a partir daí o usuário da unidade não altera mais o acompanhamento nem as medições (triggers). `desfazer_validacao` reabre. O painel informa a validação de cada critério.
 
 > `005_alternar_perfil.sql` (admin vinculado a um tribunal pode alternar para o perfil de gestor) e `005_historico_granularidade.sql` vieram de branches paralelas; ambas já estão aplicadas e são independentes.
 

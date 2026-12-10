@@ -80,6 +80,8 @@ export interface Acompanhamento {
   meta_pontuacao: number | null; diagnostico: string | null; plano_acao: string | null;
   situacao: Situacao; pontuacao_ano_anterior: number | null; updated_at: string;
   stakeholders?: string[] | null;   // unidades que participam do fomento do critério
+  validado_em?: string | null;      // validação do gestor do Prêmio (bloqueia a unidade)
+  validado_por?: string | null;
 }
 export interface Medicao {
   id: string; tribunal_id: string; criterio_id: string; competencia: string;
@@ -89,6 +91,7 @@ export interface Medicao {
 export interface PainelAcomp {
   criterio_id: string; meta_pontuacao: number | null; situacao: Situacao;
   unidade_criterio_id: string | null; unidade_informacao_id: string | null;
+  validado_em?: string | null; validado_por_nome?: string | null;
 }
 export interface PainelMed { criterio_id: string; competencia: string; pontuacao: number; expectativa_final: number | null }
 /** Linha da ficha avaliativa oficial do CNJ (resultado final), com o desdobramento por item quando inequívoco. */
