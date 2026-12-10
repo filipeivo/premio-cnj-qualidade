@@ -3,33 +3,36 @@ import { useApp, useAsync } from '../../lib/app';
 import { sb, msgErro } from '../../lib/supabase';
 import { q, invalidar } from '../../lib/data';
 import { dataBR } from '../../lib/format';
-import type { Certame, Eixo, Selo } from '../../lib/types';
-import { Btn, Empty, Erro, Field, Loading, Modal, toast, corSelo } from '../../components/ui';
+import type { Certame, Eixo, Ramo, Selo, SeloFaixa } from '../../lib/types';
+import { Btn, Empty, Erro, Field, Loading, Modal, toast } from '../../components/ui';
 import { Icon } from '../../components/icons';
+import SelosCertame from './SelosCertame';
 
 export default function Certames() {
   const { recarregarBase } = useApp();
   const st = useAsync(async () => {
-    const [certames, eixos, selos, ncrit] = await Promise.all([
+    const [certames, eixos, selos, faixas, ramos, ncrit] = await Promise.all([
       q<Certame[]>(sb.from('certames').select('*').order('ano', { ascending: false })),
       q<Eixo[]>(sb.from('eixos').select('*').order('ordem')),
       q<Selo[]>(sb.from('selos').select('*').order('ordem')),
+      q<SeloFaixa[]>(sb.from('selo_faixas').select('*')),
+      q<Ramo[]>(sb.from('ramos').select('*').order('ordem')),
       q<{ certame_id: string }[]>(sb.from('criterios').select('certame_id')),
     ]);
-    return { certames, eixos, selos, ncrit };
+    return { certames, eixos, selos, faixas, ramos, ncrit };
   }, []);
   const [edit, setEdit] = useState<Partial<Certame> | null>(null);
   const [copiar, setCopiar] = useState<Certame | null>(null);
 
   if (st.erro) return <Erro msg={st.erro} />;
   if (st.carregando || !st.data) return <Loading />;
-  const { certames, eixos, selos, ncrit } = st.data;
+  const { certames, eixos, selos, faixas, ramos, ncrit } = st.data;
   const atualizar = () => { invalidar(); st.recarregar(); recarregarBase(); };
 
   return (
     <>
       <div class="page-head">
-        <div><h1>Certames</h1><p>Edições anuais do Prêmio: período, regulamento, eixos e faixas de selo</p></div>
+        <div><h1>Certames</h1><p>Edições anuais do Prêmio: período, regulamento, eixos e faixas de selo por ramo e porte</p></div>
         <button class="btn primary" onClick={() => setEdit({})}><Icon n="mais" />Novo certame</button>
       </div>
       {certames.length ? certames.map((c) => {
@@ -49,9 +52,9 @@ export default function Certames() {
                 <button class="btn sm" onClick={() => setEdit(c)}><Icon n="lapis" />Editar</button>
               </div>
             </div>
-            <div class="grid g2">
+            <div class="grid certame-partes">
               <ListaEixos certameId={c.id} eixos={ex} onChange={atualizar} />
-              <ListaSelos certameId={c.id} selos={sl} onChange={atualizar} />
+              <SelosCertame certameId={c.id} selos={sl} faixas={faixas.filter((f) => sl.some((s) => s.id === f.selo_id))} ramos={ramos} onChange={atualizar} />
             </div>
           </div>
         );
@@ -132,41 +135,6 @@ function ListaEixos({ certameId, eixos, onChange }: { certameId: string; eixos: 
   );
 }
 
-function ListaSelos({ certameId, selos, onChange }: { certameId: string; selos: Selo[]; onChange: () => void }) {
-  const [nome, setNome] = useState('');
-  const [p, setP] = useState('');
-  const add = async () => {
-    if (!nome.trim() || p === '') return;
-    const { error } = await sb.from('selos').insert({ certame_id: certameId, nome: nome.trim(), percentual_minimo: Number(p.replace(',', '.')), ordem: selos.length + 1 });
-    if (error) toast(msgErro(error), 'error'); else { setNome(''); setP(''); onChange(); }
-  };
-  return (
-    <div class="stack" style={{ gap: 8 }}>
-      <h4 class="muted">Selos (percentual mínimo da pontuação máxima)</h4>
-      {selos.map((s) => (
-        <div class="row between" key={s.id}>
-          <span class="row"><i style={{ width: 10, height: 10, borderRadius: 3, background: corSelo(s.nome) }} />{s.nome}</span>
-          <span class="row">
-            <input class="input sm num" style={{ width: 90 }} defaultValue={String(s.percentual_minimo)} aria-label={`Percentual mínimo ${s.nome}`}
-              onChange={async (e) => {
-                const v = Number((e.target as HTMLInputElement).value.replace(',', '.'));
-                const { error } = await sb.from('selos').update({ percentual_minimo: v }).eq('id', s.id);
-                if (error) toast(msgErro(error), 'error'); else { toast('Faixa atualizada.'); onChange(); }
-              }} />%
-            <button class="btn ghost sm icon danger" aria-label="Excluir selo" onClick={async () => {
-              const { error } = await sb.from('selos').delete().eq('id', s.id);
-              if (error) toast(msgErro(error), 'error'); else onChange();
-            }}><Icon n="lixo" /></button>
-          </span>
-        </div>
-      ))}
-      <div class="row"><input class="input sm" placeholder="Selo" value={nome} onInput={(e) => setNome((e.target as HTMLInputElement).value)} />
-        <input class="input sm" style={{ width: 80 }} placeholder="%" value={p} onInput={(e) => setP((e.target as HTMLInputElement).value)} />
-        <button class="btn sm" onClick={add}>Adicionar</button></div>
-    </div>
-  );
-}
-
 function FormCopiar({ origem, certames, onClose, onDone }: { origem: Certame; certames: Certame[]; onClose: () => void; onDone: () => void }) {
   const [dest, setDest] = useState(certames[0]?.id ?? '');
   const [salvando, setSalvando] = useState(false);
@@ -179,7 +147,7 @@ function FormCopiar({ origem, certames, onClose, onDone }: { origem: Certame; ce
   return (
     <Modal titulo={`Copiar estrutura de ${origem.nome}`} onClose={onClose}
       rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} disabled={!dest} onClick={ok}>Copiar</Btn></>}>
-      <p class="muted">Copia eixos, selos, sub-prêmios e critérios (com pontuações por ramo) para um certame vazio. Use para preparar a edição do ano seguinte e depois ajuste as mudanças da nova portaria.</p>
+      <p class="muted">Copia eixos, selos (com as faixas por ramo e porte), sub-prêmios e critérios (com pontuações por ramo) para um certame vazio. Use para preparar a edição do ano seguinte e depois ajuste as mudanças da nova portaria.</p>
       {certames.length ? (
         <Field label="Certame de destino (sem critérios)">
           <select class="select" value={dest} onChange={(e) => setDest((e.target as HTMLSelectElement).value)}>{certames.map((c) => <option value={c.id}>{c.nome}</option>)}</select>
