@@ -162,6 +162,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card-head p { font-size: 12px; color: var(--text-2); margin-top: 2px; }
 .card.flush { padding: 0; overflow: hidden; }
 .card.flush > .card-head { padding: 16px 16px 0; }
+.card-titulo { min-width: 0; }
+.card-titulo h1 { margin: 0; }
+.card-acoes { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.btn.alternar svg { width: 16px; height: 16px; stroke-width: 2.4; }
+.card.recolhido > .card-head { margin-bottom: 0; }
+.card.flush.recolhido > .card-head { padding-bottom: 16px; }
+
+/* pontos em destaque (diagnóstico e plano de ação do critério) */
+.destaque { display: flex; flex-direction: column; gap: 6px; padding: 16px; margin-bottom: 16px; border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--cor, var(--accent)) 10%, transparent); border: 1px solid color-mix(in srgb, var(--cor, var(--accent)) 35%, transparent); }
+.destaque .label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
+.destaque .pontos { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; line-height: 1; }
+.destaque .pontos b { font-size: clamp(44px, 6vw, 64px); font-weight: 700; letter-spacing: -0.04em; color: var(--cor, var(--accent)); font-variant-numeric: tabular-nums; }
+.destaque .pontos span { font-size: 18px; font-weight: 500; color: var(--text-2); }
+.destaque .sub { font-size: 13px; color: var(--text-2); }
+.destaque .prog-cell .bar-track { height: 8px; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 14px;

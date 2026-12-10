@@ -6,7 +6,7 @@ import { sb, msgErro } from '../lib/supabase';
 import { q, invalidar } from '../lib/data';
 import { competenciaAtual, dataHoraBR, mesLongo, num, pct, SITUACAO, TEMPORALIDADE } from '../lib/format';
 import type { Acompanhamento, Historico, Medicao, Situacao } from '../lib/types';
-import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, toast } from '../components/ui';
+import { Btn, CardRecolhivel, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, toast } from '../components/ui';
 import { CriterioMensal } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
@@ -34,9 +34,6 @@ export default function CriterioDetalhe() {
 
   const [editAcomp, setEditAcomp] = useState(false);
   const [editMed, setEditMed] = useState<Partial<Medicao> | null>(null);
-  // card "Responsáveis e histórico": recolhido por padrão; a escolha fica salva no navegador
-  const [histAberto, setHistAberto] = useState(() => { try { return localStorage.getItem('criterio.historico') === 'aberto'; } catch { return false; } });
-  const alternarHist = () => setHistAberto((v) => { try { localStorage.setItem('criterio.historico', v ? 'recolhido' : 'aberto'); } catch { /* */ } return !v; });
   const anosHist = (() => {
     const anos = [...(hist.data?.itens ?? []), ...(hist.data?.requisitos ?? [])].map((h) => h.ano);
     return anos.length ? `histórico ${Math.min(...anos)}–${Math.max(...anos)}` : '';
@@ -61,94 +58,87 @@ export default function CriterioDetalhe() {
   const podeManual = c.preenchimento === 'manual' || isGestor;
   const aposSalvar = () => { invalidar('painel:'); det.recarregar(); recarregar(); };
 
+  // pontos em destaque: última medição (acompanhamento); sem medição, o valor do painel
+  const ultMed = r.medicoes.length ? r.medicoes[r.medicoes.length - 1] : null;
+  const ptsAtual = ultMed ? ultMed.pontuacao : r.atual;
+  const ptsExpect = ultMed ? (ultMed.expectativa_final ?? ultMed.pontuacao) : r.expectativa;
+  const quandoAtual = ultMed ? `última medição · ${mesLongo(ultMed.competencia)}` : r.oficial ? 'resultado oficial' : 'sem medição registrada';
+  const btnEditar = podeEditar ? <button class="btn sm" onClick={() => setEditAcomp(true)}><Icon n="lapis" />Editar</button> : null;
+  const restrito = !det.carregando && !acomp && !podeEditar;
+
   return (
     <>
       <div class="row" style={{ gap: 6 }}>
         <a href="/criterios" class="btn ghost sm"><Icon n="voltar" />Critérios</a>
       </div>
-      <div class="page-head">
-        <div style={{ maxWidth: 860 }}>
-          <div class="row wrap" style={{ marginBottom: 6 }}>
-            {eixo && <span class="badge"><span class="dot" style={{ background: corSerie(eixoI) }} />{eixo.nome}</span>}
-            {sub && <span class="badge accent">Sub-prêmio: {sub.nome}</span>}
-            {subVinculado && <span class="badge accent">Aferido via {subVinculado.nome}</span>}
-            <span class="badge">{TEMPORALIDADE[c.temporalidade]}</span>
-            <span class="badge">{c.preenchimento === 'importacao' ? 'Preenchimento por importação' : 'Preenchimento manual'}</span>
-          </div>
-          <h1>{c.apelido?.trim() || c.codigo}{c.apelido?.trim() && <span class="muted" style={{ fontWeight: 400 }}> ({c.codigo})</span>}</h1>
-          <p>{c.titulo}</p>
-          {(c.referencia || r.requisito) && (
-            <p class="muted">{c.referencia}{r.requisito && r.requisito.titulo !== c.titulo ? ` · ${r.requisito.titulo}` : ''}{r.requisito?.normas && r.requisito.normas !== '—' ? ` · ${r.requisito.normas}` : ''}</p>
-          )}
+
+      {r.oficial && <CartaoOficial r={r} />}
+
+      <CardRecolhivel id="nome" rotulo="nome do critério"
+        titulo={<h1>{c.apelido?.trim() || c.codigo}{c.apelido?.trim() && <span class="muted" style={{ fontWeight: 400 }}> ({c.codigo})</span>}</h1>}
+        acoes={<StatusSituacao s={r.situacao} />}>
+        <div class="row wrap" style={{ marginBottom: 8 }}>
+          {eixo && <span class="badge"><span class="dot" style={{ background: corSerie(eixoI) }} />{eixo.nome}</span>}
+          {sub && <span class="badge accent">Sub-prêmio: {sub.nome}</span>}
+          {subVinculado && <span class="badge accent">Aferido via {subVinculado.nome}</span>}
+          <span class="badge">{TEMPORALIDADE[c.temporalidade]}</span>
+          <span class="badge">{c.preenchimento === 'importacao' ? 'Preenchimento por importação' : 'Preenchimento manual'}</span>
         </div>
-        <StatusSituacao s={r.situacao} />
+        <p>{c.titulo}</p>
+        {(c.referencia || r.requisito) && (
+          <p class="muted" style={{ marginTop: 4 }}>{c.referencia}{r.requisito && r.requisito.titulo !== c.titulo ? ` · ${r.requisito.titulo}` : ''}{r.requisito?.normas && r.requisito.normas !== '—' ? ` · ${r.requisito.normas}` : ''}</p>
+        )}
+      </CardRecolhivel>
+
+      <CardRecolhivel id="descricao" rotulo="descrição" titulo={<h3>Descrição</h3>}>
+        <p class="prose">{c.descricao || '—'}</p>
+        <div class="card-head" style={{ marginTop: 16 }}><h3>Regras de medição</h3></div>
+        <p class="prose">{c.regras || '—'}</p>
+        {r.parametros && <><div class="card-head" style={{ marginTop: 16 }}><h3>Parâmetro do ramo</h3></div><p class="prose">{r.parametros}</p></>}
+        {c.comprovacao && <><div class="card-head" style={{ marginTop: 16 }}><h3>Forma de comprovação</h3></div><p class="prose">{c.comprovacao}</p></>}
+        {c.periodo_texto && <><div class="card-head" style={{ marginTop: 16 }}><h3>Período de referência</h3></div><p class="prose">{c.periodo_texto}</p></>}
+        {r.requisito?.teto != null && <p class="small muted">Teto do requisito {r.requisito.referencia}: {num(r.requisito.teto)} pts (soma dos itens limitada).</p>}
+        {r.foraDaBase && <div class="alert info small">Marcado como “não se aplica”: este item está fora da pontuação máxima do tribunal.</div>}
+        {c.nota && <div class="alert info small" style={{ marginTop: 12 }}>{c.nota}</div>}
+        {(sub?.regras || subVinculado?.regras) && <><div class="card-head" style={{ marginTop: 16 }}><h3>Regras do sub-prêmio</h3></div><p class="prose">{sub?.regras || subVinculado?.regras}</p></>}
+        {certame?.url_regulamento && <p style={{ marginTop: 12 }}><a href={certame.url_regulamento} target="_blank" rel="noopener">Regulamento oficial <Icon n="externo" style={{ width: 12, height: 12 }} /></a></p>}
+      </CardRecolhivel>
+
+      <div class="grid g2 topo">
+        <CardRecolhivel id="diagnostico" rotulo="diagnóstico" titulo={<h3>Diagnóstico</h3>} sub={`Situação atual: ${SITUACAO[r.situacao]}`} acoes={btnEditar}>
+          <div class="destaque" style={{ '--cor': 'var(--s1)' }}>
+            <span class="label">Pontuação atual</span>
+            <div class="pontos"><b>{num(ptsAtual)}</b><span>/ {num(r.max)} pts</span></div>
+            <ProgressCell valor={ptsAtual} max={r.max} />
+            <span class="sub">{quandoAtual}</span>
+          </div>
+          {det.carregando ? <Loading /> : restrito
+            ? <p class="muted">Detalhes visíveis apenas para o gestor e a unidade responsável.</p>
+            : <p class="prose">{acomp?.diagnostico || <span class="faint">Diagnóstico não registrado</span>}</p>}
+        </CardRecolhivel>
+        <CardRecolhivel id="plano" rotulo="plano de ação" titulo={<h3>Plano de ação</h3>} sub="Para atingimento da meta" acoes={btnEditar}>
+          <div class="destaque" style={{ '--cor': 'var(--s7)' }}>
+            <span class="label">Expectativa de pontuação</span>
+            <div class="pontos"><b>{num(ptsExpect)}</b><span>/ {num(r.max)} pts</span></div>
+            <ProgressCell valor={ptsExpect} max={r.max} cor="var(--s7)" />
+            <span class="sub">{r.meta != null
+              ? `Meta do tribunal: ${num(r.meta)} pts · ${ptsExpect >= r.meta ? 'expectativa atinge a meta' : `faltam ${num(r.meta - ptsExpect)} pts na expectativa`}`
+              : 'Meta do tribunal não definida'}</span>
+          </div>
+          {det.carregando ? <Loading /> : restrito
+            ? <p class="muted">Detalhes visíveis apenas para o gestor e a unidade responsável.</p>
+            : <p class="prose">{acomp?.plano_acao || <span class="faint">Plano de ação não registrado</span>}</p>}
+        </CardRecolhivel>
       </div>
 
-      {r.oficial ? <CartaoOficial r={r} /> : (
-        <div class="grid g4">
-          <div class="card kpi"><span class="label">Pontuação atual</span><span class="value">{num(r.atual)}</span><span class="sub">{r.ultima ? mesLongo(r.ultima) : 'sem medição'}</span></div>
-          <div class="card kpi"><span class="label">Expectativa final</span><span class="value">{num(r.expectativa)}</span><span class="sub">{pct((r.expectativa / r.max) * 100)} do máximo</span></div>
-          <div class="card kpi"><span class="label">Meta do tribunal</span><span class="value">{num(r.meta)}</span><span class="sub">{r.meta != null ? (r.expectativa >= r.meta ? 'expectativa atinge a meta' : `faltam ${num(r.meta - r.expectativa)} pts na expectativa`) : 'meta não definida'}</span></div>
-          <div class="card kpi"><span class="label">Pontuação máxima</span><span class="value">{num(r.max)}</span><span class="sub"><ProgressCell valor={r.atual} max={r.max} /></span></div>
-        </div>
-      )}
-
-      <div class="card">
-        <div class="card-head"><div><h3>Pontuação mensal</h3><p>Medições por competência, expectativa de pontuação final e meta</p></div></div>
+      <CardRecolhivel id="grafico" rotulo="pontuação mensal" titulo={<h3>Pontuação mensal</h3>} sub="Medições por competência, expectativa de pontuação final e meta">
         <CriterioMensal r={r} meses={mesesCertame} />
-      </div>
+      </CardRecolhivel>
 
-      <div class="grid g2">
-        <div class="card">
-          <div class="card-head"><h3>Descrição</h3></div>
-          <p class="prose">{c.descricao || '—'}</p>
-          <div class="card-head" style={{ marginTop: 16 }}><h3>Regras de medição</h3></div>
-          <p class="prose">{c.regras || '—'}</p>
-          {r.parametros && <><div class="card-head" style={{ marginTop: 16 }}><h3>Parâmetro do ramo</h3></div><p class="prose">{r.parametros}</p></>}
-          {c.comprovacao && <><div class="card-head" style={{ marginTop: 16 }}><h3>Forma de comprovação</h3></div><p class="prose">{c.comprovacao}</p></>}
-          {c.periodo_texto && <><div class="card-head" style={{ marginTop: 16 }}><h3>Período de referência</h3></div><p class="prose">{c.periodo_texto}</p></>}
-          {r.requisito?.teto != null && <p class="small muted">Teto do requisito {r.requisito.referencia}: {num(r.requisito.teto)} pts (soma dos itens limitada).</p>}
-          {r.foraDaBase && <div class="alert info small">Marcado como “não se aplica”: este item está fora da pontuação máxima do tribunal.</div>}
-          {c.nota && <div class="alert info small" style={{ marginTop: 12 }}>{c.nota}</div>}
-          {(sub?.regras || subVinculado?.regras) && <><div class="card-head" style={{ marginTop: 16 }}><h3>Regras do sub-prêmio</h3></div><p class="prose">{sub?.regras || subVinculado?.regras}</p></>}
-          {certame?.url_regulamento && <p style={{ marginTop: 12 }}><a href={certame.url_regulamento} target="_blank" rel="noopener">Regulamento oficial <Icon n="externo" style={{ width: 12, height: 12 }} /></a></p>}
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <div><h3>Diagnóstico e plano de ação</h3><p>Situação atual: {SITUACAO[r.situacao]}</p></div>
-            {podeEditar && <button class="btn sm" onClick={() => setEditAcomp(true)}><Icon n="lapis" />Editar</button>}
-          </div>
-          {det.carregando ? <Loading /> : acomp || podeEditar ? (
-            <div class="stack">
-              <div><h4 class="muted" style={{ marginBottom: 4 }}>Diagnóstico inicial</h4><p class="prose">{acomp?.diagnostico || <span class="faint">Não registrado</span>}</p></div>
-              <div><h4 class="muted" style={{ marginBottom: 4 }}>Plano de ação</h4><p class="prose">{acomp?.plano_acao || <span class="faint">Não registrado</span>}</p></div>
-            </div>
-          ) : <p class="muted">Detalhes visíveis apenas para o gestor e a unidade responsável.</p>}
-        </div>
-      </div>
-
-      {indicadoresSub && indicadoresSub.criterios.length > 0 && (
-        <div class="card flush">
-          <div class="card-head"><div><h3>Indicadores do {indicadoresSub.nome}</h3><p>Critérios próprios do sub-prêmio que compõem este item</p></div></div>
-          <div class="table-wrap"><table class="t">
-            <thead><tr><th>Indicador</th><th>Alcance</th><th class="n">Atual</th><th class="n">Expectativa</th></tr></thead>
-            <tbody>{indicadoresSub.criterios.map((s) => (
-              <tr class="click" onClick={() => { location.href = '/criterios/' + s.criterio.id; }}>
-                <td><NomeCriterio c={s.criterio} /><span class="sub">{s.criterio.titulo}</span></td>
-                <td><ProgressCell valor={s.atual} max={s.max} /></td>
-                <td class="n num">{num(s.atual)} / {num(s.max)}</td><td class="n num">{num(s.expectativa)}</td>
-              </tr>))}</tbody>
-          </table></div>
-        </div>
-      )}
-
-      <div class="card flush">
-        <div class="card-head">
-          <div><h3>Medições mensais e feedbacks</h3><p>{meds.length} registro(s)</p></div>
-          {podeEditar && (podeManual
-            ? <button class="btn primary sm" onClick={() => setEditMed({ competencia: proximaCompetencia(meds, mesesCertame) })}><Icon n="mais" />Registrar medição</button>
-            : <a class="btn sm" href="/importar"><Icon n="upload" />Importar resultados</a>)}
-        </div>
+      <CardRecolhivel id="medicoes" rotulo="medições mensais e feedbacks" flush titulo={<h3>Medições mensais e feedbacks</h3>} sub={`${meds.length} registro(s)`}
+        acoes={podeEditar && (podeManual
+          ? <button class="btn primary sm" onClick={() => setEditMed({ competencia: proximaCompetencia(meds, mesesCertame) })}><Icon n="mais" />Registrar medição</button>
+          : <a class="btn sm" href="/importar"><Icon n="upload" />Importar resultados</a>)}>
         {c.preenchimento === 'importacao' && <div style={{ padding: '0 16px 12px' }}><div class="alert info small">Critério configurado para preenchimento por importação de tabela{isGestor ? ' — o gestor pode corrigir manualmente.' : '.'}</div></div>}
         {det.carregando ? <Loading /> : meds.length ? (
           <div class="table-wrap"><table class="t">
@@ -175,37 +165,41 @@ export default function CriterioDetalhe() {
             </tbody>
           </table></div>
         ) : <Empty icone="calendario">{podeEditar || acomp ? 'Nenhuma medição registrada.' : 'Os feedbacks deste critério são visíveis apenas para o gestor e a unidade responsável.'}</Empty>}
-      </div>
+      </CardRecolhivel>
 
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h3 id="resp-hist-titulo">Responsáveis e histórico</h3>
-            <p>{[r.unidadeCriterio ? `Unidade do critério: ${uni.get(r.unidadeCriterio)?.sigla}` : 'Unidade do critério não definida', anosHist].filter(Boolean).join(' · ')}</p>
-          </div>
-          <button type="button" class="btn ghost sm" aria-expanded={histAberto} aria-controls="resp-hist" onClick={alternarHist}>
-            <Icon n={histAberto ? 'menos' : 'mais'} />{histAberto ? 'Recolher' : 'Expandir'}
-          </button>
-        </div>
-        {histAberto && (
-          <div id="resp-hist" class="grid g2" role="region" aria-labelledby="resp-hist-titulo">
+      {indicadoresSub && indicadoresSub.criterios.length > 0 && (
+        <CardRecolhivel id="subpremio" rotulo={`indicadores do ${indicadoresSub.nome}`} flush titulo={<h3>Indicadores do {indicadoresSub.nome}</h3>} sub="Critérios próprios do sub-prêmio que compõem este item">
+          <div class="table-wrap"><table class="t">
+            <thead><tr><th>Indicador</th><th>Alcance</th><th class="n">Atual</th><th class="n">Expectativa</th></tr></thead>
+            <tbody>{indicadoresSub.criterios.map((s) => (
+              <tr class="click" onClick={() => { location.href = '/criterios/' + s.criterio.id; }}>
+                <td><NomeCriterio c={s.criterio} /><span class="sub">{s.criterio.titulo}</span></td>
+                <td><ProgressCell valor={s.atual} max={s.max} /></td>
+                <td class="n num">{num(s.atual)} / {num(s.max)}</td><td class="n num">{num(s.expectativa)}</td>
+              </tr>))}</tbody>
+          </table></div>
+        </CardRecolhivel>
+      )}
+
+      <CardRecolhivel id="historico" rotulo="responsáveis e histórico" inicial={false} titulo={<h3>Responsáveis e histórico</h3>}
+        sub={[r.unidadeCriterio ? `Unidade do critério: ${uni.get(r.unidadeCriterio)?.sigla}` : 'Unidade do critério não definida', anosHist].filter(Boolean).join(' · ')}>
+        <div class="grid g2">
+          <dl class="dl">
+            <dt>Unidade do critério</dt><dd>{r.unidadeCriterio ? `${uni.get(r.unidadeCriterio)?.sigla} — ${uni.get(r.unidadeCriterio)?.nome}` : <span class="faint">não definida</span>}</dd>
+            <dt>Unidade da informação</dt><dd>{r.unidadeInformacao ? `${uni.get(r.unidadeInformacao)?.sigla} — ${uni.get(r.unidadeInformacao)?.nome}` : <span class="faint">não definida</span>}</dd>
+            <dt>Unidade de medida</dt><dd>{c.unidade_medida}</dd>
+            <dt>Ano anterior (informado)</dt><dd>{acomp?.pontuacao_ano_anterior != null ? num(acomp.pontuacao_ano_anterior) + ' pts' : <span class="faint">—</span>}</dd>
+            {c.codigo_anterior && <><dt>ID no ano anterior</dt><dd class="num">{c.codigo_anterior}</dd></>}
+            {acomp && <><dt>Atualizado em</dt><dd>{dataHoraBR(acomp.updated_at)}</dd></>}
+          </dl>
+          {(hist.data?.itens?.length || hist.data?.requisitos?.length) ? (
             <dl class="dl">
-              <dt>Unidade do critério</dt><dd>{r.unidadeCriterio ? `${uni.get(r.unidadeCriterio)?.sigla} — ${uni.get(r.unidadeCriterio)?.nome}` : <span class="faint">não definida</span>}</dd>
-              <dt>Unidade da informação</dt><dd>{r.unidadeInformacao ? `${uni.get(r.unidadeInformacao)?.sigla} — ${uni.get(r.unidadeInformacao)?.nome}` : <span class="faint">não definida</span>}</dd>
-              <dt>Unidade de medida</dt><dd>{c.unidade_medida}</dd>
-              <dt>Ano anterior (informado)</dt><dd>{acomp?.pontuacao_ano_anterior != null ? num(acomp.pontuacao_ano_anterior) + ' pts' : <span class="faint">—</span>}</dd>
-              {c.codigo_anterior && <><dt>ID no ano anterior</dt><dd class="num">{c.codigo_anterior}</dd></>}
-              {acomp && <><dt>Atualizado em</dt><dd>{dataHoraBR(acomp.updated_at)}</dd></>}
+              {(hist.data?.itens ?? []).map((h) => <><dt>Item · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo}</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
+              {(hist.data?.requisitos ?? []).filter((h) => h.codigo !== r.requisito?.codigo).map((h) => <><dt>Requisito · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo} · {h.itens} item(ns)</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
             </dl>
-            {(hist.data?.itens?.length || hist.data?.requisitos?.length) ? (
-              <dl class="dl">
-                {(hist.data?.itens ?? []).map((h) => <><dt>Item · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo}</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
-                {(hist.data?.requisitos ?? []).filter((h) => h.codigo !== r.requisito?.codigo).map((h) => <><dt>Requisito · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo} · {h.itens} item(ns)</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
-              </dl>
-            ) : <p class="small faint">Sem histórico de edições anteriores.</p>}
-          </div>
-        )}
-      </div>
+          ) : <p class="small faint">Sem histórico de edições anteriores.</p>}
+        </div>
+      </CardRecolhivel>
 
       {editAcomp && tribunal && (
         <FormAcompanhamento tribunalId={tribunal.id} criterioId={c.id} max={r.max} acomp={acomp} unidades={painel.unidades} gestor={isGestor}
@@ -230,11 +224,8 @@ function CartaoOficial({ r }: { r: import('../lib/score').ResultadoCriterio }) {
   const o = r.oficial!;
   const grupo = o.alinea !== '-' ? `${o.inciso}, ${o.alinea}` : o.inciso;
   return (
-    <div class="card">
-      <div class="card-head">
-        <div><h3>Resultado final oficial (CNJ)</h3><p>Ficha avaliativa · {grupo}{o.descricao ? ` · ${o.descricao}` : ''}</p></div>
-        <span class="badge accent">final</span>
-      </div>
+    <CardRecolhivel id="oficial" rotulo="resultado final oficial" titulo={<h3>Resultado final oficial (CNJ)</h3>}
+      sub={`Ficha avaliativa · ${grupo}${o.descricao ? ` · ${o.descricao}` : ''}`} acoes={<span class="badge accent">final</span>}>
       <div class="grid g3">
         {o.conjunto ? (
           <div class="kpi"><span class="label">Nota publicada para o conjunto</span><span class="value">{num(o.linhaPontuacao)} / {num(o.linhaMaximo)}</span>
@@ -251,7 +242,7 @@ function CartaoOficial({ r }: { r: import('../lib/score').ResultadoCriterio }) {
       </div>
       <h4 class="muted" style={{ margin: '12px 0 4px' }}>Comentário do CNJ</h4>
       <p class="prose" style={{ whiteSpace: 'pre-wrap' }}>{o.comentario || <span class="faint">Sem comentário.</span>}</p>
-    </div>
+    </CardRecolhivel>
   );
 }
 

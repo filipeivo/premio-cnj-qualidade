@@ -149,3 +149,36 @@ export function Btn({ carregando, children, ...p }: ButtonHTMLAttributes<HTMLBut
     </button>
   );
 }
+
+// ---------- Card recolhível: botão + / − no canto; a escolha fica salva no navegador ----------
+export function CardRecolhivel({ id, titulo, rotulo, sub, acoes, inicial = true, flush, children }: {
+  id: string;                    // chave do estado salvo (localStorage "criterio.<id>") e base dos ids de acessibilidade
+  titulo: ComponentChildren;     // conteúdo do cabeçalho (sempre visível)
+  rotulo: string;                // nome do card para o leitor de tela ("Recolher <rotulo>")
+  sub?: ComponentChildren;
+  acoes?: ComponentChildren;     // botões à direita, antes do + / −
+  inicial?: boolean;             // aberto por padrão?
+  flush?: boolean;
+  children: ComponentChildren;
+}) {
+  const chave = 'criterio.' + id;
+  const [aberto, setAberto] = useState(() => {
+    try { const v = localStorage.getItem(chave); return v ? v === 'aberto' : inicial; } catch { return inicial; }
+  });
+  const alternar = () => setAberto((v) => { try { localStorage.setItem(chave, v ? 'recolhido' : 'aberto'); } catch { /* */ } return !v; });
+  return (
+    <section class={'card recolhivel' + (flush ? ' flush' : '') + (aberto ? '' : ' recolhido')} aria-labelledby={id + '-titulo'}>
+      <div class="card-head">
+        <div class="card-titulo" id={id + '-titulo'}>{titulo}{sub && <p>{sub}</p>}</div>
+        <div class="card-acoes">
+          {acoes}
+          <button type="button" class="btn sm icon alternar" aria-expanded={aberto} aria-controls={id + '-corpo'}
+            aria-label={(aberto ? 'Recolher ' : 'Expandir ') + rotulo} title={aberto ? 'Recolher' : 'Expandir'} onClick={alternar}>
+            <Icon n={aberto ? 'traco' : 'mais'} />
+          </button>
+        </div>
+      </div>
+      {aberto && <div id={id + '-corpo'} class="card-corpo">{children}</div>}
+    </section>
+  );
+}
