@@ -232,11 +232,11 @@ npm run dev
 
 Implantação: aplicar `025_indicadores.sql` a `028_medicao_por_tribunal.sql`; publicar `supabase/functions/enviar-emails` com os segredos `SMTP_USER` e `SMTP_PASS` (senha de app do Gmail do sistema; porta 465) e gravar em `config_sistema` as chaves `emails_url` (URL da função) e `emails_chave` (chave anon).
 
-## Importação mensal
-Modelo CSV em **Importar resultados › Baixar modelo**. Colunas: `codigo; competencia; valor_indicador; valor_esperado; pontuacao; expectativa_final; feedback` (`codigo` aceita o ID anual ou a referência legal, ex.: `Art. 9º, I, a`)
-(aceita .xlsx, .csv ou colar do Excel; competência em `2026-08`, `08/2026` ou `ago/2026`).
-Nos itens com indicador por faixas basta o valor: a pontuação e a expectativa saem das faixas (sim/não aceita `1/0`, `sim/não`, `atendido`).
-`pontuacao` e `expectativa_final` só são necessárias nos itens sem faixas (tipo `manual` ou sem indicador).
+## Formas de registro da medição
+Não há importação por planilha. A pontuação de cada critério entra por uma de três fontes, definida no critério (administrador) e ajustável pelo gestor:
+- **Manual**: a unidade registra na tela da medição do período;
+- **Sistema do tribunal**: leitura automática da view padronizada do tribunal (integração em construção);
+- **DataJud**: coleta automática pela API do CNJ, quando a chave voltar a funcionar.
 
 ## Indicador e pontuação automática
 Cada item tem um **indicador** (o que se mede e em que unidade) e **faixas de pontuação** por ramo, cadastrados em

@@ -226,8 +226,8 @@ function Cabecalho({ tribunal, unidade, nome, certame, periodo, extra }: { tribu
         <p>{nome} — {certame} ({periodo}){extra ? ` · ${extra}` : ''}</p>
       </div>
       <div class="row no-print">
-        <a class="btn" href="/importar">Importar resultados</a>
-        <a class="btn primary" href="/criterios">Registrar medições</a>
+        <a class="btn" href="/criterios">Critérios</a>
+        <a class="btn primary" href="/medicao">Medição do período</a>
       </div>
     </div>
   );

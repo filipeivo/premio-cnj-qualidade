@@ -17,7 +17,6 @@ const Publico = lazy(() => import('./pages/Publico'));
 const Confirmar = lazy(() => import('./pages/Confirmar'));
 const Criterios = lazy(() => import('./pages/Criterios'));
 const CriterioDetalhe = lazy(() => import('./pages/CriterioDetalhe'));
-const Importar = lazy(() => import('./pages/Importar'));
 const Unidades = lazy(() => import('./pages/Unidades'));
 const Usuarios = lazy(() => import('./pages/Usuarios'));
 const TribunalConfig = lazy(() => import('./pages/TribunalConfig'));
@@ -96,7 +95,8 @@ function Rotas() {
     <Route path="/criterios/:id" component={CriterioDetalhe} />,
     <Route path="/medicao" component={Medicao} />,
     <Route path="/medicao/:id" component={MedicaoCiclo} />,
-    <Route path="/importar" component={Importar} />,
+    // não há importação por planilha: a medição é manual (tela do período), pela view do tribunal ou pelo DataJud
+    <Route path="/importar" component={() => <Redirecionar para="/medicao" />} />,
     <Route path="/unidades" component={Unidades} />,
     <Route path="/usuarios" component={Usuarios} />,
     <Route path="/tribunal" component={TribunalConfig} />,
