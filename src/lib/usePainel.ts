@@ -1,7 +1,7 @@
 import { useMemo } from 'preact/hooks';
 import { useApp, useAsync } from './app';
-import { getEstrutura, getPainel } from './data';
-import { calcular, type Resultado } from './score';
+import { getEstrutura, getPainel, getSeloConcedido } from './data';
+import { calcular, porteNaEdicao, type Resultado } from './score';
 import type { Estrutura, Painel } from './types';
 import { mesesEntre } from './format';
 
@@ -13,8 +13,9 @@ export function usePainel() {
   const unidade = soUnidade ? perfil?.unidade_id ?? null : null;
   const st = useAsync(async () => {
     if (!certame || !tribunal) return null;
-    const [est, painel] = await Promise.all([getEstrutura(certame.id), getPainel(certame.id, tribunal.id)]);
-    return { est, painel };
+    const [est, painel, concedido] = await Promise.all([
+      getEstrutura(certame.id), getPainel(certame.id, tribunal.id), getSeloConcedido(certame.id, tribunal.id).catch(() => null)]);
+    return { est, painel, concedido };
   }, [certame?.id, tribunal?.id]);
 
   const est = useMemo(() => {
@@ -28,9 +29,11 @@ export function usePainel() {
 
   const res = useMemo(() => {
     if (!est || !st.data || !tribunal) return null;
-    const r: Resultado = calcular(est, { ramo: tribunal.ramo, sigla: tribunal.sigla, porte: tribunal.porte }, st.data.painel);
+    const porte = porteNaEdicao(est, tribunal.id, tribunal.porte);
+    const r: Resultado = calcular(est, { ramo: tribunal.ramo, sigla: tribunal.sigla, porte }, st.data.painel,
+      soUnidade ? null : st.data.concedido);
     return r;
-  }, [est, st.data, tribunal?.ramo, tribunal?.sigla, tribunal?.porte]);
+  }, [est, st.data, soUnidade, tribunal?.id, tribunal?.ramo, tribunal?.sigla, tribunal?.porte]);
 
   const mesesCertame = useMemo(
     () => (certame ? mesesEntre(certame.data_inicio, certame.data_fim) : []),

@@ -18,10 +18,24 @@ export interface Selo {
   /** preenchido quando o limiar vem de uma faixa do Art. 14 (ramo/porte): exige pontuação estritamente acima */
   faixa?: SeloFaixa | null;
 }
-/** Faixa de selo por categoria (Art. 14): acima de X%, ou até a N-ésima colocação com piso Y%. */
+/** Faixa de selo por categoria (ramo + porte).
+ *  Com piso (2024 em diante): acima de X% OU até a N-ésima colocação com Y% ou mais.
+ *  Sem piso (até 2023 e Excelência): até a N-ésima colocação E acima de X% (sem colocação: só o limiar).
+ *  escopo = onde a colocação é contada: categoria (ramo + porte), ramo inteiro ou todos os tribunais (geral). */
 export interface SeloFaixa {
   id: string; selo_id: string; ramo: string; porte: string | null;
   acima_de: number; colocacao: number | null; piso: number | null; dispositivo: string | null;
+  escopo?: 'categoria' | 'ramo' | 'geral';
+}
+/** Porte do tribunal na edição (Justiça em Números indicado no regulamento). */
+export interface TribunalPorte { certame_id: string; tribunal_id: string; porte: 'pequeno' | 'medio' | 'grande'; fonte: string | null }
+/** Selo concedido no resultado final oficial: apurado pelo regulamento (colocação, limiar, piso e porte) ou conferido na lista do CNJ. */
+export interface SeloConcedido {
+  certame_id: string; tribunal_id: string;
+  selo_id: string | null;             // concedido (null = sem selo); com lista oficial do CNJ, vale a lista
+  selo_apurado_id: string | null;     // pela regra do regulamento sobre a ficha oficial
+  percentual: number; colocacao: number; concorrentes: number; categoria: string; regra: string | null;
+  origem: 'apuracao' | 'cnj'; fonte: string | null; observacao: string | null;
 }
 export interface Eixo { id: string; certame_id: string; nome: string; descricao: string | null; ordem: number }
 export interface SubPremio {
@@ -107,6 +121,7 @@ export interface Painel {
 }
 export interface Estrutura {
   certame: Certame; eixos: Eixo[]; selos: Selo[]; selo_faixas: SeloFaixa[]; subpremios: SubPremio[];
+  portes?: TribunalPorte[];
   requisitos: Requisito[]; criterios: Criterio[];
 }
 export interface HistoricoLinha {
