@@ -9,7 +9,7 @@ tribunal) e um relatório <ano>_<sigla>_relatorio.md com o mapeamento ID da plan
 O que é gravado (as unidades responsáveis já atribuídas NÃO são alteradas):
   acompanhamentos  meta_pontuacao      ← DIAGNÓSTICOS "Expectativa Final (B)"
                    diagnostico         ← "Avaliação da Situação Atual (C)", pontuação no diagnóstico (A), stakeholders (E),
-                                         observação da MATRIZ, "DIAGNÓSTICO FINAL" e o histórico quinzenal integral das medições
+                                         observação da MATRIZ e "DIAGNÓSTICO FINAL" (os reports quinzenais ficam só nas medições)
                    plano_acao          ← "Plano de Ação (D)" + "PLANO DE AÇÃO PRÊMIO <ano+1>"
                    stakeholders        ← "Stakeholders (E)" do diagnóstico + "Stakeholders" da MATRIZ, só os nomes que
                                          correspondem a unidades cadastradas (ver UNIDADE_ALIAS); sem a unidade responsável;
@@ -331,23 +331,6 @@ for cod in ITENS:
             continue
         vistos.add(t)
         diagnostico.append(f'{r_}\n{t}' if r_ else t)
-
-    # histórico quinzenal integral (sem repetições consecutivas)
-    hist, ant = [], None
-    for q in quinzenas:
-        reps = ' | '.join(f'{(p[1] or p[0]) + ": " if varias else ""}{linha_unica(t)}' for p, t in q['reps'] if t) or 'sem report'
-        chave = (q['pts'], q['exp'], reps)
-        if ant and ant['chave'] == chave:
-            ant['fim'] = q['data']
-            continue
-        ant = {'chave': chave, 'ini': q['data'], 'fim': q['data']}
-        hist.append(ant)
-    if hist:
-        linhas = []
-        for h in hist:
-            per = f'{h["ini"]:%d/%m}' if h['ini'] == h['fim'] else f'{h["ini"]:%d/%m} a {h["fim"]:%d/%m}'
-            linhas.append(f'• {per}/{ANO}: {fmt(h["chave"][0])} pts (expectativa {fmt(h["chave"][1])}) — {h["chave"][2]}')
-        diagnostico.append('Histórico das medições quinzenais (planilha MEDICOES):\n' + '\n'.join(linhas))
 
     # ---- plano de ação
     planos = []
