@@ -1,11 +1,11 @@
--- Fixture da equivalência app × banco (D10): TJSC, certame 2027, todos os itens, situações e medições variadas
+-- Fixture da equivalência app × banco (D10): um tribunal (variável sigla), certame 2027, todos os itens, situações e medições variadas
 -- (determinísticas, pelo hash do código). Gera um JSON com a estrutura do certame (como getEstrutura), o painel do
--- gestor (RPC painel) e a linha do TJSC em resultados_publicos. Lido por src/lib/equivalencia.test.ts.
--- Uso (banco recém-migrado, sem outros dados de teste): psql -v saida=<arquivo.json> -f equivalencia.sql
+-- gestor (RPC painel) e a linha do tribunal em resultados_publicos. Lido por src/lib/equivalencia.test.ts.
+-- Uso (banco recém-migrado, sem outros dados de teste): psql -v sigla=TJSC -v saida=<arquivo.json> -f equivalencia.sql
 \set QUIET 1
 \set ON_ERROR_STOP 1
 select id as cert from certames where ano = 2027 \gset
-select id as trib from tribunais where sigla = 'TJSC' \gset
+select id as trib from tribunais where sigla = :'sigla' \gset
 
 insert into unidades (tribunal_id, nome, sigla) values (:'trib', 'Unidade de equivalência', 'EQV') on conflict do nothing;
 insert into acompanhamentos (tribunal_id, criterio_id, unidade_criterio_id, situacao)
@@ -25,8 +25,8 @@ select :'trib', k.id, m::date,
 on conflict do nothing;
 update tribunais set pagina_publica = true where id = :'trib';
 
--- gestor do TJSC: o painel sai com as permissões reais
-insert into auth.users (id, email, raw_user_meta_data) values ('eeeeeeee-0000-0000-0000-000000000001', 'eqv@tjsc.jus.br',
+-- gestor do tribunal: o painel sai com as permissões reais
+insert into auth.users (id, email, raw_user_meta_data) values ('eeeeeeee-0000-0000-0000-000000000001', 'eqv@teste.jus.br',
   jsonb_build_object('nome', 'Gestor EQV', 'papel', 'gestor', 'tribunal_id', :'trib')) on conflict do nothing;
 update perfis set status = 'ativo' where id = 'eeeeeeee-0000-0000-0000-000000000001';
 
@@ -36,7 +36,7 @@ set request.jwt.claim.sub = 'eeeeeeee-0000-0000-0000-000000000001';
 \pset format unaligned
 \o :saida
 select jsonb_build_object(
-  'tribunal', (select jsonb_build_object('ramo', ramo, 'sigla', sigla, 'porte', porte) from tribunais where id = :'trib'),
+  'tribunal', (select jsonb_build_object('id', id, 'ramo', ramo, 'sigla', sigla, 'porte', porte) from tribunais where id = :'trib'),
   'estrutura', jsonb_build_object(
     'certame', (select to_jsonb(c) from certames c where c.id = :'cert'),
     'eixos', (select coalesce(jsonb_agg(to_jsonb(e) order by e.ordem), '[]') from eixos e where e.certame_id = :'cert'),
@@ -52,6 +52,6 @@ select jsonb_build_object(
         'criterio_faixas', coalesce((select jsonb_agg(to_jsonb(f)) from criterio_faixas f where f.criterio_id = k.id), '[]'))
       order by k.ordem, k.codigo) from criterios k where k.certame_id = :'cert')),
   'painel', painel(:'cert', :'trib'),
-  'publico', (select x from jsonb_array_elements(resultados_publicos(:'cert')) x where x->>'sigla' = 'TJSC'));
+  'publico', (select x from jsonb_array_elements(resultados_publicos(:'cert')) x where x->>'sigla' = :'sigla'));
 \o
 reset role;

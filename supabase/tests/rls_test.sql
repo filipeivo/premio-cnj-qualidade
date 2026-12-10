@@ -153,7 +153,7 @@ select pontuacao, expectativa_final from medicoes
  where criterio_id = '33333333-3333-3333-3333-333333333333' and competencia = date_trunc('month', current_date)::date;
 
 -- exceção do TJSC no critério A: máximo 25 (o ramo estadual tem 50)
-insert into criterio_tribunais (criterio_id, tribunal_sigla, pontuacao_maxima, motivo) values ('33333333-3333-3333-3333-333333333333','TJSC',25,'teste');
+insert into criterio_tribunais (criterio_id, tribunal_id, pontuacao_maxima, motivo) values ('33333333-3333-3333-3333-333333333333',(select id from tribunais where sigla='TJSC'),25,'teste');
 set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
 \echo '--- quinzenal acima do máximo do tribunal (deve falhar: máxima 25)'
 insert into medicoes_quinzenais (tribunal_id, criterio_id, data, pontuacao) values ((select id from tribunais where sigla='TJSC'),'33333333-3333-3333-3333-333333333333','2026-02-15',40);

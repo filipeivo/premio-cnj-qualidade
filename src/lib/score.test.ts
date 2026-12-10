@@ -22,13 +22,18 @@ const med = (criterio_id: string, competencia: string, pontuacao: number, expect
 
 describe('máximo do item para o tribunal', () => {
   const c = crit('a', { maximos: { estadual: 10, superiores: 6 }, criterio_tribunais: [
-    { criterio_id: 'a', tribunal_sigla: 'STJ', pontuacao_maxima: 4, motivo: null },
-    { criterio_id: 'a', tribunal_sigla: 'TSE', pontuacao_maxima: null, motivo: 'não se aplica' }] } as never);
-  it('exceção do tribunal prevalece sobre o ramo; exceção vazia = não se aplica', () => {
-    expect(maxCriterio(c, { ramo: 'estadual', sigla: 'TJSC' })).toBe(10);
-    expect(maxCriterio(c, { ramo: 'superiores', sigla: 'STJ' })).toBe(4);
-    expect(maxCriterio(c, { ramo: 'superiores', sigla: 'TSE' })).toBeNull();
-    expect(maxCriterio(c, { ramo: 'trabalho', sigla: 'TRT1' })).toBeNull();
+    { criterio_id: 'a', tribunal_id: 'stj', pontuacao_maxima: 4, motivo: null },
+    { criterio_id: 'a', tribunal_id: 'tse', pontuacao_maxima: null, motivo: 'não se aplica' }] } as never);
+  it('exceção do tribunal (pelo id) prevalece sobre o ramo; exceção vazia = não se aplica', () => {
+    expect(maxCriterio(c, { ramo: 'estadual', id: 'tjsc', sigla: 'TJSC' })).toBe(10);
+    expect(maxCriterio(c, { ramo: 'superiores', id: 'stj', sigla: 'STJ' })).toBe(4);
+    expect(maxCriterio(c, { ramo: 'superiores', id: 'tse', sigla: 'TSE' })).toBeNull();
+    expect(maxCriterio(c, { ramo: 'superiores', id: 'tst', sigla: 'TST' })).toBe(6);
+    expect(maxCriterio(c, { ramo: 'trabalho', id: 'trt1', sigla: 'TRT1' })).toBeNull();
+  });
+  it('banco ainda sem a 032: exceção pela sigla', () => {
+    const antigo = crit('b', { maximos: { superiores: 6 }, criterio_tribunais: [{ criterio_id: 'b', tribunal_sigla: 'STJ', pontuacao_maxima: 4, motivo: null }] } as never);
+    expect(maxCriterio(antigo, { ramo: 'superiores', id: 'stj', sigla: 'STJ' })).toBe(4);
   });
 });
 

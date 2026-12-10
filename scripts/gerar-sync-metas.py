@@ -35,7 +35,7 @@ for ano, inc in ((2026, 'IV'), (2025, 'V')):
             L.append(f"insert into criterio_ramos (criterio_id, ramo, pontuacao_maxima, parametros) values (v_k, {q(ramo)}, {n(pts)}, {q(i['parametros'].get(ramo))});")
         L.append('delete from criterio_tribunais where criterio_id = v_k;')
         for sig, v in i['excecoes'].items():
-            L.append(f"insert into criterio_tribunais (criterio_id, tribunal_sigla, pontuacao_maxima, motivo) values (v_k, {q(sig)}, {n(v)}, "
+            L.append(f"insert into criterio_tribunais (criterio_id, tribunal_id, pontuacao_maxima, motivo) values (v_k, (select id from tribunais where sigla = {q(sig)}), {n(v)}, "
                      f"{q('Meta não aplicável a este tribunal (fichas avaliativas do CNJ).' if v is None else 'Pontuação máxima específica do tribunal.')});")
     L.append('end $$;')
 (raiz / 'supabase/migrations/008_metas_por_segmento.sql').write_text('\n'.join(L) + '\n', encoding='utf-8')
