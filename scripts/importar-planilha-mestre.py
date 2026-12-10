@@ -456,17 +456,19 @@ def sql_stakeholders():
         return ''
     return f"""
 -- Stakeholders: nomes da planilha que correspondem a siglas de unidades do tribunal; sem a unidade responsável;
--- acrescenta aos já marcados (não apaga); critério validado pelo gestor não é alterado.
-update acompanhamentos ac set stakeholders = (
-         select coalesce(array_agg(distinct x), '{{}}') from unnest(ac.stakeholders || array(
-           select u.id from unidades u
-            where u.tribunal_id = ac.tribunal_id and upper(u.sigla) = any(select upper(n) from unnest(v.siglas) n)
-              and u.id is distinct from ac.unidade_criterio_id)) x)
+-- acrescenta aos já marcados (não apaga); critério validado pelo gestor não é alterado. Tabela associativa (migração 030).
+insert into acompanhamento_stakeholders (tribunal_id, criterio_id, unidade_id)
+select distinct ac.tribunal_id, ac.criterio_id, u.id
   from (values
 {',\n'.join(vals)}
-  ) as v(codigo, siglas), criterios k, certames c, tribunais t
- where c.ano = {ANO} and k.certame_id = c.id and k.codigo = v.codigo and k.subpremio_id is null
-   and t.sigla = {q(SIGLA)} and ac.tribunal_id = t.id and ac.criterio_id = k.id and ac.validado_em is null;
+  ) as v(codigo, siglas)
+  join certames c on c.ano = {ANO}
+  join criterios k on k.certame_id = c.id and k.codigo = v.codigo and k.subpremio_id is null
+  join tribunais t on t.sigla = {q(SIGLA)}
+  join acompanhamentos ac on ac.tribunal_id = t.id and ac.criterio_id = k.id and ac.validado_em is null
+  join unidades u on u.tribunal_id = ac.tribunal_id and upper(u.sigla) = any(select upper(n) from unnest(v.siglas) n)
+                 and u.id is distinct from ac.unidade_criterio_id
+on conflict do nothing;
 """
 
 n = lambda v: 'null' if v is None else (str(int(v)) if float(v).is_integer() else f'{v:.2f}')

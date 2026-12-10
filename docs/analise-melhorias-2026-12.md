@@ -3,9 +3,16 @@
 Data: 10/12/2026 · Base analisada: branch `claude/gracious-cerf-ffgh1n` (commit `3444f27`), migrações 001 a 027.
 Diagrama do banco: [`esquema-banco.png`](esquema-banco.png) (também em [`esquema-banco.svg`](esquema-banco.svg), com zoom sem perda).
 
-> **Situação:** a etapa "Agora" (S1, S2, S3, S4, S5, D6, P2, S8, além de S6) foi implementada na migração
-> `029_seguranca_convites_medicao.sql`, nas Edge Functions `convidar` (nova) e `enviar-emails`, no front e no `vercel.json`.
-> A implantação segue a ordem descrita no README (“Implantação da 029”). O diagrama retrata o banco até a 027.
+> **Situação (10/12/2026):** as três etapas do plano foram implementadas. O diagrama retrata o banco até a 027.
+>
+> | Etapa | Itens | Onde |
+> |---|---|---|
+> | Agora (em produção) | S1, S2, S3, S4, S5, S6, D6, P2, S8 | `029_seguranca_convites_medicao.sql`, Edge Functions `convidar` e `enviar-emails`, front, `vercel.json` |
+> | Próximo ciclo | P1, P3, P7, D1, D4, U1 (com U2), U4, S9, S10 · P4 já resolvido pela `028_medicao_por_tribunal` | `030_desempenho_integridade_auditoria.sql`, front (modal, critério, perfil, admin) |
+> | Depois | D3, D5, D7, D8, D10, U5, U6, CI e testes · D9 em parte (CI e testes; a renumeração das migrações não foi feita, para manter o histórico já aplicado) | `031_consistencia_dominios_exclusao.sql`, `supabase/tests/`, `src/lib/*.test.ts`, `.github/workflows/ci.yml` |
+>
+> Medido no banco local com 90 tribunais × 148 itens × 12 meses: listar as medições como gestor caiu de 24,6 s para ~10 ms (P1);
+> a página pública, de 3,1 s para 0,6 s sem cache e 0,6 ms com cache, com resultado idêntico (P3).
 
 ## Como foi feito
 - [x] Leitura do README, configuração (Vite, Vercel, TS) e das 33 migrações (esquema, RLS, RPCs, triggers e seeds).

@@ -4,6 +4,7 @@ import { sb, msgErro } from '../lib/supabase';
 import { PAPEL } from '../lib/format';
 import { Btn, Field, toast } from '../components/ui';
 import { TrocaPerfil } from '../components/Shell';
+import { SecaoMfa } from '../components/Mfa';
 
 export default function Perfil() {
   const { perfil, tribunal, tribunais, recarregarPerfil, papelAtivo, podeAlternar, podeUsuario, modoGestor, modoUsuario } = useApp();
@@ -67,6 +68,7 @@ export default function Perfil() {
           <div><Btn class="btn primary" carregando={salvando === 'senha'} type="submit">Alterar senha</Btn></div>
         </form>
       </div>
+      <SecaoMfa />
     </>
   );
 }

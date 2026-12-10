@@ -7,6 +7,7 @@ import { Empty, Erro, Loading, NomeCriterio, SeloChip, StatusSituacao, ProgressC
 import { MedidorSelo, Trajetoria, EixosBullet, RadialCriterios, MapaCalor, BarraSituacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 import { AvisoMedicao } from '../components/AvisoMedicao';
+import { Pendencias } from '../components/Pendencias';
 
 export default function Dashboard() {
   const { tribunal, certame, perfil, isGestor, isAdmin, papelAtivo } = useApp();
@@ -51,6 +52,7 @@ export default function Dashboard() {
         extra={res.final ? 'Resultado final oficial (fichas avaliativas do CNJ)' : ultimaComp ? `Última competência registrada: ${mesLongo(ultimaComp)}` : 'Nenhuma medição registrada ainda'} />
 
       {!res.final && <AvisoMedicao />}
+      {!res.final && <Pendencias res={res} />}
 
       {soUnidade && (
         <div class="alert info small">

@@ -1,0 +1,35 @@
+# Testes a cada push e pull request: tipos e build do app, banco (migrações do zero, RLS e regras com saída de referência)
+# e cálculo da pontuação (unidade e equivalência app × banco).
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: teste
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: teste
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tipos e build
+        run: npm run build
+      - name: Banco (migrações do zero, RLS e regras, fixture da equivalência)
+        run: supabase/tests/rodar.sh
+      - name: Cálculo da pontuação (unidade e equivalência app × banco)
+        run: npx vitest run
