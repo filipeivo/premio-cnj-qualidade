@@ -3,7 +3,7 @@ import { useLocation } from 'preact-iso';
 import { useApp } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { dataBR, mesCurto, num, SITUACAO, TEMPORALIDADE } from '../lib/format';
-import type { ResultadoCriterio } from '../lib/score';
+import { rotuloPontuacao, type ResultadoCriterio } from '../lib/score';
 import { Empty, Erro, Loading, NomeCriterio, ProgressCell, Seg, StatusSituacao } from '../components/ui';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
@@ -31,7 +31,7 @@ export default function Criterios() {
     if (sit) l = l.filter((r) => r.situacao === sit);
     if (uni) l = l.filter((r) => (uni === '-' ? !r.unidadeCriterio : r.unidadeCriterio === uni || r.unidadeInformacao === uni));
     const b = busca.trim().toLowerCase();
-    if (b) l = l.filter((r) => [r.criterio.codigo, r.criterio.apelido, r.criterio.titulo, r.criterio.descricao].join(' ').toLowerCase().includes(b));
+    if (b) l = l.filter((r) => [r.criterio.codigo, r.criterio.referencia, r.criterio.apelido, r.criterio.titulo, r.criterio.descricao, r.requisito?.titulo].join(' ').toLowerCase().includes(b));
     return l;
   }, [res, aba, escopo, eixo, sit, uni, busca, perfil?.unidade_id]);
 
@@ -57,7 +57,7 @@ export default function Criterios() {
       <div class="row wrap">
         <div style={{ position: 'relative', flex: '1 1 220px', maxWidth: 340 }}>
           <Icon n="busca" style={{ position: 'absolute', left: 11, top: 8, width: 15, color: 'var(--text-3)' }} />
-          <input class="input sm" style={{ paddingLeft: 32 }} placeholder="Buscar por código ou título" value={busca} onInput={(e) => setBusca((e.target as HTMLInputElement).value)} aria-label="Buscar" />
+          <input class="input sm" style={{ paddingLeft: 32 }} placeholder="Buscar por ID, artigo ou título" value={busca} onInput={(e) => setBusca((e.target as HTMLInputElement).value)} aria-label="Buscar" />
         </div>
         <select class="select sm" style={{ width: 'auto' }} value={eixo} onChange={(e) => setEixo((e.target as HTMLSelectElement).value)} aria-label="Eixo">
           <option value="">Todos os eixos</option>
@@ -91,14 +91,15 @@ export default function Criterios() {
                       <NomeCriterio c={r.criterio} />
                       {r.criterio.subpremio_id && <span class="badge" style={{ marginLeft: 6 }}>{sub.get(r.criterio.subpremio_id)}</span>}
                       <span class="sub">{r.criterio.titulo}</span>
-                      <span class="sub faint">{TEMPORALIDADE[r.criterio.temporalidade]} · {r.criterio.unidade_medida} · {r.criterio.preenchimento === 'importacao' ? 'importação' : 'manual'}</span>
+                      {r.criterio.referencia && <span class="sub faint">{r.criterio.referencia}{r.requisito && r.requisito.titulo !== r.criterio.titulo ? ` · ${r.requisito.titulo}` : ''}</span>}
+                      <span class="sub faint">{r.foraDaBase ? 'fora da base · ' : ''}{TEMPORALIDADE[r.criterio.temporalidade]} · {r.criterio.unidade_medida} · {r.criterio.preenchimento === 'importacao' ? 'importação' : 'manual'}</span>
                     </td>
                     <td class="nowrap"><span class="status"><i style={{ width: 8, height: 8, borderRadius: 2, background: ei >= 0 ? corSerie(ei) : 'var(--neutral)' }} />{ei >= 0 ? est.eixos[ei].nome : '—'}</span></td>
                     <td class="nowrap">{r.unidadeCriterio ? unidades.get(r.unidadeCriterio)?.sigla ?? '—' : <span class="faint">definir</span>}</td>
                     <td><StatusSituacao s={r.situacao} /></td>
-                    <td><ProgressCell valor={r.atual} max={r.max} cor={ei >= 0 ? corSerie(ei) : undefined} /></td>
-                    <td class="n num nowrap">{num(r.atual)} / {num(r.max)}</td>
-                    <td class="n num">{num(r.expectativa)}{r.meta != null && <span class="sub">meta {num(r.meta)}</span>}</td>
+                    <td><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} cor={ei >= 0 ? corSerie(ei) : undefined} /></td>
+                    <td class="n num nowrap">{(() => { const rot = rotuloPontuacao(r, num); return <>{rot.valor}{rot.sub && <span class="sub">{rot.sub}</span>}</>; })()}</td>
+                    <td class="n num">{r.oficial ? <span class="badge">final CNJ</span> : num(r.expectativa)}{r.meta != null && <span class="sub">meta {num(r.meta)}</span>}</td>
                     <td class="nowrap small muted">{r.ultima ? mesCurto(r.ultima, true) : '—'}</td>
                   </tr>
                 );

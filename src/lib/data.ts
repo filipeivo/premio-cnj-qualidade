@@ -1,5 +1,5 @@
 import { sb } from './supabase';
-import type { Certame, Criterio, Eixo, Estrutura, Painel, Ramo, Selo, SubPremio, Tribunal, Unidade } from './types';
+import type { Certame, Criterio, Eixo, Estrutura, Painel, Ramo, Requisito, Selo, SeloFaixa, SubPremio, Tribunal, Unidade } from './types';
 
 const cache = new Map<string, Promise<unknown>>();
 function memo<T>(k: string, f: () => Promise<T>): Promise<T> {
@@ -19,14 +19,21 @@ export const getTribunais = () => memo('tribunais', () => q<Tribunal[]>(sb.from(
 export const getCertames = () => memo('certames', () => q<Certame[]>(sb.from('certames').select('*').order('ano', { ascending: false })));
 
 export const getEstrutura = (certameId: string) => memo('estrutura:' + certameId, async (): Promise<Estrutura> => {
-  const [certame, eixos, selos, subpremios, criterios] = await Promise.all([
+  const [certame, eixos, selos, subpremios, requisitos, criterios] = await Promise.all([
     q<Certame>(sb.from('certames').select('*').eq('id', certameId).single()),
     q<Eixo[]>(sb.from('eixos').select('*').eq('certame_id', certameId).order('ordem')),
     q<Selo[]>(sb.from('selos').select('*').eq('certame_id', certameId).order('ordem')),
     q<SubPremio[]>(sb.from('subpremios').select('*').eq('certame_id', certameId).order('nome')),
-    q<Criterio[]>(sb.from('criterios').select('*, criterio_ramos(*)').eq('certame_id', certameId).order('ordem').order('codigo')),
+    q<Requisito[]>(sb.from('requisitos').select('*').eq('certame_id', certameId).order('ordem')),
+    q<Criterio[]>(sb.from('criterios').select('*, criterio_ramos(*), criterio_tribunais(*)').eq('certame_id', certameId).order('ordem').order('codigo')),
   ]);
-  return { certame, eixos, selos: selos.map((s) => ({ ...s, percentual_minimo: Number(s.percentual_minimo) })), subpremios, criterios };
+  const faixas = selos.length ? await q<SeloFaixa[]>(sb.from('selo_faixas').select('*').in('selo_id', selos.map((s) => s.id))) : [];
+  return {
+    certame, eixos, subpremios, criterios,
+    selos: selos.map((s) => ({ ...s, percentual_minimo: Number(s.percentual_minimo) })),
+    selo_faixas: faixas.map((f) => ({ ...f, acima_de: Number(f.acima_de), piso: f.piso == null ? null : Number(f.piso) })),
+    requisitos: requisitos.map((r) => ({ ...r, teto: r.teto == null ? null : Number(r.teto) })),
+  };
 });
 
 export const getPainel = (certameId: string, tribunalId: string) =>

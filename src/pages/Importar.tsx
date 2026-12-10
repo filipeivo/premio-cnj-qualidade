@@ -28,7 +28,13 @@ export default function Importar() {
   if (carregando || !res || !tribunal || !certame) return <Loading />;
 
   const todos = [...res.criterios, ...res.subpremios.flatMap((s) => s.criterios)];
-  const porCodigo = new Map(todos.map((r) => [r.criterio.codigo.toLowerCase().replace(/\s+/g, ' ').trim(), r]));
+  // aceita o ID anual (2026.GOV.09.I.a) ou a referência legal (Art. 9º, I, a)
+  const normCodigo = (x: string) => x.toLowerCase().replace(/\s+/g, ' ').trim();
+  const porCodigo = new Map<string, ResultadoCriterio>();
+  for (const r of todos) {
+    if (r.criterio.referencia && !porCodigo.has(normCodigo(r.criterio.referencia))) porCodigo.set(normCodigo(r.criterio.referencia), r);
+    porCodigo.set(normCodigo(r.criterio.codigo), r);
+  }
   const podeNo = (r: ResultadoCriterio) => isGestor || (!!perfil?.unidade_id && (r.unidadeCriterio === perfil.unidade_id || r.unidadeInformacao === perfil.unidade_id));
   const importaveis = todos.filter((r) => r.criterio.preenchimento === 'importacao' && podeNo(r));
   const atual = competenciaAtual();
@@ -43,7 +49,7 @@ export default function Importar() {
     const out: Linha[] = dados.slice(1).map((l, i) => {
       const g = (k: string) => (k in mapa ? l[mapa[k]] : null);
       const codigo = String(g('codigo') ?? '').trim();
-      const r = porCodigo.get(codigo.toLowerCase().replace(/\s+/g, ' '));
+      const r = porCodigo.get(normCodigo(codigo));
       const competencia = normCompetencia(g('competencia'));
       const pontuacao = normNumero(g('pontuacao'));
       const expectativa = normNumero(g('expectativa_final'));
@@ -95,8 +101,8 @@ export default function Importar() {
   const modelo = () => {
     const base = (incluirManuais ? todos.filter(podeNo) : importaveis);
     baixarCSV(`modelo-importacao-${tribunal.sigla}-${atual.slice(0, 7)}.csv`, [
-      ['codigo', 'competencia', 'pontuacao', 'expectativa_final', 'feedback', 'titulo_referencia', 'pontuacao_maxima'],
-      ...base.map((r) => [r.criterio.codigo, atual.slice(0, 7), '', '', '', r.criterio.titulo, r.max]),
+      ['codigo', 'competencia', 'pontuacao', 'expectativa_final', 'feedback', 'referencia_legal', 'titulo_referencia', 'pontuacao_maxima'],
+      ...base.map((r) => [r.criterio.codigo, atual.slice(0, 7), '', '', '', r.criterio.referencia ?? '', r.criterio.titulo, r.max]),
     ]);
   };
 

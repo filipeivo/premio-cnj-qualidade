@@ -1,0 +1,1088 @@
+{
+  "certame": {
+    "nome": "Prêmio CNJ de Qualidade",
+    "ano": 2027,
+    "portaria": "Portaria Presidência CNJ nº 471, de 18/12/2025 (Regulamento do Prêmio CNJ de Qualidade 2026 e 2027), com os Anexos V a VIII (requisitos da premiação de 2027) acrescidos pela Portaria Presidência CNJ nº 554, de 16/11/2026",
+    "portaria_alteradora": {
+      "numero": "554",
+      "data": "2026-11-16",
+      "publicacao": "DJe/CNJ n. 275/2026, de 18/11/2026, p. 2-55",
+      "sei": "15718/2026",
+      "efeitos": "Acresce os Anexos V a VIII (2027) e revoga, a partir de 1/12/2026, os Anexos I a IV (2026); fixa envio de documentos de 1 a 12/7/2027."
+    },
+    "portaria_base": {
+      "numero": "471",
+      "data": "2025-12-18",
+      "sei": "18486/2025"
+    },
+    "url_fonte": "https://atos.cnj.jus.br/files/compilado133804202611236b0441bc80124.pdf",
+    "url_portaria_alteradora": "https://atos.cnj.jus.br/atos/detalhar/7196",
+    "url_portaria_base": "https://atos.cnj.jus.br/atos/detalhar/7218",
+    "data_inicio": "2026-07-01",
+    "data_fim": "2027-06-30",
+    "data_base_apuracao": "2027-06-30",
+    "nota_periodo": "Não há período único: cada requisito tem período próprio (Art. 3º da Portaria 554/2026), todos encerrando em junho/2027 sem sobrepor a edição 2026. A maioria começa em 1/7/2026 ou 1/8/2026; outros: IPopRuaJud desde 1/6/2026, inspeções desde 1/9/2026, BNMP desde 1/10/2026, DJEN/Codex/Domicílio/SEEU/Gestão Participativa de 1/1/2027. Alguns usam bases anuais (Justiça em Números e Balanço da Sustentabilidade ano-base 2026, Metas Nacionais 2026) ou datas posteriores (MPM até 31/7/2027, Ranking da Transparência até ago/2027, iGov-TIC-JUD em 15/9/2027).",
+    "envio_documentos_inicio": "2027-07-01",
+    "envio_documentos_fim": "2027-07-12",
+    "data_divulgacao_resultados": null,
+    "nota_resultados": "O texto lido não fixa data de resultados; o art. 20 da Portaria 471/2025 prevê a outorga anual durante o Encontro Nacional do Poder Judiciário (em 2026, os resultados saíram em 30/11–1/12/2026)."
+  },
+  "selos": [
+    {
+      "ordem": 1,
+      "nome": "Diamante",
+      "regra": "Art. 14 da Portaria 471/2025 (texto integral não lido). Trechos de buscadores indicam: Justiça Estadual de grande porte com pontuação relativa acima de 85,00%, com exceção para o tribunal de maior pontuação se nenhum atingir 85% (piso não confirmado).",
+      "percentual_minimo_estadual": 85.0,
+      "verificado": false
+    },
+    {
+      "ordem": 2,
+      "nome": "Ouro",
+      "regra": "Art. 14 (não lido integralmente). Buscadores indicam, para a Justiça Estadual de grande porte, pontuação relativa acima de 80,00% (redação alterada por errata de jan/2026).",
+      "percentual_minimo_estadual": 80.0,
+      "verificado": false
+    },
+    {
+      "ordem": 3,
+      "nome": "Prata",
+      "regra": "Art. 14 (não lido integralmente). Buscadores indicam, para a Justiça Estadual de grande porte, pontuação relativa acima de 75,00%. Trecho do PDF oficial mostra também um limiar 'superior a 60,00%' de segmento/porte não identificado.",
+      "percentual_minimo_estadual": 75.0,
+      "verificado": false
+    }
+  ],
+  "eixos": [
+    {
+      "ordem": 1,
+      "nome": "Governança",
+      "artigo": "Art. 9º",
+      "anexo": "Anexo V",
+      "pontuacao_maxima_estadual": 825
+    },
+    {
+      "ordem": 2,
+      "nome": "Produtividade",
+      "artigo": "Art. 10",
+      "anexo": "Anexo VI",
+      "pontuacao_maxima_estadual": 780
+    },
+    {
+      "ordem": 3,
+      "nome": "Transparência",
+      "artigo": "Art. 11",
+      "anexo": "Anexo VII",
+      "pontuacao_maxima_estadual": 140
+    },
+    {
+      "ordem": 4,
+      "nome": "Dados e Tecnologia",
+      "artigo": "Art. 12",
+      "anexo": "Anexo VIII",
+      "pontuacao_maxima_estadual": 660
+    }
+  ],
+  "criterios": [
+    {
+      "codigo": "Art. 9º, I",
+      "eixo": "Governança",
+      "titulo": "Priorização do Primeiro Grau de Jurisdição (Res. CNJ 219/2016 e 195/2014)",
+      "descricao": "Avalia se servidores, funções comissionadas/cargos em comissão e orçamento não vinculado estão distribuídos entre os graus proporcionalmente à demanda (casos novos), e se as áreas de apoio indireto respeitam o limite de 30%.",
+      "regras": "Até 85: a) servidores entre graus (20); b) valores de FC/CJ entre graus (20); c) até 30% de servidores no apoio indireto (15); d) até 30% do valor de FC/CJ no apoio indireto (15); e) orçamento não vinculado entre graus, LOA 2027 (15). Tolerância de 1 p.p. em a, b, e; demanda = menor média trienal de casos novos de 1º grau (DataJud); MPM e Justiça em Números na data-base 30/6/2027.",
+      "pontuacao_maxima_estadual": 85,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Militar"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, II",
+      "eixo": "Governança",
+      "titulo": "Gestão Participativa na elaboração das Metas Nacionais (Res. CNJ 221/2016)",
+      "descricao": "Pontua consulta/audiência pública e a participação de magistrados e servidores em reuniões voltadas especificamente à formulação das Metas Nacionais do Poder Judiciário, comprovadas em relatório único padrão CNJ.",
+      "regras": "Até 60: a) consulta pública (15) e audiência pública (15), cumulativas; b) participação em reuniões (30). Estadual: 30 pts se magistrados >10% ou >60 (mín. 15) E servidores >5% ou >400; 15 pts se magistrados >5% a 10% ou >40 (mín. 10) E servidores >1% a 5% ou >80. Atividades de 1/1 a 30/6/2027. Sem lista de presença ou ata: -5% cada.",
+      "pontuacao_maxima_estadual": 60,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "semestral",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, III",
+      "eixo": "Governança",
+      "titulo": "Socioambiental – Índice de Desempenho de Sustentabilidade (IDS)",
+      "descricao": "Mede o desempenho socioambiental do tribunal pelo IDS apurado no Balanço da Sustentabilidade do Poder Judiciário (Res. CNJ 400/2021 e 594/2024), com dados do PLS-Jud.",
+      "regras": "IDS 50,00–59,99% (10); 60,00–69,99% (20); 70,00–74,99% (30); 75,00–79,99% (40); ≥80,00% (50). Balanço publicado em 2027, ano-base 2026. Ausência de dados, inconsistência ou falta de envio de informação exigida via PLS-Jud = perda integral; retificações posteriores não aceitas.",
+      "pontuacao_maxima_estadual": 50,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%",
+      "subpremio": "Balanço da Sustentabilidade do Poder Judiciário (IDS)"
+    },
+    {
+      "codigo": "Art. 9º, IV",
+      "eixo": "Governança",
+      "titulo": "Judicialização da Saúde",
+      "descricao": "Avalia estrutura e ações do tribunal na judicialização da saúde: NatJus, capacitação de magistrados em precedentes vinculantes, unidades especializadas e Semana Nacional da Saúde (Res. CNJ 238/2016, 388/2021, 107/2010; Rec. 146/2023).",
+      "regras": "Até 50 (TRF: 30): a) NatJus emitindo notas técnicas em saúde suplementar (10); b) capacitação de magistrados em precedentes de Direito da Saúde, mín. 12 h-aula (10); c) unidade especializada em saúde pública (10), suplementar (10) ou com competência cumulativa (20), máx. 20; d) Semana Nacional da Saúde 2027 com mutirões e parcerias (10). Períodos: 1/8/2026–30/6/2027; situação em 30/6/2027.",
+      "pontuacao_maxima_estadual": 50,
+      "ramos": [
+        "Estadual",
+        "Federal"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "pontos",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, V",
+      "eixo": "Governança",
+      "titulo": "Prevenção e Enfrentamento do Assédio Moral, Sexual e da Discriminação",
+      "descricao": "Avalia ações da Política de Prevenção e Enfrentamento do Assédio e da Discriminação (Res. CNJ 351/2020): campanha, semana de combate ao assédio e capacitação de chefias e magistrados.",
+      "regras": "Até 40: a) campanha de orientação (10); b) semana de combate ao assédio em maio/2027 com palestra para toda a equipe (10); c) capacitar ≥6,0% dos servidores em cargo de chefia (10); d) capacitar ≥6,0% dos magistrados (10). Capacitação mín. 8 h-aula, de 1/8/2026 a 30/6/2027; base MPM em 30/6/2027.",
+      "pontuacao_maxima_estadual": 40,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "pontos",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, VI",
+      "eixo": "Governança",
+      "titulo": "Gestão de Memória e Gestão Documental (Res. CNJ 324/2020)",
+      "descricao": "Avalia a aplicação dos instrumentos de gestão documental (eliminação com base nos Planos de Classificação e Tabelas de Temporalidade) e a existência de ambientes de preservação da memória institucional.",
+      "regras": "Até 30: a) publicação de ≥2 editais de ciência de eliminação (1/8/2026–10/5/2027) com listagens e termos de eliminação assinados até 30/6/2027, sem pontuação parcial (20); b) ambiente de memória físico (5) e virtual (5), situação em 30/6/2027.",
+      "pontuacao_maxima_estadual": 30,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "pontos",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, VII",
+      "eixo": "Governança",
+      "titulo": "Justiça Restaurativa (Res. CNJ 225/2016)",
+      "descricao": "Avalia a existência de Núcleo de Justiça Restaurativa estruturado, com servidores exclusivos capacitados como facilitadores, e sua efetiva atuação em casos derivados.",
+      "regras": "Até 30: a) ≥1 Núcleo com ≥2 servidores com dedicação exclusiva capacitados como facilitadores, situação em 30/6/2027 (15); b) relatório com ≥6 casos derivados e aceitos para tratamento restaurativo entre 1/8/2026 e 30/6/2027 (15).",
+      "pontuacao_maxima_estadual": 30,
+      "ramos": [
+        "Estadual",
+        "Federal"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "pontos",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, VIII",
+      "eixo": "Governança",
+      "titulo": "Estruturar o Grupo de Monitoramento e Fiscalização (GMF) (Res. CNJ 214/2015)",
+      "descricao": "Verifica se o GMF dos sistemas carcerário e socioeducativo conta com estrutura de apoio administrativo exclusiva e equipe multiprofissional, nos termos do art. 2º da Res. CNJ 214/2015.",
+      "regras": "20 pontos se atender cumulativamente: a) estrutura de apoio administrativo com lotação e atuação exclusiva no GMF; b) equipe multiprofissional (saúde, educação, assistência social). Sem pontuação parcial. Situação em 30/6/2027, comprovada por declaração da área de gestão de pessoas.",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual",
+        "Federal"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "sim/não",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, IX",
+      "eixo": "Governança",
+      "titulo": "Inspeções em unidades e programas de medidas socioeducativas (Res. CNJ 77/2009)",
+      "descricao": "Mede o cumprimento das inspeções judiciais bimestrais em estabelecimentos socioeducativos de meio fechado e semestrais em programas de meio aberto, registradas no CNIUPS dentro do prazo.",
+      "regras": "Até 30: a) meio fechado (20): Cumprimento=(IPr+IFPr/2)/ID nos bimestres de 1/9/2026 a 30/6/2027 (registro até dia 10 do mês seguinte): ≥95% (20); ≥85% e <95% (10); b) meio aberto (10): média do % de municípios inspecionados em 2º sem/2026 e 1º sem/2027, faixas por nº de municípios da UF (ex.: até 100 municípios: ≥50% = 4; ≥70% = 6; ≥90% = 10).",
+      "pontuacao_maxima_estadual": 30,
+      "ramos": [
+        "Estadual"
+      ],
+      "temporalidade": "bimestral",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, X",
+      "eixo": "Governança",
+      "titulo": "Participação Institucional Feminina no Poder Judiciário (Res. CNJ 255/2018 e 525/2023)",
+      "descricao": "Avalia paridade de gênero em promoções por merecimento ao 2º grau, bancas de concurso, cargos da alta administração, designações para cortes eleitorais e ocupação de cargos comissionados por servidoras.",
+      "regras": "Até 45: a) paridade/proporcionalidade nas promoções por merecimento ou ≥40% de desembargadoras de carreira (10); b) paridade em bancas de concurso da magistratura (5); c) paridade em cargos da alta administração (10); d) paridade/proporcionalidade nas designações para cortes eleitorais (10); e) paridade de servidoras em cargos de chefia/assessoramento/comissionados (10, inferido). Período 1/8/2026–30/6/2027; situações em 30/6/2027.",
+      "pontuacao_maxima_estadual": 45,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "sim/não",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XI",
+      "eixo": "Governança",
+      "titulo": "Centros Especializados de Atenção às Vítimas (CEAVs) (Res. CNJ 253/2018)",
+      "descricao": "Avalia a instituição, o funcionamento efetivo e a estrutura multiprofissional dos Centros Especializados de Atenção às Vítimas de crimes e atos infracionais.",
+      "regras": "Até 20: a) CEAV instalado (7); b) CEAV em funcionamento com ≥1 atendimento entre 1/8/2026 e 30/6/2027 (7); c) equipe multiprofissional com profissionais de ≥2 áreas (serviço social, psicologia, direito, sociologia, antropologia, pedagogia, comunicação social) (6). (a) e (c): situação em 30/6/2027.",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual",
+        "Federal"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "pontos",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XII",
+      "eixo": "Governança",
+      "titulo": "Acessibilidade e Inclusão – capacitação (Res. CNJ 401/2021)",
+      "descricao": "Avalia a realização de capacitação nas temáticas de acessibilidade e inclusão das pessoas com deficiência e o percentual de servidores e magistrados capacitados.",
+      "regras": "Até 25: a) ação de capacitação promovida pelo próprio tribunal ou escola judicial (5); b) ≥7,0% dos servidores capacitados (10); c) ≥7,0% dos magistrados capacitados (10). Mín. 12 h-aula; capacitações de 1/8/2026 a 30/6/2027; percentuais calculados sobre ativos no MPM em 30/6/2027.",
+      "pontuacao_maxima_estadual": 25,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XIII",
+      "eixo": "Governança",
+      "titulo": "Capacitação em direitos humanos, gênero, raça e etnia (Res. CNJ 492/2023)",
+      "descricao": "Pontua a oferta de cursos de formação inicial e continuada a magistrados e servidores de 1º e 2º graus abrangendo, conjuntamente, direitos humanos, gênero, raça e etnia, conforme o Protocolo para Julgamento com Perspectiva de Gênero.",
+      "regras": "20 pontos se houver capacitação, entre 1/8/2026 e 30/6/2027, com os quatro conteúdos (direitos humanos, gênero, raça e etnia) e mín. 12 h-aula, preferencialmente presencial ou híbrida, comprovada por relatório padrão CNJ com lista de certificados.",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "sim/não",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XIV",
+      "eixo": "Governança",
+      "titulo": "Capacitação de facilitadores para grupos de autores de violência doméstica",
+      "descricao": "Pontua a capacitação de facilitadores para programas de reflexão e sensibilização de autores de violência doméstica e familiar contra a mulher.",
+      "regras": "10 pontos se capacitar facilitadores (integrantes ou não do Judiciário), com mín. 12 h-aula, entre 1/8/2026 e 30/6/2027; aceitos cursos em parceria certificados por escola judicial.",
+      "pontuacao_maxima_estadual": 10,
+      "ramos": [
+        "Estadual"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "sim/não",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XV",
+      "eixo": "Governança",
+      "titulo": "Estruturar os juizados de violência doméstica e familiar contra a mulher",
+      "descricao": "Pontua ações de estruturação das unidades com competência em violência doméstica, com foco em equipes multidisciplinares (art. 29 da Lei 11.340/2006).",
+      "regras": "20 pontos (itens não cumulativos) por ao menos uma ação entre 1/8/2026 e 30/6/2027: a) criar/instalar ou transformar vara/juizado exclusivo com equipe multidisciplinar; b) disponibilizar nova equipe multidisciplinar; c) ampliar equipe existente; d) implementar/manter cadastro de profissionais credenciados para nomeação imediata.",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "sim/não",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XVI",
+      "eixo": "Governança",
+      "titulo": "Reserva de vagas para mulheres em vulnerabilidade em contratos (Res. CNJ 497/2023)",
+      "descricao": "Verifica se os contratos de serviços contínuos com dedicação exclusiva de mão de obra preveem reserva de ao menos 5% das vagas para mulheres em situação de vulnerabilidade (art. 2º da Res. CNJ 497/2023).",
+      "regras": "20 pontos se 100% dos contratos vigentes em 30/6/2027 com ≥25 postos tiverem cláusula de reserva de ≥5% das vagas. % = contratos com cláusula ÷ (com + sem cláusula), excluídos os de <25 postos. Exige links públicos para os contratos; inconsistência = perda da pontuação.",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XVII",
+      "eixo": "Governança",
+      "titulo": "Programa de Preparação à Aposentadoria de magistrados (Res. CNJ 526/2023)",
+      "descricao": "Verifica se o tribunal instituiu, por ato normativo, o Programa de Preparação à Aposentadoria (PPA) para magistrados.",
+      "regras": "10 pontos se o PPA estiver instituído por ato normativo, situação em 30/6/2027.",
+      "pontuacao_maxima_estadual": 10,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "sim/não",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XVIII",
+      "eixo": "Governança",
+      "titulo": "Protocolo contra violência doméstica sofrida por magistradas, servidoras e colaboradoras",
+      "descricao": "Avalia a implantação do protocolo integrado de prevenção e segurança no enfrentamento à violência doméstica contra magistradas, servidoras e colaboradoras (Rec. CNJ 102/2021 e Res. CNJ 668/2026).",
+      "regras": "Até 20: a) programa de prevenção, orientação e apoio com canal interno de atendimento com sigilo (art. 2º da Res. 668/2026), situação em 30/6/2027 (10); b) campanhas institucionais de orientação, prevenção e divulgação dos canais internos e externos, de 1/8/2026 a 30/6/2027 (10).",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "pontos",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XIX",
+      "eixo": "Governança",
+      "titulo": "Capacitação das equipes técnicas multiprofissionais (Res. CNJ 687/2026)",
+      "descricao": "Pontua a capacitação de psicólogos, assistentes sociais, pedagogos e demais profissionais das equipes técnicas em infância e juventude (incl. ambiente digital), pessoa idosa, família e/ou violência doméstica.",
+      "regras": "10 pontos se capacitar as equipes multiprofissionais do quadro do Judiciário em ao menos uma das áreas, com mín. 12 h-aula, entre 1/8/2026 e 30/6/2027.",
+      "pontuacao_maxima_estadual": 10,
+      "ramos": [
+        "Estadual"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "sim/não",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XX",
+      "eixo": "Governança",
+      "titulo": "Iper – Indicador de Desempenho na Promoção da Equidade Racial (Res. CNJ 519/2023)",
+      "descricao": "Usa a pontuação relativa do tribunal no Iper, apurada conforme a portaria regulamentadora da respectiva premiação de equidade racial.",
+      "regras": "Iper ≥90,0% (20); 70,0–89,9% (15); 50,0–69,9% (10); 40,0–49,9% (5); 30,0–39,9% (3). Resultado do Iper calculado em 2027.",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%",
+      "subpremio": "Prêmio Equidade Racial (Iper)"
+    },
+    {
+      "codigo": "Art. 9º, XXI",
+      "eixo": "Governança",
+      "titulo": "Adoção e Acolhimento (SNA e família acolhedora)",
+      "descricao": "Avalia a reavaliação tempestiva dos acolhimentos, o preenchimento do grupo étnico-racial no Sistema Nacional de Adoção e Acolhimento (SNA) e ações para o Serviço de Acolhimento em Família Acolhedora.",
+      "regras": "Até 60: a) acolhidos há +3 meses com reavaliação em 90 dias: ≥98% (20), 90–97,99% (10); b) grupo étnico-racial informado para acolhidos há +30 dias: ≥98% (10), 95–97,99% (5) [cabeçalho do item diz 20]; c) GTI intersetorial instituído (10) e ações de implantação/ampliação do acolhimento familiar 1/8/2026–30/6/2027 (10). SNA em 30/6/2027.",
+      "pontuacao_maxima_estadual": 60,
+      "ramos": [
+        "Estadual"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XXII",
+      "eixo": "Governança",
+      "titulo": "Política Judiciária sobre Pessoas Idosas (Res. CNJ 520/2023)",
+      "descricao": "Verifica a existência e a atuação de Grupo de Trabalho ou Comitê Gestor para implementar a Política Judiciária Nacional para a Pessoa Idosa.",
+      "regras": "10 pontos se houver GT/Comitê Gestor instituído por ato normativo (situação em 30/6/2027) e relatório de atividades realizadas de 1/8/2026 a 30/6/2027.",
+      "pontuacao_maxima_estadual": 10,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "sim/não",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XXIII",
+      "eixo": "Governança",
+      "titulo": "IPopRuaJud – política para pessoas em situação de rua (Res. CNJ 425/2021)",
+      "descricao": "Usa a pontuação relativa do tribunal no IPopRuaJud, calculada segundo a metodologia da Portaria CNJ nº 176/2025.",
+      "regras": "IPopRuaJud ≥90,0% (20); 70,0–89,9% (10); 50,0–69,9% (5). Índice calculado e divulgado em 2027, período de referência 1/6/2026–30/6/2027, dados enviados até 12/7/2027.",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%",
+      "subpremio": "IPopRuaJud (Portaria CNJ nº 176/2025)"
+    },
+    {
+      "codigo": "Art. 9º, XXIV",
+      "eixo": "Governança",
+      "titulo": "Sistema Interamericano de Direitos Humanos (SIDH)",
+      "descricao": "Avalia ações do Pacto Nacional do Judiciário pelos Direitos Humanos (3ª fase): divulgação de repositórios da Corte IDH e da ferramenta Simore e capacitação sobre a CADH.",
+      "regras": "Até 30: a) links no portal (página inicial ou da UMF) para a jurisprudência da Corte IDH e para a ferramenta Simore da CIDH, situação em 30/6/2027 (10); b) cursos para magistrados e servidores com CADH, jurisprudência da Corte IDH e Rec. CNJ 168/2026, mín. 12 h-aula, de 1/8/2026 a 30/6/2027 (20; não se aplica a TREs).",
+      "pontuacao_maxima_estadual": 30,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "pontos",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XXV, a",
+      "eixo": "Governança",
+      "titulo": "Pena Justa – inspeções nos estabelecimentos penais (Res. CNJ 593/2024)",
+      "descricao": "Mede o cumprimento das inspeções judiciais mensais nos estabelecimentos penais ativos (exceto delegacias), registradas no CNIEP dentro do prazo.",
+      "regras": "Cumprimento=(IPr+IFPr/2)/ID, inspeções mensais de 1/9/2026 a 30/6/2027, prazo até o 5º dia do mês seguinte, dados no CNIEP até 15/7/2027; máx. 1 inspeção por estabelecimento/mês: ≥95% (30); ≥85% e <95% (15). Sem arredondamento.",
+      "pontuacao_maxima_estadual": 30,
+      "ramos": [
+        "Estadual"
+      ],
+      "temporalidade": "mensal",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XXV, b",
+      "eixo": "Governança",
+      "titulo": "Pena Justa – fluxos para tortura, maus-tratos e óbito de pessoas presas",
+      "descricao": "Verifica a instituição, por ato normativo, de fluxos para notícias de tortura/maus-tratos e para óbitos de pessoas privadas de liberdade (Res. CNJ 213/2015, 414/2021 e 593/2024).",
+      "regras": "Até 20: a) fluxo para casos de tortura e maus-tratos (10); b) fluxo para casos de óbito de pessoas privadas de liberdade (10). O ato deve detalhar procedimentos e atribuições de cada órgão. Situação em 30/6/2027.",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual",
+        "Federal"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "sim/não",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XXV, c",
+      "eixo": "Governança",
+      "titulo": "Pena Justa – Política Antimanicomial (Res. CNJ 487/2023)",
+      "descricao": "Verifica a instituição dos fluxos de porta de entrada e de desinstitucionalização conforme o Manual da Política Antimanicomial e o Protocolo do Conimpa.",
+      "regras": "10 pontos por ato normativo que institua os fluxos de porta de entrada e de desinstitucionalização, com procedimentos e atribuições dos órgãos envolvidos. Situação em 30/6/2027.",
+      "pontuacao_maxima_estadual": 10,
+      "ramos": [
+        "Estadual",
+        "Federal"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "sim/não",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 9º, XXV, d",
+      "eixo": "Governança",
+      "titulo": "Pena Justa – cursos de formação",
+      "descricao": "Avalia cursos de formação inicial/continuada nas temáticas do Plano Pena Justa e a inserção dessas temáticas no plano pedagógico regular da escola judicial.",
+      "regras": "Até 30: a) cursos (mín. 12 h-aula por participante) de 1/8/2026 a 30/6/2027 nas 7 temáticas (audiência de custódia, medidas diversas da prisão, execução penal e cidadania, prevenção à tortura, saúde mental, inspeções, populações vulneráveis): 1–3 (5), 4–6 (10), todas (15); b) temas no plano pedagógico regular da escola, situação em 30/6/2027 (15).",
+      "pontuacao_maxima_estadual": 30,
+      "ramos": [
+        "Estadual",
+        "Federal"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "pontos",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, I",
+      "eixo": "Produtividade",
+      "titulo": "Índice de Produtividade Comparada da Justiça (IPC-Jus)",
+      "descricao": "Pontua o IPC-Jus do tribunal apurado no relatório Justiça em Números publicado em 2027 (ano-base 2026).",
+      "regras": "IPC-Jus ≥60% e <70% (15); ≥70% e <80% (30); ≥80% e <90% (50); ≥90% e <100% (70); 100% (90).",
+      "pontuacao_maxima_estadual": 90,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, II",
+      "eixo": "Produtividade",
+      "titulo": "Tempo médio de duração dos processos pendentes líquidos",
+      "descricao": "Mede o tempo médio dos processos de conhecimento pendentes líquidos (excluídos suspensos, sobrestados e em arquivo provisório), em todos os graus, segundo a parametrização do DataJud.",
+      "regras": "Justiça Estadual: até 400 dias (70); 401–500 (50); 501–700 (25). Situação processual em 30/6/2027 (DataJud).",
+      "pontuacao_maxima_estadual": 70,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "dias",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, III",
+      "eixo": "Produtividade",
+      "titulo": "Índices de Conciliação e de Composição de Conflitos",
+      "descricao": "Mede o percentual de sentenças homologatórias de acordo sobre sentenças com resolução de mérito em diferentes recortes (1º grau, juizados, 2º grau, execução extrajudicial e cumprimento de sentença).",
+      "regras": "Justiça Estadual: Ind. I (1º grau) ≥30,0% (15); Ind. II (juizados) ≥25,0% (15); Ind. IV (2º grau) ≥1,1% (10); Ind. V (exec. títulos extrajudiciais) ≥53,0% (10); Ind. VI (execução/cumprimento de sentença) ≥15,0% (10). Período 1/7/2026–30/6/2027; metodologia do Prêmio Conciliar é Legal 2027 (Portaria CNJ 472/2026).",
+      "pontuacao_maxima_estadual": 60,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%",
+      "subpremio": "Prêmio Conciliar é Legal"
+    },
+    {
+      "codigo": "Art. 10, IV",
+      "eixo": "Produtividade",
+      "titulo": "Metas Nacionais",
+      "descricao": "Pontua o cumprimento integral (≥100%) de cada Meta Nacional do Poder Judiciário de 2026, com dados atualizados pelo DataJud.",
+      "regras": "Por meta com cumprimento ≥100,00%: Metas 1, 2 e 3 (20 cada); Metas 4 a 10 (10 cada). Máximo por segmento: TJ 130; TRF 120; TRT 80; TRE 60; TJM 70; STJ 100; TST 60; STM 70. Metas com recortes múltiplos usam ponderação pelo nº de processos.",
+      "pontuacao_maxima_estadual": 130,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, V",
+      "eixo": "Produtividade",
+      "titulo": "Reduzir os processos antigos",
+      "descricao": "Mede a participação dos processos ajuizados até 2025 no estoque de casos pendentes líquidos e não julgados em 30/6/2027 (natureza conhecimento).",
+      "regras": "Justiça Estadual: processos ajuizados até 2025 representando até 17,00% dos casos pendentes líquidos não julgados (70); de 17,01% a 22,00% (35). Situação em 30/6/2027; nos criminais conta-se do início do caso novo.",
+      "pontuacao_maxima_estadual": 70,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, VI",
+      "eixo": "Produtividade",
+      "titulo": "Celeridade em violência doméstica, feminicídio e medidas protetivas de urgência",
+      "descricao": "Mede o tempo médio de tramitação das ações penais de violência doméstica e de feminicídio pendentes e o tempo até a primeira decisão em medidas protetivas de urgência.",
+      "regras": "Até 60: a) VD pendentes líquidos: ≤300 dias (20), 301–400 (10); b) feminicídio: ≤400 dias (20), 401–600 (10); c) tempo médio até a 1ª decisão em medida protetiva ≤2 dias (20), decisões de 1/7/2026 a 30/6/2027. (a)/(b): pendentes em 30/6/2027. Dados inconsistentes ou indisponíveis = 0.",
+      "pontuacao_maxima_estadual": 60,
+      "ramos": [
+        "Estadual"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "dias",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, VII",
+      "eixo": "Produtividade",
+      "titulo": "Celeridade e conciliação na judicialização da saúde",
+      "descricao": "Avalia o tempo médio dos processos de saúde pública e suplementar pendentes e os índices de conciliação nessas ações, conforme o Painel da Saúde.",
+      "regras": "Até 40: a) tempo médio dos pendentes líquidos em 30/6/2027: ≤300 dias (20), 301–500 (10); b) índice de conciliação (1ª sentença homologatória ÷ 1ª sentença de mérito, 1/7/2026–30/6/2027): saúde pública >4,0% (10); saúde suplementar >5,0% (10; não se aplica a TRFs). Dados inconsistentes = 0.",
+      "pontuacao_maxima_estadual": 40,
+      "ramos": [
+        "Estadual",
+        "Federal"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "dias/%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, VIII",
+      "eixo": "Produtividade",
+      "titulo": "Celeridade nas ações de direito assistencial",
+      "descricao": "Mede o tempo médio dos processos de direito assistencial pendentes líquidos. Aplica-se somente aos Tribunais Regionais Federais.",
+      "regras": "Somente TRFs: tempo médio dos pendentes líquidos em 30/6/2027 até 200 dias (20); 201–400 dias (10).",
+      "pontuacao_maxima_estadual": null,
+      "ramos": [
+        "Federal"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "dias",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, IX",
+      "eixo": "Produtividade",
+      "titulo": "Celeridade processual na tramitação das ações penais",
+      "descricao": "Mede o tempo médio das ações penais pendentes líquidas no 1º grau (juízo comum) e, nos TJs, das ações penais de competência do júri.",
+      "regras": "Até 40: a) ações penais pendentes líquidas (G1) — Estadual/Federal: ≤700 dias (20), 701–1.000 (10); b) ações do júri (só TJs): ≤1.000 dias (20), 1.001–1.500 (10). Situação em 30/6/2027; dados inconsistentes = 0.",
+      "pontuacao_maxima_estadual": 40,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Eleitoral",
+        "Militar"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "dias",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, X",
+      "eixo": "Produtividade",
+      "titulo": "Julgamento de IRDR ou IAC (Res. CNJ 444/2022)",
+      "descricao": "Pontua IRDRs e IACs instaurados e com mérito julgado (tese fixada) no período, conforme dados do Banco Nacional de Precedentes (BNP).",
+      "regras": "5 pontos por IRDR ou IAC julgado entre 1/8/2026 e 30/6/2027, até 15; dados do BNP cadastrados até 15/7/2027. Ausência de IRDR/IAC instaurado ou julgado = perda integral.",
+      "pontuacao_maxima_estadual": 15,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "quantidade",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, XI",
+      "eixo": "Produtividade",
+      "titulo": "Unidades judiciárias com melhores Índices de Atendimento à Demanda (IAD)",
+      "descricao": "Mede o percentual de unidades judiciárias de 1º e 2º graus com IAD ≥100%, ou IAD ≥90% com taxa de congestionamento líquida inferior a 25%.",
+      "regras": "Período 1/7/2026–30/6/2027. a) 1º grau (30): 30,01–40% das unidades (10); 40,01–50% (15); 50,01–65% (20); 65,01–80% (25); >80% (30); b) 2º grau (20): 30,01–40% (5); 40,01–50% (8); 50,01–65% (12); 65,01–80% (15); >80% (20). Exclui unidades sem casos novos; sem dados de gabinetes = perda.",
+      "pontuacao_maxima_estadual": 50,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, XII",
+      "eixo": "Produtividade",
+      "titulo": "Solucionar as ações ambientais (Res. CNJ 433/2021)",
+      "descricao": "Avalia IAD, redução do estoque e tempo médio dos processos de natureza ambiental, com a parametrização do tema 'Ambiental' usada no Prêmio Juízo Verde.",
+      "regras": "Até 45: a) IAD das ações ambientais ≥100% (1/7/2026–30/6/2027) (15); b) variação dos casos pendentes brutos ambientais ≤ -5,00% entre 30/6/2026 e 30/6/2027 (15); c) tempo médio dos pendentes brutos ambientais ≤700 dias em 30/6/2027 (15). Dados inconsistentes = 0.",
+      "pontuacao_maxima_estadual": 45,
+      "ramos": [
+        "Estadual",
+        "Federal"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%/dias",
+      "subpremio": "Prêmio Juízo Verde"
+    },
+    {
+      "codigo": "Art. 10, XIII",
+      "eixo": "Produtividade",
+      "titulo": "Pena Justa – incidentes de execução penal vencidos no SEEU",
+      "descricao": "Mede a proporção de incidentes vencidos (progressão de regime, livramento condicional e término de pena) no SEEU em relação aos processos ativos de execução.",
+      "regras": "Média mensal (1/1–30/6/2027) das unidades, apurada no 1º dia do mês seguinte: a) progressão e livramento condicional vencidos ≤1% (50), >1% a 2% (25); b) término de pena vencidos ≤0,2% (20), >0,2% a 0,3% (10). Sem arredondamento; dados no SEEU até 31/7/2027.",
+      "pontuacao_maxima_estadual": 70,
+      "ramos": [
+        "Estadual",
+        "Federal"
+      ],
+      "temporalidade": "mensal",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, XIV",
+      "eixo": "Produtividade",
+      "titulo": "Audiências concentradas socioeducativas (Rec. CNJ 98/2021)",
+      "descricao": "Avalia a regulamentação e a realização de audiências concentradas para reavaliação de medidas socioeducativas de internação e semiliberdade.",
+      "regras": "Até 20: a) ato normativo regulamentando as audiências concentradas, situação em 30/6/2027 (5); b) audiências realizadas (mov. 15050, 1/7/2026–30/6/2027) ÷ média de adolescentes em internação/semiliberdade (Cniups): 90–100% (10); >100% (15).",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 10, XV",
+      "eixo": "Produtividade",
+      "titulo": "Celeridade nos processos de apuração de atos infracionais",
+      "descricao": "Mede o percentual de processos de apuração de ato infracional pendentes líquidos com até 180 dias de tramitação.",
+      "regras": "Processos pendentes líquidos em 30/6/2027 com até 180 dias: 70,00–80,00% (10); 80,01–90,00% (15); >90,00% (20). Dados inconsistentes = 0.",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 11, I",
+      "eixo": "Transparência",
+      "titulo": "Ranking da Transparência (Res. CNJ 215/2015)",
+      "descricao": "Usa o percentual de atendimento aos itens do Anexo II da Res. CNJ 215/2015 apurado no Ranking da Transparência do Poder Judiciário.",
+      "regras": "Atendimento de 95,00% a 99,99% (80); 100,00% (100). Considera o Ranking da Transparência publicado até agosto de 2027.",
+      "pontuacao_maxima_estadual": 100,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%",
+      "subpremio": "Ranking da Transparência"
+    },
+    {
+      "codigo": "Art. 11, II",
+      "eixo": "Transparência",
+      "titulo": "Atendimento ao cidadão – Ouvidoria",
+      "descricao": "Mede o percentual de respostas com caráter resolutivo enviadas ao CNJ em até 30 dias para demandas registradas na Ouvidoria do CNJ relativas ao tribunal.",
+      "regras": "Demandas de 1/7/2026 a 30/6/2027 (prazo suspenso no recesso 20/12–6/1): 80,1–95,0% (20); >95,0% (40). Sem demandas registradas = pontuação integral.",
+      "pontuacao_maxima_estadual": 40,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "anual",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 12, I",
+      "eixo": "Dados e Tecnologia",
+      "titulo": "DataJud – qualidade dos dados (Res. CNJ 331/2020)",
+      "descricao": "Avalia a qualidade e completude dos dados enviados ao DataJud para processos eletrônicos baixados ou em tramitação desde 1/1/2020 (conhecimento/execução, exceto execução penal).",
+      "regras": "Até 170: a) assuntos, movimentos e complementos válidos (30); b) partes: CPF/CNPJ nos polos ativo e passivo, tipo de representante, OAB, raça/cor (50); c) tópicos específicos: remessas, evolução de classe, suspensões por precedentes, medidas protetivas, júri, CPF do magistrado, geoespacial ambiental (65); d) classe, órgão julgador e prioridade (25). Dados enviados até 15/7/2027.",
+      "pontuacao_maxima_estadual": 170,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 12, II",
+      "eixo": "Dados e Tecnologia",
+      "titulo": "Módulo de Pessoal e Estrutura Judiciária Mensal (MPM) (Res. CNJ 587/2024)",
+      "descricao": "Mede o percentual de registros com inconsistência ou ausência de informação no MPM para serventias, magistrados, servidores e força auxiliar.",
+      "regras": "Até 60: a) serventias ≤1,00% com alerta (15); b) magistrados ≤1,00% (15); c) servidores ≤1,00% (15); d) força auxiliar ≤3,00% (15). Relatório de alertas do MPM com dados recebidos até 31/7/2027; 'não informado' = inválido.",
+      "pontuacao_maxima_estadual": 60,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 12, III",
+      "eixo": "Dados e Tecnologia",
+      "titulo": "Saneamento do DataJud por unidade judiciária (Res. CNJ 331/2020)",
+      "descricao": "Avalia a qualidade dos dados do DataJud por unidade judiciária (classes, assuntos e partes), conforme o painel de saneamento por unidade.",
+      "regras": "Até 30: a) todas as unidades com 100% dos processos com classe válida em último nível (10); b) ≥95% das unidades com 99% dos processos com assuntos válidos (10); c) ≥95% das unidades com >98% dos processos com CPF/CNPJ válido no polo ativo (5) e no polo passivo (5).",
+      "pontuacao_maxima_estadual": 30,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 12, IV",
+      "eixo": "Dados e Tecnologia",
+      "titulo": "Tramitar as ações judiciais de forma eletrônica",
+      "descricao": "Verifica se a totalidade do acervo pendente no DataJud é eletrônica (dadosBasicos.procEl=1).",
+      "regras": "50 pontos se 100% dos processos pendentes no DataJud em 30/6/2027 forem eletrônicos; processo sem procEl preenchido conta como físico.",
+      "pontuacao_maxima_estadual": 50,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 12, V",
+      "eixo": "Dados e Tecnologia",
+      "titulo": "Governança de TI – iGov-TIC-JUD (Res. CNJ 370/2021)",
+      "descricao": "Usa o desempenho do tribunal no iGov-TIC-JUD publicado em 2027 e a adequação do quadro permanente de TIC ao referencial mínimo da Res. CNJ 370/2021.",
+      "regras": "Até 60: a) iGov-TIC-JUD satisfatório 40,00–69,99 (10); aprimorado 70,00–89,99 (20); excelência ≥90,00 (30); b) quadro permanente de TIC ≥70,00% do referencial mínimo do art. 24, §1º, da Res. 370/2021 (30). Situação em 15/9/2027.",
+      "pontuacao_maxima_estadual": 60,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "pontos",
+      "subpremio": "iGov-TIC-JUD"
+    },
+    {
+      "codigo": "Art. 12, VI",
+      "eixo": "Dados e Tecnologia",
+      "titulo": "Integração com a Plataforma Digital do Poder Judiciário (PDPJ-Br)",
+      "descricao": "Verifica a integração ativa aos serviços de peticionamento intercorrente e de remessas digitais do Portal de Serviços Unificados do Poder Judiciário (Res. CNJ 335/2020).",
+      "regras": "Até 30, situação em 30/6/2027: a) integração ativa ao peticionamento intercorrente (15); b) integração ativa às remessas digitais — cartas precatórias e declínio de competência (15).",
+      "pontuacao_maxima_estadual": 30,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "sim/não",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 12, VII",
+      "eixo": "Dados e Tecnologia",
+      "titulo": "Implantar a Plataforma Codex (Res. CNJ 446/2022)",
+      "descricao": "Avalia a aderência dos dados da Plataforma Codex ao DataJud, a qualidade de classes/assuntos, a latência de transmissão e a taxa de sucesso de download de arquivos.",
+      "regras": "Jan–jun/2027: a) casos novos Codex×DataJud 80–89,99% (5), 90–97,99% (15), ≥98% (25); b) baixados, idem (25); c) correlação de órgãos ≥98% (10); d) classes válidas ≥98% (10); e) assuntos válidos ≥98% (10); f) latência 1h–6h (10), 10–59min (15), 5–9min (20), <5min (35); g) download >80% (20), 60,01–80% (10), 40–60% (5).",
+      "pontuacao_maxima_estadual": 135,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "semestral",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 12, VIII",
+      "eixo": "Dados e Tecnologia",
+      "titulo": "Implantar Pontos de Inclusão Digital (PID) (Res. CNJ 508/2023)",
+      "descricao": "Pontua a quantidade de Pontos de Inclusão Digital em efetivo funcionamento, conforme o nível de cada ponto.",
+      "regras": "Situação em 30/6/2027: PID nível 1 = 5 pontos cada (máx. 10); níveis 2 a 4 = 10 pontos cada (máx. 30); total máx. 30. Tribunal sem localidades enquadráveis pode pedir dispensa no CUMPRDEC 0005192-35.2023.2.00.0000; inconsistência = perda.",
+      "pontuacao_maxima_estadual": 30,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar"
+      ],
+      "temporalidade": "unica",
+      "unidade_medida": "quantidade",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 12, IX",
+      "eixo": "Dados e Tecnologia",
+      "titulo": "Pena Justa – identificação civil e dados sociais no BNMP",
+      "descricao": "Mede o preenchimento do CPF nas peças expedidas e de dados sociais nos eventos de Audiência de Custódia no Banco Nacional de Medidas Penais e Prisões (BNMP).",
+      "regras": "Resultado=ΣNm/ΣDm, apurado no 1º dia de cada mês, 1/10/2026–30/6/2027. a) peças com CPF: 80–89,99% (10), ≥90% (20); b) eventos de audiência de custódia com ≥70% de preenchimento: raça/cor (10), identidade de gênero (5), orientação sexual (5), escolaridade (5), situação de moradia (10).",
+      "pontuacao_maxima_estadual": 55,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Militar",
+        "Eleitoral"
+      ],
+      "temporalidade": "mensal",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 12, X",
+      "eixo": "Dados e Tecnologia",
+      "titulo": "Implantar o Domicílio Judicial Eletrônico (Res. CNJ 455/2022)",
+      "descricao": "Mede a proporção de processos distribuídos com pessoa jurídica de cadastro obrigatório no polo passivo que tiveram citação eletrônica pelo Domicílio Judicial Eletrônico.",
+      "regras": "Citações e distribuições de 1/1 a 30/6/2027 (G1/JE, conhecimento, eletrônicos): 5,00–20,00% (5); 20,01–40,00% (15); >40,00% (20).",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho"
+      ],
+      "temporalidade": "semestral",
+      "unidade_medida": "%",
+      "subpremio": null
+    },
+    {
+      "codigo": "Art. 12, XI",
+      "eixo": "Dados e Tecnologia",
+      "titulo": "Implantar o Diário de Justiça Eletrônico Nacional (DJEN) (Res. CNJ 455/2022)",
+      "descricao": "Mede a proporção mensal entre intimações publicadas no DJEN e atos proferidos (decisões, despachos e sentenças) registrados no DataJud.",
+      "regras": "Intimações e atos de 1/1 a 30/6/2027 (processos eletrônicos sem sigilo): 30,00–50,00% (5); 50,01–70,00% (15); >70,00% (20).",
+      "pontuacao_maxima_estadual": 20,
+      "ramos": [
+        "Estadual",
+        "Federal",
+        "Trabalho",
+        "Eleitoral",
+        "Militar",
+        "Superiores"
+      ],
+      "temporalidade": "mensal",
+      "unidade_medida": "%",
+      "subpremio": null
+    }
+  ],
+  "pontuacao_maxima_total_estadual": 2405,
+  "fontes": [
+    {
+      "url": "https://atos.cnj.jus.br/files/compilado133804202611236b0441bc80124.pdf",
+      "descricao": "Anexos V a VIII da Portaria 471/2025 – requisitos, comprovação, período de referência e pontuação 2027 (99 p.)",
+      "acesso": "lido integralmente (conversão PDF→texto)"
+    },
+    {
+      "url": "https://atos.cnj.jus.br/atos/detalhar/7196",
+      "descricao": "Portaria Presidência CNJ nº 554, de 16/11/2026 (texto integral)",
+      "acesso": "lido integralmente"
+    },
+    {
+      "url": "https://atos.cnj.jus.br/files/original133609202611186afda9c94a2b7.pdf",
+      "descricao": "Portaria 554/2026 – texto original em PDF",
+      "acesso": "não lido (rede bloqueada); conteúdo equivalente à página 7196"
+    },
+    {
+      "url": "https://atos.cnj.jus.br/atos/detalhar/7218",
+      "descricao": "Portaria 471/2025 – texto compilado (corpo do regulamento: selos, art. 14, prazos)",
+      "acesso": "apenas trechos de busca; leitura direta bloqueada"
+    },
+    {
+      "url": "https://atos.cnj.jus.br/files/original18053320260210698b736d04484.pdf",
+      "descricao": "Portaria 471/2025 – texto original/republicado",
+      "acesso": "apenas trechos de busca"
+    },
+    {
+      "url": "https://www.cnj.jus.br/pesquisas-judiciarias/premio-cnj-de-qualidade/2026-2027/regulamento/",
+      "descricao": "Página oficial do regulamento 2026/2027 no portal do CNJ",
+      "acesso": "HTTP 403 (bloqueado)"
+    },
+    {
+      "url": "https://www.stj.jus.br/internet_docs/biblioteca/clippinglegislacao/Prt_471_2026_CNJ2.pdf",
+      "descricao": "Cópia/errata da Portaria 471 (STJ) citada pelos buscadores para os percentuais dos selos",
+      "acesso": "não acessado (rede)"
+    },
+    {
+      "url": "https://www.tse.jus.br/comunicacao/noticias/2026/Dezembro/justica-eleitoral-pelo-brasil-premio-cnj-de-qualidade-2026-consagra-69-tribunais",
+      "descricao": "Notícia TSE sobre o resultado de 2026 (selos Diamante/Ouro/Prata; extinção da Excelência)",
+      "acesso": "apenas resumo de busca"
+    }
+  ],
+  "observacoes": [
+    "Edição escolhida: 2027 (existem 2026 e 2027 sob a mesma Portaria 471/2025; os critérios de 2027 estão nos Anexos V–VIII incluídos pela Portaria 554/2026, e os Anexos I–IV de 2026 foram revogados a partir de 1/12/2026).",
+    "Os critérios (56 itens) foram extraídos do texto integral dos Anexos V–VIII. O corpo da Portaria 471/2025 (art. 14: selos e percentuais; penalizações; prazos de impugnação/recursos) NÃO pôde ser lido diretamente: atos.cnj.jus.br e cnj.jus.br ficaram inacessíveis e os créditos do Firecrawl acabaram. Os percentuais dos selos vêm de resumos de buscadores e devem ser conferidos.",
+    "Selos 2026/2027: apenas Diamante, Ouro e Prata (Art. 2º, confirmado em trecho oficial); a categoria Excelência foi extinta. A premiação parece variar por segmento e porte (grande, médio, pequeno); só há indício dos percentuais da Justiça Estadual de grande porte.",
+    "pontuacao_maxima_total_estadual (2405) NÃO está declarada no texto lido: é a soma dos máximos de cada requisito aplicável aos TJs (Governança 825, Produtividade 780, Transparência 140, Dados e Tecnologia 660). A soma real por tribunal pode ser menor, pois itens inaplicáveis saem da base (ex.: Art. 9º, X, b sem concurso; Art. 12, VIII com inaplicabilidade comprovada). Pontuação relativa = pontos obtidos ÷ máximo aplicável (descontadas penalidades, segundo resumo de notícia do CNJ).",
+    "Art. 9º, X, item (e): a pontuação ficou ilegível na conversão do PDF; 10 pontos foi inferido (45 − 10 − 5 − 10 − 10).",
+    "Art. 9º, XXI, item (b): o cabeçalho diz '20 pontos', mas as faixas somam no máximo 10 (≥98% = 10; 95–97,99% = 5). O total do requisito no texto é 60; possível erro material na fonte.",
+    "Art. 12, I (DataJud): parte do texto da coluna 'Período de Referência' (regras sobre requerimento de exclusão de carga completa e data-base comum aos requisitos do eixo que usam DataJud) ficou truncada na conversão do PDF.",
+    "Os critérios de Produtividade e Dados que usam o DataJud consideram os dados enviados nos prazos do Art. 12, I, do Anexo VIII (dados até 15/7/2027).",
+    "Convenção de temporalidade: 'unica' = verificação em uma data-base (ex.: situação em 30/6/2027); 'anual' = janela de ~12 meses ou relatório anual; 'semestral' = janela jan–jun/2027; 'mensal' e 'bimestral' = apuração por mês/bimestre agregada no período. Itens mistos receberam a leitura dominante.",
+    "Ramos: 'Estadual' = Tribunais de Justiça; 'Militar' = Tribunais de Justiça Militar estaduais; 'Superiores' = STJ, TST, STM e TSE (o TSE é excluído no Art. 9º, XVII e no Art. 10, IV).",
+    "Art. 10, VIII (direito assistencial) aplica-se apenas aos TRFs: pontuacao_maxima_estadual = null.",
+    "Campo 'subpremio' preenchido quando o item é apurado por outro prêmio/índice/ranking do CNJ com regulamento próprio (Prêmio Conciliar é Legal, Prêmio Juízo Verde, Ranking da Transparência, Iper/Prêmio Equidade Racial, IPopRuaJud, iGov-TIC-JUD, IDS do Balanço da Sustentabilidade). IPC-Jus e Metas Nacionais vêm de relatórios do CNJ e ficaram com null.",
+    "Data de divulgação dos resultados de 2027 não consta do texto lido; a outorga ocorre no Encontro Nacional do Poder Judiciário (normalmente no fim de nov./dez.)."
+  ]
+}

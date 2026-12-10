@@ -27,11 +27,101 @@ Nenhum gestor/usuário acessa dados de outro tribunal (testado em `supabase/test
 1. `001_schema.sql` – tabelas, validações (pontuação ≤ máxima do ramo, competência dentro do certame, limites de usuários)
 2. `002_security.sql` – RLS, cadastro via trigger em `auth.users`, RPCs (`painel`, `resultados_publicos`, aprovações, `copiar_certame`)
 3. `003_seed_base.sql` – ramos da Justiça e os 27 TJs
-4. `004_seed_2027.sql` – certame 2027 (Portaria CNJ 471/2025 + Anexos V–VIII da Portaria 554/2026): 4 eixos, 56 critérios, 2.405 pts na Justiça Estadual. Gerado por `scripts/gerar-seed.py` a partir de `supabase/data/premio_2027.json`.
-5. `005_alternar_perfil.sql` – admin vinculado a um tribunal pode alternar para o perfil de gestor (`alternar_perfil`)
-6. `010_apelido_criterios.sql` – coluna `apelido` e apelido curto (até 3 palavras) de cada critério de 2025, 2026 e 2027, exibido como **Apelido (código)**. Gerado por `scripts/gerar-apelidos.py` a partir de `supabase/data/apelidos_criterios.csv` (base: coluna APELIDO das matrizes do TJSC). Numerada 010 para não colidir com as migrações 006–009 de outra branch.
+4. `004_seed_2027.sql` – certame 2027 (Portaria CNJ 471/2025 + Anexos V–VIII da Portaria 554/2026) no registro resumido original (um critério por requisito, 2.405 pts na Justiça Estadual), detalhado por item na migração 010. Gerado por `scripts/gerar-seed.py` a partir de `supabase/data/premio_2027_resumo.json`.
+5. `005_historico_granularidade.sql` – requisitos (incisos) × itens pontuáveis, vínculo histórico entre edições (`codigo_anterior` → `serie`), exceções por tribunal (`criterio_tribunais`), parâmetros por ramo, teto por requisito, faixas de selo por categoria do Art. 14 (`selo_faixas`), RPC `historico_criterio`, visão `vw_estrutura_historica` e os tribunais dos demais ramos (TRFs, TRTs, TREs, TJMs e Superiores). Recodifica 2027 no novo padrão de ID.
+6. `006_seed_2026.sql` – certame 2026 (Portaria CNJ 471/2025, Anexos I–IV) na menor granularidade: 53 requisitos, 151 itens, pontuação de todos os ramos, `codigo_anterior` apontando para 2025; liga 2027 → 2026.
+7. `007_seed_2025.sql` – certame 2025 (Portaria CNJ 411/2024 com a Portaria 422/2024): 56 requisitos, 149 itens, 4 selos (inclui Excelência); grava o ID 2025 nos itens equivalentes de 2026 (bancos já existentes).
 
-> As faixas de selo (Diamante 85%, Ouro 80%, Prata 75%) vieram de fontes secundárias e devem ser conferidas no Art. 14 da Portaria 471/2025 — editáveis em **Administração › Certames**.
+8. `008_metas_por_segmento.sql` – Metas Nacionais meta a meta em todos os segmentos (composição confirmada nas fichas avaliativas do CNJ), substituindo o agrupamento provisório. Gerado por `scripts/gerar-sync-metas.py`.
+9. `009_resultados_oficiais.sql` – resultado final oficial: `resultados_oficiais` (cada linha da ficha: máximo, pontuação e comentário) e `resultados_oficiais_itens` (desdobramento por item quando inequívoco); `painel`, `historico_criterio` e `resultados_publicos` passam a usar o resultado oficial quando existir; visão `vw_resultados_oficiais_totais`. Leitura restrita aos membros do tribunal.
+10. `010_detalha_2027.sql` – certame 2027 na menor granularidade, como 2026: 53 requisitos, 148 itens, pontuação de todos os ramos, Metas Nacionais 2026 meta a meta por segmento e `codigo_anterior` apontando para 2026. Converte o certame existente: itens com o mesmo código são atualizados no lugar, critérios antigos sem uso são removidos (com uso, ficam inativos) e as unidades responsáveis já atribuídas passam para os novos itens do requisito.
+11. `011_seed_2024.sql` – certame 2024 (Portaria CNJ 353/2023 com a Portaria 104/2024): 53 requisitos, 142 itens, Metas Nacionais 2023 por segmento, selos por ramo e porte; grava o ID 2024 nos itens equivalentes de 2025.
+12. `012_seed_2023.sql` – certame 2023 (Portaria CNJ 82/2023 com a Portaria 138/2023): eixos nos arts. 5º–8º, 43 requisitos, 117 itens, Metas Nacionais 2022 por segmento, selos por colocação; grava o ID 2023 em 2024.
+13. `013_seed_2022.sql` – certame 2022 (Portaria CNJ 170/2022, com o resultado das impugnações julgadas pela Comissão Avaliadora: 6 itens inativos e 2 ajustes): 52 requisitos, 173 itens, Metas Nacionais 2021; grava o ID 2022 em 2023.
+14. `014_apelido_criterios.sql` – apelido curto (de preferência até 3 palavras) de cada item de 2025, 2026 e 2027, exibido como **Apelido (código)** em listas, painel, detalhe e gráficos. Base: coluna APELIDO das matrizes do TJSC; 2027 herda o apelido do item de 2026 (`codigo_anterior`). Gerado por `scripts/gerar-apelidos.py` a partir de `supabase/data/apelidos_criterios.csv`.
+
+> `005_alternar_perfil.sql` (admin vinculado a um tribunal pode alternar para o perfil de gestor) e `005_historico_granularidade.sql` vieram de branches paralelas; ambas já estão aplicadas e são independentes.
+
+Os seeds 006, 007 e 010 a 013 são gerados por `scripts/gerar-seed-edicao.py <ano>` a partir de `supabase/data/premio_<ano>.json`; o mesmo script gera `supabase/data/premio_<ano>.xlsx` no formato da planilha-base.
+
+## Padrão de ID e análise histórica
+| Nível | Formato | Exemplo |
+|---|---|---|
+| Requisito | `AAAA.EIXO.AA.INCISO` | `2026.GOV.09.I` |
+| Item | `AAAA.EIXO.AA.INCISO.ITEM` | `2026.GOV.09.I.a`, `2026.GOV.09.II.a1`, `2026.DAT.12.I.c7`, `2026.PRO.10.IV.m3` |
+
+`EIXO` = GOV (art. 9º) · PRO (art. 10) · TRA (art. 11) · DAT (art. 12); `ITEM` = alínea, subitens sem ponto (a.1 → `a1`), Metas Nacionais `m1…m10`.
+Cada requisito/item guarda `codigo_anterior` (a coluna “ID2025” da planilha); o banco resolve a FK e calcula `serie` = ID mais antigo da cadeia
+(ex.: `2027.GOV.09.V → 2026.GOV.09.V → 2025.GOV.09.VI`, série `2025.GOV.09.VI`). Hoje: 2027 → 2026 em 145 de 148 itens; 2026 → 2025 em 118 de 150; 2025 → 2024 em 138 de 150; 2024 → 2023 em 102 de 142; 2023 → 2022 em 95 de 117. 65 itens de 2027 têm série completa de 2022 a 2027.
+Para comparar edições, agrupe por `serie` (item) ou por `requisitos.serie` quando a granularidade mudar entre anos — ver `vw_estrutura_historica`
+e a RPC `historico_criterio`. `copiar_certame` já cria a próxima edição com IDs do novo ano e `codigo_anterior` preenchido.
+
+| Pontuação máxima 2027 | Gov. | Prod. | Transp. | Dados | Total |
+|---|---:|---:|---:|---:|---:|
+| Justiça Estadual | 825 | 780 | 140 | 660 | **2.405** |
+| Justiça Federal | 645 | 660 | 140 | 640 | **2.085** |
+| Justiça do Trabalho | 470 | 410 | 140 | 580 | **1.600** |
+| Justiça Eleitoral | 345 | 270 | 140 | 520 | **1.275** |
+| Justiça Militar Estadual | 415 | 280 | 140 | 575 | **1.410** |
+| STJ / TST / STM / TSE | 295 / 295 / 295 / 285 | 260 / 220 / 230 / 160 | 140 | 480 | **1.175 / 1.135 / 1.145 / 1.065** |
+
+| Pontuação máxima 2026 | Gov. | Prod. | Transp. | Dados | Total |
+|---|---:|---:|---:|---:|---:|
+| Justiça Estadual | 825 | 775 | 140 | 660 | **2.400** |
+| Justiça Federal | 635 | 655 | 140 | 640 | **2.070** |
+| Justiça do Trabalho | 460 | 415 | 140 | 580 | **1.595** |
+| Justiça Eleitoral | 335 | 270 | 140 | 520 | **1.265** |
+| Justiça Militar Estadual | 405 | 280 | 140 | 575 | **1.400** |
+| STJ / TST / STM / TSE | 295 / 295 / 295 / 285 | 260 / 220 / 230 / 160 | 140 | 485 / 480 / 480 / 480 | **1.180 / 1.135 / 1.145 / 1.065** |
+
+| Pontuação máxima 2025 | Gov. | Prod. | Transp. | Dados | Total |
+|---|---:|---:|---:|---:|---:|
+| Justiça Estadual | 780 | 795 | 140 | 609 | **2.324** |
+| Justiça Federal | 640 | 625 | 140 | 589 | **1.994** |
+| Justiça do Trabalho | 505 | 425 | 140 | 589 | **1.659** |
+| Justiça Eleitoral | 415 | 280 | 140 | 472 | **1.307** |
+| Justiça Militar Estadual | 495 | 290 | 140 | 507 | **1.432** |
+| STJ / TST / STM / TSE | 335 / 335 / 335 / 325 | 280 / 240 / 240 / 170 | 140 | 479 / 479 / 477 / 477 | **1.234 / 1.194 / 1.192 / 1.112** |
+
+| Pontuação máxima 2024 | Gov. | Prod. | Transp. | Dados | Total |
+|---|---:|---:|---:|---:|---:|
+| Justiça Estadual | 680 | 715 | 120 | 649 | **2.164** |
+| Justiça Federal | 500 | 585 | 120 | 599 | **1.804** |
+| Justiça do Trabalho | 405 | 425 | 120 | 569 | **1.519** |
+| Justiça Eleitoral | 345 | 280 | 120 | 557 | **1.302** |
+| Justiça Militar Estadual | 395 | 290 | 120 | 557 | **1.362** |
+| STJ / TST / STM / TSE | 265 | 280 / 240 / 240 / 170 | 120 | 479 / 479 / 477 / 477 | **1.144 / 1.104 / 1.102 / 1.032** |
+
+| Pontuação máxima 2023 | Gov. | Prod. | Transp. | Dados | Total |
+|---|---:|---:|---:|---:|---:|
+| Justiça Estadual | 410 | 615 | 120 | 580 | **1.725** |
+| Justiça Federal | 340 | 535 | 120 | 560 | **1.555** |
+| Justiça do Trabalho | 265 | 395 | 120 | 550 | **1.330** |
+| Justiça Eleitoral | 175 | 250 | 120 | 495 | **1.040** |
+| Justiça Militar Estadual | 255 | 260 | 120 | 495 | **1.130** |
+| STJ / TST / STM / TSE | 165 / 165 / 165 / 145 | 240 / 210 / 210 / 170 | 120 | 405 / 400 / 405 / 405 | **930 / 895 / 900 / 840** |
+
+| Pontuação máxima 2022 (após impugnações) | Gov. | Prod. | Transp. | Dados | Total |
+|---|---:|---:|---:|---:|---:|
+| Justiça Estadual | 485 | 655 | 120 | 755 | **2.015** |
+| Justiça Federal | 395 | 535 | 120 | 660 | **1.710** |
+| Justiça do Trabalho | 300 | 425 | 120 | 650 | **1.495** |
+| Justiça Eleitoral | 240 | 260 | 120 | 615 | **1.235** |
+| Justiça Militar Estadual | 265 | 280 | 120 | 635 | **1.300** |
+| STJ / TST / STM / TSE | 190 / 190 / 210 / 190 | 250 / 220 / 220 / 120 | 120 | 605 / 600 / 605 / 605 | **1.165 / 1.130 / 1.155 / 1.035** |
+
+Selos: faixas por ramo e porte do Art. 14 da Portaria 471/2025 (comuns a 2026 e 2027) e das portarias de cada edição (2022 e 2023: colocação no grupo + percentual mínimo, sem porte; 2024 e 2025: limiar, colocação alternativa e piso por ramo/porte) em `selo_faixas`; o painel usa o limiar da categoria do tribunal (“acima de”).
+Itens marcados como “não se aplica” no acompanhamento saem da pontuação máxima (art. 7º e art. 14, § 1º).
+
+## Resultados finais oficiais (fichas avaliativas do CNJ)
+As edições já apuradas não têm medição mensal: o resultado final é importado das fichas (CSV por tribunal) com
+```bash
+python3 scripts/importar-fichas.py 2026 Ficha_CSV_PremioCNJ_2026.zip
+```
+O script gera SQL idempotente em `supabase/data/resultados_oficiais/` (fora do controle de versão: são dados de terceiros) e um relatório.
+O desdobramento por item só é gravado sem ambiguidade (nota própria na ficha; dedução quando o requisito teve nota zero ou máxima;
+ou nota de cada item no comentário com soma conferida). O restante fica no nível publicado, e o painel usa a nota do conjunto.
+Carregado: 2025 (90 tribunais, 6.035 linhas) e 2026 (89 tribunais, 5.956 linhas); TSE não consta das fichas e o TRT16 não consta em 2026.
 
 ## E-mails de autenticação
 Os links de confirmação de cadastro e de redefinição de senha apontam para `/confirmar?token_hash=…&type=…`
@@ -47,5 +137,5 @@ npm run dev
 ```
 
 ## Importação mensal
-Modelo CSV em **Importar resultados › Baixar modelo**. Colunas: `codigo; competencia; pontuacao; expectativa_final; feedback`
+Modelo CSV em **Importar resultados › Baixar modelo**. Colunas: `codigo; competencia; pontuacao; expectativa_final; feedback` (`codigo` aceita o ID anual ou a referência legal, ex.: `Art. 9º, I, a`)
 (aceita .xlsx, .csv ou colar do Excel; competência em `2026-08`, `08/2026` ou `ago/2026`).

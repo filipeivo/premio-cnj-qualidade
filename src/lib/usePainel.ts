@@ -16,9 +16,9 @@ export function usePainel() {
 
   const res = useMemo(() => {
     if (!st.data || !tribunal) return null;
-    const r: Resultado = calcular(st.data.est, tribunal.ramo, st.data.painel);
+    const r: Resultado = calcular(st.data.est, { ramo: tribunal.ramo, sigla: tribunal.sigla, porte: tribunal.porte }, st.data.painel);
     return r;
-  }, [st.data, tribunal?.ramo]);
+  }, [st.data, tribunal?.ramo, tribunal?.sigla, tribunal?.porte]);
 
   const mesesCertame = useMemo(
     () => (certame ? mesesEntre(certame.data_inicio, certame.data_fim) : []),

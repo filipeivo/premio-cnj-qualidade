@@ -5,7 +5,7 @@ import { usePainel } from '../lib/usePainel';
 import { sb, msgErro } from '../lib/supabase';
 import { q, invalidar } from '../lib/data';
 import { competenciaAtual, dataHoraBR, mesLongo, num, pct, SITUACAO, TEMPORALIDADE } from '../lib/format';
-import type { Acompanhamento, Medicao, Situacao } from '../lib/types';
+import type { Acompanhamento, Historico, Medicao, Situacao } from '../lib/types';
 import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, toast } from '../components/ui';
 import { CriterioMensal } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
@@ -26,19 +26,11 @@ export default function CriterioDetalhe() {
     return { acomp, meds };
   }, [tribunal?.id, id]);
 
-  // histórico: mesmo código em certames anteriores
+  // histórico: mesma série (ID do ano anterior encadeado) no item e no requisito
   const hist = useAsync(async () => {
-    if (!tribunal || !res) return [];
-    const r = res.criterios.find((x) => x.criterio.id === id) ?? res.subpremios.flatMap((s) => s.criterios).find((x) => x.criterio.id === id);
-    if (!r) return [];
-    const { data } = await sb.from('criterios').select('id, certame_id, certames(ano, nome)').eq('codigo', r.criterio.codigo).neq('certame_id', r.criterio.certame_id);
-    const out: { ano: number; pontuacao: number | null }[] = [];
-    for (const c of (data ?? []) as unknown as { id: string; certames: { ano: number } }[]) {
-      const { data: m } = await sb.from('medicoes').select('pontuacao, competencia').eq('tribunal_id', tribunal.id).eq('criterio_id', c.id).order('competencia', { ascending: false }).limit(1);
-      out.push({ ano: c.certames.ano, pontuacao: m?.[0]?.pontuacao ?? null });
-    }
-    return out.sort((a, b) => b.ano - a.ano);
-  }, [tribunal?.id, id, !!res]);
+    if (!tribunal) return null;
+    return q<Historico>(sb.rpc('historico_criterio', { p_tribunal: tribunal.id, p_criterio: id }));
+  }, [tribunal?.id, id]);
 
   const [editAcomp, setEditAcomp] = useState(false);
   const [editMed, setEditMed] = useState<Partial<Medicao> | null>(null);
@@ -78,16 +70,21 @@ export default function CriterioDetalhe() {
           </div>
           <h1>{c.apelido?.trim() || c.codigo}{c.apelido?.trim() && <span class="muted" style={{ fontWeight: 400 }}> ({c.codigo})</span>}</h1>
           <p>{c.titulo}</p>
+          {(c.referencia || r.requisito) && (
+            <p class="muted">{c.referencia}{r.requisito && r.requisito.titulo !== c.titulo ? ` · ${r.requisito.titulo}` : ''}{r.requisito?.normas && r.requisito.normas !== '—' ? ` · ${r.requisito.normas}` : ''}</p>
+          )}
         </div>
         <StatusSituacao s={r.situacao} />
       </div>
 
-      <div class="grid g4">
-        <div class="card kpi"><span class="label">Pontuação atual</span><span class="value">{num(r.atual)}</span><span class="sub">{r.ultima ? mesLongo(r.ultima) : 'sem medição'}</span></div>
-        <div class="card kpi"><span class="label">Expectativa final</span><span class="value">{num(r.expectativa)}</span><span class="sub">{pct((r.expectativa / r.max) * 100)} do máximo</span></div>
-        <div class="card kpi"><span class="label">Meta do tribunal</span><span class="value">{num(r.meta)}</span><span class="sub">{r.meta != null ? (r.expectativa >= r.meta ? 'expectativa atinge a meta' : `faltam ${num(r.meta - r.expectativa)} pts na expectativa`) : 'meta não definida'}</span></div>
-        <div class="card kpi"><span class="label">Pontuação máxima</span><span class="value">{num(r.max)}</span><span class="sub"><ProgressCell valor={r.atual} max={r.max} /></span></div>
-      </div>
+      {r.oficial ? <CartaoOficial r={r} /> : (
+        <div class="grid g4">
+          <div class="card kpi"><span class="label">Pontuação atual</span><span class="value">{num(r.atual)}</span><span class="sub">{r.ultima ? mesLongo(r.ultima) : 'sem medição'}</span></div>
+          <div class="card kpi"><span class="label">Expectativa final</span><span class="value">{num(r.expectativa)}</span><span class="sub">{pct((r.expectativa / r.max) * 100)} do máximo</span></div>
+          <div class="card kpi"><span class="label">Meta do tribunal</span><span class="value">{num(r.meta)}</span><span class="sub">{r.meta != null ? (r.expectativa >= r.meta ? 'expectativa atinge a meta' : `faltam ${num(r.meta - r.expectativa)} pts na expectativa`) : 'meta não definida'}</span></div>
+          <div class="card kpi"><span class="label">Pontuação máxima</span><span class="value">{num(r.max)}</span><span class="sub"><ProgressCell valor={r.atual} max={r.max} /></span></div>
+        </div>
+      )}
 
       <div class="grid g3">
         <div class="card span2">
@@ -100,8 +97,10 @@ export default function CriterioDetalhe() {
             <dt>Unidade do critério</dt><dd>{r.unidadeCriterio ? `${uni.get(r.unidadeCriterio)?.sigla} — ${uni.get(r.unidadeCriterio)?.nome}` : <span class="faint">não definida</span>}</dd>
             <dt>Unidade da informação</dt><dd>{r.unidadeInformacao ? `${uni.get(r.unidadeInformacao)?.sigla} — ${uni.get(r.unidadeInformacao)?.nome}` : <span class="faint">não definida</span>}</dd>
             <dt>Unidade de medida</dt><dd>{c.unidade_medida}</dd>
-            <dt>Ano anterior</dt><dd>{acomp?.pontuacao_ano_anterior != null ? num(acomp.pontuacao_ano_anterior) + ' pts' : <span class="faint">—</span>}</dd>
-            {(hist.data ?? []).map((h) => <><dt>Certame {h.ano}</dt><dd>{h.pontuacao != null ? num(h.pontuacao) + ' pts' : '—'}</dd></>)}
+            <dt>Ano anterior (informado)</dt><dd>{acomp?.pontuacao_ano_anterior != null ? num(acomp.pontuacao_ano_anterior) + ' pts' : <span class="faint">—</span>}</dd>
+            {c.codigo_anterior && <><dt>ID no ano anterior</dt><dd class="num">{c.codigo_anterior}</dd></>}
+            {(hist.data?.itens ?? []).map((h) => <><dt>Item · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo}</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
+            {(hist.data?.requisitos ?? []).filter((h) => h.codigo !== r.requisito?.codigo).map((h) => <><dt>Requisito · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo} · {h.itens} item(ns)</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
             {acomp && <><dt>Atualizado em</dt><dd>{dataHoraBR(acomp.updated_at)}</dd></>}
           </dl>
         </div>
@@ -113,6 +112,12 @@ export default function CriterioDetalhe() {
           <p class="prose">{c.descricao || '—'}</p>
           <div class="card-head" style={{ marginTop: 16 }}><h3>Regras de medição</h3></div>
           <p class="prose">{c.regras || '—'}</p>
+          {r.parametros && <><div class="card-head" style={{ marginTop: 16 }}><h3>Parâmetro do ramo</h3></div><p class="prose">{r.parametros}</p></>}
+          {c.comprovacao && <><div class="card-head" style={{ marginTop: 16 }}><h3>Forma de comprovação</h3></div><p class="prose">{c.comprovacao}</p></>}
+          {c.periodo_texto && <><div class="card-head" style={{ marginTop: 16 }}><h3>Período de referência</h3></div><p class="prose">{c.periodo_texto}</p></>}
+          {r.requisito?.teto != null && <p class="small muted">Teto do requisito {r.requisito.referencia}: {num(r.requisito.teto)} pts (soma dos itens limitada).</p>}
+          {r.foraDaBase && <div class="alert info small">Marcado como “não se aplica”: este item está fora da pontuação máxima do tribunal.</div>}
+          {c.nota && <div class="alert info small" style={{ marginTop: 12 }}>{c.nota}</div>}
           {(sub?.regras || subVinculado?.regras) && <><div class="card-head" style={{ marginTop: 16 }}><h3>Regras do sub-prêmio</h3></div><p class="prose">{sub?.regras || subVinculado?.regras}</p></>}
           {certame?.url_regulamento && <p style={{ marginTop: 12 }}><a href={certame.url_regulamento} target="_blank" rel="noopener">Regulamento oficial <Icon n="externo" style={{ width: 12, height: 12 }} /></a></p>}
         </div>
@@ -189,6 +194,42 @@ export default function CriterioDetalhe() {
           onClose={() => setEditMed(null)} onSaved={() => { setEditMed(null); aposSalvar(); }} />
       )}
     </>
+  );
+}
+
+const ORIGEM: Record<string, string> = {
+  ficha: 'nota própria do item na ficha',
+  comentario: 'nota do item extraída do comentário da ficha (soma conferida)',
+  inferencia: 'deduzida: o requisito obteve nota zero ou máxima',
+};
+
+/** Resultado final oficial do CNJ para o item (ficha avaliativa), com o comentário publicado. */
+function CartaoOficial({ r }: { r: import('../lib/score').ResultadoCriterio }) {
+  const o = r.oficial!;
+  const grupo = o.alinea !== '-' ? `${o.inciso}, ${o.alinea}` : o.inciso;
+  return (
+    <div class="card">
+      <div class="card-head">
+        <div><h3>Resultado final oficial (CNJ)</h3><p>Ficha avaliativa · {grupo}{o.descricao ? ` · ${o.descricao}` : ''}</p></div>
+        <span class="badge accent">final</span>
+      </div>
+      <div class="grid g3">
+        {o.conjunto ? (
+          <div class="kpi"><span class="label">Nota publicada para o conjunto</span><span class="value">{num(o.linhaPontuacao)} / {num(o.linhaMaximo)}</span>
+            <span class="sub">a ficha não separa a nota deste item ({o.itensNaLinha} itens no conjunto)</span></div>
+        ) : (
+          <div class="kpi"><span class="label">Pontuação final do item</span><span class="value">{num(o.pontuacao)} / {num(o.maximo)}</span>
+            <span class="sub">{o.origem ? ORIGEM[o.origem] : ''}{o.maximo === 0 ? ' · fora da base (máximo 0)' : ''}</span></div>
+        )}
+        {!o.conjunto && o.itensNaLinha > 1 && (
+          <div class="kpi"><span class="label">Linha da ficha</span><span class="value">{num(o.linhaPontuacao)} / {num(o.linhaMaximo)}</span><span class="sub">{o.itensNaLinha} itens</span></div>
+        )}
+        <div class="kpi"><span class="label">Alcance</span><span class="value">{pct(o.conjunto ? (o.linhaMaximo ? (o.linhaPontuacao / o.linhaMaximo) * 100 : 0) : (o.maximo ? (o.pontuacao / o.maximo) * 100 : 0))}</span>
+          <span class="sub"><ProgressCell valor={o.conjunto ? o.linhaPontuacao : o.pontuacao} max={o.conjunto ? o.linhaMaximo : o.maximo} /></span></div>
+      </div>
+      <h4 class="muted" style={{ margin: '12px 0 4px' }}>Comentário do CNJ</h4>
+      <p class="prose" style={{ whiteSpace: 'pre-wrap' }}>{o.comentario || <span class="faint">Sem comentário.</span>}</p>
+    </div>
   );
 }
 

@@ -39,7 +39,7 @@ export async function lerArquivo(f: File): Promise<Celula[][]> {
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const ALIAS: Record<string, string[]> = {
-  codigo: ['codigo', 'criterio', 'codigocriterio', 'item', 'artigo'],
+  codigo: ['codigo', 'id', 'idcriterio', 'criterio', 'codigocriterio', 'referencia', 'item', 'artigo'],
   competencia: ['competencia', 'mes', 'mesreferencia', 'referencia', 'periodo', 'data'],
   pontuacao: ['pontuacao', 'pontos', 'nota', 'resultado', 'pontuacaomes'],
   expectativa_final: ['expectativa', 'expectativafinal', 'expectativadepontuacaofinal', 'pontuacaoesperada', 'projecao'],

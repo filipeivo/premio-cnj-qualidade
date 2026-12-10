@@ -1,7 +1,7 @@
-"""Gera supabase/migrations/004_seed_2027.sql a partir de supabase/data/premio_2027.json."""
+"""Gera supabase/migrations/004_seed_2027.sql a partir de supabase/data/premio_2027_resumo.json."""
 import json, pathlib
 raiz = pathlib.Path(__file__).resolve().parent.parent
-d = json.loads((raiz / 'supabase/data/premio_2027.json').read_text(encoding='utf-8'))
+d = json.loads((raiz / 'supabase/data/premio_2027_resumo.json').read_text(encoding='utf-8'))
 q = lambda s: 'null' if s is None else "'" + str(s).replace("'", "''") + "'"
 c = d['certame']
 L = ["-- Gerado por scripts/gerar-seed.py — Prêmio CNJ de Qualidade 2027 (Portaria 471/2025 + Anexos V–VIII da Portaria 554/2026)",

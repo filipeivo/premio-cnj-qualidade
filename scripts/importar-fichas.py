@@ -1,0 +1,173 @@
+"""Importa as fichas avaliativas oficiais do Prêmio CNJ de Qualidade (CSV por tribunal) como RESULTADO FINAL.
+
+Uso:
+  python3 scripts/importar-fichas.py <ano> <arquivo.zip | pasta> [pasta_saida]
+
+Gera, em pasta_saida (padrão: supabase/data/resultados_oficiais/, fora do controle de versão),
+arquivos SQL idempotentes em lotes de tribunais (resultados_<ano>_NN.sql) e um relatório.
+Cada linha da ficha vira um registro em resultados_oficiais (pontuação, máximo e comentário, como publicados).
+O desdobramento por item (resultados_oficiais_itens) só é gravado quando não há ambiguidade:
+  ficha       → a linha corresponde a um único item do sistema;
+  inferencia  → pontuação 0 ou máxima, com máximo oficial igual à soma dos itens;
+  comentario  → o comentário traz a pontuação de cada item, todos os itens são identificados,
+                nenhum excede o máximo e a soma confere com o total oficial.
+"""
+import csv, io, json, pathlib, re, sys, zipfile
+from collections import Counter
+
+raiz = pathlib.Path(__file__).resolve().parent.parent
+ANO = int(sys.argv[1])
+ORIGEM = pathlib.Path(sys.argv[2])
+SAIDA = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else raiz / 'supabase/data/resultados_oficiais'
+LOTE = 12  # tribunais por arquivo SQL
+EIXO = {'9': 'GOV', '10': 'PRO', '11': 'TRA', '12': 'DAT'}
+SUP = {'STJ', 'TST', 'STM', 'TSE'}
+
+
+def ramo(s):
+    if s in SUP: return 'superiores'
+    if s in ('TJMMG', 'TJMRS', 'TJMSP'): return 'militar'
+    if s.startswith('TJ'): return 'estadual'
+    if s.startswith('TRF'): return 'federal'
+    if s.startswith('TRT'): return 'trabalho'
+    return 'eleitoral'
+
+
+def numero(x):
+    x = (x or '').strip()
+    return float(x.replace('.', '').replace(',', '.')) if x else 0.0
+
+
+def ler_csvs():
+    """Lê apenas os CSVs por tribunal (ignora consolidados e PDFs), sem extrair arquivos para o disco."""
+    def aceita(nome):
+        return nome.lower().endswith('.csv') and not pathlib.PurePosixPath(nome).name.lower().startswith('todos')
+    if ORIGEM.is_dir():
+        itens = [(str(p.relative_to(ORIGEM)), p.read_bytes()) for p in sorted(ORIGEM.rglob('*.csv')) if aceita(p.name)]
+    else:
+        with zipfile.ZipFile(ORIGEM) as z:
+            itens = [(n, z.read(n)) for n in sorted(z.namelist()) if aceita(n)]
+    linhas = []
+    for nome, raw in itens:
+        for k, r in enumerate(csv.DictReader(io.StringIO(raw.decode('utf-8-sig')), delimiter=';'), 1):
+            r['_arquivo'] = pathlib.PurePosixPath(nome).name
+            r['_linha'] = k
+            linhas.append(r)
+    return linhas
+
+
+# ---------------------------------------------------------------- decomposição pelo comentário
+PTS = r'(\d+(?:,\d+)?)\s*pontos?'
+
+
+def pontos_do_comentario(txt, metas):
+    txt = re.split(r'(?mi)^[ \t]*(?:Total|Pontuação total|Pontuação final)\b', txt)[0]
+    if metas:
+        res = {}
+        for m in re.finditer(r'Meta (\d+)\b[^\n]*?' + PTS, txt):
+            t = 'm' + m.group(1)
+            if t in res: return None
+            res[t] = float(m.group(2).replace(',', '.'))
+        return res
+    marc = list(re.finditer(r'(?m)^[ \t•\-]*(?:Pontuação\s+)?([a-z](?:\.\d){0,2})\)', txt))
+    res = {}
+    for k, m in enumerate(marc):
+        seg = txt[m.end():marc[k + 1].start() if k + 1 < len(marc) else len(txt)]
+        vals = re.findall(PTS, seg)
+        tok = m.group(1).replace('.', '')
+        if not vals or tok in res: return None
+        res[tok] = float(vals[-1].replace(',', '.'))
+    return res
+
+
+def main():
+    d = json.loads((raiz / f'supabase/data/premio_{ANO}.json').read_text(encoding='utf-8'))
+    reqs = {r['codigo']: r for r in d['requisitos']}
+    linhas = ler_csvs()
+    st, falhas, saida = Counter(), [], {}
+    for row in linhas:
+        sig = row['Tribunal'].strip(); rm = ramo(sig)
+        inc = re.sub(r'\s+', ' ', row['Inciso'].strip())
+        m = re.match(r'^Art\. (\d+)º?, ([IVXL]+)(?:, ([a-z]))?$', inc)
+        req = reqs.get(f"{ANO}.{EIXO[m.group(1)]}.{m.group(1).zfill(2)}.{m.group(2)}") if m else None
+        al = row['Alínea'].strip() or '-'
+        cob = []
+        if req:
+            itens = [i for i in req['itens'] if i.get('ativo', True)] or req['itens']
+            tok = None if al == '-' else al.rstrip(')').replace('.', '')
+            if m.group(3): tok = m.group(3) + (tok or '')
+            if tok is None:
+                cob = itens
+            else:
+                cob = [i for i in itens if i['item'] == tok] \
+                    or [i for i in itens if i['item'] and i['item'].startswith(tok) and i['item'][len(tok):].isdigit()] \
+                    or [i for i in itens if i['item'] == re.sub(r'\d+$', '', tok)] \
+                    or ([itens[0]] if len(itens) == 1 and itens[0]['item'] is None and tok == 'a' else [])
+        if not req or not cob:
+            falhas.append(f"{sig} · {inc} · {al}"); st['sem correspondência'] += 1
+
+        def mx_modelo(i):
+            return i['excecoes'][sig] if sig in i['excecoes'] else i['pontos'].get(rm)
+
+        def mx(i):
+            return float(mx_modelo(i) or 0)
+        # só os itens que o regulamento aplica a este tribunal (ex.: Metas que não existem no segmento ficam de fora)
+        cob = [i for i in cob if mx_modelo(i) is not None] or cob
+        maximo, pontos = numero(row['Máximo']), numero(row['Pontuação'])
+        desdobra, origem = None, None
+        if len(cob) == 1:
+            desdobra, origem = {cob[0]['codigo']: (pontos, maximo)}, 'ficha'
+        elif cob and abs(maximo - sum(mx(i) for i in cob)) < 0.01 and maximo > 0:
+            if pontos == 0:
+                desdobra, origem = {i['codigo']: (0.0, mx(i)) for i in cob}, 'inferencia'
+            elif abs(pontos - maximo) < 0.01:
+                desdobra, origem = {i['codigo']: (mx(i), mx(i)) for i in cob}, 'inferencia'
+            else:
+                tok = {i['item']: i for i in cob}
+                p = pontos_do_comentario(row['Comentário'], all((t or '').startswith('m') for t in tok))
+                if p and set(p) == set(tok) and all(p[t] <= mx(tok[t]) + 0.01 for t in p) and abs(sum(p.values()) - pontos) < 0.01:
+                    desdobra, origem = {tok[t]['codigo']: (p[t], mx(tok[t])) for t in p}, 'comentario'
+        st[f'desdobramento: {origem or "não (nível da ficha)"}'] += 1
+        saida.setdefault(sig, []).append(dict(
+            inciso=inc, alinea=al, descricao=row['Descrição'].strip(), ordem=int(row.get('Ordem') or row['_linha']),
+            maximo=maximo, pontos=pontos, comentario=row['Comentário'].strip() or None, req=req['codigo'] if req else None,
+            itens=[i['codigo'] for i in cob], desdobra=desdobra, origem=origem, fonte=row['_arquivo']))
+
+    q = lambda s: 'null' if s is None else "'" + str(s).replace("'", "''") + "'"
+    n = lambda v: str(int(v)) if float(v).is_integer() else repr(round(v, 2))
+    SAIDA.mkdir(parents=True, exist_ok=True)
+    sigs = sorted(saida)
+    for b in range(0, len(sigs), LOTE):
+        L = [f'-- Resultado final oficial {ANO} (fichas avaliativas do CNJ) — gerado por scripts/importar-fichas.py', 'do $$',
+             'declare v_cert uuid; v_trib uuid; v_id uuid;', 'begin',
+             f'select id into v_cert from certames where ano = {ANO};',
+             f"if v_cert is null then raise exception 'Certame {ANO} não cadastrado.'; end if;"]
+        for sig in sigs[b:b + LOTE]:
+            L += [f'select id into v_trib from tribunais where sigla = {q(sig)};',
+                  f"if v_trib is null then raise exception 'Tribunal {sig} não cadastrado.'; end if;",
+                  'delete from resultados_oficiais where certame_id = v_cert and tribunal_id = v_trib;']
+            for o in saida[sig]:
+                arr = 'array[' + ', '.join(q(c) for c in o['itens']) + ']::text[]' if o['itens'] else "'{}'::text[]"
+                L.append('insert into resultados_oficiais (certame_id, tribunal_id, requisito_id, inciso, alinea, descricao, ordem, pontuacao_maxima, pontuacao, comentario, criterios, fonte) '
+                         f"values (v_cert, v_trib, (select id from requisitos where certame_id = v_cert and codigo = {q(o['req'])}), {q(o['inciso'])}, {q(o['alinea'])}, "
+                         f"{q(o['descricao'])}, {o['ordem']}, {n(o['maximo'])}, {n(o['pontos'])}, {q(o['comentario'])}, "
+                         f"array(select id from criterios where certame_id = v_cert and subpremio_id is null and codigo = any({arr})), {q(o['fonte'])}) returning id into v_id;")
+                if o['desdobra']:
+                    vals = ', '.join(f"({q(c)}, {n(p)}, {n(x)})" for c, (p, x) in o['desdobra'].items())
+                    L.append('insert into resultados_oficiais_itens (resultado_id, criterio_id, pontuacao, pontuacao_maxima, origem) '
+                             f"select v_id, k.id, v.p, v.x, {q(o['origem'])} from (values {vals}) as v(cod, p, x) "
+                             'join criterios k on k.certame_id = v_cert and k.subpremio_id is null and k.codigo = v.cod;')
+        L.append('end $$;')
+        (SAIDA / f'resultados_{ANO}_{b // LOTE + 1:02d}.sql').write_text('\n'.join(L) + '\n', encoding='utf-8')
+
+    tot = {s: (sum(o['pontos'] for o in v), sum(o['maximo'] for o in v)) for s, v in saida.items()}
+    rel = [f'# Importação das fichas {ANO}', f'- Tribunais: {len(saida)}', f'- Linhas da ficha: {len(linhas)}'] + \
+          [f'- {k}: {v}' for k, v in sorted(st.items())] + \
+          ['', '## Linhas sem correspondência'] + [f'- {f}' for f in falhas] + \
+          ['', '## Totais oficiais (soma das linhas; penalidades não constam das fichas)', '| Tribunal | Pontos | Máximo | % |', '|---|---:|---:|---:|'] + \
+          [f'| {s} | {p:.2f} | {x:.2f} | {100 * p / x:.2f} |' for s, (p, x) in sorted(tot.items(), key=lambda t: -t[1][0] / t[1][1])]
+    (SAIDA / f'relatorio_{ANO}.md').write_text('\n'.join(rel) + '\n', encoding='utf-8')
+    print('\n'.join(rel[:12 + len(falhas)]))
+
+
+main()
