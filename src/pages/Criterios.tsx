@@ -10,6 +10,7 @@ import { rotuloPontuacao, type ResultadoCriterio } from '../lib/score';
 import { Empty, Erro, Loading, NomeCriterio, ProgressCell, toast } from '../components/ui';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
+import { ArteCabecalho } from '../components/ArteCabecalho';
 
 export default function Criterios() {
   const { perfil, isGestor, certame, tribunal } = useApp();
@@ -84,7 +85,8 @@ export default function Criterios() {
 
   return (
     <>
-      <div class="page-head">
+      <div class="page-head com-arte">
+        <ArteCabecalho nome="criterios" />
         <div>
           <h1>{isGestor ? 'Critérios' : 'Meus critérios'}</h1>
           <p>{certame?.nome} · clique em um critério para ver o painel completo, registrar medições e o plano de ação{isGestor ? '; escolha a unidade responsável direto na coluna “Responsável”' : ''}</p>

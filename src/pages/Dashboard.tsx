@@ -8,6 +8,7 @@ import { MedidorSelo, Trajetoria, EixosBullet, RadialCriterios, MapaCalor, Barra
 import { corSerie } from '../components/charts/base';
 import { AvisoMedicao } from '../components/AvisoMedicao';
 import { Pendencias } from '../components/Pendencias';
+import { ArteCabecalho } from '../components/ArteCabecalho';
 
 export default function Dashboard() {
   const { tribunal, certame, perfil, isGestor, isAdmin, papelAtivo } = useApp();
@@ -222,7 +223,8 @@ export default function Dashboard() {
 
 function Cabecalho({ tribunal, unidade, nome, certame, periodo, extra }: { tribunal: string; unidade?: string; nome: string; certame: string; periodo: string; extra?: string }) {
   return (
-    <div class="page-head">
+    <div class="page-head com-arte">
+      <ArteCabecalho nome="painel" />
       <div>
         <h1>Painel · {tribunal}{unidade ? ` · ${unidade}` : ''}</h1>
         <p>{nome} — {certame} ({periodo}){extra ? ` · ${extra}` : ''}</p>

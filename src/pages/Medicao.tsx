@@ -11,6 +11,7 @@ import { datasMedicao, descreverRegra, DIAS_SEMANA, DIAS_SEMANA_CURTO, regraDaCo
 import type { Certame, CicloResumo, FonteMedicao, MedicaoConfig } from '../lib/types';
 import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, Seg, toast } from '../components/ui';
 import { Icon } from '../components/icons';
+import { ArteCabecalho } from '../components/ArteCabecalho';
 
 /** Medição do período: lista dos períodos (quinzenais ou mensais) e, para o gestor, a fonte de cada critério. */
 export default function Medicao() {
@@ -28,7 +29,8 @@ export default function Medicao() {
 
   return (
     <>
-      <div class="page-head">
+      <div class="page-head com-arte">
+        <ArteCabecalho nome="medicao" />
         <div>
           <h1>Medição do período</h1>
           <p>{soUnidade

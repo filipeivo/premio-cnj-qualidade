@@ -144,6 +144,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .content { padding: 24px; max-width: 1360px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .page-head p { color: var(--text-2); margin-top: 4px; }
+/* Ilustração do cabeçalho (<ArteCabecalho>): à direita, esmaecendo nas bordas; versão clara ou escura conforme o tema. */
+.page-head.com-arte { position: relative; min-height: 148px; flex-direction: column; align-items: flex-start; justify-content: center; }
+.page-head.com-arte > :not(.arte) { position: relative; z-index: 1; max-width: min(56%, 680px); }
+.page-head .arte {
+  position: absolute; z-index: 0; top: -20px; bottom: -12px; right: -24px; width: min(66%, 920px); pointer-events: none;
+  background: var(--arte-claro) right center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 40%, #000 95%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 40%, #000 95%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-composite: intersect;
+}
+:root[data-theme='dark'] .page-head .arte { background-image: var(--arte-escuro); }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme='light'])) .page-head .arte { background-image: var(--arte-escuro); } }
+@media (max-width: 760px) {
+  .page-head.com-arte { min-height: 0; }
+  .page-head.com-arte > :not(.arte) { max-width: none; }
+  .page-head .arte { position: relative; inset: auto; order: -1; flex: 0 0 auto; width: calc(100% + 28px); height: 112px; margin: -16px -14px -4px; }
+}
+@media print { .page-head .arte { display: none; } }
 /* Botão do menu: no computador recolhe/mostra o menu lateral; até 900 px abre/fecha a gaveta. */
 @media (min-width: 901px) {
   .app.recolhido { grid-template-columns: minmax(0, 1fr); }
