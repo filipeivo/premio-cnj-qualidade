@@ -39,16 +39,24 @@ Nenhum gestor/usuário acessa dados de outro tribunal, e nenhum usuário de unid
 12. `012_seed_2023.sql` – certame 2023 (Portaria CNJ 82/2023 com a Portaria 138/2023): eixos nos arts. 5º–8º, 43 requisitos, 117 itens, Metas Nacionais 2022 por segmento, selos por colocação; grava o ID 2023 em 2024.
 13. `013_seed_2022.sql` – certame 2022 (Portaria CNJ 170/2022, com o resultado das impugnações julgadas pela Comissão Avaliadora: 6 itens inativos e 2 ajustes): 52 requisitos, 173 itens, Metas Nacionais 2021; grava o ID 2022 em 2023.
 14. `014_apelido_criterios.sql` – apelido curto (de preferência até 3 palavras) de cada item de 2022 a 2027, exibido como **Apelido (código)** em listas, painel, detalhe e gráficos. Base: coluna APELIDO das matrizes do TJSC; 2027 e 2022–2024 herdam o apelido do item equivalente (`codigo_anterior`), e os itens sem equivalente têm apelido próprio. Gerado por `scripts/gerar-apelidos.py` a partir de `supabase/data/apelidos_criterios.csv`.
-
+15. `015_perfil_usuario.sql` – administrador vinculado a uma unidade pode ver o sistema como usuário dela (`perfis.perfil_ativo`: admin, gestor ou usuário).
+16. `016_responsaveis_unidade.sql` – histórico de responsáveis das unidades (`unidade_responsaveis`), com a RPC `trocar_responsavel_unidade`.
+17. `017_preenchimento_criterios.sql` – RPC `preenchimento_criterios`: diz se o diagnóstico e o plano de ação de cada critério foram preenchidos, sem expor o texto.
 18. `018_visao_por_unidade.sql` – visão restrita do usuário de unidade (e do admin no modo usuário): RLS e funções `painel`, `preenchimento_criterios` e `historico_criterio` devolvem só os itens em que a unidade é a responsável pelo critério; resultados oficiais, unidades e responsáveis idem. Gestor e admin continuam vendo o tribunal inteiro.
 19. `019_stakeholders.sql` – stakeholders do critério: `acompanhamentos.stakeholders` (unidades do próprio tribunal, sem repetição; unidade excluída sai da lista) e a RPC `unidades_do_tribunal` (só sigla e nome), usada para escolher as unidades no diagnóstico.
 20. `020_validacao_gestor.sql` – validação do critério pelo gestor: com diagnóstico, plano de ação, situação atual (≠ não iniciado) e pontuação (medição ou resultado oficial), `validar_criterio` grava data/hora e autor (`validado_em`, `validado_por`); a partir daí o usuário da unidade não altera mais o acompanhamento nem as medições (triggers). `desfazer_validacao` reabre. O painel informa a validação de cada critério.
-21. `021_selos_colocacao_porte.sql` – selos pela regra completa de cada edição. Revisão de 2020–2027 contra o texto das portarias: limiares, colocações e pisos conferem, com dois ajustes comprovados pelo resultado oficial (Excelência 2023 é única no prêmio, não por ramo; Prata da Justiça Militar 2020 com mínimo de 50%). Cria `selo_faixas.escopo` (colocação contada na categoria, no ramo ou entre todos), `tribunal_portes` (porte por edição), `selos_lista_cnj` + `certames.selos_lista_fonte` (lista oficial de premiados) e `selos_concedidos` (selo de cada tribunal no resultado final, com colocação, categoria e regra atendida); funções `apurar_selos`, `gravar_selos_concedidos` e a RPC de admin `atualizar_selos_concedidos`; `resultados_publicos` passa a devolver o selo concedido e o porte da edição.
-22. `022_portes_selos_oficiais.sql` – portes do Justiça em Números 2024, 2025 e 2026 (2027 provisório = JN 2026), listas oficiais de premiados de 2020 a 2026 e cálculo de `selos_concedidos`. Gerado por `scripts/gerar-selos.py` a partir de `supabase/data/portes_tribunais.json` e `supabase/data/selos_oficiais.json`.
+23. `023_seed_2021.sql` – certame 2021 (Portaria CNJ 135/2021 com as Portarias 151/2021 e 262/2021): 42 requisitos, 135 itens (4 desconsiderados pela Comissão, inativos), Metas Nacionais 2020; grava o ID 2021 em 2022.
+24. `024_seed_2020.sql` – certame 2020 (Portaria CNJ 88/2020): 41 requisitos, 80 itens (4 inativos), Metas Nacionais 2019; grava o ID 2020 em 2021.
+25. `025_seed_2019.sql` – certame 2019 (Portaria CNJ 88/2019 com a errata do DJe 118/2019): 3 eixos (Governança, Produtividade, Transparência e Informação), 27 requisitos, 65 itens, selos Excelência, Melhor do Ano, Diamante, Ouro e Prata; grava o ID 2019 em 2020.
+26. `026_resultados_penalidades.sql` – `resultados_oficiais.tipo` (`criterio`, `penalidade`, `bonus`): penalidades do art. 13 e pontos extras entram só no total; nota negativa admitida quando a portaria prevê desconto no próprio requisito (2024, art. 10, XV – SEEU); o painel devolve o tipo (sobre a versão da 020, com visão por unidade e validação).
+27. `027_correcoes_resultados_2022_2024.sql` – sincroniza em bancos existentes os critérios de 2022–2024 corrigidos pelo resultado oficial (itens retirados pela Comissão, ramos e tribunais sem o item, teto). Gerado por `scripts/gerar-sync-itens.py`.
+28. `028_selos_colocacao_porte.sql` – selos pela regra completa de cada edição. Revisão de 2020–2027 contra o texto das portarias: limiares, colocações e pisos conferem, com dois ajustes comprovados pelo resultado oficial (Excelência 2023 é única no prêmio, não por ramo; Prata da Justiça Militar 2020 com mínimo de 50%). Cria `selo_faixas.escopo` (colocação contada na categoria, no ramo ou entre todos), `tribunal_portes` (porte por edição), `selos_lista_cnj` + `certames.selos_lista_fonte` (lista oficial de premiados) e `selos_concedidos` (selo de cada tribunal no resultado final, com colocação, categoria e regra atendida); funções `apurar_selos`, `gravar_selos_concedidos` e a RPC de admin `atualizar_selos_concedidos`; `resultados_publicos` passa a devolver o selo concedido e o porte da edição.
+29. `029_portes_selos_oficiais.sql` – portes do Justiça em Números 2024, 2025 e 2026 (2027 provisório = JN 2026), listas oficiais de premiados de 2020 a 2026 e cálculo de `selos_concedidos`. Gerado por `scripts/gerar-selos.py` a partir de `supabase/data/portes_tribunais.json` e `supabase/data/selos_oficiais.json`.
 
+> As migrações 023 a 027 vieram de uma branch paralela com os números 014 a 018 e foram renumeradas para depois das demais (já estavam aplicadas no banco); 028 e 029 usam `resultados_oficiais.tipo` (026) e os certames 2019–2021 (023–025).
 > `005_alternar_perfil.sql` (admin vinculado a um tribunal pode alternar para o perfil de gestor) e `005_historico_granularidade.sql` vieram de branches paralelas; ambas já estão aplicadas e são independentes.
 
-Os seeds 006, 007 e 010 a 013 são gerados por `scripts/gerar-seed-edicao.py <ano>` a partir de `supabase/data/premio_<ano>.json`; o mesmo script gera `supabase/data/premio_<ano>.xlsx` no formato da planilha-base.
+Os seeds 006, 007, 010 a 013 e 023 a 025 são gerados por `scripts/gerar-seed-edicao.py <ano>` a partir de `supabase/data/premio_<ano>.json`; o mesmo script gera `supabase/data/premio_<ano>.xlsx` no formato da planilha-base.
 
 ## Padrão de ID e análise histórica
 | Nível | Formato | Exemplo |
@@ -58,7 +66,7 @@ Os seeds 006, 007 e 010 a 013 são gerados por `scripts/gerar-seed-edicao.py <an
 
 `EIXO` = GOV (art. 9º) · PRO (art. 10) · TRA (art. 11) · DAT (art. 12); `ITEM` = alínea, subitens sem ponto (a.1 → `a1`), Metas Nacionais `m1…m10`.
 Cada requisito/item guarda `codigo_anterior` (a coluna “ID2025” da planilha); o banco resolve a FK e calcula `serie` = ID mais antigo da cadeia
-(ex.: `2027.GOV.09.V → 2026.GOV.09.V → 2025.GOV.09.VI`, série `2025.GOV.09.VI`). Hoje: 2027 → 2026 em 145 de 148 itens; 2026 → 2025 em 118 de 150; 2025 → 2024 em 138 de 150; 2024 → 2023 em 102 de 142; 2023 → 2022 em 95 de 117. 65 itens de 2027 têm série completa de 2022 a 2027.
+(ex.: `2027.GOV.09.V → 2026.GOV.09.V → 2025.GOV.09.VI`, série `2025.GOV.09.VI`). Hoje: 2027 → 2026 em 145 de 148 itens; 2022 → 2021 em 108 de 173; 2021 → 2020 em 94 de 135; 2020 → 2019 em 56 de 80; 2026 → 2025 em 118 de 150; 2025 → 2024 em 138 de 150; 2024 → 2023 em 102 de 142; 2023 → 2022 em 95 de 117. a série histórica vai de 2019 a 2027.
 Para comparar edições, agrupe por `serie` (item) ou por `requisitos.serie` quando a granularidade mudar entre anos — ver `vw_estrutura_historica`
 e a RPC `historico_criterio`. `copiar_certame` já cria a próxima edição com IDs do novo ano e `codigo_anterior` preenchido.
 
@@ -116,10 +124,37 @@ e a RPC `historico_criterio`. `copiar_certame` já cria a próxima edição com 
 | Justiça Militar Estadual | 265 | 280 | 120 | 635 | **1.300** |
 | STJ / TST / STM / TSE | 190 / 190 / 210 / 190 | 250 / 220 / 220 / 120 | 120 | 605 / 600 / 605 / 605 | **1.165 / 1.130 / 1.155 / 1.035** |
 
+| Pontuação máxima 2021 | Gov. | Prod. | Transp. | Dados | Total |
+|---|---:|---:|---:|---:|---:|
+| Justiça Estadual | 385 | 450 | 120 | 720 | **1.675** |
+| Justiça Federal | 345 | 360 | 120 | 625 | **1.450** |
+| Justiça do Trabalho | 230 | 330 | 120 | 590 | **1.270** |
+| Justiça Eleitoral | 155 | 150 | 120 | 585 | **1.010** |
+| Justiça Militar Estadual | 200 | 170 | 120 | 585 | **1.075** |
+| STJ / TST / STM / TSE | 135 | 160 / 130 / 150 / 100 | 120 | 565 / 560 / 565 / 565 | **980 / 945 / 970 / 920** |
+
+| Pontuação máxima 2020 | Gov. | Prod. | Transp. | Dados | Total |
+|---|---:|---:|---:|---:|---:|
+| Justiça Estadual | 310 | 450 | 120 | 530 | **1.410** |
+| Justiça Federal | 290 | 360 | 120 | 470 | **1.240** |
+| Justiça do Trabalho | 245 | 320 | 120 | 470 | **1.155** |
+| Justiça Eleitoral | 200 | 150 | 120 | 470 | **940** |
+| Justiça Militar Estadual | 245 | 150 | 110 | 470 | **975** |
+| STJ / TST / STM / TSE | 190 | 170 / 160 / 150 / 120 | 120 | 470 | **950 / 940 / 930 / 900** |
+
+| Pontuação máxima 2019 | Gov. | Prod. | Transp. e Informação | Total |
+|---|---:|---:|---:|---:|
+| Justiça Estadual | 395 | 425 | 355 | **1.175** |
+| Justiça Federal / do Trabalho | 375 | 350 | 355 | **1.080** |
+| Justiça Eleitoral | 290 | 170 | 340 | **800** |
+| Justiça Militar Estadual | 375 | 180 | 350 | **905** |
+| STJ / TST / STM / TSE | 315 / 315 / 315 / 305 | 200 / 190 / 180 / 120 | 355 / 355 / 355 / 340 | **870 / 860 / 850 / 765** |
+
 Selos: faixas por ramo e porte em `selo_faixas`, conforme o artigo de premiação de cada edição (art. 13 até 2023, art. 14 depois):
 
 | Edição | Regra | Porte |
 |---|---|---|
+| 2019 | ranking geral único de todos os tribunais (Diamante até 10%, Ouro até 35%, Prata até 65% das colocações, com 70/60/50%), Melhor do Ano = 1º de cada segmento acima de 60%, Excelência a partir de 95% | não |
 | 2020–2022 | colocação no ramo **e** pontuação acima do limiar (Diamante > 70%, Ouro > 60%, Prata > 50%; Superiores só pelo limiar); Excelência única no prêmio (> 90% em 2020, > 80% em 2021, > 85% em 2022) | não |
 | 2023 | idem, com Diamante até a 5ª colocação (Estadual, Trabalho, Eleitoral); Excelência única no prêmio (> 85%) | não |
 | 2024–2025 | acima do limiar **ou** até a N-ª colocação da categoria com o piso; Excelência = 1º do ramo acima de 90% (Eleitoral 95%) | Estadual, Trabalho e Eleitoral (Justiça em Números do ano) |
@@ -137,6 +172,18 @@ O script gera SQL idempotente em `supabase/data/resultados_oficiais/` (fora do c
 O desdobramento por item só é gravado sem ambiguidade (nota própria na ficha; dedução quando o requisito teve nota zero ou máxima;
 ou nota de cada item no comentário com soma conferida). O restante fica no nível publicado, e o painel usa a nota do conjunto.
 Carregado: 2025 (90 tribunais, 6.035 linhas) e 2026 (89 tribunais, 5.956 linhas); TSE não consta das fichas e o TRT16 não consta em 2026.
+
+Para 2019–2021 a fonte é a planilha consolidada (aba BASE) — `python3 scripts/importar-fichas.py 2021 2021.xlsx` —, com
+`supabase/data/mapa_resultados_<ano>.json` ligando cada linha aos itens. Nas planilhas o importador confere o máximo com a portaria:
+máximo acima do previsto para o tribunal é reduzido, linha aplicável sem máximo entra com 0, e `ajustes_resultados_<ano>.json`
+corrige linhas específicas (cada ajuste fica no campo `fonte`). Carregado: 2021 (89 tribunais, 6.537 linhas; reproduz os percentuais
+oficiais) e 2020 (90 tribunais, 3.038 linhas; 81 tribunais reproduzem o percentual oficial e 9 ficam até 1,9 p.p. abaixo, sem
+explicação publicada). A planilha de 2019 está corrompida (só 270 registros distintos, repetidos 9 vezes): 2019 tem só a estrutura.
+2022 a 2024 (planilhas do usuário): 2022 (89 tribunais, 6.926 linhas; reproduz a 1ª divulgação oficial — 14 recursos deferidos depois
+não constam da planilha), 2023 (90 tribunais, 4.712 linhas, com 1 penalidade; igual às 90 fichas oficiais) e 2024 (91 tribunais, 6.026
+linhas, com 36 penalidades e 2 pontos extras; os 73 premiados conferem com o resultado oficial; o CJF, que não concorre, foi ignorado).
+Nos mapas de 2024 as linhas sem alínea são separadas por regras sobre o texto do comentário, e a troca de letras do art. 9º, I nas
+fichas (b/e = cargos em comissão; c/f = funções comissionadas) é corrigida no desdobramento.
 
 ## Acompanhamento importado da planilha do tribunal
 A PLANILHA_MESTRE do tribunal (abas MATRIZ, DIAGNÓSTICOS e MEDICOES) é carregada com

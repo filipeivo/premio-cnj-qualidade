@@ -110,7 +110,7 @@ export interface PainelAcomp {
 export interface PainelMed { criterio_id: string; competencia: string; pontuacao: number; expectativa_final: number | null }
 /** Linha da ficha avaliativa oficial do CNJ (resultado final), com o desdobramento por item quando inequívoco. */
 export interface PainelOficial {
-  id: string; requisito_id: string | null; inciso: string; alinea: string; descricao: string | null;
+  id: string; tipo?: 'criterio' | 'penalidade' | 'bonus'; requisito_id: string | null; inciso: string; alinea: string; descricao: string | null;
   maximo: number; pontuacao: number; comentario: string | null; criterios: string[];
   itens: { criterio_id: string; pontuacao: number; maximo: number; origem: 'ficha' | 'comentario' | 'inferencia' }[];
 }

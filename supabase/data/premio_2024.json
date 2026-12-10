@@ -902,7 +902,7 @@
    "titulo": "Judicialização da Saúde",
    "normas": "Resoluções CNJ nº 238/2016, 388/2021 e 530/2023; Recomendação CNJ nº 146/2023",
    "tribunais_texto": "Tribunais de Justiça.",
-   "teto": null,
+   "teto": 30,
    "fonte_apuracao": null,
    "itens": [
     {
@@ -927,7 +927,7 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Em 2023 bastava ter o NatJus implantado (a); as ações nos NatJus/Comitês (b) não têm equivalente em 2024.",
+     "nota": "Em 2023 bastava ter o NatJus implantado (a); as ações nos NatJus/Comitês (b) não têm equivalente em 2024. Resultado oficial: o máximo dos TJs no inciso foi 30 (planilha), não 50; a Comissão retirou 20 pontos sem indicar os itens — registrado como teto 30 no requisito.",
      "ativo": true
     },
     {
@@ -2327,8 +2327,10 @@
       "superiores": 10
      },
      "parametros": {},
-     "excecoes": {},
-     "nota": "O texto exclui apenas os TREs; o TSE (Tribunal Superior) foi mantido.",
+     "excecoes": {
+      "TSE": null
+     },
+     "nota": "O texto exclui apenas os TREs; o TSE (Tribunal Superior) foi mantido. Resultado oficial: sem avaliação do TSE neste item (sem linha na planilha).",
      "ativo": true
     }
    ]
@@ -2677,7 +2679,6 @@
       "estadual": 50,
       "federal": 50,
       "trabalho": 50,
-      "eleitoral": 50,
       "militar": 50,
       "superiores": 50
      },
@@ -2686,7 +2687,7 @@
       "superiores": "Sem a faixa do percentil 10 (item e)."
      },
      "excecoes": {},
-     "nota": null,
+     "nota": "Resultado oficial: retirado para os TREs pela Comissão após os recursos (o TSE seguiu avaliado).",
      "ativo": true
     }
    ]
@@ -5192,8 +5193,8 @@
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Em 2023 o volume mínimo de autenticações SSO era absoluto por segmento (10.000 ou 3.000 operações/mês), não por pessoa da força de trabalho.",
-     "ativo": true
+     "nota": "Em 2023 o volume mínimo de autenticações SSO era absoluto por segmento (10.000 ou 3.000 operações/mês), não por pessoa da força de trabalho. Resultado oficial: item retirado pela Comissão para todos os tribunais (mesmo comentário nas fichas; o inciso passou a valer 20).",
+     "ativo": false
     },
     {
      "codigo": "2024.DAT.12.VIII.b",
@@ -5264,12 +5265,11 @@
       "federal": 25,
       "trabalho": 25,
       "eleitoral": 25,
-      "militar": 25,
-      "superiores": 25
+      "militar": 25
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "O Anexo IV aplica o requisito a todos, mas (a) e (b) medem o 1º grau (G1 + JE), inexistente nos Tribunais Superiores; possível desconsideração pela Comissão (art. 7º). Em 2023 o item (a) valia até 50 pts e media os processos distribuídos/recebidos (todos os graus); em 2024 só casos novos de 1º grau, e os baixados (b) são novos.",
+     "nota": "O Anexo IV aplica o requisito a todos, mas (a) e (b) medem o 1º grau (G1 + JE), inexistente nos Tribunais Superiores; possível desconsideração pela Comissão (art. 7º). Em 2023 o item (a) valia até 50 pts e media os processos distribuídos/recebidos (todos os graus); em 2024 só casos novos de 1º grau, e os baixados (b) são novos. Resultado oficial: não avaliado nos Tribunais Superiores (máximo oficial deles no inciso: 65, só itens c a f).",
      "ativo": true
     },
     {
@@ -5294,12 +5294,11 @@
       "federal": 25,
       "trabalho": 25,
       "eleitoral": 25,
-      "militar": 25,
-      "superiores": 25
+      "militar": 25
      },
      "parametros": {},
      "excecoes": {},
-     "nota": "Mede o 1º grau (G1 + JE), inexistente nos Tribunais Superiores; ver nota do item (a).",
+     "nota": "Mede o 1º grau (G1 + JE), inexistente nos Tribunais Superiores; ver nota do item (a). Resultado oficial: não avaliado nos Tribunais Superiores (máximo oficial deles no inciso: 65, só itens c a f).",
      "ativo": true
     },
     {
@@ -5546,84 +5545,84 @@
  ],
  "totais": {
   "estadual": {
-   "total": 2164,
+   "total": 2114,
    "por_eixo": {
-    "Governança": 680,
+    "Governança": 660,
     "Produtividade": 715,
     "Transparência": 120,
-    "Dados e Tecnologia": 649
+    "Dados e Tecnologia": 619
    }
   },
   "federal": {
-   "total": 1804,
+   "total": 1774,
    "por_eixo": {
     "Governança": 500,
     "Produtividade": 585,
     "Transparência": 120,
-    "Dados e Tecnologia": 599
+    "Dados e Tecnologia": 569
    }
   },
   "trabalho": {
-   "total": 1519,
+   "total": 1489,
    "por_eixo": {
     "Governança": 405,
     "Produtividade": 425,
     "Transparência": 120,
-    "Dados e Tecnologia": 569
+    "Dados e Tecnologia": 539
    }
   },
   "eleitoral": {
-   "total": 1302,
+   "total": 1222,
    "por_eixo": {
     "Governança": 345,
-    "Produtividade": 280,
+    "Produtividade": 230,
     "Transparência": 120,
-    "Dados e Tecnologia": 557
+    "Dados e Tecnologia": 527
    }
   },
   "militar": {
-   "total": 1362,
+   "total": 1332,
    "por_eixo": {
     "Governança": 395,
     "Produtividade": 290,
     "Transparência": 120,
-    "Dados e Tecnologia": 557
+    "Dados e Tecnologia": 527
    }
   },
   "STJ": {
-   "total": 1144,
+   "total": 1094,
    "por_eixo": {
     "Governança": 265,
     "Produtividade": 280,
     "Transparência": 120,
-    "Dados e Tecnologia": 479
+    "Dados e Tecnologia": 429
    }
   },
   "TST": {
-   "total": 1104,
+   "total": 1054,
    "por_eixo": {
     "Governança": 265,
     "Produtividade": 240,
     "Transparência": 120,
-    "Dados e Tecnologia": 479
+    "Dados e Tecnologia": 429
    }
   },
   "STM": {
-   "total": 1102,
+   "total": 1052,
    "por_eixo": {
     "Governança": 265,
     "Produtividade": 240,
     "Transparência": 120,
-    "Dados e Tecnologia": 477
+    "Dados e Tecnologia": 427
    }
   },
   "TSE": {
-   "total": 1032,
+   "total": 972,
    "por_eixo": {
-    "Governança": 265,
+    "Governança": 255,
     "Produtividade": 170,
     "Transparência": 120,
-    "Dados e Tecnologia": 477
+    "Dados e Tecnologia": 427
    }
   }
  }
