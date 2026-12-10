@@ -374,3 +374,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .lista-check input { margin-top: 3px; accent-color: var(--accent); flex: none; }
 .lista-check b { display: block; font-size: 13px; }
 .lista-check small { display: block; color: var(--text-2); font-size: 12px; line-height: 1.35; }
+
+/* aviso de nova versão publicada */
+.nova-versao { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 150; display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px 10px 16px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--accent);
+  box-shadow: 0 12px 32px rgba(0,0,0,.28); font-size: 13px; font-weight: 500; max-width: calc(100vw - 32px); animation: pop 0.18s; }

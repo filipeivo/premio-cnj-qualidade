@@ -8,6 +8,7 @@ import { AppProvider, useApp } from './lib/app';
 import { configurado } from './lib/supabase';
 import { Shell, TemaToggle } from './components/Shell';
 import { Loading, Toasts } from './components/ui';
+import { NovaVersao } from './lib/versao';
 import { Marca } from './components/icons';
 import Dashboard from './pages/Dashboard';
 
@@ -104,6 +105,7 @@ function App() {
         <AppProvider>
           <Rotas />
           <Toasts />
+          <NovaVersao />
         </AppProvider>
       </ErrorBoundary>
     </LocationProvider>
