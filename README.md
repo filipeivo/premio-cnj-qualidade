@@ -70,6 +70,7 @@ com `--conferir` contra a lista de FKs do banco.
 36. `036_cadastro_email_institucional.sql` – **cadastro aberto só com e-mail institucional**: domínios em `config_sistema.cadastro_dominios` (padrão `jus.br`, que cobre tribunais e CNJ; lista separada por vírgula; `*` desliga). Convites do gestor ou do admin aceitam qualquer e-mail; contas existentes não mudam.
 37. `037_integracao_tribunal.sql` – **integração com a view do tribunal**: `integracoes_tribunal` (link, formato, autenticação, correspondência das colunas, leitura diária e token de envio), `integracao_segredos` (senha/token do link, nunca devolvido ao navegador), `integracao_execucoes` (histórico de cada leitura); `integracao_ingerir` confere e grava as linhas nos períodos de medição (origem `tribunal`), `coletar_integracoes` (pg_cron, 5h30) e aviso por e-mail ao gestor quando o link falha dois dias seguidos. Edge Function `integracao-tribunal`.
 38. `038_envio_criterios_automaticos.sql` – o envio da medição do período passa a conferir também os critérios de **coleta automática** (Sistema do tribunal ou DataJud): a nota vem da coleta, mas a unidade precisa registrar a expectativa (ou o valor esperado) e o feedback. Nos manuais continua exigida a pontuação (ou o valor do indicador). A mensagem lista o que falta em cada critério.
+39. `039_relatorios_premio.sql` – tabela **relatorios_premio** (PDF e HTML do relatório de resultados por certame e tribunal; leitura pelo administrador e pelo próprio tribunal) e bucket privado `relatorios` no Storage, com as mesmas regras de acesso.
 
 25. `025_indicadores.sql` – **indicador de cada item**: `criterio_indicadores` (nome, unidade, tipo `faixas` | `sim_nao` | `manual`, sentido, casas decimais, fonte, observação, conferência) e `criterio_faixas` (faixas de pontuação por ramo: mínimo/máximo com inclusão, pontos; pontos vazios = máximo do item). As medições mensais e quinzenais ganham `valor_indicador`, `valor_esperado`, `pontuacao_calculada`, `ajuste_manual` e `justificativa_ajuste`: sem ajuste, o banco calcula a pontuação e a expectativa pela faixa (`pontuar_indicador`); com ajuste, vale a pontuação informada, com justificativa obrigatória. `recalcular_indicador` (admin) refaz as medições depois de mudar faixas; `copiar_certame` leva indicador e faixas para a nova edição.
 26. `026_indicadores_2027.sql` – indicador e faixas dos 148 itens de 2027 (102 por faixas, 44 sim/não, 2 manuais), gerados por `scripts/gerar-indicadores.py 2027` a partir das regras e dos parâmetros por ramo de `supabase/data/premio_2027.json`; registro conferível em `supabase/data/indicadores_2027.json`.
@@ -211,11 +212,22 @@ Relatório analítico (HTML e PDF A4, com capa, sumário, gráficos e apêndice 
 numa edição: pontos sensíveis em relação ao ano anterior e aos tribunais do mesmo porte, histórico desde 2020 e
 recomendações por selo para a edição seguinte.
 ```bash
-python3 scripts/extrair-dados-relatorio.py   # fichas, selos e portes do banco → supabase/data/resultados_oficiais/relatorio/
-python3 scripts/gerar-relatorio-premio.py    # → docs/relatorios/premio-2026-tjsc/ (requer Playwright e pypdf)
+python3 scripts/extrair-dados-relatorio.py                    # fichas, selos e faixas do banco → supabase/data/resultados_oficiais/relatorio/
+python3 scripts/gerar-relatorio-premio.py --tribunal TJSC --dossie   # dossiê com os dados e comentários do tribunal (insumo da redação)
+python3 scripts/gerar-relatorio-premio.py --tribunal TJSC --validar  # confere o conteúdo com as fichas
+python3 scripts/gerar-relatorio-premio.py --tribunal TJSC            # → docs/relatorios/premio-2026/TJSC/ (requer Playwright e pypdf)
 ```
-O conteúdo analítico (perdas por item, diagnósticos, ações e pacotes por selo) fica em `scripts/relatorio_tjsc_2026_textos.py`;
-o gerador confere a soma das perdas com as fichas e preenche o sumário com as páginas do PDF.
+O gerador vale para qualquer ramo e porte: limiares, colocações e pares saem das faixas de selo da categoria. O conteúdo
+analítico de cada tribunal (perdas por item, diagnósticos, ações, causas da variação 2025→2026 e pacotes por selo) fica em
+`docs/relatorios/premio-2026/conteudo/<SIGLA>.json`; os textos comuns, em `scripts/relatorio_textos.py`. O gerador confere a
+soma das perdas, dos pacotes e das causas com as fichas antes de gerar, e preenche o sumário com as páginas do PDF.
+
+No painel, o card **Relatório do Prêmio** (gestores e administradores) baixa o PDF do tribunal quando ele existe na tabela
+`relatorios_premio` (migração `039_relatorios_premio.sql`, com o bucket privado `relatorios`). A publicação é feita por
+```bash
+SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... python3 scripts/publicar-relatorios.py
+```
+que envia os PDFs gerados ao bucket e registra cada relatório.
 
 ## Acompanhamento importado da planilha do tribunal
 A PLANILHA_MESTRE do tribunal (abas MATRIZ, DIAGNÓSTICOS e MEDICOES) é carregada com
