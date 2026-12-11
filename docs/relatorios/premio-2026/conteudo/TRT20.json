@@ -1,0 +1,470 @@
+{
+ "tribunal": "TRT20",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "a",
+   "rotulo": "Servidores(as) lotados(as) no 1º grau",
+   "perda": 20,
+   "apurado": "72,86%",
+   "exigido": "≥ 73,97%",
+   "margem": "1,11 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "58,37%",
+   "exigido": "≥ 73,97%",
+   "margem": "15,60 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "62,02%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "7,98 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "65,5%",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "4,5 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 15,
+   "apurado": "67,9% (após recurso)",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "2,1 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 15
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.I",
+   "item": null,
+   "rotulo": "IPC-Jus",
+   "perda": 75,
+   "apurado": "63,09%",
+   "exigido": "≥ 70% (+15) · 100% (90 pts)",
+   "margem": "6,91 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 75
+   }
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "a",
+   "rotulo": "Conciliação no 1º grau",
+   "perda": 10,
+   "apurado": "29,4%",
+   "exigido": "≥ 38%",
+   "margem": "8,6 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   },
+   "p2027": 15
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "c",
+   "rotulo": "Conciliação no 2º grau",
+   "perda": 10,
+   "apurado": "1,1%",
+   "exigido": "≥ 2,5%",
+   "margem": "1,4 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 30,
+   "apurado": "25% (4 de 16 unidades)",
+   "exigido": "> 30% (+10) · > 80% (30 pts)",
+   "margem": "1 unidade (5,01 p.p.)",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 5,
+   "apurado": "77,78% (7 de 9 unidades)",
+   "exigido": "> 80% (20 pts)",
+   "margem": "1 unidade (2,22 p.p.)",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 20,
+   "apurado": "97,52%",
+   "exigido": "100%",
+   "margem": "2,48 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 10,
+   "apurado": "82,79 (aprimorado)",
+   "exigido": "≥ 90 (excelência)",
+   "margem": "7,21",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "b",
+   "rotulo": "Quadro permanente de TIC",
+   "perda": 30,
+   "apurado": "49,21% (31 de 63)",
+   "exigido": "≥ 70% (≥ 45)",
+   "margem": "14 servidores(as)",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.DAT.12.X",
+   "item": null,
+   "rotulo": "Citações pelo Domicílio Judicial Eletrônico",
+   "perda": 5,
+   "apurado": "28,98% (3.257 de 11.240)",
+   "exigido": "> 40% (20 pts)",
+   "margem": "11,02 p.p. (≈ 1.240 citações)",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 5
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "O percentual de casos novos do 1º grau considerado foi de 73,97% (71,46% em 2025). Os(as) servidores(as) do 1º grau passaram de 72% para 72,86%, mas o referencial subiu mais, e o item, atendido em 2025, ficou 1,11 p.p. abaixo — da ordem de 5 pessoas num quadro de 418 servidores(as) no MPM. Os valores de FC/CJ do 1º grau somam 58,37%; em 2025, funções comissionadas (68,66%) e cargos em comissão (50,92%) eram avaliados em itens separados, e ambos ficaram abaixo. Apoio indireto (29,77% dos(as) servidores(as) e 25,04% dos valores de FC/CJ) e orçamento (84% no 1º grau) foram atendidos, mas o apoio indireto de servidores(as) está a 0,23 p.p. do teto de 30%. Nenhum dos 9 pares obteve a nota máxima (média de 56%; TRT20, 53%).",
+   "acao": "Item a: plano de lotação que eleve a participação do 1º grau acima do percentual de casos novos, com margem, até a data-base de 30/6/2027, sem acréscimo de servidores(as) no apoio indireto, hoje no limite do teto. Item b: projeto plurianual de redistribuição de FC/CJ para o 1º grau (Res. CNJ 219/2016), com metas anuais."
+  },
+  "2026.GOV.09.III": {
+   "diag": "O IDS de 2025 foi de 62,02% e rendeu 20 pontos, na faixa de 60% a 69,99%; no Prêmio 2025, com IDS de 59,6%, o requisito não pontuou. Pela régua de 2026, que pontua a partir de 50%, os 59,6% já teriam valido 10 pontos: metade do ganho veio da régua e metade da melhora do índice. A faixa seguinte (70%) está a 7,98 p.p. A dificuldade é comum ao grupo: o TRT20 está na média dos pares no requisito (40%), e nenhum deles obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026, que se encerra em 31/12/2026: garantir o envio completo e consistente pelo PLS-Jud, pois em 2027 inconsistência ou falta de envio implicam perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo ≥ 70%."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 65,5% (41% em 2025), na faixa de 50% a 69,9% (10 pontos), a 4,5 p.p. da faixa de 70%. A pontuação subiu de 8,28 para 10; pela regra proporcional de 2025, os 65,5% valeriam 13,1. A representatividade de juízes(as) negros(as) pontuou (51,7%), mas não pontuaram o art. 2º, I (magistrados(as) negros(as): 45,9%; desembargadores(as): 2 de 8), a representatividade de servidores(as) (45,7%, contra o parâmetro de 55,5%) nem a de negros(as) nas chefias (41,41%) e nas funções e cargos sem chefia (43,2%). O canal de denúncias de racismo (art. 2º, IX) pontuou parcialmente, porque o fluxo se limita ao registro e ao encaminhamento, e o tribunal informou não cumprir o art. 2º, XII. Nenhum dos 9 pares obteve a nota máxima (média de 64%).",
+   "acao": "Atuar no que depende de ato do tribunal: cumprir o art. 2º, XII, detalhar as etapas de apuração e de responsabilização das denúncias de racismo (art. 2º, IX) e considerar servidores(as) negros(as) nas designações para chefias e funções comissionadas (art. 2º, IV), com alvo de Iper ≥ 70% em 2027."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. O IPopRuaJud preliminar foi de 57,1%; o recurso foi deferido quanto à participação multinível, por deliberação excepcional da Comissão para o Prêmio 2026, e o índice subiu para 67,9%, ainda na faixa de 5 pontos e a 2,1 p.p. da faixa de 70%. A capacitação (art. 7º, II) não pontuou: não foram informados data, conteúdo programático, carga horária, número e local de atuação das pessoas capacitadas nem visita in loco, e o tribunal apresentou eventos e formações do tipo FOFO como capacitação. O comitê não tem juiz(a) de 1º grau. Cinco dos 9 pares obtiveram a nota máxima.",
+   "acao": "Realizar capacitação específica de ao menos 12 horas, com visita in loco e ao menos um(a) magistrado(a) e um(a) servidor(a), e documentar data, conteúdo programático, carga horária e nome, cargo e local de atuação dos(as) participantes. Incluir juiz(a) de 1º grau no comitê, já que a aferição multinível de 2026 foi excepcional."
+  },
+  "2026.PRO.10.I": {
+   "diag": "O IPC-Jus subiu de 59,94% para 63,09% e rendeu 15 pontos, na faixa de 60% a 70%; em 2025, abaixo de 70%, o requisito foi zerado. É a maior perda do tribunal: 75 dos 290 pontos não obtidos. A faixa seguinte (70%) vale 30 pontos e está a 6,91 p.p.; a nota máxima exige 100%. A dificuldade é comum, mas o TRT20 está bem abaixo do grupo: a média dos pares no requisito é de 53% (TRT20, 17%), e nenhum obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Justiça em Números de ano-base 2026, que se encerra em 31/12/2026: conferir a consistência dos dados enviados. Para 2028, decompor o IPC-Jus por grau e unidade e atuar nas unidades de menor produtividade relativa, com alvo de 70%."
+  },
+  "2026.PRO.10.III": {
+   "diag": "A conciliação na execução e no cumprimento de sentença foi atendida. No 1º grau, o índice foi de 29,4% (28,4% em 2025), contra o mínimo de 38% (39% em 2025); no 2º grau, caiu de 2% para 1,1%, contra o mínimo de 2,5%. A pontuação repete a de 2025 (10/30). Só 3 dos 9 pares obtiveram a nota máxima (média de 63%).",
+   "acao": "Em 2027 o indicador do 1º grau passa a valer 15 pontos. Medição mensal pelo DataJud, metas de acordos por vara e semanas de conciliação no 1º grau, e pautas de conciliação no 2º grau, onde o índice recuou."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 1º grau, 4 das 16 unidades atenderam ao critério (3 varas com IAD igual ou superior a 100% e o CEJUSC, com IAD de 94,8% e taxa de congestionamento líquida de 14,6%): 25%, abaixo da faixa mínima de 30,01% — faltou uma unidade. No 2º grau, 7 de 9 unidades (77,78%), na faixa de 15 pontos; uma unidade a mais levaria aos 20. O recurso, que alegava atraso no espelhamento das cargas no painel e alteração tardia da fórmula do IAD, foi indeferido nos dois itens. Em 2025 o requisito foi zerado (18,75% e 12,5% das unidades). Nenhum dos 9 pares obteve a nota máxima (média de 50%).",
+   "acao": "Painel mensal do IAD por unidade de 1º e 2º grau, com prioridade às varas mais próximas do critério e às 2 unidades de 2º grau que não o atingiram. Em 2027 o IAD passa a contar também os processos com os movimentos 15730 ou 14702."
+  },
+  "2026.TRA.11.I": {
+   "diag": "Ranking da Transparência de 97,52% (96,2% em 2025): a faixa de 95% a 99,99% vale 80 pontos, e só o atendimento integral (100%) vale 100. O TRT20 repete os 80 pontos de 2025; 6 dos 9 pares chegaram a 100%.",
+   "acao": "Revisão item a item da lista do Ranking antes da avaliação de 2027, com responsável por item; os itens não atendidos em 2026 são a primeira prioridade."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O iGov-TIC-JUD ficou estável (82,79; 83,73 em 2025), na faixa 'aprimorado' (20 pontos); a excelência exige 90. O item b foi zerado: o TRT20 tem 31 servidores(as) efetivos(as) de TIC (25 em 2025) para um referencial mínimo de 63, ou 49,21%, abaixo dos 70% exigidos. O recurso alegou que a criação de 31 cargos, aprovada pelo Tribunal Pleno em 28/7/2025, está sobrestada no Conselho Superior da Justiça do Trabalho; foi indeferido, porque a apuração considera o quadro comprovado no ciclo. Cinco dos 9 pares obtiveram 60/60.",
+   "acao": "Acompanhar no CSJT o anteprojeto de criação dos cargos e buscar, até 15/9/2027, provimento ou relotação de servidores(as) efetivos(as) da especialidade nas áreas de TIC: são necessários 45 para o referencial atual de 63. Plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90)."
+  },
+  "2026.DAT.12.X": {
+   "diag": "O CNJ apurou 3.257 citações eletrônicas pelo Domicílio Judicial Eletrônico para 11.240 casos novos com pessoa jurídica de cadastro obrigatório no polo passivo: 28,98%, na faixa de 15 pontos; acima de 40% vale 20. O recurso pedia a base de 7.625 casos novos registrada no painel de acompanhamento em 2/8/2026, mas o CNJ verificou que os 11.240 foram ajuizados no período de referência e o indeferiu. Em 2025 o requisito teve nota máxima, e em 2026 todos os 9 pares obtiveram 20/20.",
+   "acao": "Fazer pelo Domicílio as citações de todas as pessoas jurídicas de cadastro obrigatório e conciliar mensalmente a base do DataJud com o painel do tribunal: na base de 2026, seriam necessárias cerca de 1.240 citações a mais."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.IV": "Nota máxima (90/90), depois de 70/90 em 2025, quando a Meta 3 ficou em 81,81%. O Prêmio 2027 usa as Metas Nacionais de 2026, aferidas até 31/12/2026; o requisito passa a valer 80 pontos, e cada meta é tudo ou nada.",
+  "2026.DAT.12.VII": "Nota máxima (135/135), depois de 80/115 em 2025: foi o requisito que mais reduziu as perdas do tribunal (35 pontos).",
+  "2026.GOV.09.XII": "Nota máxima (25/25), depois de 30/45 em 2025, quando a capacitação se limitou à linguagem simples e a uma palestra. Em 2027 a ação de capacitação do item a não poderá ser ofertada em parceria.",
+  "2026.GOV.09.X": "Nota máxima (20/20), depois de 10/30 em 2025, quando nem as promoções por merecimento nem as servidoras em chefia atenderam ao critério. Em 2027 o requisito vale até 30 pontos para o tribunal.",
+  "2026.DAT.12.VI": "Nota máxima (15/15). Em 2027 o requisito passa a valer 30 pontos.",
+  "2026.DAT.12.VIII": "Nota máxima (30/30). Em 2027 o requisito passa a valer 40 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|a": "Plano de lotação para levar o 1º grau acima do percentual de casos novos, com margem.",
+  "2026.GOV.09.I|b": "Projeto plurianual de redistribuição de FC/CJ para o 1º grau, com metas anuais.",
+  "2026.GOV.09.III": "Envio integral e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.XX": "Cumprir o art. 2º, XII, detalhar o fluxo de denúncias (IX) e designar negros(as) para chefias.",
+  "2026.GOV.09.XXIII": "Capacitação de 12 h com visita in loco, documentada; juiz(a) de 1º grau no comitê.",
+  "2026.PRO.10.I": "Conferir os dados de 2026; para 2028, atuar nas unidades de menor produtividade relativa.",
+  "2026.PRO.10.III|a": "Metas de acordos por vara e semanas de conciliação no 1º grau; 15 pontos em 2027.",
+  "2026.PRO.10.III|c": "Pautas de conciliação no 2º grau, com medição mensal pelo DataJud.",
+  "2026.PRO.10.XI|a": "Painel mensal do IAD por vara; prioridade às unidades próximas do critério.",
+  "2026.PRO.10.XI|b": "Levar mais uma unidade de 2º grau ao critério do IAD (8 de 9).",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item.",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90).",
+  "2026.DAT.12.V|b": "Chegar a 45 servidores(as) efetivos(as) de TIC; acompanhar a criação de cargos no CSJT.",
+  "2026.DAT.12.X": "Citar pelo Domicílio todas as pessoas jurídicas de cadastro obrigatório; conciliar a base."
+ },
+ "delta_causa": {
+  "2026.GOV.09.I": [
+   [
+    "piora",
+    20
+   ],
+   [
+    "regra",
+    -25
+   ]
+  ],
+  "2026.GOV.09.III": [
+   [
+    "regra",
+    -10
+   ],
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.V": [
+   [
+    "regra",
+    -10
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "regra",
+    -10
+   ],
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XII": [
+   [
+    "melhora",
+    -15
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    3.1
+   ],
+   [
+    "melhora",
+    -4.82
+   ]
+  ],
+  "2026.GOV.09.XXIII": [
+   [
+    "novo",
+    15
+   ]
+  ],
+  "2026.PRO.10.I": [
+   [
+    "melhora",
+    -15
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -15
+   ]
+  ],
+  "2026.DAT.12.I": [
+   [
+    "melhora",
+    -10
+   ],
+   [
+    "regra",
+    -5
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "melhora",
+    -35
+   ]
+  ],
+  "2026.DAT.12.X": [
+   [
+    "piora",
+    5
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XXIII",
+   "mudou": "IPopRuaJud: requisito novo (20 pts), pontuado por faixas do índice",
+   "antes": "—",
+   "depois": "67,9% → 5 pts",
+   "efeito": -15
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: pontuação proporcional ao índice deu lugar a faixas (50% a 69,9% = 10 pts)",
+   "antes": "41% → 8,28 pts (proporcional)",
+   "depois": "65,5% → 10 pts (13,1 pela regra proporcional)",
+   "efeito": -3.1
+  }
+ ],
+ "mudancas_nota": "As demais perdas novas de 2026 não decorrem de regra nova: o item de servidores(as) no 1º grau (20 pontos) foi perdido porque o percentual de casos novos de referência subiu de 71,46% para 73,97%, mais que a lotação do 1º grau (de 72% para 72,86%), e as citações pelo Domicílio Judicial Eletrônico ficaram em 28,98%, abaixo dos 40% necessários para repetir os 20 pontos de 2025 (5 pontos).",
+ "trajetoria": "O TRT20 obteve selo em quatro das sete edições de 2020 a 2026: Ouro em 2021 (80,92%) e Prata em 2022, 2024 e 2026; ficou sem selo em 2020, 2023 e 2025. Até 2025 a pontuação oscilou entre 65,54% e 80,92%, sem tendência firme. Desde 2024, quando a Justiça do Trabalho passou a ser comparada por porte, o tribunal ocupou as últimas posições entre os de pequeno porte (10º de 11 em 2024 e 11º de 11 em 2025). Em 2026 alcançou o melhor resultado da série (81,53%) e subiu para o 8º lugar entre 10, mas ficou 4,11 p.p. abaixo da média dos pares (85,64%): seis dos nove pares receberam Ouro ou Diamante.",
+ "mensagens": [
+  [
+   "A Prata veio com 23 pontos de folga; o Ouro está a 55.",
+   "Com 1.280 de 1.570 pontos (81,53%), o TRT20 ficou em 8º lugar entre 10 e superou em 23 pontos o limiar da Prata (80%). O Ouro exige mais 55 pontos pelo limiar de 85% (1.335) ou 77 pela colocação (superar o TRT13, 5º colocado, com 86,39%)."
+  ],
+  [
+   "2026 trouxe o melhor resultado da série histórica.",
+   "A pontuação subiu de 72,77% (sem selo, 11º de 11) para 81,53%, acima do Ouro de 2021 (80,92%). Produtividade passou de 55,3% para 68,7%, Dados e Tecnologia de 84,7% para 92,0% e Governança de 70,0% para 78,9%; a Transparência manteve 85,7%."
+  ],
+  [
+   "Oitenta pontos ao alcance do ciclo 2027 valem o Ouro.",
+   "Capacitação documentada no IPopRuaJud (15), Ranking da Transparência a 2,48 p.p. de 100% (20), servidores(as) no 1º grau a 1,11 p.p. do referencial (20), uma unidade a mais com IAD adequado no 1º e no 2º grau (15), Iper de 70% (5) e Domicílio acima de 40% (5) levariam o TRT20 a 86,62%."
+  ],
+  [
+   "A Produtividade é o eixo mais distante dos pares.",
+   "São 68,7% contra 77,6% da média do grupo. Só o IPC-Jus (63,09%) responde por 75 dos 290 pontos não obtidos, e a conciliação no 1º e no 2º grau (29,4% e 1,1%) ficou abaixo dos mínimos de 38% e 2,5%."
+  ],
+  [
+   "O quadro de TIC e os valores de FC/CJ são as lacunas estruturais.",
+   "O quadro permanente de TIC tem 31 servidores(as) para um referencial de 63 (30 pontos), e a criação de cargos está sobrestada no CSJT; os valores de FC/CJ do 1º grau somam 58,37%, contra 73,97% de casos novos (20 pontos)."
+  ],
+  [
+   "Um item atendido está no limite.",
+   "Os(as) servidores(as) do apoio indireto somam 29,77%, a 0,23 p.p. do teto de 30%: um pequeno acréscimo nessas áreas pode custar 15 pontos em 2027."
+  ]
+ ],
+ "conclusao": [
+  "O TRT20 recebeu em 2026 o selo Prata, com 1.280 de 1.570 pontos (81,53%), o melhor resultado de sua série histórica. Ficou em 8º lugar entre os 10 tribunais regionais do trabalho de pequeno porte, 23 pontos acima do limiar da Prata (80%), e também teria a Prata pela colocação. O Ouro exigiria mais 55 pontos pelo limiar de 85%, ou 77 pela colocação, para superar o TRT13 (86,39%); o Diamante, mais 134 pelo limiar de 90%.",
+  "Na comparação com 2025, a pontuação subiu 8,76 p.p. (de 72,77% para 81,53%) e os pontos não obtidos caíram de 451,72 para 290. A maior parte do avanço veio de resultados: a Plataforma Codex chegou à nota máxima (35 pontos a menos de perda), a Meta Nacional 3 foi cumprida (20), as unidades de 2º grau com IAD adequado passaram de 12,5% para 77,78% (15), o IPC-Jus saiu de 59,94% para 63,09% (15), e a capacitação em acessibilidade, a participação feminina e a qualidade dos dados do DataJud passaram a ter nota máxima. Mudanças de regra também ajudaram, sobretudo a avaliação conjunta de FC e CJ na priorização do 1º grau e a nova régua do IDS. Em sentido contrário, o item de servidores(as) no 1º grau foi perdido (20), porque o referencial de casos novos subiu mais que a lotação do 1º grau; o IPopRuaJud, requisito novo, rendeu só 5 de 20 pontos; e as citações pelo Domicílio caíram para a faixa de 15 pontos (5).",
+  "Diante dos pares, o TRT20 está na média em Governança (78,9% contra 78,6%) e abaixo nos outros três eixos: Produtividade (68,7% contra 77,6%), Transparência (85,7% contra 88,9%) e Dados e Tecnologia (92,0% contra 96,5%). As maiores perdas estão em requisitos difíceis para todo o grupo — IPC-Jus, priorização do 1º grau, IDS, IAD e Iper, sem nenhum par com a nota máxima —, mas o TRT20 fica abaixo da média em quatro deles, com destaque para o IPC-Jus (17% da pontuação, contra 53%). O tribunal destoa do grupo no quadro de TIC (5 dos 9 pares com 60/60), no IPopRuaJud (5 de 9 com a nota máxima) e no Domicílio Judicial Eletrônico, em que todos os pares obtiveram 20/20.",
+  "Dos 290 pontos não obtidos, 15 são recuperáveis no curto prazo com a capacitação documentada do IPopRuaJud (pacote Prata) e 65 dependem de quase acertos com correção conhecida (Ouro): Ranking da Transparência, servidores(as) no 1º grau, uma unidade a mais com IAD adequado em cada grau, Iper e Domicílio. Os 80 pontos levariam o TRT20 a 1.360 pontos (86,62%), acima do limiar do Ouro e do 5º colocado de 2026. Os 210 restantes (Diamante) são estruturais — IPC-Jus (75), quadro de TIC e iGov (40), IDS (30), FC/CJ no 1º grau (20), conciliação (20), IAD em mais de 80% das unidades de 1º grau (20) e Iper de 90% (5) — e o Diamante pelo limiar exigiria 54 deles, além dos pacotes Prata e Ouro.",
+  "A recuperação depende de acompanhamento contínuo ao longo do ciclo, e não apenas no fim, quando a ficha do CNJ já não admite correção: em 2026, cinco itens ficaram a uma unidade ou a até 2,5 p.p. da faixa seguinte, e dois recursos foram indeferidos por divergências entre o painel do tribunal e a base apurada pelo CNJ (IAD e Domicílio), que uma conferência periódica teria antecipado. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, medições quinzenais registradas pelas áreas e reports à Administração sempre que necessário (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Um item de governabilidade alta: a capacitação do IPopRuaJud, que não pontuou por falta de comprovação (data, conteúdo, carga horária e participantes), somada à inclusão de juiz(a) de 1º grau no comitê. São 15 pontos num requisito em que 5 dos 9 pares obtiveram a nota máxima.",
+  "Ouro": "Quase acertos e correções conhecidas: Ranking da Transparência a 2,48 p.p. de 100% (20), servidores(as) no 1º grau a 1,11 p.p. do referencial (20), uma unidade a mais com IAD adequado no 1º grau (10) e no 2º grau (5), Iper de 70% (5) e citações pelo Domicílio acima de 40% (5). Com o Prata, são 80 pontos, que levariam o TRT20 a 86,62% na base de 2026 — Ouro pelo limiar e pela colocação.",
+  "Diamante": "Lacunas estruturais e ganhos consistentes de desempenho: IPC-Jus (75), quadro permanente de TIC, que depende da criação de cargos, e excelência no iGov (40), IDS (30), FC/CJ no 1º grau (20), conciliação no 1º e no 2º grau (20), IAD em mais de 80% das unidades de 1º grau (20) e Iper de 90% (5). O Diamante pelo limiar exige, além dos pacotes Prata e Ouro, 54 destes 210 pontos — horizonte de 2027–2028."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal registrada pelas áreas, com reports à Administração (seção 9.2).",
+    "Fechar 2026 com as Metas Nacionais cumpridas, que serão usadas no Prêmio 2027 (cada meta é tudo ou nada), e conferir os dados do Justiça em Números de ano-base 2026 [PRO.10.IV, PRO.10.I].",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud [GOV.09.III].",
+    "Incluir juiz(a) de 1º grau no comitê local da política para a população em situação de rua e programar a capacitação de 12 horas com visita in loco [GOV.09.XXIII].",
+    "Conciliar com o DataJud a base de casos novos com pessoa jurídica no polo passivo (11.240 na apuração do CNJ, 7.625 no painel do tribunal) e identificar as citações feitas fora do Domicílio [DAT.12.X]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Realizar e documentar a capacitação do IPopRuaJud: data, conteúdo programático, carga horária e nome, cargo e local de atuação dos(as) participantes, com ao menos um(a) magistrado(a) e um(a) servidor(a) [GOV.09.XXIII].",
+    "Revisar item a item o Ranking da Transparência, com responsável por item [TRA.11.I].",
+    "Aprovar o plano de lotação no 1º grau, com margem sobre o referencial e sem acréscimo no apoio indireto [GOV.09.I].",
+    "Painel mensal do IAD por unidade e metas de conciliação no 1º e no 2º grau, com medição pelo DataJud [PRO.10.XI, PRO.10.III]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Servidores(as) do 1º grau acima do percentual de casos novos e apoio indireto abaixo de 30%, conferidos no MPM [GOV.09.I].",
+    "Ao menos uma unidade a mais com IAD adequado em cada grau (na base de 2026, 5 de 16 no 1º grau e 8 de 9 no 2º) [PRO.10.XI].",
+    "Citações pelo Domicílio acima de 40% dos casos novos com pessoa jurídica de cadastro obrigatório [DAT.12.X].",
+    "Cumprir o art. 2º, XII do Iper e detalhar o fluxo de apuração das denúncias de racismo [GOV.09.XX]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Quadro permanente de TIC em 70% do referencial (45 servidores(as) para 63) e plano para a faixa de excelência do iGov-TIC-JUD [DAT.12.V].",
+    "Projeto plurianual de redistribuição de FC/CJ para o 1º grau [GOV.09.I] e metas do PLS para IDS ≥ 70% [GOV.09.III].",
+    "Decompor o IPC-Jus por grau e unidade para alcançar a faixa de 70% [PRO.10.I] e elevar a conciliação no 1º grau, que passa a valer 15 pontos [PRO.10.III]."
+   ]
+  ]
+ ]
+}
