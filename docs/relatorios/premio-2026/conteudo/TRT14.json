@@ -1,0 +1,303 @@
+{
+ "tribunal": "TRT14",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "66,55%",
+   "exigido": "≥ 76,92%",
+   "margem": "10,37 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "61,81%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "8,19 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 5,
+   "apurado": "79,3%",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "10,7 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.PRO.10.I",
+   "item": null,
+   "rotulo": "IPC-Jus",
+   "perda": 20,
+   "apurado": "90,12%",
+   "exigido": "100% (90 pts)",
+   "margem": "9,88 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "a",
+   "rotulo": "Conciliação no 1º grau",
+   "perda": 10,
+   "apurado": "34,3%",
+   "exigido": "≥ 38%",
+   "margem": "3,7 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   },
+   "p2027": 15
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 5,
+   "apurado": "67,65%",
+   "exigido": "> 80% (30 pts)",
+   "margem": "12,35 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 20,
+   "apurado": "97,03%",
+   "exigido": "100%",
+   "margem": "2,97 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "f",
+   "rotulo": "Latência de transmissão ao Codex",
+   "perda": 20,
+   "apurado": "58 min 09 s",
+   "exigido": "< 10 min (+5) · < 5 min (35 pts)",
+   "margem": "48 min 09 s",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "Quatro dos cinco itens foram atendidos: servidores(as) no 1º grau (79,16%) e orçamento não vinculado (86%), acima do parâmetro de 76,92% de casos novos, e apoio indireto (29,75% dos servidores(as) e 27,72% dos valores de FC/CJ, contra o teto de 30%). A perda está nos valores de FC/CJ do 1º grau: 66,55%, 10,37 p.p. abaixo do parâmetro. Em 2025, com funções comissionadas e cargos em comissão avaliados separadamente, só os cargos em comissão ficaram abaixo (61,46%), e a perda de 20 pontos se repetiu em 2026 (65/85 nos dois anos). Nenhum dos 9 pares obteve a nota máxima (média de 53%).",
+   "acao": "Projeto plurianual de redistribuição dos valores de FC/CJ para o 1º grau (Res. CNJ 219/2016), concentrado nos cargos em comissão, com metas anuais a partir da data-base de 30/6/2027; o item só pontua com a convergência ao parâmetro, que em 2027 passa a usar os triênios até 2024–2026. Monitorar o apoio indireto de servidores(as), a 0,25 p.p. do teto de 30% (15 pontos)."
+  },
+  "2026.GOV.09.III": {
+   "diag": "O IDS de 2025 foi de 61,81%, na faixa de 60% a 69,99% (20 pontos), 8,19 p.p. abaixo da faixa de 70%. No Prêmio 2025, o IDS de 2024 (59,5%) não pontuou, porque a régua começava em 65%; em 2026 as faixas passaram a começar em 50%, e a melhora de 2,31 p.p. levou o índice à faixa de 60%. A dificuldade é comum ao grupo: a média dos pares no requisito é de 40%, e nenhum obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026, que se encerra: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência ou a falta de envio implica perda integral; o índice está a 1,81 p.p. do piso da faixa de 60%. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 70% ou mais."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 79,3% (79% em 2025), na faixa de 70% a 89,9% (15 pontos), 10,7 p.p. abaixo da faixa de 90%. Com a troca da pontuação proporcional por faixas, o resultado estável passou de 15,86 para 15 pontos. Não pontuaram a representatividade de juízes(as) negros(as) (23,6%, contra o parâmetro de 33,8%) e de servidores(as) negros(as) (47,5%, contra 49,9%), nem o critério do art. 2º, IV, b (cargos em comissão e funções comissionadas que não são de chefia). Nenhum dos 9 pares obteve a nota máxima (média de 61%).",
+   "acao": "A representatividade de juízes(as) e servidores(as) negros(as) (art. 2º, II e III) depende de ingresso e é horizonte de longo prazo. No curto prazo, atuar no critério do art. 2º, IV, b e manter os critérios já atendidos, como os eventos de sensibilização (art. 2º, VII), com alvo de Iper ≥ 90% no ciclo 2028."
+  },
+  "2026.PRO.10.I": {
+   "diag": "O IPC-Jus subiu de 81,72% (2025) para 90,12% e rendeu 70 pontos (50 em 2025). A nota máxima exige 100%, a 9,88 p.p. Em sentido contrário, o índice está só 0,12 p.p. acima da faixa de 90%: uma pequena queda devolveria o requisito a 50 pontos. Nenhum dos 9 pares obteve a nota máxima (média de 46%).",
+   "acao": "O Prêmio 2027 usa o Justiça em Números de ano-base 2026, praticamente definido: acompanhar a produtividade das unidades até 31/12/2026 para não perder a faixa de 90%. Para 2028, decompor o IPC-Jus por grau e unidade e atuar nas unidades de menor produtividade relativa."
+  },
+  "2026.PRO.10.III": {
+   "diag": "Os indicadores do 2º grau e da execução e cumprimento de sentença foram atendidos. No 1º grau, o índice de conciliação foi de 34,3%, 3,7 p.p. abaixo do mínimo de 38% do segmento. Em 2025 o indicador também não pontuou (35,6% contra 39%): o mínimo baixou 1 p.p., mas o índice caiu 1,3 p.p., e a base de 2026 passou a incluir as reclamações pré-processuais. Só 3 dos 9 pares obtiveram a nota máxima (média de 59%).",
+   "acao": "Em 2027 o indicador do 1º grau passa a valer 15 pontos, no período de 1º/7/2026 a 30/6/2027, já em curso. Prioridade: metas de acordos por unidade de 1º grau, pautas concentradas e semanas de conciliação, com medição mensal pelo DataJud."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "O 2º grau teve nota máxima (20 de 20); a perda está no 1º grau: 67,65% das unidades com IAD adequado, na faixa de 65% a 80% (25 de 30 pontos), 12,35 p.p. abaixo da faixa máxima. Em 2025 o requisito rendeu 23 de 50 pontos (44,12% das unidades de 1º grau e 44,44% das de 2º grau com IAD de 100% ou mais); em 2026 o critério passou a aceitar também IAD ≥ 90% com taxa de congestionamento líquida < 25%. Nenhum dos 9 pares obteve a nota máxima (média de 43%).",
+   "acao": "Painel mensal do IAD por unidade de 1º grau, com foco nas que estão entre 90% e 100% ou com congestionamento líquido próximo de 25%, no período de 1º/7/2026 a 30/6/2027. Em 2027 os processos com movimentos 15730 ou 14702 passam a contar no numerador do IAD: conferir o lançamento desses movimentos."
+  },
+  "2026.TRA.11.I": {
+   "diag": "Ranking da Transparência de 97,03% (99,1% em 2025): a faixa de 95% a 99,99% vale 80 pontos, e só o atendimento integral (100%) vale 100. É a mesma perda de 20 pontos de 2025. Seis dos 9 pares chegaram à nota máxima, e a Transparência é o único eixo em que o TRT14 fica abaixo da média do grupo (85,7% contra 88,9%).",
+   "acao": "Identificar os itens do Ranking não atendidos em 2026 e corrigi-los antes da avaliação de 2027 (ranking publicado até agosto de 2027), com responsável por item e conferência prévia do portal: só 100% vale a nota máxima."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Seis dos sete itens tiveram nota máxima, inclusive a taxa de download de binários, item novo de 2026 (99,56%). A perda está na latência média de envio ao Codex: 58 min 09 s, na faixa de 10 min a 59 min 59 s (15 de 35 pontos). Em 2025, sob a mesma régua, a latência foi de 10 segundos e o requisito teve nota máxima (115/115). A latência ficou a 1 min 51 s da faixa de 1 hora, que vale 10 pontos; 7 dos 9 pares obtiveram a nota máxima.",
+   "acao": "Diagnosticar com a área de tecnologia a causa do aumento da latência e restabelecer o envio quase em tempo real de 2025, com alvo abaixo de 5 minutos no período de 1º/1 a 30/6/2027. Monitorar a latência semanalmente durante o período de apuração."
+  }
+ },
+ "acao_item": {
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição dos valores de FC/CJ (sobretudo CJ) para o 1º grau.",
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.XX": "Atuar no art. 2º, IV, b (funções que não são de chefia) e manter os demais critérios.",
+  "2026.PRO.10.I": "Ano-base 2026 quase encerrado; para 2028, atuar nas unidades de menor produtividade relativa.",
+  "2026.PRO.10.III|a": "Metas de acordos e pautas de conciliação no 1º grau (mínimo de 38%); 15 pontos em 2027.",
+  "2026.PRO.10.XI|a": "Painel mensal do IAD do 1º grau, com foco nas unidades entre 90% e 100%.",
+  "2026.TRA.11.I": "Corrigir os itens do Ranking não atendidos, com responsável por item; só 100% vale 100.",
+  "2026.DAT.12.VII|f": "Restabelecer a latência de envio ao Codex (10 s em 2025); alvo < 5 min de 1º/1 a 30/6/2027."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "regra",
+    -10
+   ],
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "melhora",
+    -10
+   ],
+   [
+    "regra",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    0.86
+   ]
+  ],
+  "2026.PRO.10.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -22
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "piora",
+    20
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: a pontuação proporcional (Iper × 20) deu lugar a faixas; de 70% a 89,9% valem 15 pts",
+   "antes": "79% → 15,86 pts",
+   "depois": "79,3% → 15 pts",
+   "efeito": -0.86
+  }
+ ],
+ "mudancas_nota": "A única perda adicional relevante de 2026 não decorre de regra nova: sob a mesma régua, a latência média de envio ao Codex passou de 10 segundos (2025) para 58 min 09 s e custou 20 pontos.",
+ "trajetoria": "O TRT14 saiu do último lugar entre os 24 tribunais do trabalho em 2020 (57,14%, sem selo) para o Ouro já em 2021 (82,56%) e obteve selo em todas as edições seguintes: Diamante em 2022, Ouro em 2023 e Diamante em 2024, 2025 e 2026. Desde 2021, a pontuação variou entre 80,98% (2022) e 91,77% (2026), o melhor resultado da série. Na classificação por porte, adotada em 2024, foi 2º de 11 em 2024, 1º de 11 em 2025 e 3º de 10 em 2026: em 2026 a pontuação subiu, mas o grupo também avançou, e quatro tribunais passaram de 90%.",
+ "mensagens": [
+  [
+   "O Diamante veio com 27 pontos de folga; o 1º lugar ficou a 13.",
+   "Com 1.450 de 1.580 pontos (91,77%), o TRT14 superou em 27 pontos o limiar de 90% (1.423) e ficou em 3º entre os 10 TRTs de pequeno porte, 0,08 p.p. atrás do TRT19 e 0,76 p.p. atrás do TRT11 (92,53%). Ainda se perdem 130 pontos, em oito requisitos."
+  ],
+  [
+   "A folga é menor que os pontos obtidos no limite da faixa.",
+   "O IPC-Jus (90,12%, 0,12 p.p. acima da faixa de 90%), o apoio indireto (29,75% dos servidores(as), 0,25 p.p. abaixo do teto de 30%) e o IDS (61,81%, 1,81 p.p. acima da faixa de 60%) somam 45 pontos que se perdem com pequenas oscilações — mais que a folga de 27."
+  ],
+  [
+   "A melhora frente a 2025 veio de Produtividade e Governança.",
+   "Os pontos não obtidos caíram de 191,14 para 130. IAD das unidades (+22), IPC-Jus (+20), IDS (+20) e participação feminina (+20) compensaram com folga a piora da latência do Codex (−20), que tirou do eixo Dados e Tecnologia a nota máxima de 2025."
+  ],
+  [
+   "Produtividade e Governança estão bem acima dos pares.",
+   "A Produtividade ficou em 91,6% (pares: 75,0%) e a Governança em 88,0% (pares: 77,5%). Na Transparência o TRT14 ficou abaixo da média do grupo (85,7% contra 88,9%) e, em Dados e Tecnologia, praticamente nela (96,5% contra 96,0%)."
+  ],
+  [
+   "Um único item de governabilidade alta valeria a liderança.",
+   "A latência do Codex e o Ranking da Transparência custaram 20 pontos cada, em requisitos com nota máxima para 7 e 6 dos 9 pares. Qualquer um deles, recuperado, levaria o TRT14 a 1.470 pontos (93,04%), acima do 1º colocado."
+  ],
+  [
+   "Os demais 90 pontos são lacunas estruturais, comuns ao grupo.",
+   "Desses, 80 estão em requisitos em que nenhum dos 9 pares obteve a nota máxima: FC/CJ no 1º grau, IDS, Iper, IPC-Jus e IAD. Os outros 10 são da conciliação no 1º grau, que em 2027 passa a valer 15."
+  ]
+ ],
+ "conclusao": [
+  "O TRT14 manteve em 2026 o selo Diamante, pela terceira edição consecutiva, com 1.450 de 1.580 pontos (91,77%), 27 pontos acima do limiar de 90%. Ficou em 3º lugar entre os 10 tribunais regionais do trabalho de pequeno porte, em um topo muito disputado: os quatro primeiros ficaram dentro de 1,13 p.p. (de 92,53% a 91,40%), e o 1º lugar estava a 13 pontos.",
+  "Na comparação com 2025, o percentual subiu 3,29 p.p. (88,48% → 91,77%), o melhor resultado da série, e os pontos não obtidos caíram de 191,14 para 130. A melhora veio da Produtividade (IPC-Jus na faixa de 90% e mais unidades com IAD adequado) e da Governança (IDS e participação feminina) e superou com folga a única piora relevante: a latência de envio ao Codex, que passou de 10 segundos para 58 min 09 s e custou 20 pontos. Mesmo com pontuação maior, o tribunal passou do 1º para o 3º lugar, porque o grupo também avançou.",
+  "Na comparação com os pares, o TRT14 se destaca em Produtividade (91,6% contra 75,0%) e em Governança (88,0% contra 77,5%). Fica abaixo da média do grupo na Transparência (85,7% contra 88,9%), em que o Ranking de 97,03% custou 20 pontos quando 6 dos 9 pares chegaram a 100%, e, em Dados e Tecnologia, ficou fora da nota máxima no Codex, obtida por 7 dos 9 pares. As demais perdas estão em requisitos difíceis para todo o grupo — FC/CJ no 1º grau, IDS, Iper, IPC-Jus e IAD —, em que nenhum par obteve a nota máxima.",
+  "Dos 130 pontos não obtidos, 20 são recuperáveis no curto prazo com o ajuste da rotina de envio ao Codex (pacote Prata) e 20 com a correção dos itens pendentes do Ranking da Transparência (pacote Ouro) — 40 pontos que, somados ao resultado de 2026, levariam o TRT14 a 1.490 pontos (94,30%), acima do 1º colocado. Os 90 pontos restantes (pacote Diamante) são estruturais: valores de FC/CJ no 1º grau, faixas superiores do IDS, do Iper, do IPC-Jus e do IAD e conciliação no 1º grau.",
+  "Manter o Diamante com margem e disputar a liderança depende de acompanhamento contínuo ao longo do ciclo, porque parte da nota de 2026 foi obtida no limite das faixas: IPC-Jus, apoio indireto e IDS somam 45 pontos expostos a pequenas oscilações, mais que a folga de 27. Recomenda-se instituir, ainda em dezembro de 2026, a gestão centralizada do Prêmio, com responsável por requisito e medições quinzenais dos indicadores críticos — latência do Codex, Ranking da Transparência, distribuição de servidores(as) e de FC/CJ por grau, IAD por unidade e conciliação no 1º grau —, lidos sempre contra o limiar de cada faixa (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Um único item, de governabilidade alta: restabelecer a latência de envio ao Codex, que foi de 10 segundos em 2025 e de 58 min 09 s em 2026. Abaixo de 5 minutos no período de 1º/1 a 30/6/2027, são 20 pontos, que sozinhos levariam o TRT14 a 93,04% na base de 2026, acima do 1º colocado.",
+  "Ouro": "Um quase acerto de comprovação: o Ranking da Transparência ficou em 97,03%, e só o atendimento integral vale a nota máxima. Corrigir os itens pendentes no portal vale 20 pontos; com o Prata, o TRT14 chegaria a 1.490 pontos (94,30%) na base de 2026.",
+  "Diamante": "Lacunas estruturais e ganhos consistentes de desempenho, quase todos comuns ao grupo: valores de FC/CJ no 1º grau (66,55% contra 76,92%), IDS de 70% ou mais, Iper de 90%, IPC-Jus de 100%, IAD acima de 80% das unidades de 1º grau e conciliação no 1º grau (34,3% contra 38%). Para um tribunal que já tem o Diamante, é o horizonte de 2027–2028 para ampliar a folga sobre o limiar e disputar a liderança do grupo."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: pontos focais por requisito, diagnóstico e plano de ação e medição quinzenal na plataforma, com leitura da margem até cada faixa (seção 9.2).",
+    "Diagnosticar e corrigir, com a área de tecnologia, a causa do aumento da latência de envio ao Codex antes do início do período de apuração, em 1º/1/2027 [DAT.12.VII].",
+    "Conferir o envio completo e consistente dos dados de 2026 pelo PLS-Jud; em 2027, inconsistência ou falta de envio implica perda integral [GOV.09.III].",
+    "Levantar os itens do Ranking da Transparência não atendidos em 2026 e designar responsável por item [TRA.11.I].",
+    "Primeiro report à Administração, com a pontuação esperada para 2027 e a folga sobre o limiar de 90%."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Monitorar semanalmente a latência de envio ao Codex, com alvo abaixo de 5 minutos [DAT.12.VII].",
+    "Implantar o painel mensal do IAD por unidade de 1º grau e conferir o lançamento dos movimentos 15730 e 14702, que passam a contar em 2027 [PRO.10.XI].",
+    "Definir metas de acordos e pautas de conciliação no 1º grau, indicador que passa a valer 15 pontos [PRO.10.III].",
+    "Simular a distribuição de servidores(as) e de FC/CJ por grau com o parâmetro de 2027 e manter o apoio indireto abaixo de 30% [GOV.09.I]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Corrigir no portal os itens pendentes do Ranking da Transparência e conferi-los antes da avaliação [TRA.11.I].",
+    "Elevar a conciliação no 1º grau acima do mínimo do segmento e a proporção de unidades de 1º grau com IAD adequado acima de 80% [PRO.10.III, PRO.10.XI].",
+    "Primeira etapa da redistribuição de FC/CJ para o 1º grau, com a lotação e o apoio indireto conferidos na data-base [GOV.09.I].",
+    "Manter a latência do Codex abaixo de 5 minutos até o fim do período de apuração [DAT.12.VII]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Projeto plurianual de convergência dos valores de FC/CJ do 1º grau ao percentual de casos novos [GOV.09.I].",
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 70% ou mais [GOV.09.III].",
+    "Plano para o Iper ≥ 90%, com atuação no art. 2º, IV, b e na representatividade [GOV.09.XX].",
+    "Acompanhar a produtividade relativa das unidades para manter o IPC-Jus acima de 90% e buscar 100% [PRO.10.I]."
+   ]
+  ]
+ ],
+ "req_max": {
+  "2026.GOV.09.X": "Nota máxima em 2026 (30/30), contra 10/30 em 2025: o critério de desembargadoras de carreira e o de servidoras em cargos de chefia ou assessoramento passaram a ser atendidos.",
+  "2026.GOV.09.XII": "Nota máxima com margem mínima na magistratura: 5 de 63 magistrados(as) capacitados(as) (7,9%, mínimo de 7%). Em 2027 contam as capacitações de 1º/8/2026 a 30/6/2027: é preciso nova turma.",
+  "2026.PRO.10.IV": "Metas Nacionais com nota máxima, como em 2025; 6 dos 9 pares também a obtiveram. As Metas 1 e 3 foram cumpridas exatamente em 100%, sem margem; em 2027 o requisito passa de 90 para 80 pontos."
+ }
+}
