@@ -1,0 +1,545 @@
+{
+ "tribunal": "TRT4",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "58,98%",
+   "exigido": "≥ 72,53%",
+   "margem": "13,55 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "e",
+   "rotulo": "Orçamento não vinculado no 1º grau",
+   "perda": 15,
+   "apurado": "71,17% (QDD corrigido após o prazo)",
+   "exigido": "≥ 72,53%, com QDD republicado até 31/7",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 15
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 10,
+   "apurado": "77,71%",
+   "exigido": "≥ 80% (50 pts)",
+   "margem": "2,29 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "16,68% (256 de 1.535 servidoras)",
+   "exigido": "≥ 17,53% ou paridade (273 de 547)",
+   "margem": "0,85 p.p. (≈ 14 servidoras)",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "58,6%",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "11,4 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 15,
+   "apurado": "62,5% (após recurso)",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "7,5 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 15
+   }
+  },
+  {
+   "req": "2026.PRO.10.I",
+   "item": null,
+   "rotulo": "IPC-Jus",
+   "perda": 75,
+   "apurado": "69,44%",
+   "exigido": "≥ 70% (+15) · 100% (90 pts)",
+   "margem": "0,56 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 15,
+    "Diamante": 60
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.II",
+   "item": null,
+   "rotulo": "Tempo médio dos processos pendentes líquidos",
+   "perda": 20,
+   "apurado": "215,3 dias",
+   "exigido": "≤ 180 dias (70 pts; em 2027, ≤ 140)",
+   "margem": "35,3 dias",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "f",
+   "rotulo": "Conciliação na execução e no cumprimento de sentença",
+   "perda": 10,
+   "apurado": "6,4%",
+   "exigido": "≥ 11,0%",
+   "margem": "4,6 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m1",
+   "rotulo": "Meta Nacional 1 – julgar mais processos que os distribuídos",
+   "perda": 20,
+   "apurado": "99,2%",
+   "exigido": "≥ 100%",
+   "margem": "0,8 p.p.",
+   "causa": "des",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.V",
+   "item": null,
+   "rotulo": "Processos antigos (ajuizados até 2023)",
+   "perda": 35,
+   "apurado": "0,9% dos pendentes",
+   "exigido": "≤ 0,60% (70 pts)",
+   "margem": "0,3 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 35
+   }
+  },
+  {
+   "req": "2026.PRO.10.X",
+   "item": null,
+   "rotulo": "IRDR e IAC julgados",
+   "perda": 10,
+   "apurado": "1 IAC julgado",
+   "exigido": "5 pts por julgado (3 = 15 pts)",
+   "margem": "2 julgamentos",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 30,
+   "apurado": "19,91%",
+   "exigido": "> 30% (+10) · > 80% (30 pts)",
+   "margem": "10,09 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 20,
+   "apurado": "26%",
+   "exigido": "> 30% (+5) · > 80% (20 pts)",
+   "margem": "4 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 15
+   }
+  },
+  {
+   "req": "2026.DAT.12.I",
+   "item": "c3",
+   "rotulo": "Suspensão com tema do BNP",
+   "perda": 10,
+   "apurado": "91%",
+   "exigido": "> 98%",
+   "margem": "7 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "item": "b",
+   "rotulo": "Unidades com assuntos válidos (99%)",
+   "perda": 10,
+   "apurado": "90% das unidades",
+   "exigido": "≥ 95% das unidades",
+   "margem": "5 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "item": "c2",
+   "rotulo": "Unidades com documento válido no polo passivo",
+   "perda": 5,
+   "apurado": "84% das unidades",
+   "exigido": "≥ 95% das unidades",
+   "margem": "11 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "b",
+   "rotulo": "Aderência de casos baixados Codex × DataJud",
+   "perda": 10,
+   "apurado": "94,07%",
+   "exigido": "≥ 98%",
+   "margem": "3,93 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "Servidores(as) no 1º grau (74,67% contra a referência de 72,53%) e apoio indireto (16,28% dos servidores e 17,43% dos valores de FC/CJ, contra o teto de 30%) atendidos. Perderam-se o item b, com 58,98% dos valores de FC/CJ no 1º grau, e o item e, com 71,17% do orçamento não vinculado. No orçamento, o tribunal alegou em recurso erro de alocação da dotação de Apreciação de Causas (percentual correto de 78,22%), mas o QDD da LOA 2026 só foi republicado em 8/10/2026, depois do prazo de 31/7/2026; o recurso foi indeferido. Em 2025 o orçamento fora atendido (83,3%) e os valores de FC e de CJ, então em itens separados, já estavam abaixo da referência (69,91% e 52,86%).",
+   "acao": "Item e: conferir a distribuição do orçamento por grau no QDD da LOA 2027 e republicá-lo, se necessário, até 30/6/2027, prazo da edição de 2027. Item b: plano plurianual de redistribuição de funções e cargos em comissão para o 1º grau (Res. CNJ 219/2016), com metas anuais."
+  },
+  "2026.GOV.09.III": {
+   "diag": "IDS de 77,71% em 2025, na faixa de 75% a 79,99% (40 pontos), 2,29 p.p. abaixo da nota máxima; no ano anterior o índice fora de 80,3%, com 50 pontos. Ainda assim, o resultado está muito acima da média dos pares no requisito (35%), nenhum deles com a nota máxima.",
+   "acao": "O Prêmio 2027 usará o IDS de 2026: garantir o envio completo e consistente pelo PLS-Jud, pois inconsistência ou falta de envio passa a implicar perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas a recuperar os 80%."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Itens a (44,74% de desembargadoras de carreira) e c (7 magistradas entre 8 pessoas na alta administração) atendidos. No item e, 256 das 547 pessoas em chefia ou assessoramento são servidoras: abaixo da paridade (273) e da proporção geral (16,68% das servidoras ocupam esses cargos, contra 17,53% do quadro). O item também foi perdido em 2025, mas a distância caiu de 1,29 p.p. para 0,85 p.p. Todos os pares obtiveram a nota máxima.",
+   "acao": "Considerar o efeito de cada designação para chefia e assessoramento até 30/6/2027 (MPM recebido até 31/7/2027): mantido o total de cargos, cerca de 14 servidoras a mais atendem o critério e.2."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 58,6% (59% em 2025), na faixa de 50% a 69,9% (10 pontos). O tribunal declarou não cumprir o art. 2º, VI, X e XII; no art. 2º, X, o percentual de magistrados(as) e servidores(as) capacitados(as) foi de 0%. Também não pontuou na representatividade de juízes(as) negros(as) (1,7%; art. 2º, II). A média dos pares no requisito é de 50%, sem nota máxima.",
+   "acao": "Cumprir os dispositivos declarados como não atendidos (art. 2º, VI, X e XII), começando pela capacitação de magistrados(as) e servidores(as) registrada no MPM. Alvo: Iper ≥ 70% em 2027."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. O IPopRuaJud passou de 60,7% para 62,5% após recurso parcialmente deferido (fluxo permanente), sem mudar a pontuação (5 pontos). As lacunas estão no comitê (sem desembargador(a) ou juiz(a) auxiliar da Presidência, sem organizações sociais nacionais e sem academia), na capacitação (sem conteúdo programático, cargos e lotação dos(as) capacitados(as), 12 horas e visita in loco) e no fluxo, em que a participação da Defensoria, do Ministério Público e da OAB é apenas facultativa. Três dos 4 pares obtiveram a nota máxima.",
+   "acao": "Recompor o comitê, formalizar o fluxo com participação obrigatória da Defensoria, do Ministério Público e da OAB e realizar capacitação de 12 horas com visita in loco, documentando conteúdo, nomes, cargos e lotação; o período de 2027 vai de 1º/6/2026 a 30/6/2027."
+  },
+  "2026.PRO.10.I": {
+   "diag": "Em 2025 o IPC-Jus do TRT4 (60,05%) foi excluído da base de cálculo pela Comissão, em razão da situação excepcional vivida pelo Estado em 2024. Em 2026 o critério voltou a ser avaliado: o índice subiu para 69,44% e rendeu 15 pontos na nova faixa de 60% a 70%, a 0,56 p.p. dos 30 pontos. O índice compara todos os tribunais do segmento por fórmula não linear; a média dos pares no requisito é de 89%, e dois deles têm a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Justiça em Números de ano-base 2026, que se encerra em 31/12/2026: priorizar julgamentos e baixas até o fim do ano. Para 2028, decompor o índice por grau e unidade e atuar nas unidades de menor produtividade relativa."
+  },
+  "2026.PRO.10.II": {
+   "diag": "Tempo médio dos pendentes líquidos de 215,3 dias (228,7 em 2025), na faixa de 181 a 250 dias (50 pontos); os 70 pontos exigem até 180 dias, patamar de dois dos 4 pares. Em 2027 as faixas da Justiça do Trabalho ficam mais rígidas (até 140 dias = 70; 141 a 200 = 50; 201 a 300 = 25): no patamar atual, o requisito cairia para 25 pontos.",
+   "acao": "Reduzir o tempo médio para menos de 200 dias até 30/6/2027, para manter os 50 pontos, com esforço concentrado nos processos mais antigos das unidades de maior tempo médio; os 140 dias da faixa máxima são horizonte de 2028."
+  },
+  "2026.PRO.10.III": {
+   "diag": "Conciliação no 1º grau (40,9%, mínimo de 38%) e no 2º grau (2,5%, mínimo de 2,5%) atendidas. Na execução e no cumprimento de sentença, 6,4% de acordos contra o mínimo de 11% (6,9% contra 13% em 2025). Em 2027 os mínimos sobem para 45% no 1º grau, que passa a valer 15 pontos, e 3,0% no 2º grau: nos patamares atuais, outros 25 pontos ficariam em risco. Nenhum dos pares obteve a nota máxima (média de 42%).",
+   "acao": "Semanas de conciliação na execução e metas de acordos por unidade, com medição mensal pelo DataJud; elevar a conciliação no 1º grau acima de 45% e no 2º grau acima de 3,0% no período de 1º/7/2026 a 30/6/2027."
+  },
+  "2026.PRO.10.IV": {
+   "diag": "Cinco das seis Metas Nacionais de 2025 cumpridas. A Meta 1 (julgar mais processos que os distribuídos) ficou em 99,2%, a 0,8 p.p. dos 20 pontos; no ano anterior fora cumprida com 131,4%. Três dos 4 pares obtiveram a nota máxima.",
+   "acao": "O Prêmio 2027 usa a Meta 1 de 2026, apurada sobre distribuídos e julgados de 20/12/2025 a 19/12/2026: acompanhamento diário e esforço concentrado de julgamento até essa data. Em 2027 a Meta 10 sai do requisito, que passa a 80 pontos."
+  },
+  "2026.PRO.10.V": {
+   "diag": "Os processos ajuizados até 2023 somam 0,9% dos pendentes líquidos não julgados, na faixa de 0,61% a 1,10% (35 pontos). Em 2025, com marco em 2022 e nota máxima até 3%, o TRT4 teve 0,69% e 50/50: a perda decorre da régua nova da Justiça do Trabalho (até 0,60% para 70 pontos). Três dos 4 pares obtiveram a nota máxima. Em 2027 o marco passa a ser ajuizados até 2025, com as mesmas faixas.",
+   "acao": "Identificar por unidade os processos ajuizados até 2025 ainda sem julgamento e fixar metas de julgamento até 30/6/2027, data da apuração de 2027."
+  },
+  "2026.PRO.10.X": {
+   "diag": "Um IAC julgado entre 1º/8/2025 e 31/7/2026 (5 pontos) e nenhum IRDR; cada julgamento vale 5 pontos, até 15. Em 2025 também houve um único julgado (IRDR). Dois dos 4 pares obtiveram a nota máxima.",
+   "acao": "Mapear os IRDR e IAC admitidos e priorizar o julgamento de ao menos dois até 30/6/2027 (BNP cadastrado até 15/7/2027)."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "Nenhuma pontuação: 19,91% das unidades de 1º grau e 26% das de 2º grau com IAD adequado, abaixo do piso de 30%. Em 2025 eram 59,44% e 34% (25 pontos), embora o critério de 2026 seja mais amplo (admite IAD de 90% com taxa de congestionamento líquida abaixo de 25%). Nenhum dos pares obteve a nota máxima (média de 42%).",
+   "acao": "Painel mensal do IAD por unidade, com foco nas que estão entre 90% e 100%. Em 2027 o período é de 1º/7/2026 a 30/6/2027, e o numerador passa a incluir os processos com os movimentos 15730 e 14702."
+  },
+  "2026.DAT.12.I": {
+   "diag": "Catorze dos 15 itens atendidos. Nas suspensões por precedentes, 91% dos movimentos desde 2020 têm complemento válido e tema existente no BNP, contra o mínimo de 98%; em 2025 o índice era de 99% (mínimo de 95%) e o requisito teve nota máxima. Todos os pares obtiveram a nota máxima.",
+   "acao": "Sanear o estoque de movimentos de suspensão desde 2020 (complemento e número do tema no BNP) e validar o campo na origem para os novos lançamentos; dados até 15/7/2027."
+  },
+  "2026.DAT.12.III": {
+   "diag": "Classes válidas em todas as unidades e documento do polo ativo em 96% delas (atendidos). Assuntos válidos em 99% dos processos foram alcançados por 90% das unidades, e documento do polo passivo em mais de 98% dos processos, por 84% — o mínimo é de 95% das unidades. Os limiares por processo subiram em 2026 (de 98% para 99% nos assuntos; de 95% para 98% nos documentos). Em 2025 o requisito teve nota máxima, como todos os pares em 2026.",
+   "acao": "Ranking interno por unidade dos assuntos e dos documentos do polo passivo, com correção dirigida às unidades abaixo de 99% e de 98%; dados até 15/7/2027."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Seis dos sete itens com nota máxima. A aderência dos casos baixados Codex × DataJud foi de 94,07%, abaixo dos 98% que valem 25 pontos (15 pontos). O recurso, que alegou divergências na baixa de processos migrados de sistemas legados para o PJe relatadas por outros TRTs, foi indeferido por falta de evidência na base do próprio tribunal. Todos os pares tiveram a nota máxima.",
+   "acao": "Conciliar mensalmente Codex × DataJud os casos baixados, identificar os processos migrados com baixa divergente e corrigir na origem; o período de 2027 vai de 1º/1 a 30/6/2027."
+  }
+ },
+ "req_max": {
+  "2026.TRA.11.I": "Ranking da Transparência com 100% em 2025 e 2026; média dos pares de 95%.",
+  "2026.GOV.09.XII": "De 30/45 em 2025 para a nota máxima: 10,8% dos(as) magistrados(as) (mínimo de 7%) e 14% dos(as) servidores(as) capacitados(as) em acessibilidade.",
+  "2026.DAT.12.VI": "Peticionamento integrado (15/15); as remessas digitais não foram avaliadas na Justiça do Trabalho em 2026. Em 2027 o item vale 15 pontos e o requisito, 30."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição de FC/CJ para o 1º grau, com metas anuais.",
+  "2026.GOV.09.I|e": "Conferir o QDD da LOA 2027 por grau e republicá-lo, se necessário, até 30/6/2027.",
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para voltar a 80%.",
+  "2026.GOV.09.X|e": "Cerca de 14 servidoras a mais em chefia ou assessoramento até 30/6/2027.",
+  "2026.GOV.09.XX": "Cumprir os itens do Iper declarados não atendidos (art. 2º, VI, X e XII), com capacitação.",
+  "2026.GOV.09.XXIII": "Recompor o comitê, capacitar (12 h, com visita in loco) e formalizar o fluxo com os órgãos.",
+  "2026.PRO.10.I": "Priorizar julgamentos e baixas até 31/12/2026 (ano-base 2026 do IPC-Jus).",
+  "2026.PRO.10.II": "Tempo médio abaixo de 200 dias em 30/6/2027 (faixas de 2027); 140 dias como horizonte.",
+  "2026.PRO.10.III|f": "Semanas de conciliação na execução e metas de acordos por unidade (≥ 11%).",
+  "2026.PRO.10.IV|m1": "Meta 1 de 2026: esforço concentrado de julgamento até 19/12/2026.",
+  "2026.PRO.10.V": "Metas por unidade para julgar os processos ajuizados até 2025 até 30/6/2027.",
+  "2026.PRO.10.X": "Priorizar o julgamento de ao menos dois IRDR ou IAC até 30/6/2027.",
+  "2026.PRO.10.XI|a": "Painel mensal do IAD das unidades de 1º grau, com foco nas que estão entre 90% e 100%.",
+  "2026.PRO.10.XI|b": "Acompanhar mensalmente o IAD das unidades de 2º grau.",
+  "2026.DAT.12.I|c3": "Sanear as suspensões desde 2020 com complemento e tema do BNP; validar na origem.",
+  "2026.DAT.12.III|b": "Corrigir os assuntos nas unidades abaixo de 99% (ranking interno por unidade).",
+  "2026.DAT.12.III|c2": "Sanear o documento do polo passivo nas unidades abaixo de 98%.",
+  "2026.DAT.12.VII|b": "Conciliação mensal Codex × DataJud dos baixados, com foco nos processos migrados."
+ },
+ "delta_causa": {
+  "2026.GOV.09.I": [
+   [
+    "regra",
+    -20
+   ],
+   [
+    "doc",
+    15
+   ]
+  ],
+  "2026.GOV.09.III": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.GOV.09.XII": [
+   [
+    "regra",
+    -10
+   ],
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    1.72
+   ]
+  ],
+  "2026.PRO.10.I": [
+   [
+    "novo",
+    75
+   ]
+  ],
+  "2026.PRO.10.II": [
+   [
+    "regra",
+    5
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.PRO.10.V": [
+   [
+    "regra",
+    35
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "piora",
+    25
+   ]
+  ],
+  "2026.DAT.12.I": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.DAT.12.III": [
+   [
+    "regra",
+    15
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "regra",
+    10
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.PRO.10.V",
+   "mudou": "Processos antigos: marco passou de 2022 para 2023 e a nota máxima da Justiça do Trabalho, de até 3% (50 pts) para até 0,60% (70 pts); de 0,61% a 1,10% valem 35",
+   "antes": "0,69% → 50/50",
+   "depois": "0,9% → 35/70",
+   "efeito": -35
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "mudou": "Saneamento por unidade: assuntos válidos em 99% dos processos (antes, mais de 98%) e documento das partes em mais de 98% (antes, mais de 95%)",
+   "antes": "100% e 98% das unidades → 30/30",
+   "depois": "90% e 84% das unidades → 15/30",
+   "efeito": -15
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "mudou": "Aderência Codex × DataJud: passou a medir os processos presentes nas duas bases (antes, a razão entre elas) e a exigir ≥ 98% para 25 pts",
+   "antes": "102,27% → 25 pts",
+   "depois": "94,07% → 15 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: a pontuação proporcional (pontuação relativa × 20) deu lugar a faixas; de 50% a 69,9% valem 10 pts",
+   "antes": "59% → 11,72 pts",
+   "depois": "58,6% → 10 pts",
+   "efeito": -1.72
+  }
+ ],
+ "mudancas_nota": "A maior parte da queda de 2026 não decorre de regra nova: o IPC-Jus, excluído da base do TRT4 em 2025, voltou a ser avaliado (75 pontos), a Meta 1 de 2025 ficou em 99,2% (20 pontos) e as unidades com IAD adequado caíram de 59,44% para 19,91% no 1º grau e de 34% para 26% no 2º (25 pontos).",
+ "trajetoria": "Até 2022 o TRT4 alternou anos sem selo e com selo: 66,90% em 2020, Prata com 74,31% em 2021 e 65,05% em 2022. A partir de 2023 entrou em trajetória de alta — Ouro em 2023 e 2024 (83,94% e 83,03%) e Diamante em 2025, com 91,51% e o 2º lugar entre os cinco TRTs de grande porte. Em 2026 o resultado recuou 12,71 p.p., para 78,80%, abaixo do patamar de 2023, e o tribunal passou ao último lugar do grupo, enquanto os quatro pares ficaram entre 84,94% e 94,27%, todos com selo.",
+ "mensagens": [
+  [
+   "A Prata ficou a 20 pontos — o valor da Meta 1.",
+   "Com 1.245 de 1.580 pontos (78,80%), o TRT4 precisava de 1.265 para passar de 80%. A Meta 1 de 2025, cumprida em 99,2%, valia exatamente 20 pontos; o Ouro exigia mais 99 e o Diamante, mais 178."
+  ],
+  [
+   "A queda de 2025 para 2026 está na Produtividade.",
+   "O eixo caiu de 82,1% para 47,0% da pontuação máxima, contra 78,6% da média dos pares, e respondeu por 220 dos 335 pontos não obtidos. Transparência manteve 100%; Governança (82,6%) e Dados e Tecnologia (93,8%) ficaram pouco abaixo dos pares."
+  ],
+  [
+   "O IPC-Jus voltou à base e respondeu por 75 pontos.",
+   "Excluído da avaliação do TRT4 em 2025, o índice voltou em 2026: subiu de 60,05% para 69,44% e rendeu 15 de 90 pontos, a 0,56 p.p. da faixa de 70%. A média dos pares no requisito foi de 89%."
+  ],
+  [
+   "Noventa pontos se perderam por margens mínimas ou por forma.",
+   "Meta 1 (0,8 p.p.), IPC-Jus (0,56 p.p.), servidoras em chefia (0,85 p.p.), IDS (2,29 p.p.), aderência do Codex (3,93 p.p.), saneamento por unidade (5 p.p.) e orçamento do 1º grau, publicado com erro e corrigido fora do prazo."
+  ],
+  [
+   "Regras mais rígidas custaram 60 pontos em requisitos que tinham nota máxima.",
+   "Processos antigos (35 pontos, com 0,9% contra a nova faixa de 0,60%), saneamento do DataJud por unidade (15) e aderência do Codex (10) tinham nota máxima em 2025."
+  ],
+  [
+   "As réguas de 2027 ameaçam 50 pontos hoje obtidos.",
+   "No patamar atual, o tempo médio dos pendentes (215,3 dias) cairia de 50 para 25 pontos, e a conciliação no 1º grau (40,9%, mínimo de 45%) e no 2º grau (2,5%, mínimo de 3,0%) perderia outros 25."
+  ]
+ ],
+ "conclusao": [
+  "O TRT4 obteve 1.245 de 1.580 pontos (78,80%) e ficou sem selo em 2026, em 5º lugar entre os cinco tribunais regionais do trabalho de grande porte. Faltaram 20 pontos para o limiar da Prata (acima de 80%) — o valor exato da Meta 1, cumprida em 99,2%. Pela colocação, a Prata exigiria superar o TRT1 (86,71%), 126 pontos à frente.",
+  "Na comparação com 2025, quando obteve o Diamante com 91,51%, a queda de 12,71 p.p. concentrou-se na Produtividade, que passou de 82,1% para 47,0% da pontuação máxima. Três fatores explicam a maior parte: a volta do IPC-Jus à base do tribunal (75 pontos), a régua nova de processos antigos (35) e as pioras na Meta 1 e no IAD das unidades (45). Em Governança e em Dados e Tecnologia, as perdas vieram do orçamento do 1º grau corrigido fora do prazo, do IDS ligeiramente abaixo de 80%, das suspensões sem tema do BNP e de limiares mais altos no saneamento por unidade e no Codex.",
+  "Na comparação com os pares, todos com selo, a distância está quase toda na Produtividade (47,0% contra 78,6%): IPC-Jus, processos antigos e tempo médio — em que dois ou três dos quatro pares tiveram a nota máxima — e IAD, em que o TRT4 não pontuou e os pares tiveram, em média, 42%. Em Dados e Tecnologia (93,8% contra 98,7%), os pares tiveram nota máxima no DataJud, no saneamento por unidade e no Codex. Em Governança o TRT4 está próximo da média (82,6% contra 85,3%), com IDS muito acima do grupo, e em Transparência está acima (100% contra 96,4%).",
+  "Dos 335 pontos não obtidos, 50 são recuperáveis no curto prazo — Meta 1, comprovação do orçamento do 1º grau e IPopRuaJud —, o suficiente, sozinhos, para a Prata. Outros 85 dependem de quase acertos de desempenho e de correções conhecidas de dados (IPC-Jus, IDS, Codex, DataJud, servidoras em chefia). Os dois pacotes somam 135 pontos e levariam o TRT4 a cerca de 87,3%, acima do limiar do Ouro. Os 200 restantes são estruturais — IPC-Jus nas faixas superiores, IAD, processos antigos, tempo médio, FC/CJ no 1º grau e conciliação na execução —, e o Diamante exige ao menos 43 deles. As réguas de 2027 ainda põem em risco 50 pontos hoje obtidos, no tempo médio e na conciliação.",
+  "A recuperação depende de acompanhamento contínuo ao longo do ciclo: as perdas de 2026 por margens mínimas — 0,8 p.p. na Meta 1, 0,56 p.p. no IPC-Jus — e o QDD corrigido dois meses depois do prazo só são evitáveis se cada indicador for lido contra o limiar enquanto ainda há tempo de corrigir. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com responsável por requisito, medições quinzenais registradas pelas áreas e reports à Administração sempre que necessário (seção 9.2). O primeiro teste é imediato: a Meta 1 de 2026 fecha em 19/12/2026."
+ ],
+ "pacotes": {
+  "Prata": "Itens de governabilidade alta: a Meta 1 de 2026, que fecha em 19/12/2026, a publicação correta e no prazo do orçamento do 1º grau no QDD da LOA 2027 e a recomposição do comitê, do fluxo e da capacitação do IPopRuaJud. Os 50 pontos do pacote superam, sozinhos, os 20 que faltaram para a Prata.",
+  "Ouro": "Quase acertos de desempenho e correções conhecidas de dados: IPC-Jus acima de 70%, IDS de volta a 80%, aderência do Codex, suspensões com tema do BNP, saneamento por unidade, servidoras em chefia, Iper, IAD do 2º grau e um IRDR ou IAC a mais. Somado ao pacote Prata, basta converter cerca de 60% deste pacote para passar de 85%.",
+  "Diamante": "Lacunas estruturais de Produtividade e de estrutura: IPC-Jus nas faixas superiores, IAD das unidades, processos antigos abaixo de 0,60%, tempo médio dos pendentes, conciliação na execução e redistribuição de FC/CJ para o 1º grau. O Diamante pelo limiar exige, além dos pacotes Prata e Ouro integrais, ao menos 43 pontos deste pacote — horizonte de dois ciclos (2027–2028)."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal registrada pelas áreas, com reports à Administração (seção 9.2).",
+    "Esforço concentrado de julgamento para cumprir a Meta 1 de 2026, apurada até 19/12/2026, e acompanhamento diário das demais Metas Nacionais de 2026 [PRO.10.IV].",
+    "Priorizar julgamentos e baixas até o fim do ano, pois o IPC-Jus do Prêmio 2027 usa o ano-base 2026 [PRO.10.I].",
+    "Garantir o envio completo e consistente dos dados de 2026 pelo PLS-Jud, base do IDS de 2027 [GOV.09.III].",
+    "Simular as faixas de 2027 do tempo médio dos pendentes, dos processos antigos e da conciliação e fixar metas por unidade [PRO.10.II, PRO.10.V, PRO.10.III]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Recompor o comitê do IPopRuaJud, formalizar o fluxo com participação obrigatória dos órgãos e realizar capacitação de 12 horas com visita in loco, com documentação completa [GOV.09.XXIII].",
+    "Cumprir os dispositivos do Iper declarados não atendidos (art. 2º, VI, X e XII), com capacitação registrada no MPM [GOV.09.XX].",
+    "Sanear as suspensões com tema do BNP desde 2020 e os assuntos e documentos do polo passivo por unidade [DAT.12.I, DAT.12.III].",
+    "Conciliar Codex × DataJud os casos baixados, com foco nos processos migrados de sistemas legados; o período de 2027 começa em 1º/1 [DAT.12.VII]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Conferir a distribuição do orçamento por grau no QDD da LOA 2027 e republicá-lo, se necessário, até 30/6/2027 [GOV.09.I].",
+    "Levar o tempo médio dos pendentes abaixo de 200 dias e julgar os processos ajuizados até 2025 [PRO.10.II, PRO.10.V].",
+    "Elevar a conciliação no 1º grau acima de 45%, no 2º grau acima de 3,0% e na execução acima de 11% [PRO.10.III] e acompanhar mensalmente o IAD por unidade [PRO.10.XI].",
+    "Julgar ao menos dois IRDR ou IAC [PRO.10.X] e considerar a paridade nas designações para chefia e assessoramento [GOV.09.X]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Plano plurianual de redistribuição de FC/CJ para o 1º grau, hoje com 58,98% contra a referência de 72,53% [GOV.09.I].",
+    "Programa de produtividade para levar o IPC-Jus às faixas superiores e o tempo médio dos pendentes a 140 dias [PRO.10.I, PRO.10.II].",
+    "Metas do Plano de Logística Sustentável para voltar ao IDS de 80% e de representatividade racial para o Iper [GOV.09.III, GOV.09.XX]."
+   ]
+  ]
+ ]
+}
