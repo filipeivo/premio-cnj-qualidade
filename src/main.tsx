@@ -24,6 +24,7 @@ const TribunalConfig = lazy(() => import('./pages/TribunalConfig'));
 const Perfil = lazy(() => import('./pages/Perfil'));
 const Medicao = lazy(() => import('./pages/Medicao'));
 const MedicaoCiclo = lazy(() => import('./pages/MedicaoCiclo'));
+const PainelAdmin = lazy(() => import('./pages/PainelAdmin'));
 const AdminCertames = lazy(() => import('./pages/admin/Certames'));
 const AdminCriterios = lazy(() => import('./pages/admin/Criterios'));
 const AdminSubpremios = lazy(() => import('./pages/admin/Subpremios'));
@@ -92,8 +93,10 @@ function Rotas() {
   }
   if (perfil.status === 'inativo') return <TelaStatus titulo="Acesso inativo" texto="Seu acesso foi desativado. Procure o gestor do Prêmio do seu tribunal." />;
 
+  // administrador: o painel é o do sistema; o painel de um tribunal fica na "Visão dos Tribunais"
   const rotas = [
-    <Route path="/" component={Dashboard} />,
+    <Route path="/" component={isAdmin ? PainelAdmin : Dashboard} />,
+    <Route path="/visao-tribunais" component={Dashboard} />,
     <Route path="/criterios" component={Criterios} />,
     <Route path="/criterios/:id" component={CriterioDetalhe} />,
     <Route path="/medicao" component={Medicao} />,

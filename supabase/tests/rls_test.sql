@@ -367,3 +367,25 @@ select enviar_medicao_ciclo('55555555-0000-0000-0000-000000000001', (select id f
 update acompanhamentos set fonte = null where criterio_id = '33333333-3333-3333-3333-333333333336';
 select enviar_medicao_ciclo('55555555-0000-0000-0000-000000000001', (select id from tribunais where sigla='TJSC'), '44444444-0000-0000-0000-000000000001');
 reset role;
+
+\echo '=== 042 · PAINEL DO ADMINISTRADOR'
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+\echo '--- gestor pede o painel geral (deve falhar)'
+select painel_admin('11111111-1111-1111-1111-111111111111') is not null as recebeu;
+\echo '--- cálculo de todos os tribunais direto (deve falhar: sem permissão)'
+select calcular_resultados('11111111-1111-1111-1111-111111111111', false) is not null as recebeu;
+reset role; set role anon; reset request.jwt.claim.sub;
+\echo '--- anônimo (deve falhar: sem permissão)'
+select painel_admin('11111111-1111-1111-1111-111111111111') is not null as recebeu;
+reset role;
+set role authenticated; set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000000000001';
+\echo '--- admin: um item por tribunal ativo, seções presentes e nenhum e-mail na resposta (esperado: t, t, t)'
+select jsonb_array_length(v -> 'tribunais') = (select count(*) from tribunais where ativo) as todos_os_tribunais,
+       v ?& array['tribunais', 'requisitos', 'agenda', 'historico', 'sistema'] as secoes,
+       position('@' in v::text) = 0 as sem_email
+  from (select painel_admin('11111111-1111-1111-1111-111111111111') as v) x;
+\echo '--- admin: TJSC no certame de teste (pessoas, unidades e itens acompanhados)'
+select t -> 'pessoas' ->> 'gestores' as gestores, t -> 'pessoas' ->> 'usuarios' as pontos_focais,
+       t -> 'unidades' ->> 'total' as unidades, t -> 'itens' ->> 'total' as itens, t -> 'itens' ->> 'com_unidade' as com_unidade
+  from jsonb_array_elements(painel_admin('11111111-1111-1111-1111-111111111111') -> 'tribunais') t where t ->> 'sigla' = 'TJSC';
+reset role;

@@ -106,14 +106,26 @@ export function Shell({ children }: { children: ComponentChildren }) {
       <aside id="menu-lateral" class={'sidebar' + (aberto ? ' open' : '')} aria-label="Navegação principal">
         <div class="brand"><Marca /><div><b>Prêmio CNJ de Qualidade</b><span>Acompanhamento e gestão</span></div></div>
         <nav class="nav">
-          <NavLink href="/" icone="painel">Painel</NavLink>
-          <NavMedicao />
-          <NavLink href="/criterios" icone="lista">{isGestor ? 'Critérios' : 'Meus critérios'}</NavLink>
-          {isGestor && <>
-            <div class="nav-sec">Gestão do tribunal</div>
-            <NavLink href="/unidades" icone="predio">Unidades</NavLink>
+          {isAdmin ? <>
+            <NavLink href="/" icone="painel">Painel do Administrador</NavLink>
+            {/* tudo o que é de um tribunal: o tribunal em foco é escolhido na barra superior */}
+            <div class="nav-sec">Visão dos Tribunais</div>
+            <NavLink href="/visao-tribunais" icone="predio">Painel do tribunal</NavLink>
+            <NavMedicao />
+            <NavLink href="/criterios" icone="lista">Critérios</NavLink>
+            <NavLink href="/unidades" icone="camadas">Unidades</NavLink>
             <NavLink href="/usuarios" icone="usuarios">Usuários</NavLink>
             <NavLink href="/tribunal" icone="engrenagem">Página pública</NavLink>
+          </> : <>
+            <NavLink href="/" icone="painel">Painel</NavLink>
+            <NavMedicao />
+            <NavLink href="/criterios" icone="lista">{isGestor ? 'Critérios' : 'Meus critérios'}</NavLink>
+            {isGestor && <>
+              <div class="nav-sec">Gestão do tribunal</div>
+              <NavLink href="/unidades" icone="predio">Unidades</NavLink>
+              <NavLink href="/usuarios" icone="usuarios">Usuários</NavLink>
+              <NavLink href="/tribunal" icone="engrenagem">Página pública</NavLink>
+            </>}
           </>}
           {isAdmin && <>
             <div class="nav-sec">Administração</div>
@@ -147,7 +159,9 @@ export function Shell({ children }: { children: ComponentChildren }) {
           <button class="btn ghost icon menu-btn" aria-controls="menu-lateral" aria-expanded={menuVisivel}
             aria-label={menuVisivel ? 'Esconder menu lateral' : 'Mostrar menu lateral'} title={menuVisivel ? 'Esconder menu' : 'Mostrar menu'}
             onClick={alternarMenu}><Icon n="menu" /></button>
-          {isAdmin ? (
+          {isAdmin && path === '/' ? (
+            <span class="badge accent" title="O Painel do Administrador mostra todos os tribunais ativos">Todos os tribunais</span>
+          ) : isAdmin ? (
             <select class="select sm" style={{ width: 'auto', maxWidth: 220 }} aria-label="Tribunal em foco" value={tribunal?.id}
               onChange={(e) => setTribunalId((e.target as HTMLSelectElement).value)}>
               {tribunais.map((t) => <option value={t.id}>{t.sigla} — {t.nome.replace(/^Tribunal de Justiça d[oaes]+ (Estado d[oae]s? )?/, '')}</option>)}
