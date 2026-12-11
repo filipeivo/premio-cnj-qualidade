@@ -1,0 +1,286 @@
+{
+ "tribunal": "TRT8",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "67,82%",
+   "exigido": "≥ 79,92%",
+   "margem": "12,10 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "63,25%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "6,75 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "69%",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "1 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "a",
+   "rotulo": "Conciliação no 1º grau",
+   "perda": 10,
+   "apurado": "35,5%",
+   "exigido": "≥ 38%",
+   "margem": "2,5 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   },
+   "p2027": 15
+  },
+  {
+   "req": "2026.PRO.10.X",
+   "item": null,
+   "rotulo": "IRDR e IAC com mérito julgado",
+   "perda": 5,
+   "apurado": "1 IRDR e 1 IAC (recurso indeferido)",
+   "exigido": "3 julgados (15 pts)",
+   "margem": "1 julgamento",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 10,
+   "apurado": "59,32%",
+   "exigido": "> 65% (+5) · > 80% (30 pts)",
+   "margem": "5,69 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 8,
+   "apurado": "62,5%",
+   "exigido": "> 65% (+3) · > 80% (20 pts)",
+   "margem": "2,51 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 3,
+    "Diamante": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 100,
+   "apurado": "89,6%",
+   "exigido": "≥ 95% (+80) · 100% (100 pts)",
+   "margem": "5,4 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 80,
+    "Ouro": 20
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "Quatro dos cinco itens foram atendidos: servidores(as) no 1º grau (82,18%) e orçamento não vinculado (84%), acima do parâmetro de 79,92% de casos novos, e apoio indireto (24,38% dos servidores(as) e 22,62% dos valores de FC/CJ, contra o teto de 30%). A perda está nos valores de FC/CJ do 1º grau: 67,82%, 12,10 p.p. abaixo do parâmetro. Em 2025 as funções comissionadas (81,39%) e os cargos em comissão (56,3%) eram avaliados separadamente, e só os cargos em comissão ficaram abaixo; em 2026 os valores passaram a ser somados, e a perda de 20 pontos se repetiu. Nenhum dos 7 pares obteve a nota máxima (média de 57%); o TRT8 tem 76%.",
+   "acao": "Projeto plurianual de redistribuição dos valores de FC/CJ para o 1º grau (Res. CNJ 219/2016), concentrado nos cargos em comissão, com metas anuais. O item é tudo ou nada: só pontua quando o percentual alcança o parâmetro de casos novos do 1º grau (79,92% em 2026)."
+  },
+  "2026.GOV.09.III": {
+   "diag": "IDS de 63,25% no ano de 2025, na faixa de 60% a 69,99% (20 pontos), 6,75 p.p. abaixo da faixa de 70%. No Prêmio 2025, o IDS de 2024 (66%) rendeu os mesmos 20 pontos: o índice caiu 2,75 p.p. sem mudar de faixa. A dificuldade é comum ao grupo: a média dos pares no requisito é de 49%, e nenhum obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS de 2026, ano que se encerra: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência ou a falta de envio de informação exigida implica perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 70% ou mais."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 69% (66% em 2025), na faixa de 50% a 69,9% (10 pontos), a 1 p.p. da faixa de 70%, que vale 15. Com a troca da pontuação proporcional por faixas, a melhora do índice não se converteu em pontos (13,1 em 2025). Não pontuaram a representatividade de juízes(as) negros(as) (29,7%, parâmetro de inclusão de 41,6%), de servidores(as) negros(as) (48,8%, parâmetro de 61,4%) e nos cargos de chefia (art. 2º, IV), nem o programa de incentivo ao ingresso na magistratura (art. 2º, XII): o recurso foi indeferido porque o relatório não trouxe critérios objetivos de seleção nem ações estruturadas de preparação. Dois dos 7 pares obtiveram a nota máxima (média de 52%).",
+   "acao": "Reestruturar o programa do art. 2º, XII, com critérios objetivos de seleção dos beneficiários e um conjunto estruturado de ações de capacitação e preparação, e documentá-lo; alvo de Iper ≥ 70% em 2027. A representatividade de juízes(as) e servidores(as) (art. 2º, II a IV) é horizonte de longo prazo."
+  },
+  "2026.PRO.10.III": {
+   "diag": "Os indicadores do 2º grau e da execução foram atendidos. A perda está na conciliação do 1º grau: 35,5%, 2,5 p.p. abaixo do mínimo do segmento (38%); em 2026 a base passou a incluir as reclamações pré-processuais. O indicador também ficou abaixo em 2025 (37%, mínimo de 39%), e o recurso, que apontava erro de de-para do CSJT, foi indeferido. Nenhum dos 7 pares obteve a nota máxima (média de 29%); o TRT8 tem 67%.",
+   "acao": "Em 2027 o indicador do 1º grau passa a valer 15 pontos: pautas e semanas de conciliação no 1º grau, com metas de acordos e medição mensal pelo DataJud contra o mínimo do segmento. Manter a medição dos indicadores do 2º grau e da execução, que pontuaram."
+  },
+  "2026.PRO.10.X": {
+   "diag": "Um IRDR e um IAC com mérito julgado entre 1º/8/2025 e 31/7/2026: 10 de 15 pontos. O recurso pediu o cômputo dos IRDRs nº 21 e nº 26, admitidos e instruídos, mas encerrados sem resolução de mérito pela afetação das matérias pelo TST (IRRs nº 206 e nº 106); foi indeferido, porque o regulamento só considera incidentes com tese fixada. Em 2025 o requisito teve nota máxima. Quatro dos 7 pares obtiveram os 15 pontos.",
+   "acao": "Mapear os IRDRs e IACs admitidos e priorizar o julgamento de mérito de ao menos três no período de apuração de 2027, acompanhando o risco de afetação das matérias pelo TST. Manter o registro no BNP completo."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 1º grau, 59,32% das unidades tiveram IAD adequado (IAD ≥ 100%, ou ≥ 90% com taxa de congestionamento líquida < 25%), na faixa de 50% a 65% (20 de 30 pontos), 5,69 p.p. abaixo da faixa seguinte. No 2º grau, 62,5% (12 de 20 pontos), a 2,51 p.p. da faixa de 65%. Os dois graus melhoraram sobre 2025 (56,9% e 47,83%), e o 2º grau subiu de 8 para 12 pontos. Nenhum dos 7 pares obteve a nota máxima (média de 45%); o TRT8 tem 64%.",
+   "acao": "Painel mensal do IAD por unidade nos dois graus, com foco nas unidades entre 90% e 100%. Em 2027 os processos com movimentos 15730 ou 14702 passam a contar no numerador do IAD: conferir o lançamento desses movimentos."
+  },
+  "2026.TRA.11.I": {
+   "diag": "Ranking da Transparência de 89,6% em 2026, abaixo da faixa de 95%: o requisito, de 100 pontos, foi zerado. Em 2025 o TRT8 obteve 100% e a nota máxima. A perda equivale a mais da metade dos 193 pontos não obtidos e a quase o triplo da distância para o Diamante (36 pontos). Quatro dos 7 pares chegaram a 100% (média de 57%).",
+   "acao": "Identificar os itens do Ranking não atendidos em 2026 e corrigi-los antes da avaliação de 2027, com responsável por item e conferência prévia do portal. Com 95% o requisito vale 80 pontos; só 100% vale a nota máxima."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.I": "IPC-Jus com nota máxima (90/90), como em 2025; nenhum dos 7 pares a obteve (média dos pares: 42%).",
+  "2026.PRO.10.IV": "Metas Nacionais com nota máxima, como em 2025 (6 dos 7 pares). Em 2027 o requisito passa de 90 para 80 pontos.",
+  "2026.GOV.09.XXIII": "Requisito novo em 2026, com nota máxima; só 3 dos 7 pares a obtiveram (média dos pares: 61%).",
+  "2026.GOV.09.XVI": "Nota máxima na inclusão de mulheres em situação de vulnerabilidade nos contratos (0/0 em 2025); só 3 dos 7 pares a obtiveram (média: 43%).",
+  "2026.DAT.12.V": "Nota máxima no índice de governança de TIC (60/60), obtida por só 2 dos 7 pares (média: 67%)."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição dos valores de FC/CJ (sobretudo CJ) para o 1º grau.",
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.XX": "Reestruturar o programa do art. 2º, XII (critérios objetivos e ações estruturadas); alvo ≥ 70%.",
+  "2026.PRO.10.III|a": "Metas de acordos e medição mensal da conciliação no 1º grau; 15 pontos em 2027.",
+  "2026.PRO.10.X": "Priorizar o julgamento de mérito de ao menos três IRDRs ou IACs; BNP completo.",
+  "2026.PRO.10.XI|a": "Painel mensal do IAD das unidades de 1º grau; foco nas que estão entre 90% e 100%.",
+  "2026.PRO.10.XI|b": "Painel mensal do IAD do 2º grau; conferir os movimentos 15730 e 14702 (regra de 2027).",
+  "2026.TRA.11.I": "Corrigir os itens do Ranking não atendidos, com responsável por item; só 100% vale 100."
+ },
+ "delta_causa": {
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    3.1
+   ]
+  ],
+  "2026.PRO.10.X": [
+   [
+    "piora",
+    5
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -4
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "piora",
+    100
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: a pontuação proporcional deu lugar a faixas; de 50% a 69,9% valem 10 pts",
+   "antes": "66% → 13,1 pts",
+   "depois": "69% → 10 pts",
+   "efeito": -3.1
+  }
+ ],
+ "mudancas_nota": "A maior perda de 2026 não decorre de regra nova, mas de piora de resultado: o Ranking da Transparência caiu de 100% para 89,6%, abaixo da faixa de 95% (100 pontos), e os IRDRs e IACs com mérito julgado passaram da nota máxima para 10 pontos (5 pontos).",
+ "trajetoria": "O TRT8 recebeu selo em todas as edições desde 2020: Ouro em 2020 (81,56%) e 2021 (83,56%), Diamante em 2022 (82,73%) e 2023 (92,27%) e Excelência em 2024 (95,20%) e 2025 (94,58%). Entre os 24 tribunais do trabalho, subiu do 6º lugar em 2020 para o 3º em 2023; desde 2024, quando a comparação passou a ser feita por porte, liderou os 8 tribunais de médio porte por duas edições. Em 2026 caiu para 87,78%, o menor percentual desde 2022, e para o 3º lugar, atrás do TRT12 (90,96%) e do TRT18 (89,75%), que receberam o Diamante; a queda se explica quase toda pelo Ranking da Transparência.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 36 pontos; só a Transparência custou 100.",
+   "Com 1.387 de 1.580 pontos (87,78%), o TRT8 ficou 36 pontos abaixo do limiar de 90% (1.423) e a 32 do 2º colocado (TRT18, 89,75%). O Ranking da Transparência, zerado com 89,6%, respondeu por 100 dos 193 pontos não obtidos."
+  ],
+  [
+   "Com 95% no Ranking, o TRT8 teria sido o 1º do grupo.",
+   "Os 80 pontos da faixa de 95% levariam o resultado de 2026 a 1.467 pontos (92,85%), acima do TRT12 (90,96%); com 100%, a 94,11%, perto dos 94,58% de 2025."
+  ],
+  [
+   "Fora a Transparência, o resultado de 2025 se repetiu.",
+   "Os demais requisitos perderam 93 pontos, contra 88,90 em 2025: a diferença vem dos IRDRs e IACs julgados (5 pontos) e da troca da pontuação do Iper por faixas (3,10), compensados em parte pelo IAD do 2º grau (4 pontos)."
+  ],
+  [
+   "Produtividade e Dados e Tecnologia sustentam o resultado.",
+   "Dados e Tecnologia teve nota máxima (565/565; pares: 93,6%) e a Produtividade ficou em 92,0%, contra 72,4% dos pares, com o IPC-Jus em 90/90, nota que nenhum par obteve. Na Transparência, o TRT8 ficou em 28,6%, contra 67,3% dos pares."
+  ],
+  [
+   "Três itens, com 13 pontos, estão a um passo da faixa seguinte.",
+   "Iper a 1 p.p. de 70% (5 pontos), um IRDR ou IAC a mais com mérito julgado (5) e IAD do 2º grau a 2,51 p.p. de 65% (3)."
+  ],
+  [
+   "As perdas estruturais estão em requisitos difíceis para todo o grupo.",
+   "Valores de FC/CJ no 1º grau, IDS e conciliação no 1º grau somam 60 pontos; em nenhum deles algum dos 7 pares obteve a nota máxima."
+  ]
+ ],
+ "conclusao": [
+  "O TRT8 obteve em 2026 o selo Ouro, com 1.387 de 1.580 pontos (87,78%), e o 3º lugar entre os 8 tribunais regionais do trabalho de médio porte, depois de liderar o grupo em 2024 e 2025 com o selo Excelência. O Diamante ficou a 36 pontos pelo limiar de 90% e a 32 pela colocação (TRT18, 89,75%); a folga sobre o limiar do Ouro é de 43 pontos.",
+  "Na comparação com 2025, o percentual caiu 6,80 p.p. (94,58% → 87,78%) e os pontos não obtidos passaram de 88,90 para 193. Quase toda a diferença vem de um único requisito: o Ranking da Transparência caiu de 100% para 89,6%, abaixo da faixa de 95%, e o requisito de 100 pontos foi zerado. Nos demais, o resultado praticamente se repetiu: a perda nos IRDRs e IACs julgados (5 pontos, recurso indeferido) e a troca da pontuação proporcional do Iper por faixas (3,10) foram compensadas em parte pela melhora do IAD no 2º grau (4 pontos).",
+  "Frente aos pares, o TRT8 ficou acima da média em Governança (87,0% contra 73,8%), Produtividade (92,0% contra 72,4%) e Dados e Tecnologia (100% contra 93,6%), e muito abaixo na Transparência (28,6% contra 67,3%). As demais perdas estão em requisitos difíceis para todo o grupo — valores de FC/CJ no 1º grau, IDS, conciliação no 1º grau e IAD, em que nenhum par obteve a nota máxima —, e no IPC-Jus o TRT8 foi o único do grupo com nota máxima.",
+  "Dos 193 pontos não obtidos, 80 são recuperáveis no curto prazo com a volta do Ranking da Transparência à faixa de 95% (pacote Prata), o que bastaria, sozinho, para o Diamante na base de 2026 (92,85%). Outros 38 dependem de quase acertos e de correções conhecidas (pacote Ouro): Ranking integral, Iper na faixa de 70%, um terceiro IRDR ou IAC julgado e IAD acima de 65% nos dois graus. Somados, 118 pontos levariam o TRT8 a 1.505 pontos (95,25%). Os 75 restantes (pacote Diamante) são estruturais: valores de FC/CJ no 1º grau, IDS, conciliação no 1º grau e faixas superiores do Iper e do IAD.",
+  "O resultado de 2026 mostra que um único requisito pode custar o selo e a liderança. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com responsável por requisito e medições quinzenais dos indicadores críticos — itens do Ranking da Transparência, Iper, IAD por unidade, IRDRs e IACs julgados, conciliação no 1º grau e IDS —, lidos sempre contra o limiar de cada faixa (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Um único item, de governabilidade alta e efeito decisivo: devolver o Ranking da Transparência à faixa de 95% (80 pontos), corrigindo no portal os itens não atendidos em 2026; em 2025 o TRT8 tinha 100%. Sozinho, o pacote levaria o resultado de 2026 a 92,85%, acima do limiar do Diamante e do 1º colocado.",
+  "Ouro": "Quase acertos e correções conhecidas: Ranking da Transparência integral (20 pontos), Iper na faixa de 70% (a 1 p.p.), um terceiro IRDR ou IAC com mérito julgado e IAD acima de 65% das unidades nos dois graus. Com o Prata, são 118 pontos, que levariam o TRT8 a 95,25% na base de 2026.",
+  "Diamante": "Lacunas estruturais e ganhos consistentes de desempenho: valores de FC/CJ no 1º grau, faixas superiores do IDS, conciliação no 1º grau acima do mínimo do segmento, Iper de 90% e IAD adequado em mais de 80% das unidades. É o horizonte de 2027–2028 para retomar a liderança do grupo com folga."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: pontos focais por requisito, diagnóstico e plano de ação e medição quinzenal na plataforma, com leitura da margem até cada faixa (seção 9.2).",
+    "Levantar os itens do Ranking da Transparência não atendidos em 2026 (89,6%) e designar responsável por item [TRA.11.I].",
+    "Conferir o envio completo e consistente dos dados de 2026 pelo PLS-Jud; em 2027, inconsistência ou falta de envio implica perda integral [GOV.09.III].",
+    "Primeiro report à Administração, com a pontuação esperada para 2027 e a distância para o Diamante."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Corrigir no portal os itens pendentes do Ranking da Transparência, com conferência por pessoa diferente de quem publicou [TRA.11.I].",
+    "Reestruturar e documentar o programa de incentivo ao ingresso de pessoas negras na magistratura, com critérios objetivos de seleção [GOV.09.XX].",
+    "Implantar o painel mensal do IAD por unidade e conferir o lançamento dos movimentos 15730 e 14702, que passam a contar em 2027 [PRO.10.XI].",
+    "Mapear os IRDRs e IACs admitidos, priorizar o julgamento de mérito e manter o BNP completo [PRO.10.X]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Manter o portal com 100% dos itens do Ranking da Transparência até a avaliação de 2027 [TRA.11.I].",
+    "Elevar a conciliação no 1º grau acima do mínimo do segmento, indicador que passa a valer 15 pontos [PRO.10.III].",
+    "Elevar acima de 65% as unidades com IAD adequado nos dois graus [PRO.10.XI].",
+    "Ao menos três IRDRs ou IACs com mérito julgado e tese fixada no período de apuração [PRO.10.X]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Projeto plurianual de redistribuição dos valores de FC/CJ, sobretudo dos cargos em comissão, para o 1º grau [GOV.09.I].",
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 70% ou mais [GOV.09.III].",
+    "Iper ≥ 90%, com ações de representatividade de juízes(as) e servidores(as) negros(as) [GOV.09.XX].",
+    "Política permanente de conciliação no 1º grau, com metas de acordos [PRO.10.III]."
+   ]
+  ]
+ ]
+}
