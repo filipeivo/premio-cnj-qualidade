@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publica os relatórios gerados (docs/relatorios/premio-<ano>/<SIGLA>/) no Supabase, para o botão "Gerar relatório".
+"""Publica os relatórios gerados (docs/relatorios/premio-<ano>/<SIGLA>/) no Supabase, para o botão "Baixar relatório".
 
 Uso (Mac/Linux):
     export SUPABASE_URL=https://<ref>.supabase.co
