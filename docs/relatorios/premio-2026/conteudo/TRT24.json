@@ -1,0 +1,419 @@
+{
+ "tribunal": "TRT24",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "a",
+   "rotulo": "Servidores(as) lotados(as) no 1º grau",
+   "perda": 20,
+   "apurado": "76,1%",
+   "exigido": "≥ 78,25%",
+   "margem": "2,15 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "68,19%",
+   "exigido": "≥ 78,25%",
+   "margem": "10,06 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "60,51%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "9,49 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.VI",
+   "item": "a",
+   "rotulo": "Editais de eliminação documental",
+   "perda": 20,
+   "apurado": "editais não publicados (informado pelo tribunal)",
+   "exigido": "≥ 2 editais de eliminação publicados",
+   "margem": "2 editais",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "51,7%",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "18,3 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 15,
+   "apurado": "57,1% (após recurso)",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "12,9 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 15
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIV",
+   "item": "a",
+   "rotulo": "Links da Corte IDH e da Comissão IDH no portal",
+   "perda": 10,
+   "apurado": "links incorretos",
+   "exigido": "os dois links corretos (a.1 e a.2)",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.I",
+   "item": null,
+   "rotulo": "IPC-Jus",
+   "perda": 40,
+   "apurado": "81,67%",
+   "exigido": "≥ 90% (+20) · 100% (90 pts)",
+   "margem": "8,33 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 40
+   }
+  },
+  {
+   "req": "2026.PRO.10.X",
+   "item": null,
+   "rotulo": "IRDR e IAC com mérito julgado",
+   "perda": 5,
+   "apurado": "2 IRDRs julgados e nenhum IAC",
+   "exigido": "3 julgados (15 pts)",
+   "margem": "1 julgamento",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 30,
+   "apurado": "25%",
+   "exigido": "> 30% (+10) · > 80% (30 pts)",
+   "margem": "5,01 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 8,
+   "apurado": "55,56%",
+   "exigido": "> 65% (+3) · > 80% (20 pts)",
+   "margem": "9,45 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 3,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.II",
+   "item": "a",
+   "rotulo": "Cadastro de serventias no MPM",
+   "perda": 15,
+   "apurado": "1,35%",
+   "exigido": "≤ 1,00%",
+   "margem": "0,35 p.p. (1 serventia)",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 15
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 10,
+   "apurado": "88,3 (aprimorado)",
+   "exigido": "≥ 90 (excelência)",
+   "margem": "1,7",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "Três dos cinco itens foram atendidos: apoio indireto (23,22% dos servidores(as) e 19,87% dos valores de FC/CJ, contra o teto de 30%) e orçamento não vinculado (81% no 1º grau, contra o parâmetro de 78,25%). A perda está na distribuição entre os graus: 76,1% dos servidores(as) e 68,19% dos valores de FC/CJ no 1º grau, contra 78,25% de casos novos — 2,15 e 10,06 p.p. abaixo; sobre os 577 servidores(as) informados no MPM, a distância do item a é da ordem de 12 servidores(as). Em 2025 o item de servidores(as) pontuou (76,74% contra 76,11%): o parâmetro subiu 2,14 p.p. e a lotação no 1º grau caiu. A perda total (40 pontos) repete a de 2025 porque as funções comissionadas e os cargos em comissão, antes avaliados em separado e ambos perdidos, passaram a um só item. Nenhum dos 9 pares obteve a nota máxima (média de 56%).",
+   "acao": "Plano de lotação que leve ao 1º grau ao menos 15 servidores(as) até a data-base de 30/6/2027, com margem sobre o parâmetro, que pode voltar a subir (em 2027 a menor média trienal passa a considerar 2022–2024, 2023–2025 ou 2024–2026). Para os valores de FC/CJ, projeto plurianual de redistribuição (Res. CNJ 219/2016), com metas anuais: o item é tudo ou nada."
+  },
+  "2026.GOV.09.III": {
+   "diag": "O IDS de 2025 foi de 60,51%, na faixa de 60% a 69,99% (20 pontos), 9,49 p.p. abaixo da faixa de 70%. O índice ficou estável frente ao usado no Prêmio 2025 (60,7%, que não pontuou): os 20 pontos vieram da nova faixa de 60%. A dificuldade é comum ao grupo: a média dos pares no requisito é de 40%, igual à do TRT24, e nenhum obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS de 2026, ano que se encerra: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência ou a falta de envio de informação exigida implica perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 70% ou mais."
+  },
+  "2026.GOV.09.VI": {
+   "diag": "O tribunal informou que não publicou os editais de eliminação documental e perdeu os 20 pontos do item a, que exige ao menos dois editais e não admite pontuação parcial. Os ambientes físico e virtual de preservação da memória foram atendidos (10 pontos). Em 2025 o requisito teve nota máxima, e em 2026 os 9 pares a obtiveram: o TRT24 foi o único do grupo a perder pontos.",
+   "acao": "Publicar ao menos dois editais de eliminação documental no período de apuração de 2027, com cronograma aprovado, responsável designado e guarda das publicações para o envio."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 51,7% (45% em 2025, com 8,97 pontos), na faixa de 50% a 69,9% (10 pontos); a faixa seguinte exige 70%, a 18,3 p.p. Pontuaram os incisos IV (item a), V, VI, VII, VIII, IX e XI. Não pontuaram a representatividade na magistratura (13,3% de magistrados(as) negros(as)) e entre os servidores(as) (23,1%, contra o parâmetro de 28,3%), a presença de servidores(as) negros(as) em funções e cargos em comissão que não são de chefia (19,4%), a capacitação em temática racial (8,33% dos magistrados(as) e 2,95% dos servidores(as); o simpósio e o curso sobre assédio foram desconsiderados) e o art. 2º, XII, que o tribunal declarou não cumprir. Nenhum dos 9 pares obteve a nota máxima (média de 64%).",
+   "acao": "Capacitação em temática racial para magistrados(as) e servidores(as), em cursos que tratem expressamente do tema (eventos e cursos de outras temáticas não contam), cumprimento do art. 2º, XII e ampliação da presença de servidores(as) negros(as) em funções e cargos em comissão. A representatividade no quadro (art. 2º, I a III) é horizonte de longo prazo."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. O índice preliminar foi de 32,1% (0 ponto); o recurso foi deferido e, por deliberação excepcional da Comissão para o Prêmio 2026, as dimensões multinível e interinstitucional do comitê foram consideradas atendidas, o que elevou o IPopRuaJud a 57,1% (5 pontos). Capacitação, item IV e marcação dos processos pontuaram; o tribunal informou não ter fluxo de trabalho colaborativo permanente e em rede (art. 7º, III). O comitê não tem juiz(a) de 1º grau nem representação da academia, e a Comissão recomendou completar a composição mínima (art. 36-A, § 3º, da Res. CNJ 425/2021). Cinco dos 9 pares obtiveram a nota máxima.",
+   "acao": "Formalizar o fluxo colaborativo e em rede (art. 7º, III) e recompor o comitê sem depender de tratamento excepcional, com juiz(a) de 1º grau e representação da academia. Sem isso, o índice corre o risco de voltar ao patamar preliminar (32,1%, sem pontos) em 2027."
+  },
+  "2026.GOV.09.XXIV": {
+   "diag": "Requisito novo em 2026. A capacitação sobre a Convenção Americana e a jurisprudência da Corte IDH (item b) foi atendida; no item a, os links para a Corte IDH e a Comissão IDH no portal não eram os corretos, e o item não pontuou. Os 9 pares obtiveram a nota máxima: o TRT24 foi o único do grupo a perder pontos no requisito.",
+   "acao": "Corrigir de imediato os dois links no portal, com conferência por pessoa diferente de quem publicou. Em 2027 o conteúdo dos cursos do item b deve fazer referência também à Rec. 168/2026, sob pena de perda dos 20 pontos."
+  },
+  "2026.PRO.10.I": {
+   "diag": "O IPC-Jus foi de 81,67% (80,58% em 2025), na faixa de 80% a 89,99% (50 pontos) nas duas edições. A faixa seguinte (90%) vale 70 pontos e está a 8,33 p.p.; os 90 pontos exigem 100%. Nenhum dos 9 pares obteve a nota máxima, e o TRT24 ficou acima da média deles (55,6% contra 49%).",
+   "acao": "O Prêmio 2027 usa dados de 2026, ano que se encerra: o resultado está praticamente definido. Para 2028, decompor o IPC-Jus por grau e unidade e atuar nas unidades com menor produtividade relativa."
+  },
+  "2026.PRO.10.X": {
+   "diag": "Dois IRDRs com mérito julgado entre 1º/8/2025 e 31/7/2026 e nenhum IAC: 10 de 15 pontos. Em 2025 o requisito teve nota máxima. Cada IRDR ou IAC julgado vale 5 pontos, e o resultado precisa ser renovado a cada período; 6 dos 9 pares obtiveram a nota máxima.",
+   "acao": "Mapear os IRDRs e IACs admitidos e priorizar o julgamento de mérito, com tese fixada, no período de apuração de 2027: três julgamentos asseguram os 15 pontos."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 1º grau, 25% das unidades atenderam ao critério (IAD de 100% ou mais, ou de 90% ou mais com taxa de congestionamento líquida abaixo de 25%), abaixo do mínimo de 30,01%, que vale 10 pontos; em 2025 foram 26,92%, também sem pontos. No 2º grau, 55,56% das unidades (25% em 2025), faixa de 12 pontos; a faixa seguinte (acima de 65%) está a 9,45 p.p. Nenhum dos 9 pares obteve a nota máxima (média de 50%, contra 24% do TRT24).",
+   "acao": "Painel mensal do IAD por unidade de 1º grau, com foco nas que estão entre 90% e 100%, e esforço de baixas nas unidades abaixo do critério. Em 2027 os processos com movimentos 15730 ou 14702 passam a contar no numerador do IAD: conferir o lançamento desses movimentos."
+  },
+  "2026.DAT.12.II": {
+   "diag": "Três dos quatro cadastros sem inconsistência (magistrados(as), servidores(as) e força auxiliar: 0%). No de serventias, 1,35% contra o limite de 1%: o alerta veio de uma serventia criada em 16/7/2026 no Sistema de Controle de Acesso (SCA), cujos dados não foram complementados no MPM até 31/8/2026, data-limite da avaliação; o tribunal não enviava dados de serventias ao MPM desde abril de 2026. O recurso foi indeferido. Em 2025 o requisito teve nota máxima, e em 2026 os 9 pares a obtiveram.",
+   "acao": "Retomar o envio regular dos dados de serventias ao MPM e instituir conferência mensal dos alertas, com complemento imediato de toda unidade criada ou alterada no SCA."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O iGov-TIC-JUD caiu de 92,75 (excelência, 30 pontos) para 88,3 (aprimorado, 20 pontos), 1,7 abaixo da faixa de excelência. O quadro permanente de TIC pontuou: 34 servidores(as) efetivos(as) para um referencial mínimo de 48 (70,83%), contra os 70% exigidos; em 2025, com 32 servidores(as), o item foi zerado. A margem é nula: com 33 servidores(as), ou com referencial de 49, o item perde os 30 pontos. Cinco dos 9 pares obtiveram 60/60.",
+   "acao": "Repor de imediato qualquer vacância nas áreas de TIC e levar o quadro efetivo a ao menos 36 servidores(as) até a coleta do iGov-TIC-JUD de 2027, com margem para o crescimento do referencial. Plano de ação do iGov-TIC-JUD para voltar à faixa de excelência (≥ 90), alcançada em 2025."
+  }
+ },
+ "req_max": {
+  "2026.TRA.11.I": "Nota máxima em 2026 (98,6% e 80 pontos em 2025). Só o atendimento integral vale 100 pontos; 5 dos 9 pares o obtiveram.",
+  "2026.PRO.10.III": "Nota máxima em 2026; em 2025, a conciliação na execução (7,2%, contra o mínimo de 13%) custou 10 pontos. Só 2 dos 9 pares obtiveram a nota máxima; em 2027 o requisito passa a 35 pontos, com 15 no indicador do 1º grau.",
+  "2026.GOV.09.X": "Nota máxima em 2026 (10/30 em 2025), com o item de promoções por merecimento fora da base, por não haver inscrições no período; 7 dos 9 pares obtiveram a nota máxima.",
+  "2026.PRO.10.IV": "Metas Nacionais com nota máxima, como em 2025 (6 dos 9 pares). Em 2027 o requisito passa de 90 para 80 pontos.",
+  "2026.DAT.12.VII": "Codex com nota máxima (135 pontos), obtida por 6 dos 9 pares."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|a": "Lotar ao menos 15 servidores(as) adicionais no 1º grau até 30/6/2027.",
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição de FC/CJ para o 1º grau, com metas anuais.",
+  "2026.GOV.09.III": "Envio consistente ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.VI|a": "Publicar ao menos dois editais de eliminação no período de apuração de 2027.",
+  "2026.GOV.09.XX": "Capacitação em temática racial, art. 2º, XII e servidores(as) negros(as) em FC/CJ.",
+  "2026.GOV.09.XXIII": "Formalizar o fluxo em rede e completar o comitê (juiz(a) de 1º grau e academia).",
+  "2026.GOV.09.XXIV|a": "Corrigir no portal os links da Corte IDH e da Comissão IDH.",
+  "2026.PRO.10.I": "Ano-base 2026 encerrado; para 2028, atuar nas unidades de menor produtividade relativa.",
+  "2026.PRO.10.X": "Priorizar o julgamento de mérito dos IRDRs e IACs admitidos (3 julgados = 15 pts).",
+  "2026.PRO.10.XI|a": "Painel mensal do IAD das unidades de 1º grau (alvo > 30%, depois > 80%).",
+  "2026.PRO.10.XI|b": "Acompanhar o IAD das unidades de 2º grau (alvo > 65%).",
+  "2026.DAT.12.II|a": "Retomar o envio de serventias ao MPM e complementar toda unidade nova.",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para voltar à excelência (≥ 90)."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "regra",
+    -20
+   ]
+  ],
+  "2026.GOV.09.VI": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "regra",
+    -20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "melhora",
+    -1.03
+   ]
+  ],
+  "2026.PRO.10.III": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.PRO.10.X": [
+   [
+    "piora",
+    5
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -12
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.DAT.12.II": [
+   [
+    "piora",
+    15
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "piora",
+    10
+   ],
+   [
+    "melhora",
+    -30
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XXIII",
+   "mudou": "IPopRuaJud: requisito novo (20 pts), com pontos a partir de 50% e nota máxima só a partir de 90%",
+   "antes": "—",
+   "depois": "57,1% (após recurso) → 5/20",
+   "efeito": -15
+  },
+  {
+   "req": "2026.GOV.09.XXIV",
+   "mudou": "SIDH: requisito novo (30 pts), com links para a Corte IDH e a Comissão IDH no portal",
+   "antes": "—",
+   "depois": "20/30 (links incorretos)",
+   "efeito": -10
+  }
+ ],
+ "mudancas_nota": "As demais perdas novas de 2026 não decorrem de regra nova: os editais de eliminação não foram publicados (20 pontos), uma serventia criada em julho ficou sem complemento no MPM (15), o iGov-TIC-JUD caiu de 92,75 para 88,3, abaixo da excelência (10), e foram julgados dois IRDRs, um a menos que o necessário para a nota máxima (5).",
+ "trajetoria": "O TRT24 obteve a Prata em 2020 (73,59%) e em 2021 (74,61%), ficou sem selo em 2022 (63,59%, 20º entre os 24 tribunais do trabalho) e deu um salto em 2023, com o Diamante (89,76%, 4º lugar). Desde 2024, na classificação dos tribunais de pequeno porte, recuou para o Ouro (87,39%, 3º de 11) e para a Prata (82,76%, 8º de 11). Em 2026 subiu 2,40 p.p. e recuperou o Ouro com 85,16%, em 6º entre 10, ainda 4,60 p.p. abaixo do pico de 2023, enquanto quatro pares do grupo passaram de 90%.",
+ "mensagens": [
+  [
+   "O Ouro veio com 2 pontos de folga; o Diamante está a 77.",
+   "Com 1.337 de 1.570 pontos (85,16%), o TRT24 superou por 2 pontos o limiar do Ouro (1.335) e ficou em 6º entre 10 tribunais. O Diamante exige 1.414 pontos (acima de 90%) — 77 a mais — ou superar o TRT19, 2º colocado com 91,85% (106 pontos)."
+  ],
+  [
+   "A folga do Ouro é menor que os riscos já visíveis.",
+   "O quadro permanente de TIC está no mínimo exato (34 servidores(as) para 70% de um referencial de 48): um(a) a menos, ou um referencial maior, custa 30 pontos e levaria o tribunal à Prata. O IPopRuaJud só pontuou por deliberação excepcional da Comissão para 2026, e os 10 pontos de IRDR dependem de novos julgamentos a cada período."
+  ],
+  [
+   "Quarenta e cinco pontos se perderam onde todos os pares pontuaram.",
+   "Editais de eliminação não publicados (20), links incorretos da Corte e da Comissão IDH (10) e uma serventia sem complemento no MPM (15): nos três requisitos, os 9 pares obtiveram a nota máxima. Só esses pontos levariam o TRT24 a 88,03%."
+  ],
+  [
+   "Governança é o eixo a recuperar.",
+   "Governança caiu de 76,0% para 72,2%, 7,1 p.p. abaixo da média dos pares (79,3%). Produtividade subiu de 72,9% para 80,0% (pares: 76,3%) e Transparência chegou a 100% com o Ranking integral."
+  ],
+  [
+   "O Diamante está ao alcance com os pacotes Prata e Ouro.",
+   "Os 60 pontos de comprovação, política e ajuste de dados (Prata) e os 48 de quase acertos (Ouro) levariam o resultado de 2026 a 1.445 pontos (92,04%), acima do limiar de 90%."
+  ]
+ ],
+ "conclusao": [
+  "O TRT24 recuperou em 2026 o selo Ouro, com 1.337 de 1.570 pontos (85,16%), apenas 2 pontos acima do limiar de 85%, e ficou em 6º entre os 10 tribunais regionais do trabalho de pequeno porte, 1,23 p.p. atrás do TRT13 (86,39%). Quatro tribunais do grupo passaram de 90% e receberam o Diamante; para o TRT24, o limiar exige 77 pontos a mais.",
+  "Na comparação com 2025, o percentual subiu 2,40 p.p. (82,76% → 85,16%), e os pontos não obtidos caíram de 286,03 para 233. Resultados melhores reduziram a perda em 73,03 pontos — Ranking da Transparência em 100%, quadro permanente de TIC acima de 70% do referencial, unidades de 2º grau com IAD adequado (de 25% para 55,56%), conciliação na execução e Iper — e regras mais favoráveis no IDS e na participação feminina, em mais 40. Em sentido contrário, pesaram os requisitos novos de IPopRuaJud e SIDH (25 pontos) e recuos em itens que o tribunal cumpria em 2025: editais de eliminação, cadastro de serventias no MPM, faixa de excelência do iGov-TIC-JUD e julgamentos de IRDR (50 pontos).",
+  "Na comparação com os pares, o TRT24 ficou acima da média em Produtividade (80,0% contra 76,3%) e em Transparência (100% contra 87,3%), praticamente na média em Dados e Tecnologia (95,6% contra 96,1%) e 7,1 p.p. abaixo em Governança (72,2% contra 79,3%). Em três requisitos — gestão documental, SIDH e MPM — todos os 9 pares obtiveram a nota máxima e só o TRT24 perdeu pontos; no IPopRuaJud, obteve 25% dos pontos, contra 69% da média do grupo.",
+  "Dos 233 pontos não obtidos, 60 são recuperáveis no curto prazo com comprovação, política e ajuste de dados (pacote Prata) e 48 dependem de quase acertos de desempenho e de gestão (pacote Ouro) — 108 pontos que levariam o resultado de 2026 a 1.445 pontos (92,04%), acima do limiar do Diamante. Os 125 restantes (pacote Diamante) são estruturais: IPC-Jus, IDS, valores de FC/CJ no 1º grau, IAD acima de 80% das unidades e Iper.",
+  "Com 2 pontos de folga, manter o Ouro em 2027 depende, antes de recuperar pontos, de não perder os já conquistados: o quadro de TIC está no mínimo exato, o IPopRuaJud se apoiou em decisão excepcional e os pontos de IRDR precisam ser renovados. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com responsável por requisito e medições quinzenais dos indicadores críticos, lidos sempre contra o limiar de cada faixa (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Itens de governabilidade alta, que não dependem de mudança de desempenho: publicar os editais de eliminação documental, corrigir os links da Corte IDH e da Comissão IDH, manter o cadastro de serventias do MPM sem inconsistências e completar a política para a população em situação de rua (fluxo em rede e composição do comitê). São 60 pontos, que levariam o TRT24 a 88,98% na base de 2026 e dariam folga ao Ouro.",
+  "Ouro": "Quase acertos com correção conhecida: servidores(as) no 1º grau (2,15 p.p. abaixo do parâmetro), iGov-TIC-JUD na faixa de excelência (1,7 ponto), um IRDR ou IAC a mais e a faixa seguinte do IAD nos dois graus. São 48 pontos; somados ao pacote Prata, levariam o resultado a 92,04%, acima do limiar do Diamante.",
+  "Diamante": "Lacunas estruturais e ganhos consistentes de desempenho: IPC-Jus de 90% ou mais, IDS de 70% ou mais, valores de FC/CJ no 1º grau (10,06 p.p. abaixo do parâmetro), IAD acima de 80% das unidades nos dois graus e Iper de 70% ou mais. São 125 pontos, horizonte de 2027–2028 para consolidar o Diamante com folga."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: pontos focais por requisito, diagnóstico e plano de ação e medição quinzenal na plataforma, com leitura da margem até cada faixa (seção 9.2).",
+    "Retomar o envio dos dados de serventias ao MPM e complementar toda unidade criada ou alterada no SCA [DAT.12.II].",
+    "Corrigir no portal os links da Corte IDH e da Comissão IDH [GOV.09.XXIV].",
+    "Conferir o envio completo e consistente dos dados de 2026 pelo PLS-Jud; em 2027, inconsistência ou falta de envio implica perda integral [GOV.09.III].",
+    "Primeiro report à Administração, com a pontuação esperada para 2027 e os riscos à folga de 2 pontos [DAT.12.V, GOV.09.XXIII, PRO.10.X]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Preparar e publicar os editais de eliminação documental (ao menos dois; o item não admite pontuação parcial) [GOV.09.VI].",
+    "Formalizar o fluxo de trabalho colaborativo e em rede e recompor o comitê com juiz(a) de 1º grau e representação da academia [GOV.09.XXIII].",
+    "Implantar o painel mensal do IAD por unidade e conferir o lançamento dos movimentos 15730 e 14702, que passam a contar em 2027 [PRO.10.XI].",
+    "Mapear os IRDRs e IACs admitidos e priorizar o julgamento de mérito, com tese fixada, no período de apuração [PRO.10.X]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Plano de lotação que leve o percentual de servidores(as) do 1º grau acima do parâmetro de casos novos, com margem [GOV.09.I].",
+    "Elevar acima de 30% as unidades de 1º grau com IAD adequado e acima de 65% as de 2º grau [PRO.10.XI].",
+    "Capacitação em temática racial para magistrados(as) e servidores(as) e cumprimento do art. 2º, XII do Iper [GOV.09.XX].",
+    "Cursos do SIDH com referência à CADH, à jurisprudência da Corte IDH e à Rec. 168/2026, exigida em 2027 [GOV.09.XXIV]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Quadro permanente de TIC com margem sobre 70% do referencial (ao menos 36 servidores(as)) e plano para o iGov-TIC-JUD voltar à excelência [DAT.12.V].",
+    "Projeto plurianual de redistribuição dos valores de FC/CJ para o 1º grau, com metas anuais [GOV.09.I].",
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 70% ou mais [GOV.09.III].",
+    "Decompor o IPC-Jus por grau e unidade e atuar nas unidades de menor produtividade relativa [PRO.10.I]."
+   ]
+  ]
+ ]
+}
