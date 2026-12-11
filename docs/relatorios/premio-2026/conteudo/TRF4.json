@@ -1,0 +1,1093 @@
+{
+ "tribunal": "TRF4",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "a",
+   "rotulo": "Servidores(as) lotados(as) no 1º grau",
+   "perda": 20,
+   "apurado": "84,34%",
+   "exigido": "≥ 86,87%",
+   "margem": "2,53 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "76,95%",
+   "exigido": "≥ 86,87%",
+   "margem": "9,92 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "e",
+   "rotulo": "Orçamento não vinculado no 1º grau",
+   "perda": 15,
+   "apurado": "80%",
+   "exigido": "≥ 86,87%",
+   "margem": "6,87 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 15
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "64,84%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "5,16 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.V",
+   "item": "b",
+   "rotulo": "Semana de combate ao assédio",
+   "perda": 10,
+   "apurado": "atividade de 7 e 8 de maio para público restrito",
+   "exigido": "palestra para toda a força de trabalho na 1ª semana de maio",
+   "margem": "formal",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.VI",
+   "item": "a",
+   "rotulo": "Listagem de eliminação assinada",
+   "perda": 20,
+   "apurado": "listagem sem assinatura (recurso indeferido)",
+   "exigido": "assinatura do titular da unidade de seleção",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "c",
+   "rotulo": "Magistradas na alta administração",
+   "perda": 10,
+   "apurado": "4 de 13",
+   "exigido": "≥ 6 de 13",
+   "margem": "2 designações",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XI",
+   "item": null,
+   "rotulo": "Centros de atenção às vítimas (CEAV)",
+   "perda": 20,
+   "apurado": "3 unidades sem link no sítio eletrônico",
+   "exigido": "link de acesso de cada unidade no sítio eletrônico",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   },
+   "p2027": 7
+  },
+  {
+   "req": "2026.GOV.09.XII",
+   "item": "b",
+   "rotulo": "Servidores(as) capacitados(as) em acessibilidade",
+   "perda": 10,
+   "apurado": "1,1% (60 de 5.282)",
+   "exigido": "≥ 10,0% (≈ 529)",
+   "margem": "≈ 469 servidores(as)",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XII",
+   "item": "c",
+   "rotulo": "Magistrados(as) capacitados(as) em acessibilidade",
+   "perda": 10,
+   "apurado": "6,2% (28 de 449)",
+   "exigido": "≥ 7,0% (≥ 32)",
+   "margem": "4 magistrados(as)",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "66,67% (2 de 3 contratos)",
+   "exigido": "100% dos contratos vigentes",
+   "margem": "1 contrato",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 17,
+   "apurado": "31%",
+   "exigido": "≥ 40% (+2) · ≥ 50% (+7) · ≥ 90% (20 pts)",
+   "margem": "9 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Prata": 2,
+    "Ouro": 5,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 10,
+   "apurado": "faixa de 70% a 89,9% após recurso (57,1% no preliminar)",
+   "exigido": "≥ 90%",
+   "margem": "até 20 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXV",
+   "item": "d1",
+   "rotulo": "Temáticas do ciclo penal nos cursos de formação",
+   "perda": 5,
+   "apurado": "6 de 7 temáticas (sem saúde mental)",
+   "exigido": "7 temáticas (15 pts)",
+   "margem": "1 temática",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.I",
+   "item": null,
+   "rotulo": "IPC-Jus",
+   "perda": 60,
+   "apurado": "76,64%",
+   "exigido": "≥ 80% (+20) · ≥ 90% (+40) · 100% (90 pts)",
+   "margem": "3,36 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20,
+    "Diamante": 40
+   }
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "c",
+   "rotulo": "Conciliação no 2º grau",
+   "perda": 10,
+   "apurado": "0,3%",
+   "exigido": "≥ 0,5%",
+   "margem": "0,2 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "e",
+   "rotulo": "Conciliação na execução fiscal",
+   "perda": 10,
+   "apurado": "0%",
+   "exigido": "≥ 1,5%",
+   "margem": "1,5 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "f",
+   "rotulo": "Conciliação no cumprimento de sentença",
+   "perda": 10,
+   "apurado": "1,9%",
+   "exigido": "≥ 13%",
+   "margem": "11,1 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m10",
+   "rotulo": "Meta Nacional 10 – criança e adolescente",
+   "perda": 10,
+   "apurado": "72,73%",
+   "exigido": "≥ 100%",
+   "margem": "27,27 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.VII",
+   "item": "b1",
+   "rotulo": "Conciliação em saúde pública",
+   "perda": 10,
+   "apurado": "0,05%",
+   "exigido": "> 4,0%",
+   "margem": "3,95 p.p.",
+   "causa": "des",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.X",
+   "item": null,
+   "rotulo": "IRDR e IAC julgados",
+   "perda": 5,
+   "apurado": "2 IRDRs (após recurso deferido)",
+   "exigido": "3 julgados (15 pts)",
+   "margem": "1 julgamento",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 5,
+   "apurado": "72,96%",
+   "exigido": "> 80% (30 pts)",
+   "margem": "7,04 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 5,
+   "apurado": "67,44%",
+   "exigido": "> 80% (20 pts)",
+   "margem": "12,56 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.PRO.10.XII",
+   "item": "b",
+   "rotulo": "Julgamento do estoque ambiental antigo",
+   "perda": 20,
+   "apurado": "20,79%",
+   "exigido": "≥ 30%",
+   "margem": "9,21 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 20
+   },
+   "p2027": 15
+  },
+  {
+   "req": "2026.PRO.10.XIII",
+   "item": "b",
+   "rotulo": "Término de pena vencido no SEEU",
+   "perda": 10,
+   "apurado": "0,24% (fevereiro: 0,89%)",
+   "exigido": "≤ 0,20% (20 pts)",
+   "margem": "0,04 p.p.",
+   "causa": "des",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 20,
+   "apurado": "98,51%",
+   "exigido": "100%",
+   "margem": "1,49 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.TRA.11.II",
+   "item": null,
+   "rotulo": "Respostas resolutivas da Ouvidoria em até 30 dias",
+   "perda": 40,
+   "apurado": "75,5% (114 de 151)",
+   "exigido": "≥ 80,1% (+20) · > 95% (40 pts)",
+   "margem": "7 respostas",
+   "causa": "des",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20,
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.I",
+   "item": "a1",
+   "rotulo": "Assuntos válidos no DataJud",
+   "perda": 10,
+   "apurado": "98%",
+   "exigido": "≥ 99%",
+   "margem": "1 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.I",
+   "item": "c3",
+   "rotulo": "Suspensão com tema do BNP",
+   "perda": 10,
+   "apurado": "67%",
+   "exigido": "> 98%",
+   "margem": "31 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.I",
+   "item": "c7",
+   "rotulo": "Documento geoespacial (KML) nas ações ambientais",
+   "perda": 5,
+   "apurado": "32%",
+   "exigido": "> 80%",
+   "margem": "48 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.II",
+   "item": "b",
+   "rotulo": "Cadastro de magistrados(as) no MPM",
+   "perda": 15,
+   "apurado": "17,59% com inconsistência",
+   "exigido": "≤ 1%",
+   "margem": "16,59 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 15
+   }
+  },
+  {
+   "req": "2026.DAT.12.II",
+   "item": "c",
+   "rotulo": "Cadastro de servidores(as) no MPM",
+   "perda": 15,
+   "apurado": "21,96% com inconsistência",
+   "exigido": "≤ 1%",
+   "margem": "20,96 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 15
+   }
+  },
+  {
+   "req": "2026.DAT.12.II",
+   "item": "d",
+   "rotulo": "Cadastro da força auxiliar no MPM",
+   "perda": 15,
+   "apurado": "87,91% com inconsistência",
+   "exigido": "≤ 3%",
+   "margem": "84,91 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 15
+   }
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "item": "b",
+   "rotulo": "Unidades com assuntos válidos",
+   "perda": 10,
+   "apurado": "58% das unidades",
+   "exigido": "≥ 95% das unidades",
+   "margem": "37 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "item": "c2",
+   "rotulo": "Unidades com documento válido no polo passivo",
+   "perda": 5,
+   "apurado": "91% das unidades",
+   "exigido": "≥ 95% das unidades",
+   "margem": "4 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 20,
+   "apurado": "54,28 (satisfatório)",
+   "exigido": "≥ 70 (+10) · ≥ 90 (30 pts)",
+   "margem": "15,72",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "b",
+   "rotulo": "Quadro permanente de TIC",
+   "perda": 30,
+   "apurado": "26% (52 de 200)",
+   "exigido": "≥ 70% (≥ 140)",
+   "margem": "88 servidores(as)",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.DAT.12.VI",
+   "item": "b",
+   "rotulo": "Integração às remessas digitais (PDPJ-Br)",
+   "perda": 15,
+   "apurado": "não integrado",
+   "exigido": "integração ativa",
+   "margem": "técnica",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 15
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "a",
+   "rotulo": "Aderência de casos novos Codex × DataJud",
+   "perda": 10,
+   "apurado": "96,26%",
+   "exigido": "≥ 98%",
+   "margem": "1,74 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "b",
+   "rotulo": "Aderência de casos baixados Codex × DataJud",
+   "perda": 25,
+   "apurado": "47,94% (98,56% em 2025)",
+   "exigido": "≥ 80% (+5) · ≥ 90% (+15) · ≥ 98% (25 pts)",
+   "margem": "32,06 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 25
+   }
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b1",
+   "rotulo": "Raça/cor no BNMP",
+   "perda": 10,
+   "apurado": "44,46%",
+   "exigido": "≥ 70%",
+   "margem": "25,54 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b2",
+   "rotulo": "Identidade de gênero no BNMP",
+   "perda": 5,
+   "apurado": "48,14%",
+   "exigido": "≥ 70%",
+   "margem": "21,86 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b3",
+   "rotulo": "Orientação sexual no BNMP",
+   "perda": 5,
+   "apurado": "46,9%",
+   "exigido": "≥ 70%",
+   "margem": "23,1 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b4",
+   "rotulo": "Escolaridade no BNMP",
+   "perda": 5,
+   "apurado": "54,25%",
+   "exigido": "≥ 70%",
+   "margem": "15,75 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b5",
+   "rotulo": "Situação de moradia no BNMP",
+   "perda": 10,
+   "apurado": "18,82%",
+   "exigido": "≥ 70%",
+   "margem": "51,18 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "A perda está na distribuição dos servidores(as), das FC/CJ e do orçamento entre os graus. Os itens de apoio indireto foram atendidos com folga (13,55% dos servidores(as) e 17,17% dos valores de FC/CJ, contra o teto de 30%). O percentual de servidores(as) no 1º grau (84,34%) ficou 2,53 p.p. abaixo do de casos novos considerado (86,87%); FC/CJ (76,95%) e orçamento não vinculado (80%) ficaram mais distantes. Em 2025 a referência era de 85,27% e os servidores(as) do 1º grau somavam 84,74%; a nota passou de 15 para 30 pontos, sem mudança relevante nos percentuais. Nenhum par obteve a nota máxima (média de 36%).",
+   "acao": "Item a: plano de lotação que leve o percentual de servidores(as) do 1º grau acima do de casos novos até a data-base de 30/6/2027, com margem. Itens b e e: projeto plurianual de redistribuição de FC/CJ e do orçamento não vinculado para o 1º grau (Res. CNJ 219/2016), com metas anuais."
+  },
+  "2026.GOV.09.III": {
+   "diag": "O IDS de 2025 foi de 64,84% (67,5% no ano anterior), na faixa de 60% a 69,99%, que vale 20 pontos; a faixa de 70% vale 30 e a nota máxima exige 80%. A dificuldade é comum ao grupo: nenhum par obteve a nota máxima e a média dos pares no requisito é de 24%.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026, já encerrado: a ação possível agora é garantir o envio completo e consistente via PLS-Jud, porque inconsistência ou falta de envio implica perda integral. Para 2028, metas do Plano de Logística Sustentável voltadas a IDS ≥ 70%."
+  },
+  "2026.GOV.09.V": {
+   "diag": "Campanha e capacitações atendidas: 6,36% das chefias (154 de 2.421) e 7,57% dos(as) magistrados(as) (34 de 449), acima do mínimo de 6%. A perda veio da semana de combate ao assédio: a atividade de 7 e 8 de maio foi destinada a público restrito, e não se comprovou palestra para toda a força de trabalho na primeira semana de maio. Em 2025 a perda, também de 10 pontos, estava na capacitação das chefias (5,77%). Quatro dos cinco pares obtiveram a nota máxima.",
+   "acao": "Programar para a primeira semana de maio de 2027 a palestra aberta a toda a força de trabalho e guardar a evidência da convocação geral e da participação."
+  },
+  "2026.GOV.09.VI": {
+   "diag": "Perda formal: a listagem de eliminação não estava assinada pelo titular da unidade responsável pela seleção, exigência expressa do Anexo I. O recurso alegou que a aprovação cabe à CPAD, por pareceres assinados no processo administrativo; foi indeferido, e as assinaturas juntadas não foram aceitas por serem documento novo. Os cinco pares obtiveram a nota máxima. Em 2025 a perda foi a mesma, por editais fora do prazo e termos não localizados.",
+   "acao": "Rever o procedimento, como o próprio tribunal anunciou no recurso: listagens assinadas pelo titular da unidade de seleção (e, recomendável, pelo presidente da CPAD), editais publicados entre 1º/8/2026 e 10/5/2027 e conferência do dossiê antes do envio."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Os demais itens avaliados foram atendidos. No item c, a alta administração tinha 4 magistradas entre 13 cargos, abaixo do limiar de 6. Em 2025 o tribunal perdeu 20 pontos (alta administração e servidoras em chefia); em 2026, só o primeiro. Apenas 1 dos 5 pares obteve a nota máxima.",
+   "acao": "Levar à Presidência, antes das designações até 30/6/2027, o efeito de cada nomeação no item c: duas magistradas a mais entre os 13 cargos da alta administração recuperam 10 pontos."
+  },
+  "2026.GOV.09.XI": {
+   "diag": "Requisito com nota máxima em 2025, zerado em 2026 por falta de evidência: nenhuma das três unidades informou o link de acesso no sítio eletrônico (em SC constava “Não há”; no RS, “em construção”; no PR, não houve menção ao link). Quatro dos cinco pares obtiveram a nota máxima.",
+   "acao": "Publicar no sítio eletrônico a página de cada CEAV (SC, RS e PR) e conferir os links antes do envio. Em 2027 este item passa a valer 7 pontos, num requisito de 20."
+  },
+  "2026.GOV.09.XII": {
+   "diag": "Ação de capacitação realizada, mas abaixo dos percentuais mínimos: 60 servidores(as) capacitados(as) (1,1% de 5.282, contra 10%) e 28 magistrados(as) (6,2% de 449, contra 7%). No item c faltaram 4 magistrados(as). Em 2025 o requisito, com outra composição, também perdeu 20 pontos (3,91% de servidores(as) capacitados(as)).",
+   "acao": "Curso de acessibilidade e inclusão com 12 horas-aula para ao menos 530 servidores(as) e 32 magistrados(as) entre 1º/8/2026 e 30/6/2027, com acompanhamento mensal pelo MPM; em 2027 valem cursos em parceria no item dos servidores(as)."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "Dos três contratos vigentes avaliados, dois têm a cláusula de reserva de vagas e um não (66,67%); a regra exige 100%, inclusive com o aditamento de contratos antigos. Em 2025 o tribunal declarou não cumprir o requisito. Dois dos cinco pares obtiveram a nota máxima.",
+   "acao": "Aditar o contrato sem a cláusula até 30/6/2027, incluir a reserva em todo contrato novo de mão de obra e conferir a lista de contratos vigentes antes do envio."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 31% (45% em 2025), na faixa de 30% a 39,9%, que vale 3 pontos. Pesam a baixa representatividade na magistratura (3,6% de magistrados(as) negros(as), contra o parâmetro de 8,4%) e itens não cumpridos do art. 2º (IV, VI e VIII). Pontuaram os servidores(as) negros(as) (8,4%, acima do parâmetro de 7,5%), o art. 2º, V e um evento de sensibilização. Nenhum par obteve a nota máxima (média de 40%).",
+   "acao": "Cumprir os itens IV, VI e VIII do art. 2º, ampliar os eventos de sensibilização e a capacitação em letramento racial. Alvo: Iper ≥ 40% no cálculo de 2027 e ≥ 50% em 2028."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo. O IPopRuaJud preliminar foi de 57,1% (5 pontos); o recurso sobre a participação interinstitucional elevou a pontuação para 10, faixa de 70% a 89,9%. Persistem lacunas: capacitação sem comprovação (apenas a programação), ausência de fluxo de trabalho colaborativo em rede e marcador de população em situação de rua sem processos extraídos do DataJud nem declaração técnica.",
+   "acao": "Comprovar capacitação de 12 horas com lista nominal, cargos e visita in loco, formalizar o fluxo colaborativo em rede e demonstrar o uso do marcador nos dados do DataJud, no período de 1º/6/2026 a 30/6/2027."
+  },
+  "2026.GOV.09.XXV": {
+   "diag": "Requisito novo, com 55 de 60 pontos. Fluxos e plano pedagógico atendidos. No curso de formação (14,5 horas-aula, 44 pessoas capacitadas), o recurso foi parcialmente deferido e reconheceu seis das sete temáticas; faltou conteúdo específico sobre saúde mental.",
+   "acao": "Incluir módulo de saúde mental no curso do Pena Justa entre 1º/8/2026 e 30/6/2027, com lista de participantes e carga horária de cada um, como exige a regra de 2027."
+  },
+  "2026.PRO.10.I": {
+   "diag": "O IPC-Jus caiu de 90,54% (2025) para 76,64%, e a nota, de 70 para 30 pontos — a maior perda individual de 2026. A faixa seguinte (80%) vale 50 pontos. Nenhum par obteve a nota máxima (média de 32%).",
+   "acao": "O Prêmio 2027 usa o Justiça em Números de ano-base 2026, já encerrado: o resultado está praticamente definido. Para 2028, decompor o IPC-Jus por grau e unidade e atuar nas unidades de menor produtividade relativa, com alvo de voltar à faixa de 90%."
+  },
+  "2026.PRO.10.III": {
+   "diag": "Três dos seis indicadores de conciliação abaixo do mínimo do segmento: 2º grau (0,3% contra 0,5%), execução fiscal (0% contra 1,5%) e cumprimento de sentença (1,9% contra 13%). Em 2025 também se perderam 30 pontos, com 0,2% no 2º grau e 4,9% no cumprimento de sentença. Nenhum par obteve a nota máxima (média de 40%).",
+   "acao": "No 2º grau faltam 0,2 p.p.: pautas de conciliação nos recursos com potencial de acordo. Na execução fiscal e no cumprimento de sentença, semanas de conciliação e mutirões com os entes públicos. Em 2027 os indicadores do 1º grau e dos juizados, hoje atendidos, passam a valer 15 pontos cada."
+  },
+  "2026.PRO.10.IV": {
+   "diag": "Oito das nove Metas Nacionais cumpridas, a maioria com folga. A Meta 10 (direitos da criança e do adolescente) ficou em 72,73%. Em 2025 todas as metas avaliadas foram cumpridas (110/110). Nenhum par obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa as Metas Nacionais de 2026, aferidas até 31/12/2026: acompanhamento semanal da Meta 10 até o fechamento do ano. Cada meta é tudo ou nada."
+  },
+  "2026.PRO.10.VII": {
+   "diag": "Tempo médio das ações de saúde na faixa máxima (item a atendido; 350 dias em 2025). A perda está na conciliação em saúde pública: 0,05%, contra o mínimo de 4%. Nenhum par obteve a nota máxima (média de 20%).",
+   "acao": "Estruturar a conciliação nas ações de saúde pública com os entes públicos, com meta mensal de acordos homologados e acompanhamento pelo DataJud."
+  },
+  "2026.PRO.10.X": {
+   "diag": "Após recurso deferido, foram reconhecidos 2 IRDRs com mérito julgado no período (nº 34 e nº 37), que valem 10 pontos; não houve IAC julgado. O IRDR nº 34 havia sido excluído por constar como sobrestado por tema do STJ na data da extração. Em 2025 a nota foi máxima.",
+   "acao": "Acompanhar os IRDRs e IACs com julgamento previsto até 30/6/2027 e manter o cadastro do BNP atualizado; um julgamento a mais garante os 15 pontos."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "72,96% das unidades de 1º grau e 67,44% das de 2º grau com IAD adequado, ambas na faixa de 65% a 80%; a nota máxima exige mais de 80% em cada grau. Em 2025 a pontuação foi a mesma (77,96% e 68,89%). Nenhum par obteve a nota máxima.",
+   "acao": "Painel mensal do IAD por unidade, com foco nas que estão entre 90% e 100%; em 2027 contam também os processos com movimentos 15730 ou 14702."
+  },
+  "2026.PRO.10.XII": {
+   "diag": "IAD das ações ambientais atendido (item a, zerado em 2025 com 88,71%). No item b, o tribunal julgou 20,79% do estoque antigo, contra 30% exigidos (24,27% em 2025, contra 35%). Os cinco pares obtiveram a nota máxima.",
+   "acao": "Em 2027 o item b passa a medir a variação do estoque ambiental (15 pontos com redução de ao menos 5%): mutirão dos processos ambientais antigos e acompanhamento mensal do estoque."
+  },
+  "2026.PRO.10.XIII": {
+   "diag": "Progressão e livramento com nota máxima (média de 0,88%, limite de 1%). No término de pena, a média foi de 0,24%, contra 0,20% para a nota máxima: fevereiro (0,89%) destoou dos demais meses, todos entre 0,12% e 0,15%. Em 2025 o requisito foi zerado (0,54% de incidentes vencidos). Quatro dos cinco pares obtiveram a nota máxima.",
+   "acao": "Rotina semanal no SEEU para os incidentes com vencimento próximo, com alerta para meses atípicos; o período de 2027 vai de 1º/1 a 30/6/2027. A margem do item a (0,88% contra 1%) também exige atenção."
+  },
+  "2026.TRA.11.I": {
+   "diag": "Ranking da Transparência de 98,51% (95,3% em 2025): a faixa de 95% a 99,99% vale 80 pontos, e só o atendimento integral vale 100. Apenas 1 dos 5 pares chegou à nota máxima.",
+   "acao": "Revisão item a item da lista do Ranking antes da avaliação de 2027, com responsável por item; os itens não atendidos em 2026 são a primeira prioridade."
+  },
+  "2026.TRA.11.II": {
+   "diag": "O tribunal respondeu com caráter resolutivo, em até 30 dias, 114 das 151 demandas da Ouvidoria do CNJ (75,5%), abaixo da nova faixa mínima de 80,1%. Em 2025 foram 82,99% (161 de 194), que pontuaram pela faixa então vigente, de 70,1% a 90%. Dois dos cinco pares obtiveram a nota máxima.",
+   "acao": "Painel semanal das demandas da Ouvidoria do CNJ, com resposta resolutiva em até 30 dias (demandas de 1º/7/2026 a 30/6/2027). No volume de 2026, 7 respostas a mais dariam 20 pontos e 30, a nota máxima."
+  },
+  "2026.DAT.12.I": {
+   "diag": "Queda de 144/154 (2025) para 125/150. Três itens abaixo do limiar: assuntos válidos (98%, limiar de 99%; atendido em 2025), suspensões com tema do BNP (67%, limiar de 98%; 64% em 2025) e documento geoespacial nas ações ambientais (32%, contra 80%; item novo). Apenas 1 dos 5 pares obteve a nota máxima.",
+   "acao": "Saneamento dos assuntos processuais (alvo acima de 99%) e do complemento das suspensões com o tema do BNP, inclusive no estoque desde 2020; anexar o KML nas ações ambientais ajuizadas desde 1º/1/2026. Dados enviados ao DataJud até 15/7/2027."
+  },
+  "2026.DAT.12.II": {
+   "diag": "Serventias com 0,15% de inconsistência (atendido). Magistrados(as) (17,59%) e servidores(as) (21,96%) seguem muito acima do limite de 1%, como em 2025 (17,62% e 23,89%), e a força auxiliar, item novo, tem 87,91% de registros inconsistentes ou ausentes, contra o limite de 3%. Quatro dos cinco pares obtiveram a nota máxima.",
+   "acao": "Força-tarefa de saneamento do MPM, com relatório de inconsistências por registro e responsável designado, para magistrados(as), servidores(as) e força auxiliar; registros recebidos até 31/7/2027."
+  },
+  "2026.DAT.12.III": {
+   "diag": "Classes válidas e documento do polo ativo atendidos. Perderam-se os assuntos (58% das unidades com 99% de assuntos válidos, contra 95% das unidades; 57% em 2025) e o documento do polo passivo (91% das unidades, contra 95%), item atendido em 2025.",
+   "acao": "Ranking interno por unidade dos assuntos válidos e do documento do polo passivo, com metas de 99% e 98% dos processos por unidade, respectivamente."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O iGov-TIC-JUD caiu de 67,31 para 54,28 e permaneceu na faixa satisfatória (10 pontos). No item b, o tribunal informou 52 servidores(as) efetivos(as) de TIC para um referencial mínimo de 200 (26%, contra 70%); em 2025 havia informado 176 e obtido os 30 pontos. Nenhum par obteve a nota máxima (média de 40%).",
+   "acao": "Conferir com a área de TIC o número informado no item 17.1 do iGov-TIC-JUD, cuja queda (de 176 para 52) explica os 30 pontos perdidos, e planejar o quadro para 70% do referencial (140 servidores(as)) até 15/9/2027; plano de ação para a faixa aprimorado do índice (≥ 70)."
+  },
+  "2026.DAT.12.VI": {
+   "diag": "Peticionamento intercorrente integrado (item a). O item b, integração às remessas digitais, não estava ativo. Em 2025 o requisito teve nota máxima, com outra composição. Nenhum par obteve a nota máxima (média de 40%).",
+   "acao": "Projeto de integração às remessas digitais da PDPJ-Br em produção até 30/6/2027, com acompanhamento no painel do CNJ."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Latência (21 segundos), download de binários (99,57%) e qualidade de classes, assuntos e órgãos atendidos. A aderência de casos novos subiu para 96,26% (93,96% em 2025), ainda abaixo dos 98% que valem 25 pontos. A de casos baixados caiu de 98,56% para 47,94% e zerou o item.",
+   "acao": "Apurar a causa da queda da aderência dos casos baixados e conciliar diariamente Codex × DataJud para casos novos e baixados; o período de 2027 vai de 1º/1 a 30/6/2027."
+  },
+  "2026.DAT.12.IX": {
+   "diag": "Requisito novo. CPF preenchido em 93,31% das peças e eventos (20 pontos). Os cinco dados sociais das audiências de custódia ficaram abaixo de 70%: raça/cor 44,46%, identidade de gênero 48,14%, orientação sexual 46,9%, escolaridade 54,25% e moradia 18,82%. Nenhum par obteve a nota máxima (média de 36%).",
+   "acao": "Tornar obrigatório o preenchimento dos cinco campos nas audiências de custódia e acompanhar mensalmente (período de 1º/10/2026 a 30/6/2027). Em 2027, escolaridade e moradia deixam de aceitar “sem declaração”."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.VIII": "Nota máxima em 2026, depois de zerado em 2025 (apenas 1 servidor(a) no apoio administrativo do GMF).",
+  "2026.PRO.10.IX": "Nota máxima nas ações penais, alcançada por só 2 dos 5 pares (média dos pares: 40%)."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|a": "Plano de lotação para levar os servidores(as) do 1º grau acima da referência até 30/6/2027.",
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição de FC/CJ para o 1º grau, com metas anuais.",
+  "2026.GOV.09.I|e": "Elevar a parcela do orçamento não vinculado do 1º grau na LOA 2027 (hoje 80%).",
+  "2026.GOV.09.III": "Garantir o envio integral ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.V|b": "Palestra para toda a força de trabalho na 1ª semana de maio de 2027, com evidência.",
+  "2026.GOV.09.VI|a": "Listagens de eliminação assinadas pelo titular da unidade de seleção; conferência antes do envio.",
+  "2026.GOV.09.X|c": "Ao menos 6 magistradas entre os 13 cargos da alta administração em 30/6/2027.",
+  "2026.GOV.09.XI": "Publicar o link de cada CEAV (SC, RS e PR) no sítio eletrônico e conferi-lo antes do envio.",
+  "2026.GOV.09.XII|b": "Curso de 12 h-aula em acessibilidade para ao menos 10% dos servidores(as) (≈ 530).",
+  "2026.GOV.09.XII|c": "Turma de 12 h-aula em acessibilidade para ao menos 32 magistrados(as) até 30/6/2027.",
+  "2026.GOV.09.XVI": "Aditar o contrato sem cláusula de reserva de vagas até 30/6/2027.",
+  "2026.GOV.09.XX": "Cumprir os itens IV, VI e VIII do art. 2º e ampliar o letramento racial; alvo Iper ≥ 40%.",
+  "2026.GOV.09.XXIII": "Comprovar a capacitação de 12 h, formalizar o fluxo em rede e usar o marcador no DataJud.",
+  "2026.GOV.09.XXV|d1": "Incluir módulo de saúde mental no curso do Pena Justa, com carga horária por participante.",
+  "2026.PRO.10.I": "Ano-base 2026 encerrado; para 2028, atuar nas unidades de menor produtividade relativa.",
+  "2026.PRO.10.III|c": "Pautas de conciliação no 2º grau: faltam 0,2 p.p. para o mínimo de 0,5%.",
+  "2026.PRO.10.III|e": "Mutirões de conciliação na execução fiscal com os entes públicos.",
+  "2026.PRO.10.III|f": "Semanas de conciliação no cumprimento de sentença (mínimo de 13%).",
+  "2026.PRO.10.IV|m10": "Meta 10 de 2026: acompanhamento semanal até 31/12/2026.",
+  "2026.PRO.10.VII|b1": "Conciliação estruturada nas ações de saúde pública com os entes públicos.",
+  "2026.PRO.10.X": "Priorizar o julgamento de mais um IRDR ou IAC até 30/6/2027 e manter o BNP atualizado.",
+  "2026.PRO.10.XI|a": "Painel mensal do IAD das unidades de 1º grau próximas de 100%.",
+  "2026.PRO.10.XI|b": "Painel mensal do IAD dos órgãos de 2º grau próximos de 100%.",
+  "2026.PRO.10.XII|b": "Mutirão das ações ambientais antigas; em 2027, reduzir o estoque em ao menos 5%.",
+  "2026.PRO.10.XIII|b": "Rotina semanal no SEEU para término de pena, com alerta para meses atípicos.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item.",
+  "2026.TRA.11.II": "Painel semanal das demandas da Ouvidoria do CNJ, com resposta resolutiva em até 30 dias.",
+  "2026.DAT.12.I|a1": "Saneamento dos assuntos processuais para mais de 99% dos processos.",
+  "2026.DAT.12.I|c3": "Tema do BNP obrigatório nas suspensões; saneamento do estoque desde 2020.",
+  "2026.DAT.12.I|c7": "Anexar o KML nas ações ambientais ajuizadas desde 1º/1/2026.",
+  "2026.DAT.12.II|b": "Sanear o cadastro de magistrados(as) no MPM (de 17,59% para até 1%).",
+  "2026.DAT.12.II|c": "Sanear o cadastro de servidores(as) no MPM (de 21,96% para até 1%).",
+  "2026.DAT.12.II|d": "Cadastrar e sanear a força auxiliar no MPM (de 87,91% para até 3%).",
+  "2026.DAT.12.III|b": "Ranking interno por unidade dos assuntos válidos (meta de 99% por unidade).",
+  "2026.DAT.12.III|c2": "Saneamento do documento do polo passivo nas unidades abaixo de 98%.",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para a faixa aprimorado (≥ 70).",
+  "2026.DAT.12.V|b": "Conferir o item 17.1 do iGov e planejar 140 servidores(as) efetivos(as) de TIC até 15/9/2027.",
+  "2026.DAT.12.VI|b": "Integrar as remessas digitais da PDPJ-Br até 30/6/2027.",
+  "2026.DAT.12.VII|a": "Conciliação diária Codex × DataJud dos casos novos (alvo ≥ 98%).",
+  "2026.DAT.12.VII|b": "Apurar a queda dos casos baixados no Codex (98,56% → 47,94%) e corrigir o envio.",
+  "2026.DAT.12.IX|b1": "Raça/cor obrigatória na audiência de custódia (“sem declaração” conta).",
+  "2026.DAT.12.IX|b2": "Identidade de gênero obrigatória na audiência de custódia (“sem declaração” conta).",
+  "2026.DAT.12.IX|b3": "Orientação sexual obrigatória na audiência de custódia (“sem declaração” conta).",
+  "2026.DAT.12.IX|b4": "Escolaridade obrigatória na audiência de custódia (em 2027, sem “sem declaração”).",
+  "2026.DAT.12.IX|b5": "Moradia obrigatória na audiência de custódia (em 2027, sem “sem declaração”)."
+ },
+ "delta_causa": {
+  "2026.GOV.09.I": [
+   [
+    "regra",
+    -15
+   ]
+  ],
+  "2026.GOV.09.IV": [
+   [
+    "regra",
+    -10
+   ]
+  ],
+  "2026.GOV.09.VII": [
+   [
+    "regra",
+    -10
+   ]
+  ],
+  "2026.GOV.09.VIII": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XI": [
+   [
+    "doc",
+    20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    3.97
+   ],
+   [
+    "piora",
+    2
+   ]
+  ],
+  "2026.PRO.10.I": [
+   [
+    "piora",
+    40
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.PRO.10.X": [
+   [
+    "piora",
+    5
+   ]
+  ],
+  "2026.PRO.10.XII": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.PRO.10.XIII": [
+   [
+    "regra",
+    -60
+   ],
+   [
+    "novo",
+    10
+   ]
+  ],
+  "2026.TRA.11.II": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.DAT.12.I": [
+   [
+    "regra",
+    10
+   ],
+   [
+    "novo",
+    5
+   ]
+  ],
+  "2026.DAT.12.II": [
+   [
+    "novo",
+    15
+   ],
+   [
+    "regra",
+    -10
+   ]
+  ],
+  "2026.DAT.12.III": [
+   [
+    "regra",
+    5
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "piora",
+    30
+   ]
+  ],
+  "2026.DAT.12.VI": [
+   [
+    "novo",
+    15
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "piora",
+    25
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.DAT.12.IX",
+   "mudou": "Pena Justa: novo requisito de identificação civil e dados sociais no BNMP (cinco campos sociais com ao menos 70% de preenchimento)",
+   "antes": "—",
+   "depois": "CPF 93,31% → 20 pts; dados sociais de 18,82% a 54,25% → 0 pts",
+   "efeito": -35
+  },
+  {
+   "req": "2026.TRA.11.II",
+   "mudou": "Ouvidoria: faixa mínima passou de 70,1% para 80,1% das demandas respondidas em 30 dias (nota máxima, de > 90% para > 95%)",
+   "antes": "82,99% → 20 pts",
+   "depois": "75,5% → 0 pts",
+   "efeito": -20
+  },
+  {
+   "req": "2026.DAT.12.VI",
+   "mudou": "PDPJ-Br: novo item de integração às remessas digitais (15 pts)",
+   "antes": "50/50",
+   "depois": "15/30",
+   "efeito": -15
+  },
+  {
+   "req": "2026.DAT.12.I",
+   "mudou": "DataJud: assuntos válidos exigidos em 99% dos processos e novo item de documento geoespacial (KML)",
+   "antes": "144/154 (só as suspensões abaixo do limiar)",
+   "depois": "125/150 (98% e 32% → 0 pts)",
+   "efeito": -15
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "mudou": "Novo requisito: IPopRuaJud (20 pts)",
+   "antes": "—",
+   "depois": "10/20 após recurso",
+   "efeito": -10
+  },
+  {
+   "req": "2026.DAT.12.II",
+   "mudou": "MPM: novo item de cadastro da força auxiliar (até 3% de inconsistência); os itens passaram de 20 para 15 pts",
+   "antes": "20/60",
+   "depois": "15/60 (força auxiliar com 87,91%)",
+   "efeito": -5
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "mudou": "Saneamento por unidade: documento das partes em mais de 98% dos processos de cada unidade",
+   "antes": "polo passivo atendido",
+   "depois": "91% das unidades → 0 pts",
+   "efeito": -5
+  },
+  {
+   "req": "2026.GOV.09.XXV",
+   "mudou": "Novo requisito: Plano Pena Justa (60 pts)",
+   "antes": "—",
+   "depois": "55/60",
+   "efeito": -5
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: pontuação passou a ser por faixas (30% a 39,9% = 3 pts; 40% a 49,9% = 5 pts)",
+   "antes": "45% → 8,97 pts",
+   "depois": "31% → 3 pts (45% valeria 5)",
+   "efeito": -3.97
+  }
+ ],
+ "mudancas_nota": "As maiores perdas de 2026 não decorrem de regra nova, mas de piora de resultado: o IPC-Jus caiu de 90,54% para 76,64% (40 pontos), o quadro de TIC informado passou de 176 para 52 servidores(as) efetivos(as) (30), a aderência dos casos baixados no Codex caiu de 98,56% para 47,94% (25) e os CEAVs ficaram sem link no sítio eletrônico (20).",
+ "trajetoria": "O TRF4 obteve selo em todas as edições desde 2020: Diamante em 2021 e 2022, quando liderou a Justiça Federal com 73,48% e 72,26%, e Ouro nas demais. A pontuação oscilou entre 62,51% (2024) e 73,48% (2021), sem tendência firme: depois da recuperação de 2025 (72,80%), recuou 4,37 p.p. em 2026. Na colocação, o tribunal passou do 1º lugar (2020–2022) ao 2º (2023–2025) e ao 3º em 2026, atrás do TRF2 (82,44%, Diamante) e do TRF1 (70,63%).",
+ "mensagens": [
+  [
+   "O Diamante está a 240 pontos; o Ouro de 2026 veio pela colocação.",
+   "Com 1.413 de 2.065 pontos (68,43%), o TRF4 ficou em 3º entre os seis TRFs e manteve o Ouro pela colocação; pelo limiar de 70% faltaram 33 pontos. O Diamante exige mais 240 pontos pelo limiar de 80% ou 290 pela colocação (superar o TRF2, com 82,44%)."
+  ],
+  [
+   "A queda de 2025 para 2026 está em Dados e Tecnologia e em Transparência.",
+   "Dados e Tecnologia caiu de 84,7% para 65,6% da pontuação máxima e Transparência, de 71,4% para 57,1%. Governança (62,0% → 65,6%) e Produtividade (72,8% → 76,3%) melhoraram."
+  ],
+  [
+   "Cinco pioras de resultado custaram 135 pontos.",
+   "IPC-Jus (90,54% → 76,64%; 40 pontos), quadro de TIC informado (176 → 52 servidores(as); 30), casos baixados no Codex (98,56% → 47,94%; 25), Ouvidoria (82,99% → 75,5%; 20) e CEAVs sem link no sítio eletrônico (20)."
+  ],
+  [
+   "O pacote Prata, sozinho, garante o Ouro pelo limiar.",
+   "São 137 pontos de governabilidade alta — comprovação, capacitação, contratos e rotinas —, que levariam o TRF4 a cerca de 75%, acima de 70% sem depender da colocação. Somado ao pacote Ouro (225 pontos), o tribunal chegaria a cerca de 86%, acima do limiar do Diamante."
+  ],
+  [
+   "Cerca de 115 pontos foram perdidos por margens mínimas.",
+   "Um mês atípico no SEEU, 1 p.p. nos assuntos do DataJud, 1,49 p.p. na Transparência, 1,74 p.p. no Codex, 4 p.p. de unidades no polo passivo, 7 respostas na Ouvidoria, 4 magistrados(as) em acessibilidade, 1 contrato, 1 temática do Pena Justa e 1 IRDR ou IAC."
+  ],
+  [
+   "Produtividade e Transparência acima dos pares; Governança e Dados, abaixo.",
+   "Produtividade 76,3% contra 67,5% e Transparência 57,1% contra 54,3%; Governança 65,6% contra 69,0% e Dados e Tecnologia 65,6% contra 68,6%. Gestão documental, ações ambientais, MPM, CEAV, assédio e SEEU tiveram nota máxima em quatro ou cinco dos cinco pares."
+  ]
+ ],
+ "conclusao": [
+  "O TRF4 obteve 1.413 de 2.065 pontos (68,43%) e manteve o selo Ouro em 2026 pela 3ª colocação entre os seis tribunais regionais federais: a regra da categoria concede o Ouro até a 3ª colocação com 60% ou mais. Pelo limiar de 70%, que independe dos pares, faltaram 33 pontos; o selo dependeu, portanto, da colocação, com 4,18 p.p. de vantagem sobre o TRF5 (64,25%), 4º colocado. O Diamante exigiria mais 240 pontos pelo limiar de 80% ou 290 para superar o TRF2 (82,44%).",
+  "Na comparação com 2025 (72,80%, 2º lugar, Ouro), a pontuação caiu 4,37 p.p. e os pontos não obtidos passaram de 541 para 652. A queda concentrou-se em Dados e Tecnologia (84,7% → 65,6%) e Transparência (71,4% → 57,1%); Governança e Produtividade melhoraram. Cinco pioras de resultado explicam 135 pontos: IPC-Jus, quadro de TIC informado, aderência dos casos baixados no Codex, Ouvidoria (com faixa mínima mais alta) e CEAVs sem link no sítio eletrônico. Itens e requisitos novos — dados sociais no BNMP, remessas digitais, força auxiliar no MPM, IPopRuaJud, Pena Justa, KML e término de pena — somaram 95 pontos não obtidos. Em sentido contrário, o tribunal recuperou pontos no GMF, nas ações ambientais, no SEEU e na participação feminina.",
+  "Na comparação com os pares, o TRF4 supera a média em Produtividade (76,3% contra 67,5%) e Transparência (57,1% contra 54,3%) e fica abaixo em Governança (65,6% contra 69,0%) e Dados e Tecnologia (65,6% contra 68,6%). As diferenças próprias estão em requisitos em que quatro ou cinco dos cinco pares tiveram a nota máxima: gestão documental, ações ambientais, MPM, CEAV, semana de combate ao assédio e SEEU. Várias perdas, porém, são comuns ao grupo: nenhum par obteve a nota máxima em priorização do 1º grau, sustentabilidade, Iper, IPC-Jus, conciliação, Metas Nacionais, saúde, IAD, iGov-TIC-JUD, PDPJ-Br e BNMP.",
+  "Dos 652 pontos não obtidos, 137 são recuperáveis no curto prazo, com governabilidade alta (pacote Prata) — o suficiente para passar o limiar do Ouro, com cerca de 75%, sem depender da colocação. Outros 225 dependem de quase acertos de desempenho e de correções conhecidas de dados (pacote Ouro): Codex, MPM, BNMP, Ouvidoria, Transparência, IPC-Jus e servidores(as) no 1º grau. Juntos, 362 pontos levariam o TRF4 a cerca de 86%, acima do limiar do Diamante, que exige o pacote Prata e 103 pontos do Ouro. Os 290 restantes (pacote Diamante) são estruturais: FC/CJ e orçamento no 1º grau, IPC-Jus nas faixas superiores, sustentabilidade, quadro e governança de TIC, conciliação, saúde, ações ambientais e parte dos dados sociais no BNMP.",
+  "A recuperação depende de acompanhamento contínuo ao longo do ciclo. As perdas de 2026 por forma (listagem sem assinatura, CEAVs sem link, palestra sem abrangência) e por margens mínimas (um mês atípico no SEEU, 1 p.p. nos assuntos do DataJud, 4 magistrados(as) na acessibilidade) só se evitam com a leitura periódica de cada indicador contra o limiar, e vários períodos de apuração de 2027 já estão em curso (Ouvidoria, BNMP, capacitações). Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com responsável por requisito, medições quinzenais registradas pelas áreas e reports à Administração sempre que a margem de um item se estreitar (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Itens de governabilidade alta, que não dependem de mudança de desempenho: listagem de eliminação assinada, link dos CEAVs no sítio eletrônico, palestra da semana de combate ao assédio para toda a força de trabalho, capacitações em acessibilidade, aditamento do contrato sem cláusula de reserva, IPopRuaJud, saúde mental no Pena Justa, Ouvidoria acima de 80,1% e rotina do SEEU. São 137 pontos, que sozinhos levariam o TRF4 a cerca de 75%, acima do limiar do Ouro sem depender da colocação.",
+  "Ouro": "Quase acertos de desempenho e correções conhecidas de dados: aderência do Codex (casos novos e baixados), cadastro de magistrados(as) e servidores(as) no MPM, dados sociais do BNMP que admitem “sem declaração”, assuntos válidos no DataJud, remessas digitais, Ranking da Transparência, Ouvidoria acima de 95%, IPC-Jus de volta a 80%, servidores(as) no 1º grau e conciliação no 2º grau. Com Prata e Ouro (362 pontos), o TRF4 chegaria a cerca de 86%; o Diamante pelo limiar exige 103 pontos deste pacote, além do Prata integral.",
+  "Diamante": "Lacunas estruturais: FC/CJ e orçamento no 1º grau, IPC-Jus nas faixas superiores, sustentabilidade, quadro permanente e governança de TIC, força auxiliar no MPM, conciliação na execução, saúde, ações ambientais, Meta 10, IAD, representatividade racial e escolaridade e moradia no BNMP. São 290 pontos — horizonte de dois ciclos (2027–2028), com início imediato."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: pontos focais por requisito, diagnóstico e plano de ação para cada perda e medição quinzenal registrada pelas áreas (seção 9.2).",
+    "Acompanhar semanalmente a Meta 10 de 2026, que será usada no Prêmio 2027 [PRO.10.IV]; cada meta é tudo ou nada.",
+    "Conferir o envio integral do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud [GOV.09.III] e o número de servidores(as) efetivos(as) de TIC informado no iGov-TIC-JUD [DAT.12.V].",
+    "Apurar a queda da aderência dos casos baixados e iniciar a conciliação diária Codex × DataJud [DAT.12.VII].",
+    "Corrigir os itens de forma: assinatura das listagens de eliminação [GOV.09.VI] e link de cada CEAV no sítio eletrônico [GOV.09.XI]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Ofertar as capacitações pendentes: acessibilidade para servidores(as) e magistrados(as) [GOV.09.XII], saúde mental no curso do Pena Justa [GOV.09.XXV] e curso de 12 horas da política para pessoas em situação de rua [GOV.09.XXIII].",
+    "Aditar o contrato sem cláusula de reserva de vagas [GOV.09.XVI] e formalizar o fluxo colaborativo em rede da política para pessoas em situação de rua [GOV.09.XXIII].",
+    "Força-tarefa de saneamento do MPM (magistrados(as), servidores(as) e força auxiliar) [DAT.12.II] e do DataJud (assuntos, suspensões, KML e polo passivo) [DAT.12.I, DAT.12.III].",
+    "Preenchimento obrigatório dos dados sociais nas audiências de custódia, com acompanhamento mensal [DAT.12.IX]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Palestra da semana de combate ao assédio aberta a toda a força de trabalho, na primeira semana de maio [GOV.09.V].",
+    "Ouvidoria acima de 80,1% de respostas resolutivas em 30 dias, com alvo de 95% [TRA.11.II], e rotina semanal no SEEU [PRO.10.XIII].",
+    "Plano de lotação para o 1º grau [GOV.09.I] e designações observando a paridade na alta administração [GOV.09.X].",
+    "Integrar as remessas digitais da PDPJ-Br [DAT.12.VI], levar a aderência do Codex a 98% [DAT.12.VII], revisar o Ranking da Transparência [TRA.11.I] e julgar mais um IRDR ou IAC [PRO.10.X]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Quadro permanente de TIC em 70% do referencial e plano para a faixa aprimorado do iGov-TIC-JUD [DAT.12.V].",
+    "Recuperar o IPC-Jus [PRO.10.I] e estruturar a conciliação no 2º grau, na execução fiscal, no cumprimento de sentença e na saúde [PRO.10.III, PRO.10.VII].",
+    "Plano plurianual de redistribuição de FC/CJ e do orçamento para o 1º grau [GOV.09.I] e metas de sustentabilidade (IDS ≥ 70%) [GOV.09.III].",
+    "Redução do estoque ambiental antigo [PRO.10.XII] e ações de equidade racial para o Iper [GOV.09.XX]."
+   ]
+  ]
+ ]
+}
