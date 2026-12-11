@@ -1,3 +1,4 @@
+import { AjudaPagina, BotaoAjuda } from '../components/Ajuda';
 import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { useApp, useAsync } from '../lib/app';
@@ -37,6 +38,7 @@ export default function Medicao() {
           <p>{soUnidade
             ? `Registro ${periodicidade} da pontuação atual, da expectativa e do feedback dos critérios da unidade ${perfil?.unidade?.sigla ?? ''}, numa só tela.`
             : `Registro ${periodicidade} da pontuação atual, da expectativa e do feedback de cada critério pelas unidades responsáveis.`}</p>
+          <AjudaPagina id="pagina.medicao" />
         </div>
       </div>
       {isGestor && (
@@ -49,7 +51,7 @@ export default function Medicao() {
           {isGestor && !soUnidade && (
             <div class="card row between wrap">
               <div>
-                <span class="campo-rotulo">Medição do período no {tribunal.sigla} · definida pelo gestor do Prêmio</span>
+                <span class="campo-rotulo">Medição do período no {tribunal.sigla} · definida pelo gestor do Prêmio<BotaoAjuda id="medicao.config" /></span>
                 {cfg ? (
                   <p style={{ margin: 0 }}><b>{cfg.periodicidade === 'quinzenal' ? 'Quinzenal' : 'Mensal'}</b>
                     {' '}({descreverConfig(cfg)}) · prazo de <b>{cfg.prazo_dias} dia(s)</b> · a partir de <b>{dataBR(cfg.inicio)}</b>
@@ -72,7 +74,7 @@ export default function Medicao() {
           )}
           <div class="card flush">
             <div class="card-head" style={{ padding: '14px 16px 0' }}>
-              <div class="card-titulo"><h3>Períodos de {certame.nome}</h3>
+              <div class="card-titulo"><h3>Períodos de {certame.nome}<BotaoAjuda id="medicao.periodos" /></h3>
                 <p>{cfg ? `${descreverConfig(cfg)} · prazo de ${cfg.prazo_dias} dia(s) para registrar` : ''}</p></div>
               <div class="card-acoes"><button class="btn sm ghost" onClick={() => setTodos(!todos)}>{todos ? 'Mostrar só os recentes' : 'Mostrar todos'}</button></div>
             </div>
@@ -111,8 +113,8 @@ function SelSemana({ valor, onChange, rotulo, diaSemana }: { valor: number; onCh
   );
 }
 /** Rótulo + controle sem <label> em volta (o <label> acionaria o 1º botão do Seg ao clicar no texto). */
-const Grupo = ({ rotulo, dica, children }: { rotulo: string; dica?: string; children: ComponentChildren }) => (
-  <div class="field"><span>{rotulo}</span><div>{children}</div>{dica && <small>{dica}</small>}</div>
+const Grupo = ({ rotulo, dica, ajuda, children }: { rotulo: string; dica?: string; ajuda?: string; children: ComponentChildren }) => (
+  <div class="field"><span>{rotulo}{ajuda && <BotaoAjuda id={ajuda} rotulo={rotulo} />}</span><div>{children}</div>{dica && <small>{dica}</small>}</div>
 );
 
 /** Gestor define a periodicidade (mensal ou quinzenal), a regra da data (dia fixo do mês ou dia da semana), o prazo e o início;
@@ -171,10 +173,10 @@ function FormConfig({ certame, tribunalId, sigla, cfg, hoje, onClose, onSaved }:
       <div class="stack">
         {erro && <div class="alert error">{erro}</div>}
         <div class="grid g2">
-          <Grupo rotulo="Periodicidade" dica={per === 'mensal' ? 'Uma medição por mês.' : 'Duas medições por mês.'}>
+          <Grupo rotulo="Periodicidade" ajuda="medicao.periodicidade" dica={per === 'mensal' ? 'Uma medição por mês.' : 'Duas medições por mês.'}>
             <Seg label="Periodicidade" valor={per} onChange={setPer} opcoes={[['mensal', 'Mensal'], ['quinzenal', 'Quinzenal']]} />
           </Grupo>
-          <Grupo rotulo="Data de referência" dica={regra === 'dia_fixo' ? 'Sempre no mesmo dia do mês (ex.: dia 10, último dia).' : 'Sempre no mesmo dia da semana (ex.: 1ª quarta-feira).'}>
+          <Grupo rotulo="Data de referência" ajuda="medicao.dataReferencia" dica={regra === 'dia_fixo' ? 'Sempre no mesmo dia do mês (ex.: dia 10, último dia).' : 'Sempre no mesmo dia da semana (ex.: 1ª quarta-feira).'}>
             <Seg label="Data de referência" valor={regra} onChange={setRegra} opcoes={[['dia_fixo', 'Dia fixo do mês'], ['dia_semana', 'Dia da semana']]} />
           </Grupo>
         </div>
@@ -209,10 +211,10 @@ function FormConfig({ certame, tribunalId, sigla, cfg, hoje, onClose, onSaved }:
         )}
 
         <div class="grid g2">
-          <Field label="Prazo para registrar (dias)" dica="Contados a partir da data de referência, que é o 1º dia do prazo.">
+          <Field label="Prazo para registrar (dias)" ajuda="medicao.prazo" dica="Contados a partir da data de referência, que é o 1º dia do prazo.">
             <input class="input" type="number" min={1} max={15} value={prazo} onInput={(e) => setPrazo((e.target as HTMLInputElement).value)} />
           </Field>
-          <Field label="Medições a partir de" dica={`Dentro do certame (${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}). A primeira medição é a primeira data da regra a partir deste dia.`}>
+          <Field label="Medições a partir de" ajuda="medicao.inicio" dica={`Dentro do certame (${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}). A primeira medição é a primeira data da regra a partir deste dia.`}>
             <input class="input" type="date" min={certame.data_inicio} max={certame.data_fim} value={inicio} onInput={(e) => setInicio((e.target as HTMLInputElement).value)} />
           </Field>
         </div>
@@ -247,7 +249,7 @@ function CartaoAberto({ c, hoje, soUnidade }: { c: CicloResumo; hoje: string; so
   return (
     <div class="card row between wrap medicao-aberta">
       <div class="stack" style={{ gap: 4 }}>
-        <span class="badge accent" style={{ alignSelf: 'flex-start' }}><span class="dot" style={{ background: 'var(--good)' }} />Período aberto</span>
+        <span class="row" style={{ gap: 0 }}><span class="badge accent" style={{ alignSelf: 'flex-start' }}><span class="dot" style={{ background: 'var(--good)' }} />Período aberto</span><BotaoAjuda id="medicao.aberto" /></span>
         <h2>Medição de {dataBR(c.data_referencia)}</h2>
         <p class="muted">{textoPrazo(c, hoje, c.reaberto_ate)}
           {soUnidade ? (enviado ? ' · medição enviada (você ainda pode corrigir até o fim do prazo)' : ' · ainda não enviada')
@@ -325,7 +327,7 @@ function FormPrazo({ c, hoje, onClose, onSaved }: { c: CicloResumo; hoje: string
         <Btn class="btn primary" carregando={salvando} onClick={salvar}>Salvar</Btn>
       </>}>
       <div class="grid g2">
-        <Field label="Abre em"><input class="input" type="date" value={abre} disabled={iniciado} onInput={(e) => setAbre((e.target as HTMLInputElement).value)} /></Field>
+        <Field label="Abre em" ajuda="medicao.prazoPeriodo"><input class="input" type="date" value={abre} disabled={iniciado} onInput={(e) => setAbre((e.target as HTMLInputElement).value)} /></Field>
         <Field label="Fecha em (inclusive)"><input class="input" type="date" min={abre} value={fecha} onInput={(e) => setFecha((e.target as HTMLInputElement).value)} /></Field>
       </div>
       <p class="small muted">Para reabrir só para uma unidade depois do fim do prazo, use “Reabrir” na tela do período.</p>
@@ -378,7 +380,7 @@ function FontesCriterios() {
   return (
     <>
       <div class="alert info small">
-        O administrador define a fonte padrão de cada critério no certame; aqui você pode alterá-la para o {tribunal.sigla}: <b>Manual</b> (a unidade informa),
+        <BotaoAjuda id="medicao.fontes" /> O administrador define a fonte padrão de cada critério no certame; aqui você pode alterá-la para o {tribunal.sigla}: <b>Manual</b> (a unidade informa),
         <b>DataJud</b> ou <b>Sistema do tribunal</b> (EPROC, PJe, SAJ, data warehouse). Nos critérios automáticos, a unidade não digita o valor atual:
         registra só a expectativa e o feedback. A leitura da tabela padronizada do tribunal será ligada na etapa de integração.
       </div>

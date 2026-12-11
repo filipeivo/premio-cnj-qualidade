@@ -1,3 +1,4 @@
+import { AjudaPagina } from '../components/Ajuda';
 import { useState } from 'preact/hooks';
 import { useApp } from '../lib/app';
 import { sb, msgErro } from '../lib/supabase';
@@ -21,7 +22,7 @@ export default function TribunalConfig() {
 
   return (
     <>
-      <div class="page-head com-arte"><ArteCabecalho nome="tribunal" /><div><h1>Página pública</h1><p>{tribunal.nome}</p></div></div>
+      <div class="page-head com-arte"><ArteCabecalho nome="tribunal" /><div><h1>Página pública</h1><p>{tribunal.nome}</p><AjudaPagina id="pagina.publica" /></div></div>
       <div class="card stack" style={{ maxWidth: 760 }}>
         <div class="row between" style={{ alignItems: 'flex-start', gap: 16 }}>
           <div>

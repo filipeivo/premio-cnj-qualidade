@@ -1,3 +1,4 @@
+import { AjudaPagina, BotaoAjuda } from '../components/Ajuda';
 import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
@@ -113,6 +114,7 @@ export default function Gestao() {
         <div>
           <h1>Gestão do Prêmio · {tribunal.sigla}</h1>
           <p>{certame.nome} · {sub} · visível só para o gestor do Prêmio</p>
+          <AjudaPagina id="pagina.gestao" />
         </div>
       </div>
 
@@ -122,7 +124,7 @@ export default function Gestao() {
             opcoes={[['oficial', 'Resultado oficial do CNJ'], ['medicoes', `Medições do período (até ${dataBR(ultimaMedicao)})`]]} />
           <span class="small muted">{base === 'oficial'
             ? 'Nota final publicada pelo CNJ, após recursos.'
-            : 'Como estava durante o certame, pela última medição registrada na plataforma.'}</span>
+            : 'Como estava durante o certame, pela última medição registrada na plataforma.'}<BotaoAjuda id="gestao.base" /></span>
         </div>
       )}
 
@@ -161,10 +163,22 @@ function Pontos({ n, pts, rotulo = 'pts' }: { n: number; pts: number; rotulo?: s
   return <span class="badge">{n} {n === 1 ? 'item' : 'itens'} · {fmt(pts)} {rotulo}</span>;
 }
 
+/** Tópico de ajuda de cada cartão e indicador desta página, pelo título. */
+const AJUDA_TITULO: Record<string, string> = {
+  'Leitura do gestor': 'gestao.leitura', 'Jornada da pontuação': 'gestao.jornada', 'Distância dos selos': 'gestao.selos',
+  'Expectativa × resultado oficial': 'gestao.calibracao', 'Limiares dos selos': 'gestao.limiares', 'Carga por unidade': 'gestao.carga',
+  'Apurações que terminam primeiro': 'gestao.prazos', '1. Cobrar o débito': 'gestao.cobrar', '2. Negociar a expectativa (Fomentar)': 'gestao.negociar',
+  '3. Decidir os zerados (Atuar)': 'gestao.decidir', Monitorar: 'gestao.monitorar', 'Unidades responsáveis': 'gestao.unidades',
+  Stakeholders: 'gestao.stakeholders', 'Fomentar e Atuar sem stakeholder': 'gestao.semStakeholder', 'Qualidade dos dados': 'gestao.alertas',
+  'Expectativa caiu na última medição': 'gestao.alertas', 'Pontuação caiu na última medição': 'gestao.alertas', 'Pontos já perdidos': 'gestao.alertas',
+  'Pontos não obtidos na nota oficial': 'gestao.alertas', 'Apuração já encerrada sem expectativa': 'gestao.alertas',
+  'Pontuação atual': 'gestao.atual', 'Expectativa final': 'gestao.expectativa', 'Teto alcançável': 'gestao.teto', 'Débito': 'gestao.debito',
+};
+
 function Cartao({ titulo, sub, direita, flush, children }: { titulo: string; sub?: ComponentChildren; direita?: ComponentChildren; flush?: boolean; children: ComponentChildren }) {
   return (
     <div class={'card' + (flush ? ' flush' : '')}>
-      <div class="card-head"><div><h3>{titulo}</h3>{sub && <p>{sub}</p>}</div>{direita}</div>
+      <div class="card-head"><div><h3>{titulo}{AJUDA_TITULO[titulo] && <BotaoAjuda id={AJUDA_TITULO[titulo]} rotulo={titulo} />}</h3>{sub && <p>{sub}</p>}</div>{direita}</div>
       {children}
     </div>
   );
@@ -173,7 +187,7 @@ function Cartao({ titulo, sub, direita, flush, children }: { titulo: string; sub
 function Kpi({ rotulo, valor, sub, children }: { rotulo: string; valor: string; sub?: ComponentChildren; children?: ComponentChildren }) {
   return (
     <div class="card kpi">
-      <span class="label">{rotulo}</span>
+      <span class="label">{rotulo}{AJUDA_TITULO[rotulo] && <BotaoAjuda id={AJUDA_TITULO[rotulo]} rotulo={rotulo} />}</span>
       <span class="value">{valor}</span>
       {sub && <span class="sub">{sub}</span>}
       {children}
@@ -364,7 +378,7 @@ function Matriz({ g, sel, setSel }: { g: DadosGestao; sel: Celula | null; setSel
   );
   return (
     <div class="card flush">
-      <div class="card-head"><div><h3>{oficial ? 'Resultado por item' : 'Enfrentamento × situação'}</h3>
+      <div class="card-head"><div><h3>{oficial ? 'Resultado por item' : 'Enfrentamento × situação'}<BotaoAjuda id="gestao.matriz" /></h3>
         <p>{oficial ? 'Itens com nota própria na ficha oficial. Clique para ver os itens.'
           : 'Quanto do máximo se planeja buscar × se o planejado já foi pontuado. Clique numa célula para ver os itens.'}</p></div></div>
       <div class="table-wrap"><table class="t">

@@ -1,3 +1,4 @@
+import { BotaoAjuda } from '../components/Ajuda';
 import { useMemo, useState } from 'preact/hooks';
 import { useApp, useAsync } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
@@ -113,7 +114,7 @@ export function IntegracaoTribunal() {
       )}
 
       <section class="card stack">
-        <div class="card-head"><div class="card-titulo"><h3>1. Tabela padronizada (contrato v1)</h3>
+        <div class="card-head"><div class="card-titulo"><h3>1. Tabela padronizada (contrato v1)<BotaoAjuda id="integracao.tabela" /></h3>
           <p>O tribunal cria, no seu sistema ou data warehouse (EPROC, PJe, SAJ…), uma view com uma linha por critério e data de apuração. Bastam 3 colunas: <code>criterio</code>, <code>data_referencia</code> e <code>valor_indicador</code> (ou <code>pontuacao</code>, nos itens sem faixas); as demais são opcionais. Os nomes podem ser outros (ex.: <code>id_criterio</code>, <code>data_medicao</code>, <code>valor</code>): o sistema reconhece sinônimos e você ajusta a correspondência no teste.</p></div></div>
         <div class="table-wrap"><table class="t">
           <thead><tr><th>Coluna</th><th>Obrigatória</th><th>Conteúdo</th><th>Exemplo</th></tr></thead>
@@ -132,7 +133,7 @@ export function IntegracaoTribunal() {
       <EnvioTribunal tribunalId={tribunal.id} integ={integ} onMudou={recarregar} />
 
       <section class="card flush">
-        <div class="card-head" style={{ padding: '14px 16px 0' }}><div class="card-titulo"><h3>Histórico de leituras</h3><p>Últimas 20 execuções (link, envio do tribunal e testes)</p></div>
+        <div class="card-head" style={{ padding: '14px 16px 0' }}><div class="card-titulo"><h3>Histórico de leituras<BotaoAjuda id="integracao.historico" /></h3><p>Últimas 20 execuções (link, envio do tribunal e testes)</p></div>
           <div class="card-acoes"><button class="btn sm ghost" onClick={recarregar}><Icon n="relogio" />Atualizar</button></div></div>
         {execs.length ? <HistoricoExecucoes execs={execs} /> : <Empty icone="relogio">Nenhuma leitura ainda.</Empty>}
       </section>
@@ -186,7 +187,7 @@ function FormLink({ tribunalId, integ, segredo, onSalvo }: { tribunalId: string;
 
   return (
     <section class="card stack">
-      <div class="card-head"><div class="card-titulo"><h3>2. Link da view (o sistema lê todo dia)</h3>
+      <div class="card-head"><div class="card-titulo"><h3>2. Link da view (o sistema lê todo dia)<BotaoAjuda id="integracao.link" /></h3>
         <p>Endereço que devolve o conteúdo da view pela internet (HTTPS), por exemplo um serviço REST do barramento do tribunal ou um arquivo CSV/JSON publicado pelo data warehouse. Se o banco não pode ficar acessível pela internet, use o envio pelo tribunal (item 3).</p></div></div>
       <div class="grid g3">
         <div class="span2"><Field label="Link da view"><input class="input" type="url" placeholder="https://dados.tribunal.jus.br/premio/medicoes.csv" value={f.url} onInput={set('url')} /></Field></div>
@@ -307,7 +308,7 @@ function EnvioTribunal({ tribunalId, integ, onMudou }: { tribunalId: string; int
   const exemploCsv = `curl -X POST "${URL_FUNCAO}" \\\n  -H "Authorization: Bearer ${tk}" \\\n  -H "Content-Type: text/csv" \\\n  --data-binary @medicoes.csv`;
   return (
     <section class="card stack">
-      <div class="card-head"><div class="card-titulo"><h3>3. Envio pelo sistema do tribunal (alternativa ao link)</h3>
+      <div class="card-head"><div class="card-titulo"><h3>3. Envio pelo sistema do tribunal (alternativa ao link)<BotaoAjuda id="integracao.envio" /></h3>
         <p>Quando o data warehouse não pode ser acessado pela internet, o próprio sistema do tribunal envia a view (rotina agendada, ao menos uma vez por dia) para o endereço abaixo, com o token. Mesmas colunas e mesmas conferências do link; a resposta traz o resumo (gravadas, ignoradas, rejeitadas e os motivos).</p></div></div>
       <dl class="dl">
         <dt>Endereço (POST)</dt><dd><code class="integ-cod">{URL_FUNCAO}</code></dd>

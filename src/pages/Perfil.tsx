@@ -1,3 +1,4 @@
+import { AjudaPagina, BotaoAjuda } from '../components/Ajuda';
 import { useState } from 'preact/hooks';
 import { useApp } from '../lib/app';
 import { sb, msgErro } from '../lib/supabase';
@@ -35,7 +36,7 @@ export default function Perfil() {
 
   return (
     <>
-      <div class="page-head com-arte"><ArteCabecalho nome="perfil" /><div><h1>Meu perfil</h1><p>{perfil.email} · {PAPEL[papelAtivo ?? perfil.papel]}{tribunal && papelAtivo !== 'admin' ? ` · ${tribunal.sigla}` : ''}</p></div></div>
+      <div class="page-head com-arte"><ArteCabecalho nome="perfil" /><div><h1>Meu perfil</h1><p>{perfil.email} · {PAPEL[papelAtivo ?? perfil.papel]}{tribunal && papelAtivo !== 'admin' ? ` · ${tribunal.sigla}` : ''}</p><AjudaPagina id="pagina.perfil" /></div></div>
       {perfil.papel === 'admin' && perfil.status === 'ativo' && (
         <div class="card stack" style={{ maxWidth: 900, marginBottom: 16 }}>
           <h3>Perfil de acesso</h3>
@@ -58,12 +59,12 @@ export default function Perfil() {
       )}
       <div class="grid g2" style={{ maxWidth: 900 }}>
         <form class="card stack" onSubmit={salvarNome}>
-          <h3>Dados pessoais</h3>
+          <h3>Dados pessoais<BotaoAjuda id="perfil.dados" /></h3>
           <Field label="Nome"><input class="input" value={nome} onInput={(e) => setNome((e.target as HTMLInputElement).value)} /></Field>
           <div><Btn class="btn primary" carregando={salvando === 'nome'} type="submit">Salvar nome</Btn></div>
         </form>
         <form class="card stack" onSubmit={salvarSenha}>
-          <h3>Alterar senha</h3>
+          <h3>Alterar senha<BotaoAjuda id="perfil.senha" /></h3>
           <Field label="Nova senha"><input class="input" type="password" autocomplete="new-password" value={s1} onInput={(e) => setS1((e.target as HTMLInputElement).value)} /></Field>
           <Field label="Confirme a nova senha"><input class="input" type="password" autocomplete="new-password" value={s2} onInput={(e) => setS2((e.target as HTMLInputElement).value)} /></Field>
           <div><Btn class="btn primary" carregando={salvando === 'senha'} type="submit">Alterar senha</Btn></div>

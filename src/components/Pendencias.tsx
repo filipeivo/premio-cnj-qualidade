@@ -1,3 +1,4 @@
+import { BotaoAjuda } from './Ajuda';
 import { useApp, useAsync } from '../lib/app';
 import { getPreenchimento } from '../lib/data';
 import type { Resultado, ResultadoCriterio } from '../lib/score';
@@ -47,7 +48,7 @@ export function Pendencias({ res }: { res: Resultado }) {
 
   return (
     <div class="card">
-      <div class="card-head"><div><h3>{soUnidade ? 'Minhas pendências' : 'Pendências do tribunal'}</h3>
+      <div class="card-head"><div><h3>{soUnidade ? 'Minhas pendências' : 'Pendências do tribunal'}<BotaoAjuda id="painel.pendencias" /></h3>
         <p>{comItens.length ? 'O que falta em cada critério; clique para abrir.' : 'Nada pendente nos critérios deste certame.'}</p></div></div>
       {comItens.length > 0 && (
         <ul class="pendencias" style={{ listStyle: 'none', margin: 0, padding: '0 16px 12px' }}>
