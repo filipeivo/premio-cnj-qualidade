@@ -754,8 +754,17 @@ if T is not None:
         if c in delta_req:
             for k, x in lst:
                 cat_tot[k] += x
-    if TEM_ANT:
-        assert abs((mx25 - pt25) + sum(cat_tot.values()) - (mx26 - pt26)) < 0.01, "delta_causa não fecha"
+# requisitos de 2025 extintos em 2026 com perda: saem da conta; penalidades entram como ajuste
+EXT_PERDA = sum(v[1] - v[0] for _, v in extintos25) if TEM_ANT else 0.0
+AJUSTE = 0.0
+if T is not None and TEM_ANT:
+    AJUSTE = (mx26 - pt26) - ((mx25 - pt25) - EXT_PERDA + sum(cat_tot.values()))
+    if abs(AJUSTE) < 0.01:
+        AJUSTE = 0.0
+    else:
+        _pen = {a: sum(num(r["pt"]) for r in rows if r["sigla"] == TRIB and r["ano"] == a and r["tipo"] != "criterio")
+                for a in (ANT, ANO)}
+        assert abs(AJUSTE - (_pen[ANT] - _pen[ANO])) < 0.01, ("delta_causa não fecha", AJUSTE, _pen)
 
 
 # ------------------------------------------------------------------------------------- HTML
@@ -1082,6 +1091,10 @@ def cap_perspectiva1():
     out.append(h(2, "s4-1", "4.1 Decomposição da queda" if PERC26 < PERC25 else "4.1 Decomposição da variação"))
     ordem = ["doc", "regra", "novo", "piora", "melhora"]
     passos = [(CATEG[k], cat_tot[k]) for k in ordem]
+    if EXT_PERDA > 0.001:
+        passos.append(("Requisitos extintos em 2026", -EXT_PERDA))
+    if AJUSTE:
+        passos.append(("Penalidades", AJUSTE))
     out.append(figura(graf_cascata(passos, mx25 - pt25, mx26 - pt26),
                       f"Figura 5 – Pontos não obtidos pelo {TRIB}, de 2025 para 2026, por causa.",
                       "Em vermelho, aumentos de perda; em azul, reduções. Cada requisito foi classificado pela causa "
@@ -1103,16 +1116,20 @@ def cap_perspectiva1():
         mx_ext = sum(v[1] for _, v in extintos25)
         qual = (f"todos com nota máxima do {TRIB} ({fpt(ok_ext)} pontos)" if abs(ok_ext - mx_ext) < 0.01
                 else f"nos quais o {TRIB} obteve {fpt(ok_ext)} de {fpt(mx_ext)} pontos")
-        out.append(par(f"Além dessas variações, {len(extintos25)} requisitos de 2025 foram extintos em 2026 — {qual}. "
-                       f"Esses pontos não entram na cascata porque a variação de perda só se mede nos requisitos que "
-                       f"continuam; o peso foi redistribuído para requisitos novos e mais exigentes."
+        out.append(par(f"Além dessas variações, {len(extintos25)} {'requisito' if len(extintos25) == 1 else 'requisitos'} "
+                       f"de 2025 {'foi extinto' if len(extintos25) == 1 else 'foram extintos'} em 2026 — {qual}. "
+                       f"Os {fpt(mx_ext - ok_ext)} pontos perdidos neles em 2025 saem da conta e aparecem na cascata "
+                       f"como redução; o peso foi redistribuído para requisitos novos e mais exigentes."
                        if abs(ok_ext - mx_ext) >= 0.01 else
                        f"Além dessas variações, {len(extintos25)} requisitos de 2025 foram extintos em 2026 — {qual}. "
                        f"Esses pontos não entram na cascata porque não eram perda, mas sua saída reduziu a parcela de "
                        f"pontos “garantidos” do tribunal: o peso foi redistribuído para requisitos novos e mais exigentes."))
-    out.append(tabela(["Requisito extinto (2025)", f"{TRIB} 2025"],
-                      [[f"{e(r['referencia'])} – {e(r['titulo'])}", f"{fpt(v[0])} / {fpt(v[1])}"] for r, v in extintos25],
-                      larguras=["80%", "20%"], num_cols=(1,)))
+        out.append(tabela(["Requisito extinto (2025)", f"{TRIB} 2025"],
+                          [[f"{e(r['referencia'])} – {e(r['titulo'])}", f"{fpt(v[0])} / {fpt(v[1])}"] for r, v in extintos25],
+                          larguras=["80%", "20%"], num_cols=(1,)))
+    if AJUSTE:
+        out.append(par(f"A cascata inclui ainda a variação das penalidades aplicadas ao {TRIB} "
+                       f"({('+' if AJUSTE > 0 else '') + fpt(AJUSTE)} pontos não obtidos)."))
     out.append(h(2, "s4-2", "4.2 Requisitos que mais pioraram e melhoraram"))
     itens = sorted([(f"{RQ26[c]['referencia']} – {curto(c, 34)}", d) for c, d in delta_req.items() if abs(d) > 0.001],
                    key=lambda x: -x[1])
