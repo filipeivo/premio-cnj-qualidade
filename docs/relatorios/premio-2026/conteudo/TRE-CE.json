@@ -1,0 +1,324 @@
+{
+ "tribunal": "TRE-CE",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "64,32%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "5,68 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "c",
+   "rotulo": "Magistradas na alta administração",
+   "perda": 10,
+   "apurado": "1 de 5",
+   "exigido": "≥ 2 de 5",
+   "margem": "1 designação",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em cargos de chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "78 de 215 (26,71% das servidoras)",
+   "exigido": "≥ 32,77% das servidoras ou ≥ 107 de 215",
+   "margem": "6,06 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "61,9% (após reprocessamento)",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "8,1 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 10,
+   "apurado": "82,1% (após recurso)",
+   "exigido": "≥ 90%",
+   "margem": "7,9 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m1",
+   "rotulo": "Meta Nacional 1 – julgar mais processos que os distribuídos",
+   "perda": 20,
+   "apurado": "99,91%",
+   "exigido": "≥ 100%",
+   "margem": "0,09 p.p.",
+   "causa": "des",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 100,
+   "apurado": "94,97%",
+   "exigido": "≥ 95% (80 pts) · 100% (100 pts)",
+   "margem": "0,03 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 80,
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 10,
+   "apurado": "81,66 (aprimorado)",
+   "exigido": "≥ 90 (excelência)",
+   "margem": "8,34",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b5",
+   "rotulo": "Situação de moradia no BNMP",
+   "perda": 10,
+   "apurado": "campo não preenchido (0%)",
+   "exigido": "≥ 70%",
+   "margem": "preenchimento do campo",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS de 2025 foi de 64,32% e rendeu 20 pontos. Em 2025, com IDS praticamente igual (63,5%), o tribunal não pontuou: o ganho veio da regra de 2026, em que a faixa de 60% a 69,99% vale 20 pontos. A faixa seguinte (70%) está a 5,68 p.p. A dificuldade é comum ao grupo: a média dos pares no requisito é de 45%, e nenhum dos 8 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026: a ação imediata é garantir o envio completo e consistente pelo PLS-Jud, porque em 2027 a inconsistência também implica perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 70%."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Os dois itens aplicáveis à Justiça Eleitoral foram perdidos. Na alta administração há 1 magistrada e 4 magistrados; com 5 cargos, a paridade exige 2 mulheres. Nas chefias e assessoramentos há 78 servidoras e 137 servidores, e as servidoras com chefia são 26,71% do total de servidoras, abaixo da proporção geral de 32,77%. O item e pontuou na avaliação preliminar, mas o CNJ reprocessou o critério de ofício para todos os TREs, excluindo do total geral 448 servidores(as) requisitados(as) do 1º grau, e a pontuação caiu de 10 para 0. Em 2025 o requisito teve 10/20, com perda apenas no item das servidoras em chefia.",
+   "acao": "Item c: levar à Presidência, antes das próximas designações, o efeito de cada nomeação na paridade; uma magistrada a mais entre os 5 cargos recupera 10 pontos. Item e: política de designação para chefias e assessoramentos que aproxime a proporção de servidoras da proporção geral, simulada com a base corrigida pelo CNJ (656 servidores(as))."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 61,9% após o reprocessamento de ofício feito pelo CNJ para todos os TREs (56,5% na avaliação preliminar), na faixa de 50% a 69,9%, que vale 10 pontos; a faixa de 70% vale 15. As perdas no índice estão na representatividade (servidores(as) negros(as): 43,7%, contra o parâmetro de 45,8%; os itens de chefia não pontuaram), na sensibilização (1 evento válido: o segundo não se caracterizou como sensibilização e o terceiro ocorreu em sessão plenária) e na capacitação de servidores(as), para a qual não foram apresentados dados. Em 2025, com Iper de 57%, o tribunal obteve 11,3 pontos.",
+   "acao": "Registrar no MPM os(as) servidores(as) capacitados(as) em temática racial e realizar eventos de sensibilização próprios, fora de sessão plenária. Alvo: Iper ≥ 70% em 2027; a faixa de 90% depende da representatividade nas chefias, de horizonte mais longo."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. O recurso foi parcialmente deferido: com as deliberações excepcionais da Comissão sobre as dimensões multinível e multissetorial e o reconhecimento das 8 alíneas do fluxo permanente, o IPopRuaJud passou de 57,1% para 82,1% e a pontuação de 5 para 10. A capacitação ficou zerada: a participação em eventos não equivale a capacitação, e o curso informado foi apenas a distância, sem visita in loco. Faltam 7,9 p.p. para a faixa de 90%, que vale 20 pontos.",
+   "acao": "Realizar capacitação de no mínimo 12 horas com visita in loco, para magistrados(as) e servidores(as), com nome e cargo dos(as) participantes. Como a aferição de 2026 foi excepcional, incluir no comitê um(a) desembargador(a) ou juiz(a) auxiliar da presidência e servidores(as) de dois setores do tribunal."
+  },
+  "2026.PRO.10.IV": {
+   "diag": "Metas 2 (139,84%), 4 (185,47%) e 9 (100%) cumpridas; a Meta 1 ficou em 99,91%, a 0,09 p.p. de 100%, e custou 20 pontos. O recurso pediu o resultado divulgado em maio de 2026, superior a 100%, e foi indeferido: o Prêmio usa a carga do DataJud de referência julho de 2026, que pode conter saneamentos de períodos anteriores. Em 2025 o requisito teve nota máxima, como os 8 pares em 2026.",
+   "acao": "O Prêmio 2027 usa as Metas Nacionais de 2026: acompanhamento diário da Meta 1 até 31/12/2026, com alvo acima de 100% para absorver saneamentos posteriores, e conferência do resultado na carga do DataJud usada pelo Prêmio. A Meta 9 também foi cumprida sem margem (100%)."
+  },
+  "2026.TRA.11.I": {
+   "diag": "O Ranking da Transparência de 2026 ficou em 94,97%, 0,03 p.p. abaixo do piso de 95,00%, e o requisito foi zerado (80/100 em 2025, com 98,4%). O recurso pediu o mesmo tratamento dado ao TRE-PB no item 51 do Ranking e foi indeferido: a Comissão do Prêmio não reexamina o Ranking, a instância do Ranking não conheceu do pedido de reconsideração e o TRE-CE não comprovou a atualização dos dados do item 51. Seis dos 8 pares tiveram a nota máxima.",
+   "acao": "Revisão item a item do Ranking antes da avaliação de 2027, com um responsável por item e registro da data de cada atualização no portal, a começar pelo item 51. Impugnações devem ser feitas no procedimento do próprio Ranking (Portaria CNJ nº 468/2025, art. 11); alvo de 100%, porque 95% garantem só 80 pontos."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O iGov-TIC-JUD caiu de 87,53 (2025) para 81,66, na faixa aprimorado (20 pontos); a excelência (≥ 90) vale 30. O quadro permanente de TIC foi atendido: 48 servidores(as) efetivos(as) para um mínimo de 64 (75%, limite de 70%), com folga de 3 servidores(as). Resultado igual ao de 2025 (50/60); 5 dos 8 pares tiveram a nota máxima.",
+   "acao": "Plano de ação do iGov-TIC-JUD dirigido aos quesitos que recuaram de 2025 para 2026, com alvo de 90 na avaliação de 2027, e preservação do quadro permanente de TIC acima de 70% do referencial."
+  },
+  "2026.DAT.12.IX": {
+   "diag": "Requisito sem equivalente para o TRE-CE em 2025. O recurso foi parcialmente deferido (de 10 para 45 pontos): o CNJ reconheceu erro material ao computar como zero os meses sem expedição, o CPF passou a 100% e os campos raça/cor, identidade de gênero, orientação sexual e escolaridade foram considerados preenchidos. A situação de moradia não estava preenchida nos eventos de audiência de custódia; o tribunal alegou a falta da opção 'sem declaração' no BNMP, mas o CNJ entendeu que isso não impede o registro da situação informada pela pessoa custodiada, e seis tribunais alcançaram 70%.",
+   "acao": "Registrar, em todo evento 'Audiência de Custódia e Análise da Prisão', a situação de moradia informada pela pessoa custodiada. Em 2027 o campo não admite 'sem declaração': conta apenas quando assinalada uma das opções do sistema."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.XI": "Nota máxima em 2026 no 1º e no 2º grau (32/50 em 2025).",
+  "2026.DAT.12.XI": "Sem pontuação para o TRE-CE em 2026 (0/0); em 2027 o DJEN passa a valer 20 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.X|c": "Ao menos 2 magistradas entre os 5 cargos da alta administração nas próximas designações.",
+  "2026.GOV.09.X|e": "Aproximar as servidoras em chefia da proporção geral, com a base corrigida (656).",
+  "2026.GOV.09.XX": "Registrar no MPM a capacitação racial de servidores(as); eventos de sensibilização próprios.",
+  "2026.GOV.09.XXIII": "Capacitação de 12 h com visita in loco, com nome e cargo dos(as) participantes.",
+  "2026.PRO.10.IV|m1": "Meta 1 de 2026 acima de 100%: acompanhamento diário até 31/12/2026.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, a começar pelo item 51; alvo de 100%.",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90).",
+  "2026.DAT.12.IX|b5": "Registrar a situação de moradia em toda audiência de custódia no BNMP."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "regra",
+    -20
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    1.3
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -18
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "piora",
+    80
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XXIII",
+   "mudou": "Requisito novo: IPopRuaJud, com 20 pts só a partir de 90% (10 pts de 70% a 89,9%)",
+   "antes": "—",
+   "depois": "82,1% → 10 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "mudou": "Plano Pena Justa: identificação civil e dados sociais no BNMP (55 pts), sem equivalente para o TRE-CE em 2025",
+   "antes": "—",
+   "depois": "moradia não preenchida → 45/55",
+   "efeito": -10
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: pontuação por faixas (50,0% a 69,9% = 10 pts)",
+   "antes": "57% → 11,3 pts",
+   "depois": "61,9% → 10 pts",
+   "efeito": -1.3
+  }
+ ],
+ "mudancas_nota": "As maiores perdas de 2026 não decorrem de regra nova: com as mesmas regras de 2025, o Ranking da Transparência caiu de 98,4% para 94,97% (80 pontos), a Meta 1 ficou em 99,91% (20 pontos) e a alta administração passou a ter 1 magistrada entre 5 (10 pontos).",
+ "trajetoria": "O TRE-CE recebeu selo em todas as edições de 2020 a 2025: Ouro em 2020, 2022, 2023 e 2025, Prata em 2021 e Excelência em 2024. A pontuação subiu de 79,15% (2020) para 97,79% (2024), quando o tribunal foi o 1º entre os 10 tribunais eleitorais de médio porte, e desde então recuou em duas edições seguidas: 90,93% (5º de 10) em 2025 e 83,13% (8º de 9) em 2026, a primeira edição sem selo da série. Em 2026, sete dos oito pares receberam selo, todos com 90,50% ou mais.",
+ "mensagens": [
+  [
+   "A Prata ficou a 24 pontos; o Ouro, a 86.",
+   "Com 1.035 de 1.245 pontos (83,13%), o TRE-CE ficou em 8º entre 9 e sem selo pela primeira vez na série iniciada em 2020. Pelo limiar, a Prata exigia mais 24 pontos (85%), o Ouro mais 86 (90%) e o Diamante mais 148 (95%)."
+  ],
+  [
+   "Dois quase acertos custaram 100 pontos, mais que a distância para o Ouro.",
+   "O Ranking da Transparência ficou em 94,97%, 0,03 p.p. abaixo do piso de 95% (80 pontos), e a Meta 1 em 99,91% (20 pontos). Com eles, o TRE-CE teria 1.135 pontos (91,16%), acima do limiar do Ouro."
+  ],
+  [
+   "A queda de 2026 veio da Transparência.",
+   "O eixo passou de 120/140 para 40/140 (28,6%, contra 89,3% da média dos pares). Governança (79,1% contra 77,9%) e Dados e Tecnologia (96,0% contra 95,1%) ficaram acima da média dos pares, e a Produtividade próxima dela (92,6% contra 93,3%)."
+  ],
+  [
+   "Cento e vinte pontos dependem só do tribunal.",
+   "Voltar a 95% no Ranking (80 pontos), cumprir a Meta 1 com margem (20), concluir a capacitação com visita in loco do IPopRuaJud (10) e registrar a situação de moradia no BNMP (10) levariam o TRE-CE a 92,8% na base de 2026."
+  ],
+  [
+   "Os recursos devolveram 40 pontos, mas não os 100 decisivos.",
+   "O BNMP passou de 10 para 45 pontos e o IPopRuaJud de 5 para 10. Os recursos sobre o Ranking da Transparência e a Meta 1 foram indeferidos, e o reprocessamento de ofício do CNJ zerou o item das servidoras em chefia (10 pontos)."
+  ],
+  [
+   "O Diamante está ao alcance, mas a folga é estrutural.",
+   "Os pacotes Prata e Ouro somam 155 pontos e levariam o TRE-CE a 95,6% na base de 2026, pouco acima do limiar de 95%. A folga depende de IDS, servidoras em chefia, Iper e iGov-TIC-JUD (55 pontos)."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-CE ficou sem selo em 2026 pela primeira vez na série iniciada em 2020: 1.035 de 1.245 pontos (83,13%), 8º entre os 9 tribunais regionais eleitorais de médio porte. Faltaram 24 pontos para a Prata pelo limiar de 85% e 86 para o Ouro (90%). Sete dos oito pares receberam selo, todos com 90,50% ou mais.",
+  "Na comparação com 2025 (90,93%, Ouro), os pontos não obtidos passaram de 116,70 para 210. A maior parte da diferença veio de resultados piores com as mesmas regras: o Ranking da Transparência caiu de 98,4% para 94,97% (80 pontos), a Meta 1 ficou em 99,91% (20) e a alta administração passou a ter 1 magistrada entre 5 (10). Os requisitos novos do IPopRuaJud e do BNMP somaram 20 pontos de perda. Em sentido contrário, a faixa de 60% a 69,99% do IDS devolveu 20 pontos com resultado praticamente estável, e o IAD das unidades chegou à nota máxima (18 pontos a menos de perda).",
+  "Frente aos pares, a diferença está concentrada na Transparência: 28,6% da pontuação do eixo, contra 89,3% da média, com 6 dos 8 pares na nota máxima do Ranking. Em Governança (79,1% contra 77,9%) e em Dados e Tecnologia (96,0% contra 95,1%), o TRE-CE ficou acima da média; na Produtividade, próximo dela (92,6% contra 93,3%), com a única perda na Meta 1, requisito em que os 8 pares tiveram a nota máxima.",
+  "Dos 210 pontos não obtidos, 120 são recuperáveis no curto prazo com ações de governabilidade alta (pacote Prata), o suficiente para superar o limiar do Ouro, com 92,8% na base de 2026. Outros 35 dependem de quase acertos e de decisões de designação (Ouro); com eles, o TRE-CE chegaria a 95,6%, pouco acima do limiar do Diamante. Os 55 restantes são estruturais (IDS, servidoras em chefia, Iper na faixa superior e iGov-TIC-JUD na excelência) e dão a folga para o Diamante.",
+  "Os 100 pontos decisivos de 2026 se perderam por 0,03 p.p. no Ranking e 0,09 p.p. na Meta 1, e os recursos não os recuperaram. Margens desse tamanho só se protegem com acompanhamento ao longo do ciclo, e não no fim, quando a ficha do CNJ já não admite correção. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, medições quinzenais das margens e reports à Administração sempre que um item se aproximar do limite (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Quatro itens de governabilidade alta: voltar a pelo menos 95% no Ranking da Transparência (80 pontos), cumprir a Meta 1 de 2026 com margem sobre 100% (20), concluir a capacitação com visita in loco do IPopRuaJud (10) e registrar a situação de moradia nas audiências de custódia no BNMP (10). São 120 pontos, que levariam o TRE-CE a 92,8% na base de 2026, acima do limiar do Ouro.",
+  "Ouro": "Ranking da Transparência em 100% (20 pontos), uma magistrada a mais na alta administração (10) e Iper na faixa de 70% (5). Com o Prata, são 155 pontos, que levariam o TRE-CE a 95,6% na base de 2026, acima do limiar do Diamante, mas sem folga.",
+  "Diamante": "Lacunas estruturais: IDS na faixa de 70% a 80% (30 pontos), servidoras em chefia e assessoramento (10), Iper na faixa de 90% (5) e iGov-TIC-JUD na excelência (10). São 55 pontos que dão folga ao Diamante, horizonte de 2027–2028, com início imediato."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: pontos focais por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Acompanhamento diário da Meta 1 de 2026 até o fechamento do ano, com alvo acima de 100% e conferência dos dados enviados ao DataJud; em 2026, 99,91% custaram 20 pontos [PRO.10.IV].",
+    "Levantar os itens do Ranking da Transparência não atendidos em 2026, a começar pelo item 51, com um responsável por item e registro da data de cada atualização [TRA.11.I].",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, a inconsistência também implica perda integral [GOV.09.III].",
+    "Orientar as unidades que realizam audiências de custódia a registrar no BNMP a situação de moradia informada pela pessoa custodiada [DAT.12.IX]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Capacitação de no mínimo 12 horas com visita in loco para magistrados(as) e servidores(as), e recomposição do comitê sem depender da aferição excepcional de 2026 [GOV.09.XXIII].",
+    "Iper: registrar no MPM a capacitação racial de servidores(as) e realizar eventos de sensibilização próprios, fora de sessão plenária [GOV.09.XX].",
+    "Simular o item das servidoras em chefia com a base corrigida pelo CNJ (656 servidores(as), sem os(as) requisitados(as) do 1º grau) [GOV.09.X].",
+    "Rever com a área de TIC os quesitos do iGov-TIC-JUD que levaram o índice de 87,53 para 81,66 [DAT.12.V]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Ranking da Transparência em 100%, com revisão item a item antes da avaliação e impugnações no prazo do próprio Ranking [TRA.11.I].",
+    "Levar à Presidência, antes das próximas designações, o efeito de cada nomeação na paridade da alta administração (hoje 1 magistrada em 5; mínimo de 2) [GOV.09.X].",
+    "Preparar a implantação do DJEN, que passa a valer 20 pontos em 2027 [DAT.12.XI], e preservar as notas máximas da Produtividade [PRO.10.II, PRO.10.V, PRO.10.XI]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90) e quadro permanente de TIC acima de 70% do referencial [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 70% [GOV.09.III].",
+    "Política de designação para chefias e assessoramentos que aproxime a proporção de servidoras da proporção geral (26,71% contra 32,77%) e ações de representatividade racial nas chefias [GOV.09.X, GOV.09.XX]."
+   ]
+  ]
+ ]
+}
