@@ -1,0 +1,312 @@
+{
+  "tribunal": "TJMSP",
+  "ano": 2026,
+  "perdas": [
+    {
+      "req": "2026.GOV.09.I",
+      "item": "b",
+      "rotulo": "Valores de FC/CJ no 1º grau",
+      "perda": 20,
+      "apurado": "49,75%",
+      "exigido": "≥ 51,46%",
+      "margem": "1,71 p.p.",
+      "quase": true,
+      "causa": "est",
+      "gov": "Média",
+      "pac": {"Ouro": 20}
+    },
+    {
+      "req": "2026.GOV.09.I",
+      "item": "c",
+      "rotulo": "Servidores(as) nas áreas de apoio indireto",
+      "perda": 15,
+      "apurado": "34,34%",
+      "exigido": "≤ 30%",
+      "margem": "4,34 p.p.",
+      "causa": "est",
+      "gov": "Média",
+      "pac": {"Ouro": 15}
+    },
+    {
+      "req": "2026.GOV.09.I",
+      "item": "d",
+      "rotulo": "Valores de FC/CJ nas áreas de apoio indireto",
+      "perda": 15,
+      "apurado": "36,63%",
+      "exigido": "≤ 30%",
+      "margem": "6,63 p.p.",
+      "causa": "est",
+      "gov": "Baixa",
+      "pac": {"Diamante": 15}
+    },
+    {
+      "req": "2026.GOV.09.III",
+      "item": null,
+      "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+      "perda": 40,
+      "apurado": "51,33%",
+      "exigido": "≥ 60% (+10) · ≥ 80% (50 pts)",
+      "margem": "8,67 p.p.",
+      "causa": "cap",
+      "gov": "Média",
+      "pac": {"Diamante": 40}
+    },
+    {
+      "req": "2026.GOV.09.XX",
+      "item": null,
+      "rotulo": "Iper – equidade racial",
+      "perda": 5,
+      "apurado": "79,3%",
+      "exigido": "≥ 90%",
+      "margem": "10,7 p.p.",
+      "causa": "cap",
+      "gov": "Média",
+      "pac": {"Diamante": 5}
+    },
+    {
+      "req": "2026.PRO.10.IV",
+      "item": "m1",
+      "rotulo": "Meta Nacional 1 – julgar mais processos que os distribuídos",
+      "perda": 20,
+      "apurado": "96,19%",
+      "exigido": "≥ 100%",
+      "margem": "3,81 p.p.",
+      "quase": true,
+      "causa": "des",
+      "gov": "Média",
+      "pac": {"Ouro": 20}
+    },
+    {
+      "req": "2026.PRO.10.XI",
+      "item": "b",
+      "rotulo": "Unidades de 2º grau com IAD adequado",
+      "perda": 12,
+      "apurado": "50% das unidades",
+      "exigido": "> 50% (+4) · > 80% (20 pts)",
+      "margem": "1 unidade",
+      "quase": true,
+      "causa": "des",
+      "gov": "Média",
+      "pac": {"Ouro": 12}
+    },
+    {
+      "req": "2026.TRA.11.I",
+      "item": null,
+      "rotulo": "Ranking da Transparência",
+      "perda": 20,
+      "apurado": "96,04%",
+      "exigido": "100%",
+      "margem": "3,96 p.p.",
+      "quase": true,
+      "causa": "doc",
+      "gov": "Alta",
+      "pac": {"Ouro": 20}
+    },
+    {
+      "req": "2026.DAT.12.VII",
+      "item": "a",
+      "rotulo": "Aderência Codex × DataJud – casos novos",
+      "perda": 10,
+      "apurado": "93,87%",
+      "exigido": "≥ 98%",
+      "margem": "4,13 p.p.",
+      "quase": true,
+      "causa": "dad",
+      "gov": "Alta",
+      "pac": {"Ouro": 10}
+    },
+    {
+      "req": "2026.DAT.12.VII",
+      "item": "b",
+      "rotulo": "Aderência Codex × DataJud – casos baixados",
+      "perda": 20,
+      "apurado": "89,71%",
+      "exigido": "≥ 90% (+10) · ≥ 98% (25 pts)",
+      "margem": "0,29 p.p.",
+      "quase": true,
+      "causa": "dad",
+      "gov": "Alta",
+      "pac": {"Prata": 10, "Ouro": 10}
+    },
+    {
+      "req": "2026.DAT.12.IX",
+      "item": "b5",
+      "rotulo": "Situação de moradia no BNMP",
+      "perda": 10,
+      "apurado": "32,5%",
+      "exigido": "≥ 70%",
+      "margem": "37,5 p.p.",
+      "causa": "dad",
+      "gov": "Alta",
+      "pac": {"Ouro": 10}
+    }
+  ],
+  "req": {
+    "2026.GOV.09.I": {
+      "diag": "Dois dos cinco itens atendidos com folga: servidores(as) no 1º grau (70,64%, contra a referência de 51,46% de casos novos) e orçamento não vinculado (67%). A perda está nos valores de FC/CJ do 1º grau (49,75%, 1,71 p.p. abaixo da referência) e nas áreas de apoio indireto, acima do teto de 30% em servidores(as) (34,34%) e em valores de FC/CJ (36,63%). Em 2025 os servidores(as) da área meio estavam abaixo do teto (29,94%), e os cargos em comissão já ficavam aquém no 1º grau (49,79%) e acima do teto na área meio (35,06%); o peso maior deste último item em 2026 explica 10 dos 25 pontos de aumento da perda. Nenhum dos 2 pares obteve a nota máxima (média de 47%).",
+      "acao": "Rever a lotação das áreas de apoio indireto para voltar abaixo de 30%: o excesso de 4,34 p.p. corresponde a cerca de 9 dos 194 servidores(as) informados no MPM. Redistribuir funções e cargos em comissão para o 1º grau, a 1,71 p.p. da referência, até 30/6/2027; em 2027 a referência será recalculada pela menor média trienal de casos novos entre 2022 e 2026."
+    },
+    "2026.GOV.09.III": {
+      "diag": "O IDS de 2025 foi de 51,33% (54% no ano anterior) e rendeu 10 pontos na faixa de 50% a 59,99%; em 2025, os 54% não pontuaram pela regra então vigente. O índice caiu, e a faixa seguinte (60%) está a 8,67 p.p. É a maior perda do tribunal (40 dos 187 pontos). A dificuldade é comum ao grupo: nenhum dos 2 pares obteve a nota máxima (média de 40%).",
+      "acao": "O Prêmio 2027 usa o IDS de 2026, ano que se encerra em 31/12/2026: garantir o envio completo e consistente pelo PLS-Jud (em 2027, inconsistência ou falta de envio implicam perda integral). Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores de maior peso, com alvo de IDS ≥ 60% e, em seguida, ≥ 70%."
+    },
+    "2026.GOV.09.XX": {
+      "diag": "Iper de 79,3% (59% em 2025), na faixa de 70% a 89,9%, que vale 15 pontos; a nota máxima exige 90%. Não pontuaram a representatividade de juízes(as) negros(as) (nenhum entre 9, contra o parâmetro de inclusão de 19,2%) e os arts. 2º, VI e XII, que o tribunal declarou não cumprir. A pontuação subiu de 11,72 para 15. Nenhum dos 2 pares obteve a nota máxima (média de 75%).",
+      "acao": "Cumprir o art. 2º, VI e XII, declarados não atendidos, e manter os componentes já pontuados (capacitação, sensibilização e cadastro de raça/cor no MPM). A representatividade na magistratura depende de concursos e é horizonte plurianual."
+    },
+    "2026.PRO.10.IV": {
+      "diag": "Quatro das cinco Metas Nacionais pontuaram. A Meta 1 (julgar mais processos que os distribuídos) ficou em 96,19%, contra 106,08% em 2025, e custou 20 pontos. A Meta 5 (90,02%) só pontuou após recurso deferido: o Glossário da Justiça Militar considera a meta cumprida com taxa de congestionamento líquida de conhecimento de até 52%, cláusula não aplicada na apuração preliminar. Em 2025 a perda foi de 5 pontos, na Meta 5; um dos 2 pares obteve a nota máxima em 2026.",
+      "acao": "O Prêmio 2027 usa as Metas Nacionais de 2026, aferidas até 31/12/2026: acompanhamento diário da Meta 1 até o fim do ano, com prioridade aos julgamentos que faltam para superar os distribuídos, e conferência da Meta 5 pela taxa de congestionamento líquida. Cada meta é tudo ou nada."
+    },
+    "2026.PRO.10.XI": {
+      "diag": "O 1º grau passou de 40% das unidades com IAD adequado (15 de 30 pontos em 2025) para a nota máxima. No 2º grau, 50% das unidades atenderam ao critério (IAD ≥ 100%, ou ≥ 90% com congestionamento líquido abaixo de 25%), no limite superior da faixa de 8 pontos; em 2025 o 2º grau teve a nota máxima. Um dos 2 pares obteve a nota máxima no requisito.",
+      "acao": "Painel mensal do IAD das unidades de 2º grau, com atenção às que ficam entre 90% e 100%: uma unidade a mais com IAD adequado já supera a faixa de 50%. Em 2027 o IAD passa a contar também os processos com os movimentos 15730 ou 14702."
+    },
+    "2026.TRA.11.I": {
+      "diag": "Ranking da Transparência de 96,04%, contra 94,4% em 2025, quando o requisito foi zerado: a faixa de 95% a 99,99% vale 80 pontos, e só o atendimento integral vale 100. A margem sobre o limite de 95% é de 1,04 p.p.; abaixo dele perdem-se os 80 pontos, mais de quatro vezes a folga do Diamante. Nenhum dos 2 pares chegou a 100% (média de 80%).",
+      "acao": "Revisão item a item da lista do Ranking antes da avaliação de 2027, com responsável por item e prioridade aos itens não atendidos em 2026; o objetivo mínimo é não voltar abaixo de 95%."
+    },
+    "2026.DAT.12.VII": {
+      "diag": "Requisito com 115/115 em 2025. Em 2026 a régua das aderências subiu (25 pontos só com 98% ou mais), e as duas caíram: casos novos de 96,98% para 93,87% (15 pontos) e baixados de 96,31% para 89,71% (5 pontos), a 0,29 p.p. da faixa de 90%. Os demais itens tiveram nota máxima, com latência média de 4 segundos e 99,65% de sucesso no download de binários; os assuntos válidos (98,62%) ficaram só 0,62 p.p. acima do mínimo. Um dos 2 pares obteve a nota máxima.",
+      "acao": "Conciliação diária Codex × DataJud dos casos novos e baixados, com correção das divergências na origem, e monitoramento dos assuntos processuais válidos, a 0,62 p.p. do mínimo de 98%."
+    },
+    "2026.DAT.12.IX": {
+      "diag": "Requisito não pontuado em 2025. CPF em 99,8% das peças e eventos e quatro dos cinco campos sociais das audiências de custódia acima de 94% (raça/cor 94,29%; identidade de gênero, orientação sexual e escolaridade 95,24%). A perda está na situação de moradia, preenchida em 32,5% dos registros, contra 70% exigidos. Nenhum dos 2 pares obteve a nota máxima (média de 82%).",
+      "acao": "Tornar obrigatório o registro da situação de moradia no evento da audiência de custódia, com orientação às unidades e acompanhamento mensal. Em 2027 escolaridade e moradia deixam de aceitar 'sem declaração': só conta a opção assinalada no sistema."
+    }
+  },
+  "req_max": {
+    "2026.GOV.09.II": "De 30/60 em 2025 (reunião sem evidência de gestão participativa nas Metas, recurso indeferido) para a nota máxima (60/60).",
+    "2026.GOV.09.VI": "De 10/30 em 2025 (links sem os editais e termos de eliminação) para a nota máxima; só 1 dos 2 pares chegou ao máximo.",
+    "2026.DAT.12.I": "DataJud com nota máxima (135/135); em 2025, o CPF do(a) magistrado(a) nos movimentos de julgamento (17%) custou 10 pontos.",
+    "2026.DAT.12.IV": "100% dos processos pendentes eletrônicos (99,54% e 30/50 em 2025).",
+    "2026.DAT.12.V": "iGov-TIC-JUD com nota máxima em 2025 e 2026; só 1 dos 2 pares chegou ao máximo.",
+    "2026.DAT.12.VIII": "De nenhum PID em funcionamento em 2025 (0/30, com um único ponto de nível 0) para a nota máxima (30/30)."
+  },
+  "acao_item": {
+    "2026.GOV.09.I|b": "Redistribuir FC/CJ para o 1º grau: faltam 1,71 p.p. sobre a referência de casos novos.",
+    "2026.GOV.09.I|c": "Rever a lotação do apoio indireto para até 30% dos servidores(as) (cerca de 9 pessoas).",
+    "2026.GOV.09.I|d": "Plano de redução dos valores de FC/CJ nas áreas de apoio indireto para até 30%.",
+    "2026.GOV.09.III": "Envio integral e consistente ao PLS-Jud (ano 2026) e metas do PLS para IDS ≥ 60%.",
+    "2026.GOV.09.XX": "Cumprir o art. 2º, VI e XII da política de equidade racial; metas de representatividade.",
+    "2026.PRO.10.IV|m1": "Meta 1 de 2026: acompanhamento diário de julgados × distribuídos até 31/12/2026.",
+    "2026.PRO.10.XI|b": "Painel mensal do IAD do 2º grau; uma unidade a mais supera a faixa de 50%.",
+    "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item; não voltar abaixo de 95%.",
+    "2026.DAT.12.VII|a": "Conciliação diária Codex × DataJud dos casos novos (alvo ≥ 98%).",
+    "2026.DAT.12.VII|b": "Conciliação diária Codex × DataJud dos casos baixados (faltam 0,29 p.p. para 90%).",
+    "2026.DAT.12.IX|b5": "Moradia obrigatória na audiência de custódia, por opção do sistema (regra de 2027)."
+  },
+  "delta_causa": {
+    "2026.GOV.09.I": [["piora", 15], ["regra", 10]],
+    "2026.GOV.09.II": [["melhora", -30]],
+    "2026.GOV.09.III": [["regra", -10]],
+    "2026.GOV.09.V": [["melhora", -20]],
+    "2026.GOV.09.VI": [["melhora", -20]],
+    "2026.GOV.09.X": [["melhora", -10]],
+    "2026.GOV.09.XII": [["melhora", -20]],
+    "2026.GOV.09.XX": [["melhora", -3.28]],
+    "2026.PRO.10.IV": [["piora", 20], ["melhora", -5]],
+    "2026.PRO.10.XI": [["melhora", -15], ["piora", 12]],
+    "2026.TRA.11.I": [["melhora", -80]],
+    "2026.DAT.12.I": [["melhora", -10]],
+    "2026.DAT.12.IV": [["melhora", -20]],
+    "2026.DAT.12.VII": [["regra", 20], ["piora", 10]],
+    "2026.DAT.12.VIII": [["melhora", -30]],
+    "2026.DAT.12.IX": [["novo", 10]]
+  },
+  "mudancas": [
+    {
+      "req": "2026.DAT.12.VII",
+      "mudou": "Aderência Codex × DataJud: 25 pts passaram a exigir ≥ 98% (antes, 95% a 105%)",
+      "antes": "96,98% e 96,31% → 50 pts",
+      "depois": "93,87% e 89,71% → 20 pts",
+      "efeito": -20
+    },
+    {
+      "req": "2026.GOV.09.I",
+      "mudou": "Apoio indireto: o teto de 30% para os valores de FC/CJ passou de 5 para 15 pts",
+      "antes": "cargos em comissão: 35,06% → 0 de 5 pts",
+      "depois": "FC/CJ: 36,63% → 0 de 15 pts",
+      "efeito": -10
+    },
+    {
+      "req": "2026.DAT.12.IX",
+      "mudou": "BNMP: o requisito passou a medir o CPF e cinco campos sociais das audiências de custódia (55 pts)",
+      "antes": "—",
+      "depois": "45/55 (moradia: 32,5%)",
+      "efeito": -10
+    }
+  ],
+  "mudancas_nota": "Fora as regras novas, as pioras de resultado custaram 57 pontos: Meta 1 abaixo de 100% (20), servidores(as) de apoio indireto acima do teto de 30% (15), unidades de 2º grau com IAD adequado em 50% (12) e aderência dos casos baixados no Codex abaixo de 90% (10).",
+  "trajetoria": "O TJMSP obteve selo em todas as sete edições de 2020 a 2026: Ouro em 2020, 2021, 2023 e 2024, Prata em 2022 e 2025 e o primeiro Diamante em 2026. Até 2025 a pontuação oscilou entre 60,78% (2022) e 81,01% (2023), sem tendência firme; em 2026 chegou a 86,40%, o melhor resultado da série e 13,81 p.p. acima de 2025. No grupo dos três tribunais de justiça militar, foi 2º colocado em cinco edições e 3º em 2022 e 2025; em 2026 voltou ao 2º lugar, à frente do TJMRS (83,85%) e atrás do TJMMG (91,34%).",
+  "mensagens": [
+    [
+      "O Diamante veio com 19 pontos de folga.",
+      "Com 1.188 de 1.375 pontos (86,40%), o TJMSP superou em 19 pontos o limiar de 85% (1.169 pontos) e obteve o primeiro Diamante da série. Ainda deixou de obter 187 pontos; 68 a mais o levariam ao 1º lugar, à frente do TJMMG (91,34%)."
+    ],
+    [
+      "A alta de 13,81 p.p. veio da Transparência e da Governança.",
+      "O Ranking da Transparência passou de 94,4% (0 pontos) para 96,04% (80 pontos), e a Governança, de 54,5% para 75,0%, com nota máxima em cinco requisitos que haviam custado 100 pontos em 2025. Em Dados e Tecnologia (88,2% → 93,0%), PIDs, processo eletrônico e DataJud devolveram 60 pontos e compensaram Codex e BNMP (40)."
+    ],
+    [
+      "A folga depende do Ranking da Transparência.",
+      "Com 96,04%, o tribunal ficou 1,04 p.p. acima do limite de 95%; abaixo dele o requisito é zerado, como em 2025, e os 80 pontos perdidos superam quatro vezes a folga. Também vieram com margem estreita a Meta 5, que só pontuou após recurso, e os assuntos válidos no Codex (0,62 p.p. acima do mínimo)."
+    ],
+    [
+      "Mais da metade dos pontos não obtidos é de margens mínimas.",
+      "Meta 1 com 96,19%, baixados no Codex a 0,29 p.p. da faixa de 90% e casos novos a 4,13 p.p. de 98%, FC/CJ do 1º grau a 1,71 p.p. da referência, uma unidade de 2º grau com IAD adequado e o Ranking a 3,96 p.p. de 100%: são 102 dos 187 pontos."
+    ],
+    [
+      "Frente aos pares, a distância está na Produtividade.",
+      "A Produtividade caiu de 93,1% para 88,6%, abaixo da média dos pares (92,5%), pela Meta 1 e pelo IAD do 2º grau, itens em que um dos dois pares teve a nota máxima. Transparência (85,7%) e Dados e Tecnologia (93,0%) igualaram a média do grupo, e a Governança (75,0%) ficou 1,6 p.p. abaixo dela."
+    ]
+  ],
+  "conclusao": [
+    "O TJMSP obteve em 2026 o primeiro selo Diamante de sua série histórica, com 1.188 de 1.375 pontos (86,40%), 19 pontos acima do limiar de 85%. Ficou em 2º lugar entre os 3 tribunais de justiça militar, 4,94 p.p. atrás do TJMMG (91,34%) e 2,55 p.p. à frente do TJMRS (83,85%, Ouro).",
+    "Na comparação com 2025 (72,59%, Prata, 3º lugar), os pontos não obtidos caíram de 373,28 para 187. A maior contribuição veio do Ranking da Transparência (de 0 para 80 pontos) e da Governança, com nota máxima em requisitos perdidos em 2025: gestão participativa nas Metas (+30), prevenção do assédio, gestão documental e acessibilidade (+20 cada) e participação feminina (+10). Em Dados e Tecnologia, PIDs (+30), processo eletrônico (+20) e DataJud (+10) superaram a queda do Codex (−30) e o requisito novo do BNMP (−10). Em sentido contrário pesaram a priorização do 1º grau (−25) e as Metas Nacionais (−15, com a Meta 1 abaixo de 100%).",
+    "Frente aos pares, o TJMSP ficou 1,20 p.p. abaixo da média dos outros dois tribunais (87,60%). Igualou a média em Transparência (85,7%) e em Dados e Tecnologia (93,0%), ficou 1,6 p.p. abaixo em Governança e 3,9 p.p. abaixo em Produtividade. Os pontos sensíveis próprios estão nas Metas Nacionais, no IAD do 2º grau e no Codex, em que um dos pares teve a nota máxima; em priorização do 1º grau, IDS, Iper, Ranking da Transparência e BNMP, nenhum par chegou ao máximo. Em sentido inverso, o tribunal teve a nota máxima em gestão documental, iGov-TIC-JUD e DJEN, que só um dos pares alcançou.",
+    "Dos 187 pontos não obtidos, 10 são recuperáveis no curto prazo com ajuste técnico no Codex (pacote Prata) e 117 dependem de quase acertos de desempenho e de correções conhecidas de dados e de lotação (Ouro). Somados, esses 127 pontos levariam o TJMSP a cerca de 95,6% na base de 2026, acima do resultado do TJMMG. Os 60 restantes (Diamante) são estruturais: IDS (40), valores de FC/CJ nas áreas de apoio indireto (15) e Iper (5).",
+    "A folga de 19 pontos é estreita: o Ranking da Transparência ficou 1,04 p.p. acima do limite que zera o requisito (80 pontos), a Meta 5 só pontuou após recurso e, em 2027, escolaridade e moradia no BNMP deixam de aceitar 'sem declaração'. Manter o Diamante depende de acompanhamento contínuo ao longo do ciclo, e não apenas no fim, quando a ficha do CNJ já não admite correção. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com responsável por requisito, medições quinzenais registradas pelas áreas e reports à Administração sempre que necessário (seção 9.2)."
+  ],
+  "pacotes": {
+    "Prata": "Um único item, de governabilidade alta: a aderência dos casos baixados entre o Codex e o DataJud (89,71%) está a 0,29 p.p. da faixa de 90%, que vale mais 10 pontos. O TJMSP não teve perdas por documentação recusada; por isso o ganho de curto prazo é pequeno, e o mesmo esforço de gestão deve proteger os pontos de 2026 obtidos com margem estreita, a começar pelo Ranking da Transparência.",
+    "Ouro": "Quase acertos e correções conhecidas: Meta 1 de 2026, Ranking da Transparência em 100%, aderências Codex × DataJud de 98%, uma unidade de 2º grau a mais com IAD adequado, moradia nas audiências de custódia, servidores(as) de apoio indireto abaixo de 30% e FC/CJ do 1º grau acima da referência. Com o Prata, são 127 pontos, que levariam o TJMSP a cerca de 95,6% na base de 2026.",
+    "Diamante": "Lacunas estruturais: IDS (51,33%, contra 80% para a nota máxima), valores de FC/CJ nas áreas de apoio indireto (36,63%, teto de 30%) e Iper de 90%, que depende de representatividade racial na magistratura. Para um tribunal que já tem o Diamante, é o horizonte de 2027–2028 para disputar o 1º lugar do grupo."
+  },
+  "horizontes": [
+    [
+      "Até 31/12/2026",
+      [
+        "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal registrada pelas áreas, com reports à Administração (seção 9.2).",
+        "Acompanhar diariamente a Meta 1 de 2026 até 31/12/2026, com prioridade aos julgamentos que faltam para superar os distribuídos, e conferir a Meta 5 pela taxa de congestionamento líquida [PRO.10.IV].",
+        "Garantir o envio completo e consistente dos dados do Balanço da Sustentabilidade de 2026 pelo PLS-Jud [GOV.09.III].",
+        "Orientar as unidades a registrar no BNMP a situação de moradia e a escolaridade, por opção do sistema, em toda audiência de custódia [DAT.12.IX]."
+      ]
+    ],
+    [
+      "1º trimestre de 2027",
+      [
+        "Revisar item a item a lista do Ranking da Transparência, com responsável por item e prioridade aos itens não atendidos em 2026 [TRA.11.I].",
+        "Conciliar diariamente Codex × DataJud os casos novos e baixados e monitorar os assuntos válidos, a 0,62 p.p. do mínimo [DAT.12.VII].",
+        "Cumprir o art. 2º, VI e XII da política de equidade racial, declarados não atendidos em 2026 [GOV.09.XX].",
+        "Analisar o IAD das unidades de 2º grau e iniciar o painel mensal por unidade [PRO.10.XI]."
+      ]
+    ],
+    [
+      "Até 30/6/2027 (data-base)",
+      [
+        "Rever a lotação das áreas de apoio indireto para até 30% dos servidores(as) e redistribuir FC/CJ para o 1º grau acima da referência de casos novos recalculada para 2027 [GOV.09.I].",
+        "Manter o IAD adequado no 1º grau e elevar o 2º grau acima de 50% das unidades [PRO.10.XI].",
+        "Manter os campos sociais das audiências de custódia acima de 70%, com moradia e escolaridade por opção do sistema [DAT.12.IX]."
+      ]
+    ],
+    [
+      "Até 15/9/2027 e ciclo 2028",
+      [
+        "Plano de redução dos valores de FC/CJ nas áreas de apoio indireto para até 30% [GOV.09.I].",
+        "Metas do Plano de Logística Sustentável dirigidas aos indicadores de maior peso, com alvo de IDS ≥ 60% e, em seguida, ≥ 70% [GOV.09.III].",
+        "Política de equidade racial com metas de representatividade, para Iper ≥ 90% [GOV.09.XX]."
+      ]
+    ]
+  ]
+}

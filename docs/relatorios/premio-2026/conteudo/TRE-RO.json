@@ -1,0 +1,150 @@
+{
+ "tribunal": "TRE-RO",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 10,
+   "apurado": "76,68%",
+   "exigido": "≥ 80% (50 pts)",
+   "margem": "3,32 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS do tribunal no ano de 2025 foi de 76,68% e rendeu 40 pontos, pela faixa de 75% a 79,99%; a nota máxima (50 pontos) exige 80%, a 3,32 p.p. Em 2025 o requisito teve nota máxima (50/50): pela mesma régua de faixas, a queda do índice para baixo de 80% custou 10 pontos. É a única perda do TRE-RO em 2026 e equivale à distância para o 1º colocado (TRE-RR, 100%). O tribunal ficou acima da média dos pares no requisito (80% contra 44%), e só 1 dos 11 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano de 2026, que se encerra em dezembro: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também passa a implicar perda integral, e retificações após a data de referência do Balanço não são aceitas. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, para voltar a 80% ou mais."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.VI": "Nota máxima recuperada: em 2025 (10/30), o edital de eliminação n. 03/2025 da 32ª Zona Eleitoral restringiu o período para solicitações das partes, que deve ser de 45 dias. Em 2026, 10 dos 11 pares também obtiveram a nota máxima.",
+  "2026.GOV.09.X": "Nota máxima, como em 2025; só 4 dos 11 pares a obtiveram (média de 64%).",
+  "2026.GOV.09.XVI": "Nota máxima no primeiro ano em que o requisito se aplicou ao tribunal (0/0 em 2025); só 1 dos 8 pares avaliados a obteve (média de 12%).",
+  "2026.GOV.09.XX": "Iper com nota máxima pela faixa de 90% ou mais; em 2025, o Iper de 91% rendeu 18,26 de 20 pontos. Só 5 dos 11 pares obtiveram a nota máxima (média de 58%).",
+  "2026.PRO.10.XI": "Nota máxima recuperada (30/50 em 2025, quando o percentual de unidades de 2º grau com IAD de 100% ou mais foi de 0% e o recurso sobre a classificação das unidades no MPM foi indeferido). Em 2027, o IAD passa a somar aos baixados os processos com os movimentos 15730 ou 14702.",
+  "2026.TRA.11.I": "Nota máxima no Ranking da Transparência, como em 2025; só 3 dos 11 pares a obtiveram (média de 71%).",
+  "2026.DAT.12.V": "Nota máxima recuperada: em 2025 (50/60), o iGov-TIC-JUD de 86,68 ficou na faixa 'aprimorado' (20 pontos); em 2026, o tribunal chegou à faixa de excelência. Só 6 dos 11 pares obtiveram a nota máxima (média de 76%).",
+  "2026.DAT.12.VIII": "Nota máxima, como todos os pares; em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Nota máxima (20/20), como os 9 pares avaliados; em 2027 o requisito passa a 55 pontos, o maior acréscimo de peso entre os requisitos do tribunal.",
+  "2026.DAT.12.XI": "Sem pontuação para o TRE-RO em 2026 (0 de 0); em 2027 a implantação do DJEN passa a valer 20 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para voltar a IDS ≥ 80%."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.GOV.09.VI": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "melhora",
+    -1.74
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "melhora",
+    -10
+   ]
+  ]
+ },
+ "mudancas": [],
+ "mudancas_nota": "Nenhuma mudança de regra pesou contra o TRE-RO em 2026: a única perda, no IDS (10 pontos), vem da queda do índice para baixo de 80% pela mesma régua de faixas de 2025, e as demais perdas de 2025 foram zeradas.",
+ "trajetoria": "O TRE-RO saiu de 63,94% em 2020, sem selo e em 25º lugar entre os 27 tribunais regionais eleitorais, para o Ouro em 2021 (86,34%, 5º) e 2022 (85,43%, 4º). Manteve o Ouro em 2023 (94,98%, 9º de 27) e em 2024 (94,34%, 6º de 11), já na comparação por porte. O primeiro Diamante veio em 2025 (95,92%, 3º de 12), e em 2026 o tribunal chegou a 99,17%, o melhor resultado da série, e ao 2º lugar do grupo de pequeno porte, 0,83 p.p. atrás do TRE-RR (100%). A colocação entre os pares melhorou em cada edição desde a comparação por porte: 6º, 3º e 2º.",
+ "mensagens": [
+  [
+   "O Diamante veio com 50 pontos de folga e o 2º lugar no grupo.",
+   "Com 1.200 de 1.210 pontos (99,17%), o TRE-RO superou em 50 pontos o limiar de 95% (1.150) e ficou 0,83 p.p. atrás do TRE-RR (100%). Os 10 pontos não obtidos estão todos no IDS."
+  ],
+  [
+   "Três eixos chegaram a 100%.",
+   "Produtividade, Transparência e Dados e Tecnologia não tiveram perda em 2026, contra médias dos pares de 88,0%, 76,6% e 93,7%. Em Governança, o TRE-RO obteve 325 de 335 pontos (97,01%), contra 74,4% da média dos pares."
+  ],
+  [
+   "Os pontos não obtidos caíram de 51,74 para 10.",
+   "A gestão documental (20 pontos), o IAD das unidades de 2º grau (20), o iGov-TIC-JUD, que passou à faixa de excelência (10), e o Iper (1,74) chegaram à nota máxima. Só o IDS piorou: da nota máxima em 2025 para 40 de 50 pontos."
+  ],
+  [
+   "O IDS ficou a 3,32 p.p. da nota máxima.",
+   "O IDS de 76,68% rendeu 40 dos 50 pontos; com 80%, o TRE-RO teria chegado a 1.210 pontos (100%), o percentual do TRE-RR. Só 1 dos 11 pares obteve a nota máxima no requisito (média de 44%, contra 80% do TRE-RO)."
+  ],
+  [
+   "Em 2027, Dados e Tecnologia ganha 65 pontos de peso.",
+   "O Plano Pena Justa no BNMP passa de 20 para 55 pontos, os Pontos de Inclusão Digital, de 30 para 40, e o DJEN, sem pontuação para o TRE-RO em 2026, passa a valer 20. Manter os 100% do eixo depende de preparar essas evidências desde já."
+  ],
+  [
+   "Do 25º lugar em 2020 ao 2º lugar em 2026.",
+   "De 63,94% (sem selo) em 2020 a 99,17% em 2026, o TRE-RO teve Ouro de 2021 a 2024 e Diamante em 2025 e 2026, e ficou 14,08 p.p. acima da média dos 11 pares (85,09%)."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-RO obteve em 2026 o segundo Diamante consecutivo, com 1.200 de 1.210 pontos (99,17%), o melhor resultado da série, e o 2º lugar entre os 12 tribunais regionais eleitorais de pequeno porte. O selo veio pelos dois caminhos previstos — o limiar de 95%, superado em 50 pontos, e a colocação até o 2º lugar com 70% ou mais. O TRE-RR (100%) ficou em 1º, e o 3º colocado, TRE-AC (93,70%), recebeu o Ouro: o TRE-RO e o TRE-RR foram os únicos Diamantes do grupo.",
+  "Na comparação com 2025 (95,92%, 3º de 12), os pontos não obtidos caíram de 51,74 para 10, com o máximo do Prêmio passando de 1.267 para 1.210. Chegaram à nota máxima a gestão documental (de 10 para 30 pontos), depois da perda de 2025 pelo prazo do edital de eliminação da 32ª Zona Eleitoral; o IAD das unidades (de 30 para 50), depois do 2º grau zerado em 2025 pela classificação das unidades no MPM; o iGov-TIC-JUD, que passou da faixa 'aprimorado' (86,68) à de excelência (de 50 para 60); e o Iper (de 18,26 para 20). Em sentido contrário, o IDS caiu da nota máxima para 40 pontos. Os cinco requisitos de 2025 extintos em 2026 tinham nota máxima. Por eixo, a Governança foi de 94,50% para 97,01%, a Produtividade, de 92,86% para 100%, e Dados e Tecnologia, de 97,79% para 100%.",
+  "Frente aos pares, o TRE-RO ficou 14,08 p.p. acima da média do grupo (85,09%) e acima da média nos quatro eixos: Governança com 97,01% contra 74,4%, Produtividade com 100% contra 88,0%, Transparência com 100% contra 76,6% e Dados e Tecnologia com 100% contra 93,7%. No IDS, único requisito com perda, também ficou acima da média dos pares (80% contra 44%), e só 1 dos 11 obteve a nota máxima. O tribunal pontuou integralmente em requisitos nos quais poucos pares o fizeram, como o Ranking da Transparência (3 de 11), a participação feminina (4 de 11) e a reserva de vagas para mulheres em situação de vulnerabilidade nos contratos (1 de 8).",
+  "Dos 10 pontos não obtidos, nenhum decorre de falha de comprovação ou de capacitação, e nenhum é lacuna estrutural: os pacotes Prata e Diamante não têm pontos a recuperar. Os 10 pontos estão no IDS, a 3,32 p.p. da faixa de 80% (Ouro), e levariam o TRE-RO a 1.210 pontos (100%). Como o Prêmio 2027 usa o IDS do ano de 2026, o ganho depende do resultado já em formação e tende a se consolidar no ciclo 2028. Para 2027, o desafio maior é preservar as notas máximas, inclusive nos 65 pontos que Dados e Tecnologia ganha em peso.",
+  "Com uma única perda, a manutenção do Diamante depende menos de recuperar pontos do que de não perder os já obtidos: em 2025, o prazo de um edital de eliminação e a classificação das unidades no MPM custaram, juntos, 40 pontos — quatro vezes toda a perda de 2026. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, checklist de comprovação e medições quinzenais das margens e dos itens em risco (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "O TRE-RO não teve perdas por falha de comprovação ou de capacitação em 2026: o pacote não tem pontos a recuperar. Funciona como horizonte de proteção: conferir as evidências e os envios dos requisitos com nota máxima, em especial o Balanço da Sustentabilidade pelo PLS-Jud, cuja inconsistência passa a causar perda integral em 2027, e os editais de eliminação documental, que custaram 20 pontos em 2025.",
+  "Ouro": "Quase acerto no IDS: a faixa de 80%, 3,32 p.p. acima do índice do ano de 2025 (76,68%), vale os 10 pontos restantes e levaria o TRE-RO a 1.210 pontos (100%) na base de 2026. Como o Prêmio 2027 usa o IDS do ano de 2026, o ganho depende do resultado já em formação e tende a se consolidar no ciclo 2028.",
+  "Diamante": "Não há lacuna estrutural a recuperar: toda a perda de 2026 está no IDS, a uma faixa da nota máxima. O horizonte deste pacote é sustentar a pontuação máxima nos ciclos seguintes, inclusive nos requisitos que ganham peso em 2027 (Plano Pena Justa no BNMP, Pontos de Inclusão Digital e DJEN)."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Conferir o envio completo e consistente dos dados do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, a inconsistência também causa perda integral, e retificações posteriores não são aceitas [GOV.09.III].",
+    "Acompanhar o cumprimento das Metas Nacionais de 2026 até o fechamento do ano [PRO.10.IV].",
+    "Primeiro report à Administração, com a folga sobre o limiar do Diamante (50 pontos), a distância para o 1º lugar (10 pontos) e os requisitos que ganham peso em 2027."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Mapear as exigências e as evidências dos requisitos que ganham peso em 2027: Plano Pena Justa no BNMP (55 pontos), Pontos de Inclusão Digital (40) e DJEN (20) [DAT.12.IX, DAT.12.VIII, DAT.12.XI].",
+    "Incluir no checklist dos editais de eliminação documental o prazo de 45 dias para solicitações das partes, que custou 20 pontos em 2025 [GOV.09.VI].",
+    "Conferir a classificação das unidades de 2º grau no MPM e manter painel mensal do IAD por unidade, já com os movimentos que passam a contar em 2027 [PRO.10.XI]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Manter a nota máxima em Produtividade: tempo médio dos pendentes, processos antigos, IAD das unidades e celeridade nas ações penais [PRO.10.II, PRO.10.V, PRO.10.XI, PRO.10.IX].",
+    "Implantar o DJEN e cumprir as exigências ampliadas do Plano Pena Justa no BNMP e dos Pontos de Inclusão Digital [DAT.12.XI, DAT.12.IX, DAT.12.VIII].",
+    "Revisar item a item a lista do Ranking da Transparência, em que só 3 dos 11 pares obtiveram a nota máxima [TRA.11.I].",
+    "Guardar as evidências dos requisitos de Governança com nota máxima em que poucos pares pontuaram integralmente: participação feminina, reserva de vagas para mulheres em situação de vulnerabilidade e Iper [GOV.09.X, GOV.09.XVI, GOV.09.XX]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Preservar a faixa de excelência no iGov-TIC-JUD e o quadro permanente de TIC em ao menos 70% do referencial mínimo [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, para voltar a 80% ou mais [GOV.09.III]."
+   ]
+  ]
+ ]
+}

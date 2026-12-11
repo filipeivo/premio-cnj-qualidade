@@ -1,0 +1,470 @@
+{
+ "tribunal": "TJRR",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "a",
+   "rotulo": "Servidores(as) lotados(as) no 1º grau",
+   "perda": 20,
+   "apurado": "87,82%",
+   "exigido": "≥ 87,95%",
+   "margem": "0,13 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "74,5%",
+   "exigido": "≥ 87,95%",
+   "margem": "13,45 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "d",
+   "rotulo": "Valores de FC/CJ no apoio indireto",
+   "perda": 15,
+   "apurado": "37,83%",
+   "exigido": "≤ 30%",
+   "margem": "7,83 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 15
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 10,
+   "apurado": "76,07%",
+   "exigido": "≥ 80% (50 pts)",
+   "margem": "3,93 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "d",
+   "rotulo": "Magistradas designadas para a Corte Eleitoral",
+   "perda": 10,
+   "apurado": "10 designações para 8 inscrições (dado inconsistente)",
+   "exigido": "designações ≤ inscrições; paridade ou proporção de inscritas",
+   "margem": "formal",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 5,
+   "apurado": "86,2%",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "3,8 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "b",
+   "rotulo": "Conciliação nos juizados especiais",
+   "perda": 10,
+   "apurado": "11,7%",
+   "exigido": "≥ 18%",
+   "margem": "6,3 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   },
+   "p2027": 15
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "f",
+   "rotulo": "Conciliação no cumprimento de sentença",
+   "perda": 10,
+   "apurado": "9,7%",
+   "exigido": "≥ 13%",
+   "margem": "3,3 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m1",
+   "rotulo": "Meta Nacional 1 – julgar mais processos que os distribuídos",
+   "perda": 20,
+   "apurado": "99,41%",
+   "exigido": "≥ 100%",
+   "margem": "0,59 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 15,
+   "apurado": "42,86%",
+   "exigido": "> 50% (+5) · > 65% (+10) · > 80% (30 pts)",
+   "margem": "7,15 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 12,
+   "apurado": "40%",
+   "exigido": "> 50% (+4) · > 65% (+7) · > 80% (20 pts)",
+   "margem": "10,01 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 4,
+    "Diamante": 8
+   }
+  },
+  {
+   "req": "2026.PRO.10.XII",
+   "item": "a",
+   "rotulo": "IAD nas ações ambientais",
+   "perda": 20,
+   "apurado": "95,6%",
+   "exigido": "≥ 100%",
+   "margem": "4,4 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true,
+   "p2027": 15
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "item": "c2",
+   "rotulo": "Unidades com documento válido no polo passivo",
+   "perda": 5,
+   "apurado": "73% das unidades",
+   "exigido": "≥ 95% das unidades",
+   "margem": "22 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 10,
+   "apurado": "89,85 (aprimorado)",
+   "exigido": "≥ 90 (excelência)",
+   "margem": "0,15",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.VI",
+   "item": "b",
+   "rotulo": "Integração às remessas digitais (PDPJ-Br)",
+   "perda": 15,
+   "apurado": "não integrado (recurso indeferido)",
+   "exigido": "integração ativa",
+   "margem": "técnica",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 15
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "Os itens de servidores(as) no apoio indireto (28,88%, contra o teto de 30%) e de orçamento não vinculado (90% no 1º grau) foram atendidos. No item a, o 1º grau tem 87,82% dos servidores(as), 0,13 p.p. abaixo do parâmetro de 87,95%; o recurso foi indeferido porque a regra não prevê arredondamento. Os valores de FC/CJ ficaram longe: 74,5% no 1º grau (item b) e 37,83% no apoio indireto, acima do teto de 30% (item d). Em 2025 (60/85), com FC e CJ avaliados em separado e parâmetro de 87,04%, os servidores(as) do 1º grau (88,79%) e as funções comissionadas (87,37%) atendiam, e os cargos em comissão (72,67%) não. O requisito ficou abaixo da média dos pares (35% contra 59%), e nenhum dos 11 obteve a nota máxima.",
+   "acao": "Item a: elevar a lotação no 1º grau até a data-base de 30/6/2027 com margem de ao menos 1 p.p. sobre o parâmetro, que subiu de 87,04% para 87,95% e, em 2027, deixa de considerar o triênio 2021–2023. Itens b e d: plano de redistribuição de funções comissionadas e cargos em comissão para o 1º grau e para fora do apoio indireto (Res. CNJ 219/2016), com metas anuais."
+  },
+  "2026.GOV.09.III": {
+   "diag": "O IDS de 2025 foi de 76,07% e rendeu 40 pontos, pela faixa de 75% a 79,99%; a faixa máxima (80%) ficou a 3,93 p.p. No Prêmio 2025 o requisito teve nota máxima (50/50). O TJRR está bem acima do grupo: a média dos pares no requisito é de 47%, e nenhum dos 11 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usará o IDS de 2026, ano que se encerra em 31/12/2026: a prioridade é o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também implica perda integral. Para 2028, identificar os indicadores que afastaram o índice de 80% e fixar metas no Plano de Logística Sustentável."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Os demais itens aplicáveis foram atendidos. No item d, o tribunal informou 10 designações para a Corte Eleitoral (4 mulheres e 6 homens) e 8 inscrições (3 mulheres e 5 homens); com mais designações que inscrições, o dado foi considerado inconsistente e o item não pontuou. A proporção informada de mulheres designadas (40%) era superior à de inscritas (37,5%). Em 2025 o requisito teve nota máxima (40/40); a média dos pares é de 72%.",
+   "acao": "Conferir, antes do envio, a correspondência entre inscrições e designações para a Corte Eleitoral no período de referência, com a fonte de cada número. Em 2027 o requisito passa a valer 45 pontos."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 86,2%, 3,8 p.p. abaixo da faixa de 90% (20 pontos); em 2025 foi de 97% (19,31 pontos). A representatividade de magistrados(as), juízes(as) e servidores(as) negros(as) pontuou (35,2%, 34,1% e 57,3%) — a de juízes(as), 0,1 p.p. acima do parâmetro de 34%. No art. 2º, IV, o item b não pontuou: servidores(as) negros(as) são 53,5% dos ocupantes de cargos em comissão e funções comissionadas sem chefia, contra o parâmetro de inclusão de 56,5%. A média dos pares é de 58%, e 3 dos 11 têm a nota máxima.",
+   "acao": "Considerar o parâmetro de inclusão (56,5%) nas designações para cargos em comissão e funções comissionadas sem chefia e revisar, com a ficha detalhada, os demais itens abaixo do máximo. Alvo: Iper ≥ 90% em 2027."
+  },
+  "2026.PRO.10.III": {
+   "diag": "Quatro dos seis indicadores de conciliação atingiram o mínimo do segmento, inclusive o do 2º grau, que ficara em 0,7% em 2025. Ficaram abaixo os juizados especiais (11,7%, contra 18%; 14,3% em 2025) e o cumprimento de sentença (9,7%, contra 13%). O resultado repete os 20 pontos não obtidos de 2025. A média dos pares é de 42%, e nenhum dos 11 obteve a nota máxima.",
+   "acao": "Em 2027 o indicador dos juizados passa a valer 15 pontos. Prioridade: metas de acordos nos juizados e nas reclamações pré-processuais e semanas de conciliação no cumprimento de sentença, com medição mensal pelo DataJud."
+  },
+  "2026.PRO.10.IV": {
+   "diag": "Nove das dez Metas Nacionais cumpridas; a Meta 1 (julgar mais processos que os distribuídos) ficou em 99,41% e zerou 20 pontos. O recurso pediu o reprocessamento da Meta 1 de 2025, com o cômputo de baixas e de decisões sobre medidas protetivas de urgência como julgamento, e questionou o filtro de classes da variável mpum1; a matéria já fora examinada no Processo SEI nº 19332/2026, e a pontuação foi mantida. Em 2025 o TJRR teve nota máxima (120/120).",
+   "acao": "O Prêmio 2027 usará as Metas Nacionais de 2026: acompanhamento diário da Meta 1 até o fechamento do ano, com esforço concentrado de julgamento. Cada meta é tudo ou nada."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 1º grau, 42,86% das unidades tiveram IAD adequado (15 pontos), contra 48,84% em 2025, embora o critério de 2026 aceite também IAD de 90% com taxa de congestionamento líquida abaixo de 25%. No 2º grau, que teve nota máxima em 2025, 40% das unidades atenderam (8 pontos). O requisito caiu de 35/50 para 23/50. A média dos pares é de 45%, e nenhum dos 11 obteve a nota máxima.",
+   "acao": "Painel mensal do IAD por unidade de 1º e 2º graus, com atenção às unidades entre 90% e 100% e à taxa de congestionamento líquida; meta de mais de 50% das unidades em cada grau. Em 2027, os processos com movimentos 15730 ou 14702 passam a contar no IAD."
+  },
+  "2026.PRO.10.XII": {
+   "diag": "O IAD das ações ambientais foi de 95,6%, 4,4 p.p. abaixo dos 100% exigidos, e zerou o item a (20 pontos); o julgamento do estoque antigo (item b) foi atendido. Em 2025 o requisito teve nota máxima (40/40). O TJRR ficou abaixo da média dos pares (50% contra 68%), e 6 dos 11 têm a nota máxima.",
+   "acao": "Acompanhar mensalmente baixas e casos novos das ações ambientais e priorizar o julgamento quando a razão se aproximar de 100%. Em 2027 o item a passa a valer 15 pontos (baixados ÷ casos novos ≥ 100%) e o item b passa a exigir variação de −5% ou menos."
+  },
+  "2026.DAT.12.III": {
+   "diag": "Classes, assuntos e documento do polo ativo atendidos. No polo passivo, 73% das unidades têm mais de 98% dos processos com documento válido, contra 95% exigidos. Em 2025, com o limiar de 95% dos processos, eram 87% das unidades, também abaixo. A média dos pares é de 68%, e nenhum dos 11 obteve a nota máxima.",
+   "acao": "Saneamento do documento (CPF/CNPJ) do polo passivo, com ranking interno por unidade e prioridade para as unidades abaixo de 98% dos processos; validação do campo no cadastro das partes."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O quadro permanente de TIC atendeu ao item b: 55 servidores(as) efetivos(as) para um mínimo de 73 (75,34%, contra 70%). No item a, o iGov-TIC-JUD 2026 foi de 89,85, 0,15 abaixo da faixa de excelência (90), que valeria 10 pontos a mais. O recurso pediu a reconsideração do subitem 21.3 (gerenciamento de disponibilidade de TIC), que o tribunal afirma ter formalizado e executado, e foi indeferido: a reavaliação de subitens do iGov-TIC-JUD não é objeto do Prêmio. Em 2025 o requisito teve nota máxima; 7 dos 11 pares a obtiveram em 2026.",
+   "acao": "Revisar, antes do envio do iGov-TIC-JUD 2027, a evidência de cada subitem conforme o Manual do índice, a começar pelo 21.3, com margem sobre 90. Manter o quadro de TIC acima de 70% do referencial: a folga atual é de três servidores(as)."
+  },
+  "2026.DAT.12.VI": {
+   "diag": "Peticionamento intercorrente integrado (15 pontos); remessas digitais, item novo em 2026, não integradas. O recurso relatou adequações do PROJUDI desde setembro de 2025 e dificuldades na disponibilização de classes, assuntos e jurisdições, na autenticação em homologação e na validação pelo CNJ, registradas em três chamados; foi indeferido porque as mesmas dificuldades atingiram os tribunais que concluíram a integração. Em 2025 o requisito, então com 50 pontos, teve nota máxima. Três dos 11 pares obtiveram a nota máxima em 2026.",
+   "acao": "Concluir com o CNJ a integração do PROJUDI às remessas digitais (cartas precatórias e declínio de competência), a começar pela integração de competências, classes, assuntos, jurisdições e órgãos julgadores pelo conversor e extrator do Codex, que é pré-requisito; comprovar a integração ativa no 1º semestre de 2027."
+  }
+ },
+ "req_max": {
+  "2026.TRA.11.I": "De 0 ponto em 2025 (94,4%, pedido de revisão prejudicado) para a nota máxima (100%): o maior ganho da edição. Abaixo de 95%, o requisito volta a zero.",
+  "2026.PRO.10.I": "IPC-Jus de 100% (96,98% e 70 pontos em 2025); só 1 dos 11 pares também obteve a nota máxima.",
+  "2026.DAT.12.I": "DataJud com nota máxima (170/170), contra 164/174 em 2025, quando a suspensão por precedentes ficou em 90%; nenhum dos 11 pares chegou ao máximo.",
+  "2026.DAT.12.VII": "Plataforma Codex com nota máxima (135 pontos), alcançada por 3 dos 11 pares.",
+  "2026.GOV.09.XXV": "Plano Pena Justa com nota máxima (90 pontos) no primeiro ano do requisito; 4 dos 11 pares chegaram ao máximo.",
+  "2026.PRO.10.XV": "Atos infracionais com nota máxima, num requisito em que só 1 dos 11 pares pontuou integralmente (média de 30%).",
+  "2026.PRO.10.VII": "Celeridade e conciliação na saúde com nota máxima, contra 57% da média dos pares (2 dos 11 com o máximo)."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|a": "Lotação no 1º grau com margem de ao menos 1 p.p. sobre o parâmetro até 30/6/2027.",
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição de FC/CJ para o 1º grau, com metas anuais.",
+  "2026.GOV.09.I|d": "Reduzir os valores de FC/CJ no apoio indireto para menos de 30%.",
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 80%.",
+  "2026.GOV.09.X|d": "Conferir inscrições × designações para a Corte Eleitoral antes do envio.",
+  "2026.GOV.09.XX": "Parâmetro de inclusão (56,5%) nas designações para CC/FC sem chefia; alvo Iper ≥ 90%.",
+  "2026.PRO.10.III|b": "Metas de acordos nos juizados e nas reclamações pré-processuais (≥ 18%); 15 pontos em 2027.",
+  "2026.PRO.10.III|f": "Semanas de conciliação no cumprimento de sentença (≥ 13%).",
+  "2026.PRO.10.IV|m1": "Meta 1 de 2026: acompanhamento diário e esforço concentrado até 31/12/2026.",
+  "2026.PRO.10.XI|a": "Painel mensal do IAD das unidades de 1º grau; meta de mais de 50% das unidades.",
+  "2026.PRO.10.XI|b": "Acompanhar mensalmente o IAD dos órgãos de 2º grau; meta de mais de 50%.",
+  "2026.PRO.10.XII|a": "Acompanhar baixas × casos novos das ações ambientais; IAD ≥ 100%.",
+  "2026.DAT.12.III|c2": "Saneamento do documento do polo passivo nas unidades abaixo de 98%.",
+  "2026.DAT.12.V|a": "Revisar a evidência de cada subitem do iGov-TIC-JUD, a começar pelo 21.3, antes do envio.",
+  "2026.DAT.12.VI|b": "Concluir com o CNJ a integração do PROJUDI às remessas digitais da PDPJ-Br."
+ },
+ "delta_causa": {
+  "2026.GOV.09.I": [
+   [
+    "piora",
+    20
+   ],
+   [
+    "regra",
+    10
+   ]
+  ],
+  "2026.GOV.09.III": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "doc",
+    10
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "piora",
+    4.31
+   ]
+  ],
+  "2026.PRO.10.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "piora",
+    12
+   ]
+  ],
+  "2026.PRO.10.XII": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -100
+   ]
+  ],
+  "2026.DAT.12.I": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.DAT.12.VI": [
+   [
+    "novo",
+    15
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.DAT.12.VI",
+   "mudou": "PDPJ-Br: requisito reformulado (de 50 para 30 pontos), com o item novo de integração às remessas digitais (15 pts)",
+   "antes": "50/50",
+   "depois": "15/30",
+   "efeito": -15
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "mudou": "Priorização do 1º grau: FC e CJ passaram a ser avaliados em conjunto, e o teto de 30% dos valores de FC/CJ no apoio indireto passou a valer 15 pts",
+   "antes": "FC e CJ avaliados em separado",
+   "depois": "FC/CJ no apoio indireto: 37,83% → 0/15",
+   "efeito": -10
+  }
+ ],
+ "mudancas_nota": "As demais perdas de 2026 não decorrem de regra nova, mas de piora de resultado em critérios que o TJRR cumpria em 2025: Meta Nacional 1 (99,41%, 20 pontos), IAD das ações ambientais (95,6%, 20), servidores(as) no 1º grau (de 88,79% para 87,82%, 20), IAD do 2º grau (12), IDS (76,07%, 10), iGov-TIC-JUD (89,85, 10) e a inconsistência entre designações e inscrições para a Corte Eleitoral (10).",
+ "trajetoria": "O TJRR obteve selo em todas as edições de 2020 a 2026 — Excelência em 2022, 2024 e 2025 e Diamante em 2020, 2021, 2023 e 2026 — e nunca ficou abaixo do 2º lugar: foi 1º ou 2º entre os 27 tribunais de justiça até 2023 e 1º entre os 12 de pequeno porte desde 2024. A pontuação passou de 84,18% em 2020 para a faixa de 88% a 94% a partir de 2021, com pico em 2024 (93,51%). Em 2026, com 91,74%, ficou 0,25 p.p. acima de 2025 e 12,59 p.p. acima da média dos pares (79,15%), mas outros quatro tribunais do grupo também passaram de 85%, e o TJRO ficou a 0,34 p.p.",
+ "mensagens": [
+  [
+   "O Diamante veio com 160 pontos de folga e a liderança do grupo.",
+   "Com 2.188 de 2.385 pontos (91,74%), o TJRR superou em 160 pontos o limiar de 85% e ficou em 1º lugar entre os 12 tribunais de pequeno porte, 0,34 p.p. à frente do TJRO. Ainda deixa de obter 197 pontos: 87 em Produtividade, 80 em Governança e 30 em Dados e Tecnologia."
+  ],
+  [
+   "A Transparência compensou as perdas de 2026.",
+   "O Ranking da Transparência passou de 94,4% (0 ponto) para 100% (100 pontos), e IPC-Jus e DataJud chegaram à nota máxima (+30). Nove requisitos perderam 131,31 pontos, e o resultado ficou praticamente estável (91,49% em 2025, 91,74% em 2026)."
+  ],
+  [
+   "Cinquenta pontos se perderam por menos de 1 ponto.",
+   "Servidores(as) no 1º grau a 0,13 p.p. do parâmetro (20 pontos), iGov-TIC-JUD a 0,15 da faixa de excelência (10) e Meta Nacional 1 com 99,41% (20). Nos três casos houve recurso, e a pontuação foi mantida."
+  ],
+  [
+   "O TJRR está acima da média dos pares nos quatro eixos.",
+   "Governança com 90,1% (pares: 82,5%), Produtividade com 88,8% (70,9%), Transparência com 100% (90,9%) e Dados e Tecnologia com 95,5% (82,1%). Fica abaixo da média em quatro requisitos: Priorização do 1º grau, ações ambientais, PDPJ-Br e participação feminina."
+  ],
+  [
+   "Parte dos pontos de 2026 tem folga estreita.",
+   "Servidores(as) no apoio indireto a 1,12 p.p. do teto de 30% (15 pontos) e quadro de TIC três servidores(as) acima do mínimo de 70% (30 pontos). O Ranking da Transparência volta a zero abaixo de 95%, como em 2025 (100 pontos)."
+  ],
+  [
+   "A distribuição de FC/CJ entre os graus é a principal lacuna estrutural.",
+   "Os valores de FC/CJ no 1º grau (74,5%, contra 87,95%) e no apoio indireto (37,83%, contra o teto de 30%) custaram 35 pontos. Com o item de servidores(as), a Priorização do 1º grau caiu de 60/85 para 30/85, abaixo da média dos pares (59%)."
+  ]
+ ],
+ "conclusao": [
+  "O TJRR obteve em 2026 o selo Diamante, com 2.188 de 2.385 pontos (91,74%), e ficou pela terceira edição seguida em 1º lugar entre os 12 tribunais de justiça de pequeno porte, 0,34 p.p. à frente do TJRO. A folga sobre o limiar de 85% (2.028 pontos) é de 160 pontos. As regras de selo da categoria em 2026 preveem Prata, Ouro e Diamante; o Excelência, recebido em 2022, 2024 e 2025, não figura entre elas.",
+  "Na comparação com 2025 (91,49%), a pontuação subiu 0,25 p.p., e os pontos não obtidos ficaram praticamente estáveis (de 195,69 para 197). A estabilidade resulta de movimentos opostos: o Ranking da Transparência passou de 0 para 100 pontos, e o IPC-Jus e o DataJud chegaram à nota máxima (+30). Em sentido contrário, nove requisitos perderam 131,31 pontos — Priorização do 1º grau (30), Meta Nacional 1 (20), IAD das ações ambientais (20), remessas digitais da PDPJ-Br (15), IAD do 2º grau (12), IDS, participação feminina e iGov-TIC-JUD (10 cada) e Iper (4,31). Governança caiu de 96,6% para 90,1% e Produtividade, de 93,1% para 88,8%.",
+  "Frente aos pares, o TJRR ficou 12,59 p.p. acima da média do grupo (79,15%) e acima da média nos quatro eixos, com destaque para Produtividade (88,8% contra 70,9%) e Dados e Tecnologia (95,5% contra 82,1%). É o único do grupo com nota máxima no DataJud e um dos dois com IPC-Jus de 100%. Fica abaixo da média em quatro requisitos: Priorização do 1º grau (35% contra 59%), ações ambientais (50% contra 68%), PDPJ-Br (50% contra 64%) e participação feminina (67% contra 72%).",
+  "Dos 197 pontos não obtidos, 20 são recuperáveis no curto prazo com comprovação e consistência de dados (pacote Prata) e 99 dependem de quase acertos de desempenho e de correções conhecidas (Ouro); seis itens, com 85 pontos, ficaram a menos de 5% do limiar. Somados, os 119 pontos levariam o TJRR a cerca de 96,7% na base de 2026. Os 78 pontos restantes (Diamante) são estruturais: valores de FC/CJ no 1º grau e no apoio indireto, conciliação nos juizados e no cumprimento de sentença, IAD das unidades e documento do polo passivo por unidade.",
+  "Para um tribunal que lidera o grupo por 0,34 p.p., cada quase acerto decide a posição: Meta 1, servidores(as) no 1º grau e iGov-TIC-JUD, perdidos por menos de 1 ponto, somam 50 pontos. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com responsável por requisito, medições quinzenais das margens — inclusive dos itens com nota máxima e folga estreita, como apoio indireto, quadro de TIC e Ranking da Transparência — e reports à Administração sempre que necessário (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Dois itens de governabilidade alta, que dependem de comprovação e de consistência do dado informado: as evidências dos subitens do iGov-TIC-JUD, cujo índice ficou 0,15 abaixo da faixa de excelência, e a conferência entre inscrições e designações para a Corte Eleitoral. São 20 pontos.",
+  "Ouro": "Quase acertos de desempenho e correções conhecidas: Meta Nacional 1 (99,41%), servidores(as) no 1º grau (0,13 p.p.), IAD das ações ambientais (95,6%), IDS (3,93 p.p. da faixa máxima), Iper (3,8 p.p.), remessas digitais da PDPJ-Br e a faixa seguinte do IAD por unidade. Com o Prata, são 119 pontos, que levariam o TJRR a cerca de 96,7% na base de 2026.",
+  "Diamante": "Lacunas estruturais: valores de FC/CJ no 1º grau e no apoio indireto, conciliação nos juizados e no cumprimento de sentença, IAD acima de 80% das unidades e documento do polo passivo em 95% das unidades. Para o líder do grupo, é o horizonte de 2027–2028 para ampliar a vantagem sobre os pares."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal das margens, com reports à Administração (seção 9.2).",
+    "Esforço concentrado na Meta Nacional 1 de 2026, usada no Prêmio 2027, até o fechamento do ano [PRO.10.IV]; cada meta é tudo ou nada, e a de 2025 ficou em 99,41%.",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud [GOV.09.III].",
+    "Retomar com o CNJ os chamados da integração do PROJUDI às remessas digitais da PDPJ-Br [DAT.12.VI].",
+    "Primeiro report à Administração com os itens de folga estreita (apoio indireto, quadro de TIC, Ranking da Transparência) e a distância para o 2º colocado."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Revisar com a área de TIC a evidência de cada subitem do iGov-TIC-JUD, a começar pelo gerenciamento de disponibilidade (21.3), antes do envio de 2027 [DAT.12.V].",
+    "Definir o registro de inscrições e designações para a Corte Eleitoral, com conferência antes do envio (designações não podem superar inscrições) [GOV.09.X].",
+    "Força-tarefa de saneamento do documento do polo passivo nas unidades abaixo de 98% [DAT.12.III].",
+    "Painel mensal do IAD por unidade de 1º e 2º graus e das ações ambientais [PRO.10.XI, PRO.10.XII]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Lotação no 1º grau com margem de ao menos 1 p.p. sobre o parâmetro de 2027 e redução dos valores de FC/CJ no apoio indireto rumo ao teto de 30% [GOV.09.I].",
+    "Elevar a conciliação nos juizados especiais (18%), que passa a valer 15 pontos, e no cumprimento de sentença (13%) [PRO.10.III].",
+    "Considerar o parâmetro de inclusão (56,5%) nas designações para cargos em comissão e funções sem chefia [GOV.09.XX].",
+    "Concluir a integração às remessas digitais da PDPJ-Br [DAT.12.VI] e revisar item a item o Ranking da Transparência para manter os 100% [TRA.11.I]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Retomar a faixa de excelência do iGov-TIC-JUD (≥ 90) e manter o quadro permanente de TIC acima de 70% do referencial [DAT.12.V].",
+    "Plano plurianual de redistribuição de FC/CJ para o 1º grau, com metas anuais [GOV.09.I].",
+    "Metas do Plano de Logística Sustentável para IDS ≥ 80% [GOV.09.III] e conciliação como política permanente nos juizados e no cumprimento de sentença [PRO.10.III]."
+   ]
+  ]
+ ]
+}

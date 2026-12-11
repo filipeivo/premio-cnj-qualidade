@@ -72,6 +72,7 @@ com `--conferir` contra a lista de FKs do banco.
 38. `038_envio_criterios_automaticos.sql` – o envio da medição do período passa a conferir também os critérios de **coleta automática** (Sistema do tribunal ou DataJud): a nota vem da coleta, mas a unidade precisa registrar a expectativa (ou o valor esperado) e o feedback. Nos manuais continua exigida a pontuação (ou o valor do indicador). A mensagem lista o que falta em cada critério.
 39. `039_subpremio_resultados.sql` – **resultados históricos dos sub-prêmios por tribunal**: `subpremios.sigla` (chave entre edições: IDS, IGOV, POPRUA, CONC, IPER, VERDE, TRANSP; herdada pelo nome nas próximas edições), `subpremio_edicoes` (edição, indicador, unidade, fonte oficial, códigos dos critérios) e `subpremio_resultados` (resultado, classificação, posição, premiação e detalhamento por critério); leitura do admin e do próprio tribunal. O detalhe do item vinculado ao sub-prêmio (e dos critérios próprios dele) mostra o quadro "Resultados anteriores".
 40. `040_subpremio_resultados_dados.sql` – edições 2024 a 2026 de cada sub-prêmio levantadas nas fontes do CNJ em 10/12/2026 (20 edições, 1.008 resultados): IDS, iGovTIC-JUD e Iper com todos os tribunais avaliados (e detalhamento por indicador/pergunta/inciso); Ranking da Transparência, Conciliar é Legal, Juízo Verde e IPopRuaJud só com o que o CNJ publica fora dos painéis (nota máxima, vencedores, destaques; IPopRuaJud 2024 = ensaio preliminar). Gerado por `scripts/gerar-historico-subpremios.py` a partir de `supabase/data/subpremios_historico.json` (que guarda também as lacunas de cada sub-prêmio).
+41. `041_relatorios_premio.sql` – tabela **relatorios_premio** (PDF e HTML do relatório de resultados por certame e tribunal; leitura pelo administrador e pelo próprio tribunal) e bucket privado `relatorios` no Storage, com as mesmas regras de acesso.
 
 25. `025_indicadores.sql` – **indicador de cada item**: `criterio_indicadores` (nome, unidade, tipo `faixas` | `sim_nao` | `manual`, sentido, casas decimais, fonte, observação, conferência) e `criterio_faixas` (faixas de pontuação por ramo: mínimo/máximo com inclusão, pontos; pontos vazios = máximo do item). As medições mensais e quinzenais ganham `valor_indicador`, `valor_esperado`, `pontuacao_calculada`, `ajuste_manual` e `justificativa_ajuste`: sem ajuste, o banco calcula a pontuação e a expectativa pela faixa (`pontuar_indicador`); com ajuste, vale a pontuação informada, com justificativa obrigatória. `recalcular_indicador` (admin) refaz as medições depois de mudar faixas; `copiar_certame` leva indicador e faixas para a nova edição.
 26. `026_indicadores_2027.sql` – indicador e faixas dos 148 itens de 2027 (102 por faixas, 44 sim/não, 2 manuais), gerados por `scripts/gerar-indicadores.py 2027` a partir das regras e dos parâmetros por ramo de `supabase/data/premio_2027.json`; registro conferível em `supabase/data/indicadores_2027.json`.
@@ -207,6 +208,35 @@ não constam da planilha), 2023 (90 tribunais, 4.712 linhas, com 1 penalidade; i
 linhas, com 36 penalidades e 2 pontos extras; os 73 premiados conferem com o resultado oficial; o CJF, que não concorre, foi ignorado).
 Nos mapas de 2024 as linhas sem alínea são separadas por regras sobre o texto do comentário, e a troca de letras do art. 9º, I nas
 fichas (b/e = cargos em comissão; c/f = funções comissionadas) é corrigida no desdobramento.
+
+## Relatório de resultados para a Alta Administração
+Relatório analítico (HTML e PDF A4, com capa, sumário, gráficos e apêndice dos critérios) sobre o resultado de um tribunal
+numa edição: pontos sensíveis em relação ao ano anterior e aos tribunais do mesmo porte, histórico desde 2020 e
+recomendações por selo para a edição seguinte.
+```bash
+python3 scripts/extrair-dados-relatorio.py                    # fichas, selos e faixas do banco → supabase/data/resultados_oficiais/relatorio/
+python3 scripts/gerar-relatorio-premio.py --tribunal TJSC --dossie   # dossiê com os dados e comentários do tribunal (insumo da redação)
+python3 scripts/gerar-relatorio-premio.py --tribunal TJSC --validar  # confere o conteúdo com as fichas
+python3 scripts/gerar-relatorio-premio.py --tribunal TJSC            # → docs/relatorios/premio-2026/TJSC/ (requer Playwright e pypdf)
+```
+O gerador vale para qualquer ramo e porte: limiares, colocações e pares saem das faixas de selo da categoria. O conteúdo
+analítico de cada tribunal (perdas por item, diagnósticos, ações, causas da variação 2025→2026 e pacotes por selo) fica em
+`docs/relatorios/premio-2026/conteudo/<SIGLA>.json`; os textos comuns, em `scripts/relatorio_textos.py`. O gerador confere a
+soma das perdas, dos pacotes e das causas com as fichas antes de gerar, e preenche o sumário com as páginas do PDF.
+
+Quando o tribunal tem a planilha mestre do acompanhamento, o relatório ganha o capítulo 7 (execução do ciclo anterior: unidades responsáveis, taxa de sucesso, assertividade das previsões, perdas assumidas e não previstas, ritmo das medições e unidades de referência para as perdas do ano) e uma linha de execução em cada cartão de requisito:
+```bash
+python3 scripts/extrair-tabela-mestre.py PLANILHA_MESTRE.xlsx --tribunal TJSC   # aba TABELA_MESTRE → supabase/data/acompanhamentos/TJSC/ (não versionado)
+```
+
+No painel, o card **Relatório do Prêmio** (gestores e administradores) baixa o PDF do tribunal quando ele existe na tabela
+`relatorios_premio` (migração `041_relatorios_premio.sql`, com o bucket privado `relatorios`). A publicação é feita por
+```bash
+SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<chave secreta> python3 scripts/publicar-relatorios.py 2026
+```
+que envia os PDFs gerados ao bucket e registra cada relatório (aceita a chave `service_role` ou a secreta `sb_secret_`;
+no Windows, defina as variáveis com `$env:` no PowerShell, conforme o cabeçalho do script). Rodar de novo substitui os
+arquivos; com siglas no fim (`2026 TJSC TJSP`), publica só esses tribunais.
 
 ## Acompanhamento importado da planilha do tribunal
 A PLANILHA_MESTRE do tribunal (abas MATRIZ, DIAGNÓSTICOS e MEDICOES) é carregada com

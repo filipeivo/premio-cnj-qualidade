@@ -1,0 +1,231 @@
+{
+ "tribunal": "TRE-PR",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 10,
+   "apurado": "76,92%",
+   "exigido": "≥ 80% (50 pts)",
+   "margem": "3,08 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em cargos de chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "149 de 325 (21,50% das servidoras)",
+   "exigido": "≥ 162 de 325 (e.1) ou ≥ 27,11% das servidoras (e.2)",
+   "margem": "13 servidoras",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 10,
+   "apurado": "89,3% (após recurso)",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "0,7 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 20,
+   "apurado": "98,32%",
+   "exigido": "100%",
+   "margem": "1,68 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "b",
+   "rotulo": "Quadro permanente de TIC",
+   "perda": 30,
+   "apurado": "56,47% (48 de 85)",
+   "exigido": "≥ 70% (≥ 60)",
+   "margem": "12 servidores(as)",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 30
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "IDS de 76,92% no Balanço da Sustentabilidade de ano-base 2025, na faixa de 75% a 79,99%, que vale 40 pontos; a nota máxima exige 80%, 3,08 p.p. acima. Em 2025 o índice foi de 78,9%, com a mesma pontuação: o resultado recuou, mas a faixa se manteve. O TRE-PR está acima da média dos pares no requisito (80% contra 48%), e nenhum deles obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço de ano-base 2026, já encerrado: conferir o envio completo e consistente pelo PLS-Jud, porque em 2027 inconsistência ou falta de envio implicam perda integral e retificações posteriores não são aceitas. Para 2028, metas do Plano de Logística Sustentável dirigidas a IDS ≥ 80%."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Item c com nota máxima: 4 magistradas e 1 magistrado na alta administração. A perda está no item e: 149 servidoras e 176 servidores em chefia ou assessoramento (325). A paridade (e.1) exigia 162 servidoras, e a proporção de servidoras em chefia (21,50%) ficou abaixo da proporção geral (27,11%, após o reprocessamento de ofício da base para todos os TREs). O recurso, que pedia excluir as chefias de 44 zonas eleitorais com lotação exclusivamente masculina, foi indeferido. Em 2025 o item também não pontuou (152 servidoras entre 330 chefias); a média dos pares no requisito é de 40%.",
+   "acao": "Plano de designações para chefia e assessoramento que leve as servidoras a ao menos 162 das 325 funções (base de 2026), combinado com a revisão da lotação das zonas eleitorais com quadro exclusivamente masculino. Acompanhar mensalmente as duas condições do item (e.1 e e.2) ao longo do ciclo 2027."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. O IPopRuaJud passou de 53,6% para 89,3% após recurso, a 0,7 p.p. da faixa de 90% que vale a nota máxima. A Comissão aceitou, em caráter excepcional para 2026, as dimensões multinível e multissetorial (o comitê não tinha juiz(a) de 1º grau nem dois setores do tribunal) e atribuiu a interinstitucional, recomendando completar a composição mínima. O fluxo permanente (art. 7º, III) não pontuou: o ato atende 4 das 8 alíneas e trata de forma genérica ou futura do atendimento humanizado, da expedição de documentos, da participação dos órgãos e da parceria com a Defensoria. Média dos pares: 40%; 1 dos 5 obteve a nota máxima.",
+   "acao": "Revisar o ato do fluxo permanente para especificar os órgãos participantes e as medidas concretas das alíneas a, b, c e h do art. 7º, III. Recompor o comitê com juiz(a) de 1º grau, servidores(as) de ao menos dois setores e a composição mínima do art. 36-A, § 3º, da Res. CNJ 425/2021, para não depender de critérios excepcionais em 2027."
+  },
+  "2026.TRA.11.I": {
+   "diag": "Ranking da Transparência de 98,32%, na faixa de 95% a 99,99%, que vale 80 pontos; só 100% dá a nota máxima. O resultado repete o de 2025 (98,4%, 80 pontos). A ficha não detalha os itens não atendidos. Média dos pares no requisito: 72%; 2 dos 5 obtiveram a nota máxima.",
+   "acao": "Identificar os itens do Ranking não atendidos em 2026, designar um responsável por item e validar a lista completa antes da avaliação de 2027. São 20 pontos que, sozinhos, levariam o tribunal ao Diamante pelo limiar na régua de 2026."
+  },
+  "2026.DAT.12.V": {
+   "diag": "Item a com nota máxima: iGov-TIC-JUD de 90,5, na faixa de excelência (83,02 e 20 pontos em 2025). A perda está no item b: 48 servidores(as) efetivos(as) de TIC lotados(as) nas áreas de TIC para um referencial mínimo de 85 (56,47%), contra 70% exigidos. Em 2025 eram 43 para um referencial de 67 (64,18%), e o item pontuou pela régua de 60%; o referencial subiu porque os usuários externos passaram de 5.357 para 19.819, e mesmo pela régua de 2025 o item não pontuaria. O recurso, que alegava 72,94% considerando servidores(as) de outros cargos, lotações ou órgãos, foi indeferido. Só 1 dos 5 pares obteve 60/60 (média de 73%).",
+   "acao": "Plano para ampliar o quadro permanente de TIC rumo a 60 servidores(as) efetivos(as) da especialidade lotados(as) nas unidades de TIC (70% de 85), por provimento ou relotação; o item só pontua integralmente. Conferir, antes do envio do iGov-TIC-JUD 2027, a apuração dos usuários internos e externos segundo o Guia da ENTIC-JUD, da qual depende o referencial."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.XX": "Único do grupo com nota máxima no Iper (média dos pares de 50%); em 2025, 18,26 de 20 pontos.",
+  "2026.PRO.10.XI": "Subiu de 32/50 em 2025 (53,23% das unidades de 1º grau e 60% das de 2º grau com IAD adequado) para a nota máxima.",
+  "2026.GOV.09.XVI": "Nota máxima na reserva de vagas para mulheres em situação de vulnerabilidade; só 2 dos 5 pares a obtiveram (média de 40%).",
+  "2026.GOV.09.XII": "Nota máxima em acessibilidade e inclusão; só 2 dos 5 pares a obtiveram (média de 76%).",
+  "2026.DAT.12.IX": "Em 2027 o requisito passa de 20 para 55 pontos.",
+  "2026.DAT.12.VIII": "Em 2027 o requisito passa de 30 para 40 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 80% em 2028.",
+  "2026.GOV.09.X|e": "Designações que levem as servidoras a ao menos 162 das 325 chefias (base de 2026).",
+  "2026.GOV.09.XXIII": "Fluxo permanente com órgãos e medidas concretas (art. 7º, III); recompor o comitê.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item, antes da avaliação de 2027.",
+  "2026.DAT.12.V|b": "Plano para levar o quadro efetivo de TIC de 48 a 60 servidores(as) (base de 2026)."
+ },
+ "delta_causa": {
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    -1.74
+   ]
+  ],
+  "2026.GOV.09.XXIII": [
+   [
+    "novo",
+    10
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -18
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "piora",
+    30
+   ],
+   [
+    "melhora",
+    -10
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XXIII",
+   "mudou": "Requisito novo: IPopRuaJud, com 20 pts só a partir de 90% (10 pts de 70% a 89,9%)",
+   "antes": "—",
+   "depois": "89,3% → 10 pts",
+   "efeito": -10
+  }
+ ],
+ "mudancas_nota": "A maior perda adicional de 2026 não decorre de regra nova: o quadro permanente de TIC caiu de 64,18% para 56,47% do referencial, abaixo até do mínimo de 60% de 2025, porque o referencial subiu de 67 para 85 servidores(as) (30 pontos), e a elevação do mínimo para 70% não alterou o resultado.",
+ "trajetoria": "O TRE-PR obteve selo em seis das sete edições de 2020 a 2026: Diamante em 2020, 2022, 2024 e 2025, Prata em 2021 e Ouro em 2026; em 2023 ficou sem selo (84,15%, 26º de 27). Até 2023 concorria com os 27 tribunais regionais eleitorais, com pontuação entre 80,70% e 84,15% e colocações entre o 3º e o 26º lugar. Desde 2024, no grupo de grande porte, a pontuação subiu para 92,88% e 94,58%, com o 1º lugar e o Diamante nas duas edições. Em 2026 recuou para 93,39% e passou ao 2º lugar, 0,41 p.p. atrás do TRE-BA, num grupo em que os três primeiros ficaram a menos de 1 p.p. um do outro.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 5 pontos pela colocação e a 20 pelo limiar.",
+   "Com 1.130 de 1.210 pontos (93,39%), o TRE-PR ficou em 2º lugar, 5 pontos atrás do TRE-BA (1.135, Diamante pela 1ª colocação). Pelo limiar de 95%, que independe dos pares, faltaram 20 pontos (1.150)."
+  ],
+  [
+   "O quadro de TIC custou o Diamante.",
+   "O item de quadro permanente de TIC rendeu 30 pontos em 2025 e foi zerado em 2026: o tribunal passou de 43 para 48 servidores(as) efetivos(as), mas o referencial mínimo subiu de 67 para 85. Com esses 30 pontos, o TRE-PR teria 1.160 pontos (95,87%)."
+  ],
+  [
+   "Os 20 pontos do Ranking da Transparência valem o Diamante.",
+   "O índice ficou em 98,32% (98,4% em 2025), a 1,68 p.p. dos 100% que dão a nota máxima. Os 20 pontos levariam o tribunal a 1.150 pontos (95,04%), o Diamante pelo limiar; o IPopRuaJud, a 0,7 p.p. dos 90%, vale outros 10."
+  ],
+  [
+   "Toda a perda de 2026 está em cinco requisitos.",
+   "Quadro permanente de TIC (30 pontos), Ranking da Transparência (20), IDS (10), servidoras em chefia (10) e IPopRuaJud (10). Nos outros 22 requisitos aplicáveis, nota máxima — inclusive em todo o eixo de Produtividade (270/270)."
+  ],
+  [
+   "O TRE-PR supera a média dos pares nos quatro eixos.",
+   "Governança 91,0% contra 75,5%, Produtividade 100% contra 80,0%, Transparência 85,7% contra 80,0% e Dados e Tecnologia 93,5% contra 92,5%. É o único do grupo com nota máxima no Iper (média dos pares de 50%)."
+  ],
+  [
+   "A disputa pelo 1º lugar é apertada.",
+   "Os três primeiros ficaram a menos de 1 p.p. um do outro (TRE-BA 93,80%, TRE-PR 93,39%, TRE-RS 92,86%). O Ouro está assegurado pelo limiar com 40 pontos de folga, mas o Diamante pela colocação depende também do resultado dos pares."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-PR obteve o selo Ouro em 2026, com 1.130 de 1.210 pontos (93,39%), no 2º lugar entre os 6 tribunais regionais eleitorais de grande porte. O Ouro está assegurado pelo limiar de 90%, com 40 pontos de folga. O Diamante exigia 95% (1.150 pontos, 20 a mais) ou a 1ª colocação: o TRE-BA, com 1.135 pontos (93,80%), ficou 5 pontos à frente. Depois de dois Diamantes seguidos pela 1ª colocação (2024 e 2025), o tribunal perdeu o selo máximo por margem mínima.",
+  "Na comparação com 2025 (94,58%, 1º de 5, Diamante), a pontuação recuou 1,19 p.p. e os pontos não obtidos passaram de 69,74 para 80. A diferença se explica por dois requisitos: o quadro permanente de TIC deixou de pontuar (30 pontos) porque o referencial mínimo subiu de 67 para 85 servidores(as), puxado pelos usuários externos, enquanto o quadro passou de 43 para 48; e o IPopRuaJud, requisito novo, rendeu 10 de 20 pontos. Em sentido contrário, o IAD das unidades chegou à nota máxima (18 pontos), o iGov-TIC-JUD atingiu a faixa de excelência (10) e o Iper, agora pontuado por faixas, passou a 20 pontos (1,74). Ranking da Transparência, IDS e servidoras em chefia repetiram as perdas de 2025.",
+  "Na comparação com os pares, o TRE-PR supera a média nos quatro eixos — Governança 91,0% contra 75,5%, Produtividade 100% contra 80,0%, Transparência 85,7% contra 80,0% e Dados e Tecnologia 93,5% contra 92,5% — e é o único do grupo com nota máxima no Iper. Também está acima da média dos pares em quatro dos cinco requisitos com perda: IDS (80% contra 48%), servidoras em chefia (50% contra 40%), IPopRuaJud (50% contra 40%) e Ranking da Transparência (80% contra 72%). A exceção é a governança de TIC (50% contra 73%), em que só 1 dos 5 pares obteve a nota máxima.",
+  "Dos 80 pontos não obtidos, 10 são recuperáveis no curto prazo, com governabilidade alta (pacote Prata: fluxo permanente do IPopRuaJud), e 30 dependem de quase acertos (pacote Ouro: Ranking da Transparência, a 1,68 p.p. da nota máxima, e IDS, a 3,08 p.p. dos 80%). Os 40 pontos dos dois pacotes levariam o TRE-PR a 1.170 pontos (96,69%) — o Diamante pelo limiar, sem depender da colocação; só o Ranking da Transparência já bastaria (1.150 pontos, 95,04%). Os 40 restantes (pacote Diamante) são estruturais: quadro permanente de TIC (30) e servidoras em chefia (10).",
+  "O ciclo de 2027 já está em curso, e as margens que separaram o TRE-PR do Diamante são pequenas. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, medições quinzenais registradas pelas áreas e reports à Administração sempre que a margem de um item se estreitar (seção 9.2), com atenção à preservação das 22 notas máximas e aos requisitos que ganham peso em 2027, como o Pena Justa no BNMP (de 20 para 55 pontos) e os Pontos de Inclusão Digital (de 30 para 40)."
+ ],
+ "pacotes": {
+  "Prata": "Um item de governabilidade alta: o fluxo permanente do IPopRuaJud (10 pontos). O índice ficou em 89,3%, a 0,7 p.p. dos 90%, porque o ato atende só 4 das 8 alíneas do art. 7º, III, com menções genéricas a órgãos e parcerias. Sozinho, o pacote levaria o tribunal a 1.140 pontos (94,21%), acima dos 1.135 do TRE-BA na régua de 2026.",
+  "Ouro": "Dois quase acertos: Ranking da Transparência (98,32%, a 1,68 p.p. dos 100%; 20 pontos) e IDS (76,92%, a 3,08 p.p. dos 80%; 10 pontos). O Ranking sozinho dá o Diamante pelo limiar (1.150 pontos, 95,04%); com o pacote Prata, o tribunal chegaria a 1.170 pontos (96,69%).",
+  "Diamante": "Lacunas estruturais: quadro permanente de TIC (48 servidores(as) efetivos(as) para um referencial de 85; 30 pontos) e servidoras em chefia ou assessoramento (149 de 325, para um mínimo de 162; 10 pontos). São 40 pontos que separam o tribunal da nota máxima, com governabilidade menor — horizonte de dois ciclos (2027–2028), com início imediato."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal registrada pelas áreas (seção 9.2).",
+    "Levantar os itens do Ranking da Transparência não atendidos em 2026 e designar um responsável por item [TRA.11.I].",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, inconsistência ou falta de envio implicam perda integral [GOV.09.III].",
+    "Mapear as mudanças de 2027 nos requisitos com nota máxima, em especial os que ganham peso: Pena Justa no BNMP (de 20 para 55 pontos), Pontos de Inclusão Digital (de 30 para 40) e DJEN (20 pontos) [DAT.12.IX, DAT.12.VIII, DAT.12.XI]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Revisar o ato do fluxo permanente da política para pessoas em situação de rua, com os órgãos participantes e as medidas concretas das alíneas a, b, c e h do art. 7º, III [GOV.09.XXIII].",
+    "Recompor o comitê com juiz(a) de 1º grau, servidores(as) de ao menos dois setores e a composição mínima do art. 36-A, § 3º, da Res. CNJ 425/2021, aceitos só em caráter excepcional em 2026 [GOV.09.XXIII].",
+    "Corrigir os itens do Ranking da Transparência identificados e validar a lista completa antes da avaliação de 2027 [TRA.11.I].",
+    "Dimensionar o quadro permanente de TIC frente ao referencial da ENTIC-JUD (85 em 2026) e conferir a apuração dos usuários internos e externos segundo o Guia [DAT.12.V]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Designações para chefia e assessoramento que levem as servidoras a ao menos metade das funções (162 de 325 pela base de 2026) [GOV.09.X].",
+    "Preservar as notas máximas de Produtividade (270/270): IAD por unidade, processos antigos, tempo médio dos pendentes e Metas Nacionais [PRO.10.XI, PRO.10.V, PRO.10.II, PRO.10.IV].",
+    "Manter o Iper na faixa de 90% e a nota máxima nos requisitos de Governança em que poucos pares pontuam [GOV.09.XX, GOV.09.XVI, GOV.09.XII]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Ampliar o quadro permanente de TIC rumo a 70% do referencial (60 servidores(as) pela base de 2026) e manter o iGov-TIC-JUD na faixa de excelência [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável para IDS ≥ 80% no Balanço de ano-base 2027 [GOV.09.III].",
+    "Considerar nas remoções e lotações as 44 zonas eleitorais com quadro exclusivamente masculino, para ampliar a presença de servidoras nas chefias [GOV.09.X]."
+   ]
+  ]
+ ]
+}

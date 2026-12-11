@@ -1,0 +1,479 @@
+{
+ "tribunal": "TRE-TO",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 40,
+   "apurado": "55,39%",
+   "exigido": "≥ 60% (+10) · ≥ 80% (50 pts)",
+   "margem": "4,61 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 40
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em cargos de chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "34,38% (44 de 128 servidoras)",
+   "exigido": "≥ 40,00% (proporção geral) ou 58 servidoras (paridade)",
+   "margem": "5,62 p.p. (≈ 8 servidoras)",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "75% (3 de 4 contratos com a cláusula)",
+   "exigido": "100% dos contratos vigentes com a cláusula",
+   "margem": "1 contrato",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20,
+    "Ouro": 0,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 17,
+   "apurado": "33,3% (após reprocessamento)",
+   "exigido": "≥ 40% (+2) · ≥ 50% (+7) · ≥ 90% (20 pts)",
+   "margem": "6,7 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 7,
+    "Ouro": 5,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 10,
+   "apurado": "75,0% (após recurso)",
+   "exigido": "≥ 90%",
+   "margem": "15 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10,
+    "Ouro": 0,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.PRO.10.II",
+   "item": null,
+   "rotulo": "Tempo médio dos processos pendentes líquidos",
+   "perda": 20,
+   "apurado": "161,1 dias",
+   "exigido": "≤ 150 dias (70 pts); em 2027, ≤ 80 dias",
+   "margem": "11,1 dias",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.PRO.10.IX",
+   "item": "a",
+   "rotulo": "Tempo médio das ações penais pendentes",
+   "perda": 20,
+   "apurado": "956 dias",
+   "exigido": "≤ 700 dias (+10) · ≤ 500 dias (20 pts)",
+   "margem": "256 dias",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 20,
+   "apurado": "98,32%",
+   "exigido": "100%",
+   "margem": "1,68 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 20,
+    "Diamante": 0
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.I",
+   "item": "b2",
+   "rotulo": "Documento (CPF/CNPJ) válido no polo passivo",
+   "perda": 10,
+   "apurado": "97%",
+   "exigido": "> 98%",
+   "margem": "1 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 10,
+    "Diamante": 0
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 10,
+   "apurado": "82,04 (aprimorado)",
+   "exigido": "≥ 90 (excelência)",
+   "margem": "7,96",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "b",
+   "rotulo": "Quadro permanente de TIC",
+   "perda": 30,
+   "apurado": "56,76% (21 de 37)",
+   "exigido": "≥ 70% (≥ 26)",
+   "margem": "5 servidores(as)",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "b",
+   "rotulo": "Aderência de casos baixados Codex × DataJud",
+   "perda": 10,
+   "apurado": "96,11%",
+   "exigido": "≥ 98%",
+   "margem": "1,89 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 10,
+    "Diamante": 0
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "c",
+   "rotulo": "Correlação de órgãos julgadores (SCA × MPM)",
+   "perda": 10,
+   "apurado": "95,98%",
+   "exigido": "≥ 98%",
+   "margem": "2,02 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10,
+    "Ouro": 0,
+    "Diamante": 0
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "IDS de 55,39% (ano-base 2025), que rendeu 10 pontos pela faixa de 50% a 59,99%, criada em 2026. O índice caiu em relação ao ano anterior: 61,5% em 2024, que não pontuou em 2025 porque a régua começava em 65%. A dificuldade é comum ao grupo: a média dos pares no requisito é de 49% e só 1 dos 11 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026, já praticamente encerrado: a ação possível agora é garantir o envio completo e consistente via PLS-Jud — em 2027, inconsistência ou falta de envio implicam perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 60% ou mais."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Item c (magistradas na alta administração) atendido; a perda está no item e. Há 44 servidoras e 72 servidores em chefia ou assessoramento: 34,38% das servidoras ocupam esses cargos, contra 40,00% no quadro geral (116 de 290, após a correção de ofício que excluiu 11 requisitados(as) do 1º grau), e a paridade exigiria 58 servidoras. O item também foi perdido em 2025 (39 servidoras em chefia, de 129). Cinco dos 11 pares obtiveram a nota máxima.",
+   "acao": "Levar à Presidência, antes das próximas designações, o efeito de cada nomeação no item e: cerca de 8 servidoras a mais em chefia ou assessoramento, em substituição, levam a proporção a 40%. Medir o indicador mensalmente até a data-base de 30/6/2027."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "O TRE-TO informou 3 contratos com cláusula de reserva e 1 contrato de apoio administrativo sem a cláusula: o indicador ficou em 75%, abaixo dos 100% exigidos. Além disso, o contrato 9/2026 não pôde ser confirmado, porque o número de postos constava só do Termo de Referência, fora do link, e para os 8 contratos com menos de 25 vagas foi indicado um link genérico. O recurso foi indeferido: o contrato sem cláusula basta para manter 0 ponto, e o documento juntado no recurso não pode ser considerado (art. 16, § 5º). Em 2025 o critério não se aplicava ao tribunal, que só tinha edital com menos de 25 vagas; só 2 dos 8 pares sujeitos ao critério obtiveram a nota máxima.",
+   "acao": "Aditivar o contrato de apoio administrativo para incluir a cláusula de reserva (a Portaria exige aditivar também os contratos antigos) e publicar, para cada contrato contabilizado, link específico com o instrumento e o Termo de Referência. Conferir a correspondência entre as quantidades informadas e os arquivos antes do envio."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "O Iper caiu de 70% (2025) para 39,1% na avaliação preliminar e para 33,3% após o reprocessamento de ofício para todos os TREs, que manteve os 3 pontos. Pontuaram a representatividade de servidores(as) negros(as) (61,3% do quadro; incisos III e IV) e o registro de raça/cor no MPM (inciso XI). Não pontuaram os incisos V a X: nenhum evento de sensibilização sobre questões raciais, nenhuma capacitação de magistrados(as) e servidores(as), e o próprio tribunal informou não cumprir os incisos VIII, IX e X.",
+   "acao": "Realizar eventos de sensibilização sobre questões raciais e capacitação de magistrados(as) e servidores(as) e cumprir os incisos V, VI, VIII e IX do art. 2º, que em 2026 não pontuaram. Alvo: Iper ≥ 50% em 2027 e retorno ao patamar de 2025 (70%) em 2028."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. O IPopRuaJud subiu de 39,3% para 75,0% após recurso, por deliberação excepcional da Comissão Avaliadora para 2026 sobre a composição do comitê (multinível, multissetorial e interinstitucional). Capacitação, art. 7º, IV e marcador processual pontuaram; o fluxo de atendimento (art. 7º, III) não pontuou, com só 2 dos 8 requisitos comprovados. A Comissão recomendou completar a composição mínima do comitê (art. 36-A, § 3º, da Res. CNJ 425/2021).",
+   "acao": "Recompor o comitê (desembargador(a) ou juiz(a) auxiliar da Presidência, servidores(as) de dois setores, AGU) sem depender de nova deliberação excepcional, e formalizar o fluxo de atendimento com os requisitos c a h do art. 7º, III. O período de 2027 vai de 1º/6/2026 a 30/6/2027."
+  },
+  "2026.PRO.10.II": {
+   "diag": "Tempo médio dos pendentes líquidos de 161,1 dias (133,0 em 2025): a piora de 28 dias tirou o tribunal da faixa de até 150 dias (70 pontos) e o levou à de 151 a 200 dias (50 pontos). Oito dos 11 pares obtiveram a nota máxima. Em 2027 as faixas da Justiça Eleitoral ficam mais rígidas (até 80 dias = 70; 81 a 100 = 50; 101 a 200 = 25): no nível atual, o requisito renderia 25 pontos.",
+   "acao": "Plano de redução do acervo pendente com foco nos processos mais antigos: até 100 dias em 30/6/2027 para manter os 50 pontos, e até 80 dias para os 70. Acompanhamento mensal pelo DataJud, com a mesma parametrização do Prêmio."
+  },
+  "2026.PRO.10.IX": {
+   "diag": "Tempo médio das ações penais pendentes de 956 dias (959 em 2025): resultado estável, mas a faixa da Justiça Eleitoral mudou. Em 2025, 701 a 1.100 dias valiam 10 pontos; em 2026, só pontua até 700 dias (até 500 dias = 20). Sete dos 11 pares obtiveram a nota máxima.",
+   "acao": "Levantar as ações penais pendentes mais antigas e incluí-las em pauta prioritária, com meta de tempo médio de até 700 dias em 30/6/2027 (10 pontos) e de até 500 dias no ciclo 2028. Conferir mensalmente pela base do DataJud, com os filtros de classe do Prêmio, como orientou o CNJ no recurso de 2025."
+  },
+  "2026.TRA.11.I": {
+   "diag": "Ranking da Transparência de 98,32% (97,9% em 2025): a faixa de 95% a 99,99% vale 80 pontos, e só o atendimento integral (100%) vale 100. O TRE-TO repete os 80 pontos de 2025; 4 dos 11 pares chegaram à nota máxima.",
+   "acao": "Revisão item a item da lista do Ranking antes da avaliação de 2027, com responsável por item; os itens não atendidos em 2026 são a primeira prioridade."
+  },
+  "2026.DAT.12.I": {
+   "diag": "Requisito com nota máxima em 2025 (142/142). Em 2026, 125 de 135: só o documento (CPF/CNPJ) válido no polo passivo ficou abaixo do limiar, com 97% contra mais de 98%. O limiar subiu de 95% para 98% — pela regra de 2025, o item teria pontuado. Dez dos 11 pares obtiveram a nota máxima.",
+   "acao": "Saneamento do CPF/CNPJ das partes do polo passivo: relatório mensal dos processos sem documento válido, correção do estoque e validação do campo na autuação. Medição até 30/6/2027 (dados enviados até 15/7/2027)."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O iGov-TIC-JUD caiu de 88,6 (2025) para 82,04, ainda na faixa 'aprimorado' (20 de 30 pontos). O quadro permanente de TIC tem 21 servidores(as) efetivos(as) para um referencial mínimo de 37 (56,76%, contra 70% exigidos); o item não pontua há duas edições (58,33% em 2025, com o mesmo quadro de 21). Sete dos 11 pares obtiveram 60/60.",
+   "acao": "Plano para chegar a 26 servidores(as) efetivos(as) de TIC até a apuração do iGov-TIC-JUD de 2027 (provimento de cargos, concurso ou relotação de servidores(as) da especialidade). Plano de ação do iGov-TIC-JUD para retomar o patamar de 2025 e buscar a faixa de excelência (≥ 90), que acrescenta 10 pontos."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Requisito com nota máxima em 2025 (80/80). Em 2026 a aderência de casos novos manteve os 25 pontos (99,81%), mas a de casos baixados caiu de 98,47% para 96,11% e ficou abaixo da nova régua de 25 pontos (≥ 98%; em 2025, 95% a 105%). A correlação de órgãos julgadores (tabela de-para SCA × MPM) caiu de 99,84% para 95,98%, abaixo do mínimo, que subiu de 95% para 98%. Classes e assuntos seguem acima de 99%; seis dos 11 pares obtiveram a nota máxima.",
+   "acao": "Corrigir a tabela de-para dos órgãos julgadores (SCA × MPM) e conciliar mensalmente os casos baixados Codex × DataJud, com alvo acima de 98% nos dois indicadores. Período de 2027: 1º/1 a 30/6/2027 (correlação: situação em 30/6/2027)."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.XII": "Nota máxima no limite: 30 servidores(as) capacitados(as) de 301 (10%, mínimo de 10%). Em 2025 o item foi perdido com 9,76%.",
+  "2026.DAT.12.III": "Nota máxima no limite: 95% das unidades com documento válido no polo passivo (mínimo de 95%); em 2025 eram 81%, e o item foi perdido.",
+  "2026.PRO.10.XI": "De 20/50 em 2025 para 50/50: 96,97% das unidades de 1º grau e 100% das de 2º grau com IAD adequado.",
+  "2026.DAT.12.II": "MPM sem inconsistências nos quatro cadastros, depois da perda de 20 pontos em 2025 por serventias com georreferência e CEP inconsistentes.",
+  "2026.DAT.12.IX": "Em 2027 o requisito passa de 20 para 55 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Garantir o envio integral e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 60%.",
+  "2026.GOV.09.X|e": "Considerar a proporção de servidoras nas designações de chefia (≈ 8 a mais para chegar a 40%).",
+  "2026.GOV.09.XVI": "Aditivar o contrato sem a cláusula; link por contrato com o instrumento e o Termo de Referência.",
+  "2026.GOV.09.XX": "Eventos de sensibilização, capacitação racial e cumprimento dos incisos V a X do art. 2º.",
+  "2026.GOV.09.XXIII": "Recompor o comitê e formalizar o fluxo de atendimento (requisitos c a h do art. 7º, III).",
+  "2026.PRO.10.II": "Reduzir o tempo médio a até 100 dias em 30/6/2027 (faixas de 2027) e a até 80 dias para 70 pts.",
+  "2026.PRO.10.IX|a": "Pauta prioritária das ações penais mais antigas: até 700 dias em 30/6/2027.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item.",
+  "2026.DAT.12.I|b2": "Sanear o CPF/CNPJ do polo passivo no estoque e validar o campo na autuação.",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para retomar o patamar de 2025 (88,6) e buscar a excelência.",
+  "2026.DAT.12.V|b": "Chegar a 26 servidores(as) efetivos(as) de TIC (hoje 21) até a apuração de 2027.",
+  "2026.DAT.12.VII|b": "Conciliação mensal Codex × DataJud dos casos baixados (alvo ≥ 98%).",
+  "2026.DAT.12.VII|c": "Corrigir a tabela de-para SCA × MPM dos órgãos julgadores (alvo ≥ 98%)."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "regra",
+    -20
+   ],
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.GOV.09.XII": [
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.GOV.09.XVI": [
+   [
+    "regra",
+    20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    -1.09
+   ],
+   [
+    "piora",
+    12
+   ]
+  ],
+  "2026.PRO.10.II": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.PRO.10.IX": [
+   [
+    "regra",
+    10
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -30
+   ]
+  ],
+  "2026.DAT.12.I": [
+   [
+    "regra",
+    10
+   ]
+  ],
+  "2026.DAT.12.II": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.DAT.12.III": [
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "regra",
+    10
+   ],
+   [
+    "piora",
+    10
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XVI",
+   "mudou": "Reserva de vagas para mulheres: a base passou dos editais publicados no período para 100% dos contratos vigentes",
+   "antes": "não se aplicava (só edital com menos de 25 vagas)",
+   "depois": "75% → 0 pts",
+   "efeito": -20
+  },
+  {
+   "req": "2026.PRO.10.IX",
+   "mudou": "Ações penais (Justiça Eleitoral): 10 pts passaram a exigir até 700 dias (antes, até 1.100); 20 pts, até 500 dias (antes, 700)",
+   "antes": "959 dias → 10 pts",
+   "depois": "956 dias → 0 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.DAT.12.I",
+   "mudou": "DataJud: documento válido no polo passivo passou a exigir mais de 98% dos processos (antes, mais de 95%)",
+   "antes": "142/142",
+   "depois": "97% → 0 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "mudou": "Aderência Codex × DataJud: 25 pts passaram a exigir ≥ 98% (antes, 95% a 105%)",
+   "antes": "98,47% nos baixados → 25 pts",
+   "depois": "96,11% → 15 pts",
+   "efeito": -10
+  }
+ ],
+ "mudancas_nota": "As demais perdas que cresceram em 2026 vêm de piora de resultado: o tempo médio dos pendentes subiu de 133 para 161 dias (20 pontos), o Iper caiu de 70% para 33,3% (12 pontos), o IDS de 61,5% para 55,39% (10 pontos) e a correlação de órgãos do Codex de 99,84% para 95,98% (10 pontos).",
+ "trajetoria": "O TRE-TO obteve a Prata em 2020 (67,77%) e em 2021 (82,08%), ficou sem selo em 2022 e 2023 e alcançou o Ouro em 2024, com o melhor resultado da série (94,72%, 5º de 11 na categoria de pequeno porte). Em 2025 caiu para 83,73% e ficou sem selo (10º de 12); em 2026, com 81,24%, voltou à Prata pela 8ª colocação. A pontuação oscilou entre 68% e 95%, sem tendência firme, enquanto o grupo subiu: seis dos 11 pares passaram de 90% em 2026.",
+ "mensagens": [
+  [
+   "A Prata veio pela colocação; o Ouro está a 107 pontos.",
+   "Com 983 de 1.210 pontos (81,24%), o TRE-TO ficou em 8º de 12 e recebeu a Prata pela colocação (até a 9ª). Para a Prata pelo limiar de 85% faltaram 46 pontos; o Ouro exigia mais 107 pontos (90%) e o Diamante, mais 167 (95%)."
+  ],
+  [
+   "A queda de 2025 para 2026 está na Governança.",
+   "O eixo caiu de 82,0% para 71,0% da pontuação máxima, abaixo da média dos pares (76,8%): pesaram a reserva de vagas nos contratos (20 pontos), o Iper (17) e o IPopRuaJud (10). A Produtividade subiu de 82,1% para 85,2%, e Transparência e Dados ficaram estáveis."
+  ],
+  [
+   "Cinquenta pontos foram perdidos por margens pequenas.",
+   "Ranking da Transparência com 98,32% (100% vale 20 pontos), polo passivo no DataJud com 97% (limiar de 98%) e Codex com 96,11% nos baixados e 95,98% na tabela de-para (limiar de 98%). Sozinhos, esses itens bastariam para a Prata pelo limiar de 85%."
+  ],
+  [
+   "Dados e Tecnologia é o eixo mais distante dos pares.",
+   "84,9% contra 95,0% da média do grupo. O quadro permanente de TIC (21 servidores(as) para um referencial de 37) e o iGov-TIC-JUD custaram 40 pontos; no DataJud, 10 dos 11 pares tiveram nota máxima."
+  ],
+  [
+   "O tempo médio dos processos é o principal risco de 2027.",
+   "O tempo médio dos pendentes subiu de 133 para 161 dias e custou 20 pontos. Em 2027 as faixas da Justiça Eleitoral passam a 80 dias (70 pontos), 100 dias (50) e 200 dias (25): no nível atual, o requisito renderia 25 pontos a menos que em 2026."
+  ],
+  [
+   "Os pacotes Prata e Ouro somam 92 pontos.",
+   "Asseguram a Prata pelo limiar, sem depender da colocação, e levam o tribunal a cerca de 88,8% na régua de 2026; o Ouro (90%) exige ainda cerca de 15 pontos do pacote Diamante."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-TO recebeu a Prata em 2026 com 983 de 1.210 pontos (81,24%), pela 8ª colocação entre os 12 tribunais regionais eleitorais de pequeno porte. O selo veio da colocação, não do limiar: para a Prata pelos 85% faltaram 46 pontos, e o Ouro (90%) ficou a 107 pontos. A posição depende do desempenho dos pares — o 9º e o 10º colocados ficaram a 1,41 e 3,14 p.p. do TRE-TO.",
+  "Na comparação com 2025, o percentual caiu 2,49 p.p. (de 83,73% para 81,24%), mas o tribunal voltou a ter selo. A Produtividade melhorou (de 82,1% para 85,2%), com nota máxima nas Metas Nacionais e no IAD, e o MPM e o saneamento do DataJud recuperaram 25 pontos. A queda se concentrou na Governança — reserva de vagas nos contratos, critério que passou a se aplicar ao tribunal, Iper de 70% para 33,3% e IPopRuaJud, requisito novo — e em perdas de resultado e de regra no tempo médio dos processos, nas ações penais, no DataJud e no Codex.",
+  "Frente aos pares, o TRE-TO ficou acima da média só em Transparência (85,7% contra 77,9%). As maiores distâncias estão em Dados e Tecnologia (84,9% contra 95,0%), puxada pelo quadro permanente de TIC e pelo iGov-TIC-JUD, e em Governança (71,0% contra 76,8%). O tribunal também perdeu pontos em requisitos que a maioria dos pares cumpriu integralmente: DataJud (10 de 11 com nota máxima), tempo médio dos processos (8 de 11) e ações penais (7 de 11).",
+  "Dos 227 pontos não obtidos, 47 são recuperáveis no curto prazo com ações de governabilidade alta (contrato com a cláusula de reserva, tabela de-para do Codex, comitê e fluxo do IPopRuaJud, ações do Iper), e outros 45 dependem de pequenas melhoras de dados e de transparência. Os 92 pontos dos pacotes Prata e Ouro levariam o tribunal a cerca de 88,8% na régua de 2026 — Prata assegurada pelo limiar, mas ainda 15 pontos abaixo do Ouro. Os 135 pontos restantes são estruturais (quadro de TIC, IDS, tempo médio dos processos e das ações penais, servidoras em chefia), e o endurecimento das faixas do tempo médio em 2027 pode custar mais 25 pontos se o acervo não for reduzido.",
+  "A recuperação desses pontos depende de acompanhamento contínuo ao longo do ciclo. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com responsável por requisito e medições quinzenais dos indicadores — em especial dos que ficaram a menos de 2 p.p. do limiar e dos que mudam de régua em 2027 (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Ações de governabilidade alta, que não dependem do desempenho jurisdicional: aditivar o contrato sem a cláusula de reserva e documentar cada contrato, corrigir a tabela de-para do Codex, recompor o comitê e formalizar o fluxo do IPopRuaJud e retomar as ações do Iper (eventos e capacitação). O pacote, sozinho, leva o tribunal acima do limiar da Prata (85%), sem depender da colocação.",
+  "Ouro": "Itens em que o TRE-TO ficou perto do limiar e cuja correção é conhecida: Ranking da Transparência (98,32%), polo passivo no DataJud (97%) e casos baixados no Codex (96,11%), além da volta do Iper ao patamar de 2025. Com os pacotes Prata e Ouro, o tribunal chegaria a cerca de 88,8%; o Ouro (90%) exige ainda cerca de 15 pontos do pacote Diamante.",
+  "Diamante": "Lacunas estruturais: quadro permanente de TIC (21 de 37), iGov-TIC-JUD, IDS, tempo médio dos processos e das ações penais e proporção de servidoras em chefia. Dependem de decisões da Alta Administração e de ganhos consistentes ao longo de dois ciclos (2027–2028), com início imediato."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma, lida contra o limiar de cada faixa (seção 9.2).",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, inconsistência ou falta de envio implicam perda integral [GOV.09.III].",
+    "Medir o tempo médio dos pendentes líquidos e das ações penais pelas faixas de 2027 e definir metas de redução do acervo [PRO.10.II, PRO.10.IX].",
+    "Primeiro report à Administração, com a pontuação esperada para 2027 e a distância para a Prata pelo limiar (46 pontos) e para o Ouro (107)."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Aditivar o contrato de apoio administrativo sem a cláusula de reserva e preparar um link específico por contrato, com o instrumento e o Termo de Referência [GOV.09.XVI].",
+    "Recompor o comitê do IPopRuaJud e formalizar o fluxo de atendimento [GOV.09.XXIII]; programar eventos de sensibilização e capacitação em questões raciais [GOV.09.XX].",
+    "Corrigir a tabela de-para SCA × MPM e iniciar a conciliação mensal Codex × DataJud dos casos baixados [DAT.12.VII].",
+    "Sanear o CPF/CNPJ das partes do polo passivo no DataJud [DAT.12.I]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Reduzir o tempo médio dos pendentes líquidos a até 100 dias [PRO.10.II] e o das ações penais a até 700 dias [PRO.10.IX].",
+    "Revisar item a item a lista do Ranking da Transparência [TRA.11.I].",
+    "Considerar a proporção de servidoras nas designações para chefia e assessoramento [GOV.09.X].",
+    "Concluir as ações dos incisos V a X do art. 2º do Iper [GOV.09.XX]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Quadro permanente de TIC em 70% do referencial (26 servidores(as)) e plano do iGov-TIC-JUD rumo à excelência [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável para IDS ≥ 60% [GOV.09.III] e tempo médio dos pendentes de até 80 dias [PRO.10.II].",
+    "Ações penais com tempo médio de até 500 dias [PRO.10.IX] e paridade nas funções de chefia e assessoramento [GOV.09.X]."
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,565 @@
+{
+ "tribunal": "TRE-AL",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "63,66%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "6,34 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.V",
+   "item": "d",
+   "rotulo": "Magistrados(as) capacitados(as) em assédio e discriminação",
+   "perda": 10,
+   "apurado": "4,76% (3 de 63 na declaração)",
+   "exigido": "≥ 6,0% (4 de 63)",
+   "margem": "1 magistrado(a)",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.VI",
+   "item": "a",
+   "rotulo": "Listagens de eliminação assinadas",
+   "perda": 20,
+   "apurado": "listagens sem assinatura do titular",
+   "exigido": "assinatura do titular da unidade de seleção",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "c",
+   "rotulo": "Magistradas na alta administração",
+   "perda": 10,
+   "apurado": "0 de 4",
+   "exigido": "≥ 2 de 4",
+   "margem": "2 designações",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em cargos de chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "34,59% das servidoras (46 de 133 chefias)",
+   "exigido": "≥ 40,55% (proporção geral) ou 66 de 133",
+   "margem": "≈ 8 servidoras",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "0% (1 contrato sem a cláusula; link com erro 404)",
+   "exigido": "100% dos contratos vigentes com a cláusula",
+   "margem": "1 contrato",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 20,
+   "apurado": "9,5% (após recurso; formulário fora do prazo)",
+   "exigido": "≥ 30% (+3) · ≥ 50% (+10) · ≥ 90% (20 pts)",
+   "margem": "20,5 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 3,
+    "Ouro": 7,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 20,
+   "apurado": "21,4%",
+   "exigido": "≥ 50% (+5) · ≥ 70% (+10) · ≥ 90% (20 pts)",
+   "margem": "28,6 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIV",
+   "item": "a",
+   "rotulo": "Links para a Corte IDH e a Comissão IDH no portal",
+   "perda": 10,
+   "apurado": "links externos, sem a página do portal",
+   "exigido": "página do portal com os dois links",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.II",
+   "item": null,
+   "rotulo": "Tempo médio dos processos pendentes líquidos",
+   "perda": 45,
+   "apurado": "225,09 dias",
+   "exigido": "≤ 200 dias (+25) · ≤ 150 dias (70 pts)",
+   "margem": "25,09 dias",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 45
+   }
+  },
+  {
+   "req": "2026.PRO.10.IX",
+   "item": "a",
+   "rotulo": "Tempo médio das ações penais",
+   "perda": 10,
+   "apurado": "563 dias",
+   "exigido": "≤ 500 dias",
+   "margem": "63 dias",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 20,
+   "apurado": "25% das unidades",
+   "exigido": "> 30% (+5) · > 80% (20 pts)",
+   "margem": "5 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 15
+   }
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 20,
+   "apurado": "98,32%",
+   "exigido": "100%",
+   "margem": "1,68 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.I",
+   "item": "b2",
+   "rotulo": "Documento válido no polo passivo",
+   "perda": 10,
+   "apurado": "95%",
+   "exigido": "> 98%",
+   "margem": "3 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "item": "c2",
+   "rotulo": "Unidades com documento válido no polo passivo",
+   "perda": 5,
+   "apurado": "78% das unidades",
+   "exigido": "≥ 95% das unidades",
+   "margem": "17 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 10,
+   "apurado": "78,62 (aprimorado)",
+   "exigido": "≥ 90 (excelência)",
+   "margem": "11,38",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "b",
+   "rotulo": "Quadro permanente de TIC",
+   "perda": 30,
+   "apurado": "47,37% (18 de 38)",
+   "exigido": "≥ 70% (≥ 27)",
+   "margem": "9 servidores(as)",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "b",
+   "rotulo": "Aderência de casos baixados Codex × DataJud",
+   "perda": 10,
+   "apurado": "97,36%",
+   "exigido": "≥ 98%",
+   "margem": "0,64 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "IDS de 63,66% no Balanço de ano-base 2025 (68,6% no de 2024), na faixa de 60% a 69,99%, que vale 20 pontos — o mesmo resultado de 2025. A faixa seguinte (70%) vale 30 pontos, e só o IDS de 80% ou mais garante os 50. A dificuldade é comum ao grupo: a média dos pares no requisito é de 47%, e só um dos 11 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço de ano-base 2026, já encerrado: a ação possível agora é garantir o envio completo e consistente pelo PLS-Jud (em 2027, inconsistência ou falta de envio implica perda integral). Para 2028, metas do Plano de Logística Sustentável dirigidas ao IDS ≥ 70%."
+  },
+  "2026.GOV.09.V": {
+   "diag": "Campanha, semana de combate ao assédio e capacitação de chefias (95 de 133, 71,43%, contra 6% exigidos) atendidas; a semana foi pontuada no recurso, parcialmente deferido. No item novo de capacitação de magistrados(as), a declaração informou 3 de 63 (4,76%), abaixo do mínimo de 6% — faltou um(a). Os 12 magistrados(as) capacitados(as) pela Escola Superior da Magistratura de Alagoas só foram indicados(as) no recurso e não puderam ser considerados(as) (art. 16, § 5º). Em 2025 o requisito teve nota máxima.",
+   "acao": "Declaração única, assinada pela Secretaria de Gestão de Pessoas (a certidão de 2026 foi aceita, embora não identificasse os signatários como autoridade competente), com todos(as) os(as) magistrados(as) capacitados(as) com 8 horas-aula ou mais, inclusive no órgão de origem. Em 2027 a base são os(as) magistrados(as) ativos(as) em 30/6/2027, em todos os graus."
+  },
+  "2026.GOV.09.VI": {
+   "diag": "Ambientes físico e virtual de preservação da memória atendidos (10 pontos). O item de eliminação documental (20 pontos) foi perdido porque as listagens de eliminação nº 1 e 2 de 2026 não estavam assinadas pelo titular da unidade responsável pela seleção — havia apenas planilha com o nome do autor. O recurso sustentou que a assinatura não era exigida e foi indeferido; a ata da CPAD juntada no recurso não pôde ser considerada. Em 2025 o requisito teve nota máxima, e os 11 pares obtiveram 30/30 em 2026.",
+   "acao": "Listagens de eliminação assinadas pelo titular da unidade de seleção (e, recomendável, pelo presidente da CPAD), editais publicados entre 1º/8/2026 e 10/5/2027 e conferência do link único com editais, listagens e termos antes do envio."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Os dois itens aplicáveis à Justiça Eleitoral foram zerados. Na alta administração, os quatro cargos eram ocupados por magistrados homens, para um limiar de duas mulheres; em 2025, com uma só designação (de um homem), o critério saiu da base. Nas chefias e assessoramentos, 46 de 133 cargos são de servidoras (34,59% das servidoras, contra 40,55% do conjunto). O item foi pontuado na apuração preliminar e zerado de ofício quando o CNJ excluiu do total geral os 122 servidores(as) requisitados(as) do 1º grau, para todos os TREs.",
+   "acao": "Levar à Presidência, antes das próximas designações, o efeito de cada nomeação no item c (situação em 30/6/2027): duas magistradas entre os quatro cargos recuperam 10 pontos. Nas chefias, cerca de oito designações adicionais de servidoras (54 de 133) atendem o critério e.2."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "O TRE-AL informou um contrato vigente sem cláusula de reserva de vagas e nenhum com a cláusula: indicador de 0%, contra 100% exigidos. O link dos seis contratos com menos de 25 vagas retornou erro 404. Em 2025 o requisito, que media os editais publicados no período, teve nota máxima; em 2026 passou a abranger todos os contratos vigentes, inclusive os anteriores à Res. CNJ 497/2023, que devem ser aditivados. Só 2 dos 8 pares aos quais o requisito se aplica pontuaram.",
+   "acao": "Aditivar o contrato vigente para incluir a reserva de ao menos 5% das vagas, prever a cláusula nos novos contratos e conferir, antes do envio, os links de cada grupo de contratos (situação em 30/6/2027)."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 9,5% após recurso (8,7% na apuração preliminar), abaixo da faixa mínima de 30%; em 2025 foram 39% e 7,83 pontos. O formulário com a documentação comprobatória foi enviado em 14/7/2026, depois do prazo de 1º a 10 de julho, e os incisos VII a X do art. 2º — entre eles os eventos de sensibilização e a capacitação — não pontuaram. O recurso foi indeferido. Pela regra de faixas de 2026, o resultado de 2025 valeria 3 pontos.",
+   "acao": "Enviar o formulário do Iper dentro do prazo da portaria, com conferência prévia, e realizar e documentar a capacitação em letramento racial e os eventos de sensibilização. Alvo: Iper ≥ 30% em 2027 e ≥ 50% em 2028."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. IPopRuaJud de 21,4% (maturidade baixa), abaixo da faixa mínima de 50%. O comitê não tem juiz(a) de 1º grau, desembargador(a) ou juiz(a) auxiliar da presidência, nem dois setores do tribunal; não foi informada capacitação; o fluxo atende 2 dos 8 requisitos; e não houve demonstração do marcador processual de população em situação de rua. Seis dos 11 pares obtiveram a nota máxima.",
+   "acao": "Recompor o comitê (participação multinível e multissetorial), realizar capacitação de 12 horas com visita in loco, formalizar o fluxo de atendimento (alíneas a a h do art. 7º, III) e documentar o marcador processual; período de 1º/6/2026 a 30/6/2027."
+  },
+  "2026.GOV.09.XXIV": {
+   "diag": "Requisito novo em 2026. O formulário trouxe os endereços externos da Corte IDH e de seu repositório, e não a página do portal do TRE-AL, o que impediu a verificação. O recurso alegou equívoco formal — os acessos estariam no portal desde 22/4/2026 — e foi indeferido por configurar retificação (art. 16, § 5º). Dez dos 11 pares pontuaram.",
+   "acao": "Informar no formulário o endereço da página do portal do TRE-AL que dá acesso aos sítios da Corte IDH e da Comissão IDH, com conferência prévia (situação em 30/6/2027)."
+  },
+  "2026.PRO.10.II": {
+   "diag": "Tempo médio dos pendentes líquidos de 225,09 dias (227,15 em 2025), na faixa de 201 a 300 dias, que vale 25 de 70 pontos. A perda subiu de 30 para 45 pontos porque o máximo passou de 50 para 70, com resultado estável. Para a faixa seguinte (até 200 dias, 50 pontos), faltaram 25 dias.",
+   "acao": "Em 2027 as faixas da Justiça Eleitoral ficam mais rígidas (até 80 dias = 70; 81 a 100 = 50; 101 a 200 = 25): mantido o tempo atual, o requisito seria zerado. Prioridade: plano por unidade, com esforço concentrado nos processos mais antigos, para ficar em 200 dias ou menos em 30/6/2027."
+  },
+  "2026.PRO.10.IX": {
+   "diag": "Tempo médio das ações penais de 563 dias (642 em 2025): melhora de 79 dias, mas a regra de 2026 passou a exigir até 500 dias para os 20 pontos (antes, até 700). Na faixa de 501 a 700 dias, o tribunal obteve 10 pontos. Sete dos 11 pares tiveram nota máxima.",
+   "acao": "Mantido o ritmo de redução de 2026, o limiar de 500 dias é alcançável até 30/6/2027; reforçar com pauta concentrada das ações penais mais antigas e acompanhamento mensal do tempo médio."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 1º grau, o item teve nota máxima (30 pontos, contra 10 em 2025, quando só 35,71% das unidades atingiam IAD acima de 100%). No 2º grau, que teve nota máxima em 2025, apenas 25% das unidades atingiram IAD de 100% ou mais, abaixo da faixa mínima (mais de 30%), e o item foi zerado. O total do requisito repetiu os 30 pontos de 2025.",
+   "acao": "Acompanhar mensalmente o IAD de cada unidade de 2º grau, com prioridade de julgamento onde os baixados ficam abaixo dos casos novos. Em 2027 a Justiça Eleitoral passa a contar também as unidades com IAD ≥ 90% e taxa de congestionamento líquida abaixo de 25%."
+  },
+  "2026.TRA.11.I": {
+   "diag": "Ranking da Transparência de 98,32% (95,8% em 2025): a faixa de 95% a 99,99% vale 80 pontos, e só o atendimento integral (100%) vale 100. Faltaram 1,68 p.p.; 4 dos 11 pares chegaram à nota máxima.",
+   "acao": "Revisão item a item da lista do Ranking antes da avaliação de 2027, com responsável por item; os itens não atendidos em 2026 são a primeira prioridade."
+  },
+  "2026.DAT.12.I": {
+   "diag": "Nota máxima em 2025 (142/142). Em 2026, o único item perdido foi o documento (CPF/CNPJ) válido no polo passivo: 95% dos processos, contra mais de 98% exigidos — limiar que em 2025 era de 95%. Dez dos 11 pares obtiveram a nota máxima.",
+   "acao": "Saneamento do documento das partes do polo passivo no estoque desde 2020 e validação obrigatória no cadastro, com relatório mensal por unidade; dados de 2027 enviados até 15/7/2027."
+  },
+  "2026.DAT.12.III": {
+   "diag": "Classes, assuntos e documento do polo ativo atendidos por unidade. No polo passivo, 78% das unidades têm mais de 98% dos processos com documento válido, contra 95% exigidos (em 2025, 88% das unidades acima de 95%). Mesma perda de 5 pontos de 2025.",
+   "acao": "Ranking interno das unidades pelo documento do polo passivo, com meta de 98% por unidade, integrado ao saneamento do DataJud."
+  },
+  "2026.DAT.12.V": {
+   "diag": "iGov-TIC-JUD de 78,62 (aprimorado; 79,63 em 2025), que vale 20 de 30 pontos. O quadro permanente de TIC tem 18 servidores(as) efetivos(as) da especialidade lotados(as) na área de TIC para um referencial de 38 (47,37%), abaixo dos 70% exigidos; em 2025 eram 17 (44,74%). O recurso, que pedia a contagem de 29 servidores(as) com atuação exclusiva em TIC, foi indeferido. Sete dos 11 pares obtiveram 60/60.",
+   "acao": "Plano para chegar a 27 servidores(as) efetivos(as) da especialidade de TIC lotados(as) na área de TIC (70% de 38) até 15/9/2027 ou no ciclo 2028; a faixa de excelência do iGov (≥ 90) acrescenta 10 pontos."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Nota máxima em 2025 (80/80). Em 2026, casos novos (99,34%), correlação de órgãos, classes e assuntos atendidos; a aderência de casos baixados ficou em 97,36%, 0,64 p.p. abaixo dos 98% que passaram a valer 25 pontos (em 2025 a faixa máxima ia de 95% a 105%). Latência e download não se aplicam à Justiça Eleitoral. Seis dos 11 pares tiveram nota máxima.",
+   "acao": "Conciliação mensal Codex × DataJud dos casos baixados do 1º grau, com correção das divergências; período de 1º/1 a 30/6/2027."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.IV": "Todas as Metas Nacionais cumpridas em 2026, depois da perda de 10 pontos em 2025 (Meta 4 com 80,65%).",
+  "2026.DAT.12.VIII": "Nota máxima em 2026; em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Nota máxima em 2026; em 2027 o requisito passa de 20 para 55 pontos, o que aumenta o peso de mantê-la."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Garantir o envio integral ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 70% em 2028.",
+  "2026.GOV.09.V|d": "Declaração com todos(as) os(as) magistrados(as) capacitados(as), inclusive na origem, no prazo.",
+  "2026.GOV.09.VI|a": "Listagens de eliminação assinadas pelo titular da unidade de seleção; conferir o link único.",
+  "2026.GOV.09.X|c": "Ao menos 2 magistradas entre os 4 cargos da alta administração em 30/6/2027.",
+  "2026.GOV.09.X|e": "Cerca de 8 servidoras a mais em chefia ou assessoramento (54 de 133).",
+  "2026.GOV.09.XVI": "Aditivar o contrato sem cláusula de reserva de vagas e corrigir os links dos contratos.",
+  "2026.GOV.09.XX": "Enviar o formulário do Iper no prazo; letramento racial e eventos de sensibilização.",
+  "2026.GOV.09.XXIII": "Recompor o comitê, capacitar (12 h, com visita in loco) e formalizar o fluxo de atendimento.",
+  "2026.GOV.09.XXIV|a": "Informar a página do portal do TRE-AL com os links da Corte IDH e da Comissão IDH.",
+  "2026.PRO.10.II": "Ficar em 200 dias ou menos em 30/6/2027; acima disso, o requisito é zerado em 2027.",
+  "2026.PRO.10.IX|a": "Pauta concentrada das ações penais mais antigas para ficar abaixo de 500 dias.",
+  "2026.PRO.10.XI|b": "Acompanhar mensalmente o IAD de cada unidade de 2º grau.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item.",
+  "2026.DAT.12.I|b2": "Saneamento e validação obrigatória do CPF/CNPJ do polo passivo.",
+  "2026.DAT.12.III|c2": "Ranking por unidade do documento do polo passivo (meta de 98%).",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90).",
+  "2026.DAT.12.V|b": "Chegar a 27 servidores(as) efetivos(as) de TIC (70% do referencial de 38).",
+  "2026.DAT.12.VII|b": "Conciliação mensal Codex × DataJud dos casos baixados."
+ },
+ "delta_causa": {
+  "2026.GOV.09.V": [
+   [
+    "novo",
+    10
+   ]
+  ],
+  "2026.GOV.09.VI": [
+   [
+    "doc",
+    20
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.GOV.09.XVI": [
+   [
+    "regra",
+    20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    4.83
+   ],
+   [
+    "doc",
+    3
+   ]
+  ],
+  "2026.PRO.10.II": [
+   [
+    "regra",
+    15
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.PRO.10.IX": [
+   [
+    "regra",
+    10
+   ]
+  ],
+  "2026.DAT.12.I": [
+   [
+    "regra",
+    10
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "regra",
+    10
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XVI",
+   "mudou": "Reserva de vagas para mulheres em situação de vulnerabilidade: a base passou dos editais publicados no período para todos os contratos vigentes, inclusive os anteriores (a aditivar)",
+   "antes": "20/20",
+   "depois": "0% (1 contrato sem a cláusula) → 0 pts",
+   "efeito": -20
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "mudou": "IPopRuaJud: requisito novo (20 pts), com pontos a partir de 50%",
+   "antes": "—",
+   "depois": "21,4% → 0 pts",
+   "efeito": -20
+  },
+  {
+   "req": "2026.PRO.10.II",
+   "mudou": "Tempo médio dos pendentes: máximo passou de 50 para 70 pts (201 a 300 dias = 25)",
+   "antes": "227 dias → 20/50",
+   "depois": "225 dias → 25/70",
+   "efeito": -15
+  },
+  {
+   "req": "2026.GOV.09.V",
+   "mudou": "Assédio: item novo de capacitação de ao menos 6% dos(as) magistrados(as) (10 pts)",
+   "antes": "—",
+   "depois": "4,76% (3 de 63) → 0 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.GOV.09.XXIV",
+   "mudou": "SIDH: requisito novo (10 pts), com links para a Corte IDH e a Comissão IDH no portal",
+   "antes": "—",
+   "depois": "links externos → 0 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.PRO.10.IX",
+   "mudou": "Ações penais: 20 pts passaram a exigir até 500 dias (antes, até 700)",
+   "antes": "642 dias → 20 pts",
+   "depois": "563 dias → 10 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.DAT.12.I",
+   "mudou": "DataJud: documento válido no polo passivo passou a exigir mais de 98% dos processos (antes, mais de 95%)",
+   "antes": "142/142",
+   "depois": "95% → 0 de 10 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "mudou": "Aderência Codex × DataJud: 25 pts passaram a exigir ≥ 98% (antes, 95% a 105%)",
+   "antes": "80/80",
+   "depois": "97,36% (baixados) → 15 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: pontuação por faixas, sem pontos abaixo de 30% (antes, proporcional ao índice)",
+   "antes": "39% → 7,83 pts",
+   "depois": "9,5% → 0 pts",
+   "efeito": -4.83
+  }
+ ],
+ "mudancas_nota": "Parte das perdas de 2026 não decorre de regra nova: as listagens de eliminação sem assinatura do titular (20 pontos) e o formulário do Iper enviado fora do prazo atingiram requisitos que o TRE-AL cumpria ou pontuava em 2025, e a designação de quatro magistrados homens para a alta administração zerou o item de paridade (10).",
+ "trajetoria": "O TRE-AL obteve selo em todas as edições de 2020 a 2025: Ouro em 2020, Diamante em 2021 e Prata de 2022 a 2025. A pontuação ficou entre 79,36% e 87,27% e se manteve entre 86,13% e 87,23% de 2023 a 2025, mas a colocação caiu — de 3º entre os 27 TREs em 2021 para 20º em 2023 e, na comparação por porte iniciada em 2024, 9º de 11 e 8º de 12 —, sinal de que os pares avançaram mais rápido. Em 2026, o resultado caiu para 74,38%, o menor da série, com o 11º lugar entre 12 e o primeiro ano sem selo.",
+ "mensagens": [
+  [
+   "A Prata está a 66 pontos pela colocação e a 129 pelo limiar.",
+   "Com 900 de 1.210 pontos (74,38%), o TRE-AL ficou em 11º de 12 no pequeno porte, sem selo pela primeira vez na série. A Prata exige superar o 9º colocado (TRE-ES, 79,83%) ou passar de 85% (1.029 pontos)."
+  ],
+  [
+   "A queda de 11,75 p.p. sobre 2025 se concentrou em Governança.",
+   "O eixo passou de 87,1% para 55,2% dos pontos, contra 78,2% da média dos pares, e responde por 150 dos 310 pontos não obtidos. A Transparência se manteve em 85,7%, acima da média dos pares (77,9%)."
+  ],
+  [
+   "Regras novas e mais rígidas explicam 110 dos 133 pontos a mais de perda.",
+   "Contratos vigentes com reserva de vagas (20), IPopRuaJud (20), tempo médio dos pendentes (15), SIDH, capacitação de magistrados(as) em assédio, ações penais, DataJud e Codex (10 cada) e faixas do Iper (4,83)."
+  ],
+  [
+   "Falhas de forma e de prazo da evidência custaram 60 pontos.",
+   "Listagens de eliminação sem assinatura do titular (20), formulário do Iper enviado em 14/7/2026, após o prazo (20 no requisito), magistrados(as) capacitados(as) na origem fora da declaração (10) e links externos no lugar da página do portal (10)."
+  ],
+  [
+   "Quatro itens ficaram a uma margem mínima do limiar.",
+   "Aderência de casos baixados ao Codex (0,64 p.p.), Ranking da Transparência (1,68 p.p.), documento do polo passivo no DataJud (3 p.p.) e um(a) magistrado(a) na capacitação em assédio: 50 pontos."
+  ],
+  [
+   "O tempo médio dos processos é o maior risco para 2027.",
+   "Com 225 dias, o TRE-AL obteve 25 de 70 pontos; em 2027 as faixas da Justiça Eleitoral passam a até 80 dias (70), 81 a 100 (50) e 101 a 200 (25). Sem chegar a 200 dias ou menos em 30/6/2027, o requisito será zerado."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-AL obteve 900 de 1.210 pontos (74,38%) e ficou em 11º entre os 12 tribunais regionais eleitorais de pequeno porte, sem selo pela primeira vez desde 2020. A Prata exigia passar de 85% (mais 129 pontos) ou alcançar a 9ª colocação com ao menos 60% — superar o TRE-ES (79,83%), a 66 pontos de distância.",
+  "Frente a 2025 (86,13%, Prata), a queda de 11,75 p.p. veio sobretudo de Governança, que passou de 87,1% para 55,2% dos pontos. Dos cerca de 133 pontos a mais de perda, 110 decorrem de regras novas ou mais rígidas: contratos vigentes com reserva de vagas, tempo médio dos pendentes, ações penais, aderência ao Codex, documento do polo passivo no DataJud, faixas do Iper, capacitação de magistrados(as) em assédio e os requisitos novos de IPopRuaJud e SIDH. Outros 23 pontos vêm de falhas de evidência em requisitos que o tribunal cumpria — listagens de eliminação sem assinatura e formulário do Iper fora do prazo — e 10 da designação de quatro magistrados homens para a alta administração; o cumprimento de todas as Metas Nacionais devolveu 10 pontos.",
+  "Frente aos pares de pequeno porte, a maior distância está em Governança (55,2% contra 78,2% da média), seguida de Produtividade (72,2% contra 90,6%) e Dados e Tecnologia (86,0% contra 94,9%); em Transparência o TRE-AL ficou acima da média (85,7% contra 77,9%). Em gestão documental os 11 pares obtiveram a nota máxima, e no SIDH, no DataJud e no IAD por unidade, 10 dos 11. As lacunas comuns ao grupo são o IDS (média de 47%) e a reserva de vagas nos contratos (2 de 8 pares pontuaram).",
+  "Dos 310 pontos não obtidos, 73 são recuperáveis no curto prazo com comprovação, capacitação e atos administrativos (pacote Prata), o que levaria o TRE-AL a 80,4%, acima do 9º colocado de 2026. Outros 62 dependem de quase acertos de desempenho e de correções conhecidas de dados (pacote Ouro); os dois pacotes somam 135 pontos e levariam o tribunal a cerca de 85,5%, pouco acima do limiar da Prata. Os 175 pontos restantes (pacote Diamante) são estruturais — tempo médio dos processos, quadro permanente de TIC, IDS, paridade de gênero e IAD do 2º grau. Há um risco fora dessa conta: com as faixas de 2027, o tempo médio atual zeraria o requisito de tempo médio, com perda adicional de 25 pontos.",
+  "A recuperação depende de acompanhamento contínuo ao longo do ciclo, e não apenas no envio. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, checklist de comprovação e de prazos e medições quinzenais dos indicadores contra o limiar (seção 9.2): assinaturas ausentes, formulários fora do prazo e margens mínimas, que custaram dezenas de pontos em 2026, são exatamente o que esse acompanhamento detecta a tempo."
+ ],
+ "pacotes": {
+  "Prata": "Itens de governabilidade alta, que dependem da forma e do prazo da evidência e de atos administrativos: listagens de eliminação assinadas, formulário do Iper no prazo, declaração com todos(as) os(as) magistrados(as) capacitados(as), página do portal com os links da Corte IDH e da Comissão IDH, aditivo de reserva de vagas no contrato vigente e recomposição do comitê do IPopRuaJud. São 73 pontos — o bastante para superar o 9º colocado de 2026, mas não o limiar de 85%.",
+  "Ouro": "Quase acertos de desempenho e correções conhecidas de dados: aderência de casos baixados ao Codex (0,64 p.p.), Ranking da Transparência (1,68 p.p.), documento do polo passivo no DataJud (3 p.p.), tempo médio das ações penais, IAD do 2º grau e Iper na faixa de 50%. Somado ao pacote Prata, leva o TRE-AL a cerca de 85,5%, pouco acima do limiar da Prata.",
+  "Diamante": "Lacunas estruturais: tempo médio dos processos pendentes (com faixas bem mais rígidas em 2027), quadro permanente de TIC e iGov-TIC-JUD, IDS, paridade de gênero na alta administração e nas chefias, IAD do 2º grau e saneamento por unidade. São 175 pontos, com horizonte de mais de um ciclo; o Ouro (90%) exige converter ao menos 55 deles além dos pacotes Prata e Ouro."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027, com responsável por requisito, checklist de comprovação e de prazos e medição quinzenal dos indicadores contra o limiar (seção 9.2).",
+    "Conferir o envio completo e consistente dos dados do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud [GOV.09.III].",
+    "Aditivar o contrato vigente sem cláusula de reserva de vagas e corrigir os links dos contratos [GOV.09.XVI]; publicar e registrar a página do portal com os links da Corte IDH e da Comissão IDH [GOV.09.XXIV].",
+    "Medir o tempo médio dos pendentes por unidade já com as faixas de 2027 (até 200 dias para 25 pontos) e definir metas mensais [PRO.10.II]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Revisar o fluxo das listagens de eliminação, com assinatura do titular da unidade de seleção, antes dos editais de 2027 [GOV.09.VI].",
+    "Recompor o comitê do IPopRuaJud, realizar a capacitação de 12 horas com visita in loco e formalizar o fluxo de atendimento [GOV.09.XXIII].",
+    "Programar a capacitação de magistrados(as) em assédio, reunindo as capacitações feitas na origem [GOV.09.V], e as ações de letramento racial e sensibilização [GOV.09.XX].",
+    "Iniciar o saneamento do documento do polo passivo e a conciliação Codex × DataJud dos casos baixados [DAT.12.I, DAT.12.III, DAT.12.VII]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Reduzir o tempo médio dos pendentes para 200 dias ou menos [PRO.10.II] e o das ações penais para 500 dias ou menos [PRO.10.IX].",
+    "Acompanhar mensalmente o IAD das unidades de 2º grau [PRO.10.XI] e revisar item a item a lista do Ranking da Transparência [TRA.11.I].",
+    "Considerar a paridade de gênero nas designações para a alta administração e para as chefias, com referência na situação de 30/6/2027 [GOV.09.X].",
+    "Preparar a documentação do Iper para envio dentro do prazo da portaria (em 2026, de 1º a 10 de julho) [GOV.09.XX]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Plano de composição do quadro permanente de TIC (27 servidores(as) efetivos(as) da especialidade para o referencial de 38) e de elevação do iGov-TIC-JUD à faixa de excelência [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS ≥ 70% [GOV.09.III] e política de paridade nas chefias [GOV.09.X].",
+    "Programa plurianual de redução do tempo médio dos processos rumo às faixas de 2027 (até 100 dias para 50 pontos) [PRO.10.II]."
+   ]
+  ]
+ ]
+}

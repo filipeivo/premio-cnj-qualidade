@@ -1,0 +1,278 @@
+{
+ "tribunal": "TRE-RN",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 20,
+   "apurado": "71,18%",
+   "exigido": "≥ 75% (+10) · ≥ 80% (50 pts)",
+   "margem": "3,82 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {"Ouro": 10, "Diamante": 10}
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em cargos de chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "26,51% das servidoras (44 de 120 funções)",
+   "exigido": "≥ 31,91% (e.2) ou ≥ 60 de 120 (e.1)",
+   "margem": "5,4 p.p. (≈ 9 servidoras)",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {"Diamante": 10}
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "1 contrato com cláusula e 21 com menos de 25 vagas, com link genérico",
+   "exigido": "link que identifique cada contrato contado",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {"Prata": 20}
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "61,9% (após reprocessamento)",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "8,1 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {"Ouro": 5, "Diamante": 5}
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 10,
+   "apurado": "71,4% (após recurso)",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "18,6 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {"Prata": 10}
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "item": "c2",
+   "rotulo": "Unidades com documento válido no polo passivo",
+   "perda": 5,
+   "apurado": "90% das unidades",
+   "exigido": "≥ 95% das unidades",
+   "margem": "5 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {"Ouro": 5},
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "b",
+   "rotulo": "Quadro permanente de TIC",
+   "perda": 30,
+   "apurado": "56,1% (23 de 41)",
+   "exigido": "≥ 70% (≥ 29 de 41)",
+   "margem": "6 servidores(as)",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {"Diamante": 30}
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "b",
+   "rotulo": "Aderência de casos baixados Codex × DataJud",
+   "perda": 10,
+   "apurado": "97,32%",
+   "exigido": "≥ 98% (25 pts)",
+   "margem": "0,68 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {"Ouro": 10},
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS do ano de 2025 foi de 71,18% e rendeu 30 pontos, pela faixa de 70% a 74,99%; faltaram 3,82 p.p. para a faixa de 75%, que vale 40. No Prêmio 2025, o IDS de 2024 (77,5%) havia rendido 40 pontos: a queda de 6,32 p.p. custou 10. Mesmo assim, o TRE-RN ficou acima da média dos pares no requisito (60% contra 42%), e nenhum dos 8 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano-base 2026, que se encerra em dezembro: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também passa a implicar perda integral, e retificações após a data de referência do Balanço não são aceitas. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, para voltar ao patamar de 2024 (77,5%) e avançar rumo a 80%."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Dos dois itens aplicáveis à Justiça Eleitoral, o da alta administração foi atendido (2 magistradas e 2 magistrados). Nas chefias e assessoramentos há 44 servidoras e 76 servidores: as servidoras com chefia são 26,51% do total de servidoras, abaixo da proporção geral de 31,91%, e a paridade exigiria 60 das 120 funções. O item pontuou na avaliação preliminar, mas o CNJ reprocessou o critério de ofício para todos os TREs, excluindo do total geral 164 servidores(as) requisitados(as) do 1º grau (376 em vez de 540), e a pontuação caiu de 10 para 0. Em 2025 o requisito também teve 10/20, com perda no mesmo item.",
+   "acao": "Considerar o critério nas designações para chefia e assessoramento até 30/6/2027: na base de 2026, 53 servidoras entre as 120 funções (hoje 44) atenderiam ao critério e.2. Conferir o cálculo no MPM com a exclusão dos(as) requisitados(as) do 1º grau."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "O TRE-RN informou 1 contrato vigente com cláusula de reserva de vagas, nenhum sem a cláusula e 21 com menos de 25 vagas — indicador declarado de 100%. A pontuação foi zerada porque o link remetia à página geral de contratos e aditivos, sem identificar os 21 contratos. O recurso, com um passo a passo de consulta por filtro, foi indeferido: o procedimento não constava do formulário, o filtro não mostra vigência nem número de postos, e documentos juntados no recurso não são considerados. Em 2025 o requisito teve nota máxima; em 2026, 6 dos 8 pares a obtiveram.",
+   "acao": "Publicar página própria com um link para cada contrato contabilizado em cada grupo (com cláusula, sem cláusula e com menos de 25 vagas) e conferir a correspondência entre quantidades e arquivos antes do envio; contam os contratos vigentes em 30/6/2027."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 61,9% após o reprocessamento de ofício feito pelo CNJ para todos os TREs (56,5% na avaliação preliminar), na faixa de 50% a 69,9%, que vale 10 pontos; a faixa de 70% vale 15. No índice, o art. 2º, V não pontuou porque o tribunal não apresentou os links dos atos constitutivos dos coletivos, e o art. 2º, VI também ficou sem pontos; na sensibilização, só 1 evento foi aceito (os demais eram serviços itinerantes ordinários ou organizados por outro tribunal); na capacitação, apenas 2 magistrados(as) (2,86%), sem pontuação. Em 2025, com Iper de 65%, o tribunal obteve 13,04 pontos.",
+   "acao": "Enviar os links dos atos constitutivos dos coletivos (art. 2º, V), promover eventos próprios de sensibilização sobre questões raciais e capacitar magistrados(as) na temática, com registro no MPM. Alvo: Iper ≥ 70% em 2027; a faixa de 90% é horizonte mais longo."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. O recurso foi parcialmente deferido: com as deliberações excepcionais da Comissão sobre as dimensões multinível, multissetorial e interinstitucional do comitê, o IPopRuaJud passou de 35,7% para 71,4% e a pontuação de 0 para 10. A capacitação ficou zerada — a participação no Encontro Nacional PopRuaJud não equivale a capacitação, e o curso a distância não teve visita in loco —, e o tribunal informou não possuir fluxo de trabalho colaborativo permanente e em rede. Faltam 18,6 p.p. para a faixa de 90%, que vale 20 pontos; 4 dos 8 pares obtiveram a nota máxima.",
+   "acao": "Realizar capacitação de no mínimo 12 horas com visita in loco, para magistrados(as) e servidores(as), e formalizar o fluxo de trabalho colaborativo em rede; o período de 2027 já corre desde 1º/6/2026. Como a aferição de 2026 foi excepcional, incluir no comitê desembargador(a) ou juiz(a) auxiliar da presidência e servidores(as) de dois setores, e completar a composição mínima do art. 36-A, § 3º, da Res. CNJ 425/2021, como recomendou a Comissão."
+  },
+  "2026.DAT.12.III": {
+   "diag": "Classes, assuntos e documento do polo ativo atendidos por unidade. No polo passivo, 90% das unidades têm mais de 98% dos processos com documento válido, contra 95% das unidades exigidas — 5 p.p. abaixo. Em 2025 a proporção também era de 90% das unidades, com limiar de 95% dos processos por unidade: mesma perda de 5 pontos. Sete dos 8 pares obtiveram a nota máxima.",
+   "acao": "Saneamento do documento (CPF/CNPJ) do polo passivo nas unidades abaixo de 98%, com relatório por unidade e correção do estoque de processos desde 2020 antes do envio ao DataJud de 15/7/2027."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O índice de governança de TIC subiu de 85,97 (aprimorado) para 94,03 (excelência) e passou a render 30 pontos. A perda de 30 pontos está no quadro permanente: 23 servidores(as) efetivos(as) de TIC para um referencial de 41 (56,1%), contra 70% exigidos em 2026. Em 2025 eram 25 (60,98%), acima do mínimo de 60% então vigente; a régua mais alta bastaria para a perda, mas, com 23, o item também seria perdido pela regra de 2025. Cinco dos 8 pares obtiveram 60/60.",
+   "acao": "Plano para chegar a ao menos 29 servidores(as) efetivos(as) de TIC até 15/9/2027 (provimento ou relotação de servidores(as) da especialidade), preservando a faixa de excelência do iGov-TIC-JUD."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Nota máxima em 2025 (80/80). Em 2026, casos novos (99,75%), correlação de órgãos (99,76%), classes (99,96%) e assuntos (99,05%) atendidos; a aderência de casos baixados ficou em 97,32%, 0,68 p.p. abaixo dos 98% que passaram a valer 25 pontos (em 2025, com 97,54%, o item teve a nota máxima, cuja faixa ia de 95% a 105%). Latência e download, citados no comentário com 0 ponto, não integram a pontuação do TRE-RN (máximo de 80 pontos nos itens a a e). Seis dos 8 pares tiveram nota máxima.",
+   "acao": "Conciliação mensal Codex × DataJud dos casos baixados do 1º grau, com correção das divergências; período de 1º/1 a 30/6/2027."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.II": "Nota máxima (70/70), com tempo médio de 80,7 dias, abaixo de 150. Em 2025, 154,9 dias renderam 35 de 50 pontos.",
+  "2026.PRO.10.IV": "As quatro Metas Nacionais com pontuação máxima (50/60 em 2025, quando a Meta 4 ficou em 27,03%). Cada meta é tudo ou nada, e a Meta 9 ficou exatamente em 100% em 2025 e em 2026.",
+  "2026.PRO.10.IX": "Nota máxima, com tempo médio de 371 dias nas ações penais (793 dias e 10 pontos em 2025).",
+  "2026.PRO.10.XI": "Nota máxima (40/50 em 2025): 95% das unidades de 1º grau (55% em 2025) e 100% das de 2º grau com IAD adequado. Em 2027 muda a fórmula do IAD, e a Justiça Eleitoral passa a admitir IAD de 90% com taxa de congestionamento líquida abaixo de 25%.",
+  "2026.TRA.11.I": "100% no Ranking da Transparência (96,8% e 80 pontos em 2025); 5 dos 8 pares obtiveram a nota máxima.",
+  "2026.DAT.12.VIII": "Nota máxima, com 10 PIDs de nível 2; em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Nota máxima após recurso deferido: o CPF no BNMP passou de 57,14% para 100% com a correção de erro material no cálculo da média mensal. Em 2027 o requisito passa de 20 para 55 pontos: é o maior acréscimo de peso entre os requisitos do tribunal.",
+  "2026.DAT.12.XI": "Desconsiderado em 2026 para todos os TREs, após recurso do TRE-RN: a integração ao DJEN, conduzida pelo TSE, não estava disponível em produção na Justiça Eleitoral. Em 2027 o requisito vale 20 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 75%.",
+  "2026.GOV.09.X|e": "Designações que levem as servidoras de 44 a ao menos 53 das 120 chefias e assessoramentos.",
+  "2026.GOV.09.XVI": "Página com um link por contrato contabilizado em cada grupo; conferir quantidades × arquivos.",
+  "2026.GOV.09.XX": "Links dos atos dos coletivos, eventos próprios de sensibilização e capacitação racial de magistrados(as).",
+  "2026.GOV.09.XXIII": "Capacitação de 12 h com visita in loco, fluxo em rede e comitê recomposto.",
+  "2026.DAT.12.III|c2": "Saneamento do documento do polo passivo nas unidades abaixo de 98%.",
+  "2026.DAT.12.V|b": "Chegar a 29 servidores(as) efetivos(as) de TIC até 15/9/2027 (hoje 23).",
+  "2026.DAT.12.VII|b": "Conciliação mensal Codex × DataJud dos casos baixados (alvo ≥ 98%)."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [["piora", 10]],
+  "2026.GOV.09.XVI": [["doc", 20]],
+  "2026.GOV.09.XX": [["regra", 3.04]],
+  "2026.GOV.09.XXIII": [["novo", 10]],
+  "2026.PRO.10.II": [["melhora", -15]],
+  "2026.PRO.10.IV": [["melhora", -10]],
+  "2026.PRO.10.IX": [["melhora", -10]],
+  "2026.PRO.10.XI": [["melhora", -10]],
+  "2026.TRA.11.I": [["melhora", -20]],
+  "2026.DAT.12.V": [["regra", 30], ["melhora", -10]],
+  "2026.DAT.12.VII": [["regra", 10]]
+ },
+ "mudancas": [
+  {
+   "req": "2026.DAT.12.V",
+   "mudou": "Quadro permanente de TIC: mínimo passou de 60% para 70% do referencial da ENTIC-JUD",
+   "antes": "60,98% (25 de 41) → 30 pts",
+   "depois": "56,1% (23 de 41) → 0 pts",
+   "efeito": -30
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "mudou": "Aderência Codex × DataJud: 25 pts passaram a exigir ≥ 98% (antes, 95% a 105%)",
+   "antes": "97,54% (baixados) → 25 pts",
+   "depois": "97,32% (baixados) → 15 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "mudou": "Requisito novo: IPopRuaJud (20 pts), com 10 pts de 70% a 89,9% e nota máxima só a partir de 90%",
+   "antes": "—",
+   "depois": "71,4% → 10 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: pontuação por faixas (50,0% a 69,9% = 10 pts)",
+   "antes": "65% → 13,04 pts",
+   "depois": "61,9% → 10 pts",
+   "efeito": -3.04
+  }
+ ],
+ "mudancas_nota": "Duas perdas de 2026 não decorrem de regra nova: a reserva de vagas nos contratos, com nota máxima em 2025, foi perdida pelo link genérico (20 pontos), e o IDS caiu de 77,5% para 71,18% (10 pontos); no quadro de TIC, a queda de 25 para 23 servidores(as) também teria custado o item pela regra de 2025.",
+ "trajetoria": "O TRE-RN obteve o Ouro em 2020 (78,14%, 7º de 27 TREs) e a Prata em 2021 (80,40%, 17º), e ficou sem selo em 2022 (68,62%, 25º) e em 2023 (85,51%, 23º). Desde 2024, já na comparação por porte, mantém o Ouro com pontuação acima de 90%: 92,68% em 2024 (4º de 10, médio porte), 91,69% em 2025 (7º de 12, pequeno porte) e 90,50% em 2026 (7º de 9, médio porte). A pontuação recua cerca de 1 p.p. por edição desde 2024, enquanto seis dos oito pares de 2026 ficaram acima de 93% e três deles receberam o Diamante.",
+ "mensagens": [
+  [
+   "O Ouro veio com 5 pontos de folga; o Diamante ficou a 55.",
+   "Com 1.095 de 1.210 pontos (90,50%), o TRE-RN ficou em 7º entre os 9 TREs de médio porte e manteve o Ouro pelo limiar de 90% (1.090 pontos): seis pontos a menos levariam à Prata. O Diamante exigia 1.150 pontos (acima de 95%), 55 a mais — quase todo o potencial dos pacotes Prata e Ouro (60)."
+  ],
+  [
+   "Produtividade e Transparência chegaram a 100%.",
+   "Os dois eixos não tiveram perda (83,9% e 85,7% em 2025), contra médias dos pares de 92,4% e 80,4%. Tempo médio dos pendentes, Metas Nacionais, ações penais, IAD das unidades e Ranking da Transparência devolveram 65 pontos frente a 2025."
+  ],
+  [
+   "Toda a perda está em Governança e em Dados e Tecnologia.",
+   "Dos 115 pontos não obtidos, 70 estão em Governança (79,1%, contra 93,5% em 2025 e média dos pares de 77,9%) e 45 em Dados e Tecnologia (90,3%, contra 96,7% em 2025 e 95,9% dos pares)."
+  ],
+  [
+   "O quadro de TIC é a maior perda isolada.",
+   "Com 23 servidores(as) efetivos(as) de TIC para um referencial de 41 (56,1%), o item perdeu 30 pontos: o mínimo subiu de 60% para 70% (29 servidores(as)), e o quadro caiu de 25 para 23. O índice de governança de TIC, ao contrário, chegou à excelência (94,03)."
+  ],
+  [
+   "Trinta pontos dependem de evidência e de capacitação.",
+   "O link genérico, que não identificava os 21 contratos com menos de 25 vagas, zerou a reserva de vagas (20 pontos; recurso indeferido), e o IPopRuaJud ficou em 71,4% sem capacitação válida e sem fluxo de trabalho em rede (10 pontos)."
+  ],
+  [
+   "Dois quase acertos de dados valem 15 pontos.",
+   "A aderência dos casos baixados Codex × DataJud ficou em 97,32% (limiar de 98%; em 2025, 97,54% valiam a nota máxima), e 90% das unidades tinham documento válido no polo passivo (limiar de 95%)."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-RN manteve o selo Ouro em 2026, com 1.095 de 1.210 pontos (90,50%), apenas 5 pontos acima do limiar de 90% (1.090). Ficou em 7º lugar entre os 9 tribunais regionais eleitorais de médio porte, fora das cinco colocações que também dão o Ouro, e a 55 pontos do Diamante, que exigia passar de 95% (1.150 pontos). Os três primeiros colocados (TRE-GO, TRE-MA e TRE-PA) receberam o Diamante; do 4º ao 7º lugar, quatro tribunais ficaram entre 90,50% e 94,54%, todos com Ouro.",
+  "Na comparação com 2025 (91,69%, 7º de 12 no grupo de pequeno porte), o percentual recuou 1,19 p.p., e os pontos não obtidos passaram de 106,96 para 115, com o máximo do Prêmio passando de 1.287 para 1.210. Produtividade e Transparência chegaram a 100%, com 65 pontos recuperados: tempo médio dos pendentes (de 154,9 para 80,7 dias), Metas Nacionais (Meta 4 de 27,03% para 181,68%), ações penais (de 793 para 371 dias), IAD das unidades de 1º grau (de 55% para 95%) e Ranking da Transparência (de 96,8% para 100%). Em sentido contrário, a Governança caiu de 93,5% para 79,1% e Dados e Tecnologia, de 96,7% para 90,3%: a reserva de vagas foi perdida por comprovação (20 pontos); o quadro de TIC (30), a aderência dos baixados ao Codex (10) e o Iper (3,04) sofreram com regras mais rígidas; o IDS caiu de 77,5% para 71,18% (10); e o IPopRuaJud, requisito novo, custou 10.",
+  "Frente aos pares, o TRE-RN está acima da média do grupo em Produtividade (100% contra 92,4%), em Transparência (100% contra 80,4%) e, por pouco, em Governança (79,1% contra 77,9%), e abaixo em Dados e Tecnologia (90,3% contra 95,9%). As perdas mais distantes do grupo estão na reserva de vagas (6 dos 8 pares com nota máxima), no saneamento por unidade (7 de 8) e no requisito de governança de TIC (5 de 8 com 60/60). No IDS, a dificuldade é comum: nenhum par obteve a nota máxima, e o TRE-RN (60%) ficou acima da média do grupo (42%).",
+  "Dos 115 pontos não obtidos, 30 são recuperáveis no curto prazo com comprovação e capacitação (pacote Prata) e levariam o TRE-RN a 1.125 pontos (92,98%) na base de 2026. Outros 30 dependem de quase acertos de dados e de desempenho — aderência ao Codex, saneamento do polo passivo, retorno do IDS à faixa de 75% e Iper de 70% (pacote Ouro); com os dois pacotes, o tribunal chegaria a 1.155 pontos (95,45%), 5 acima do limiar do Diamante. Os 55 restantes (pacote Diamante) são estruturais — quadro permanente de TIC, participação de servidoras nas chefias e faixas superiores do IDS e do Iper — e dependem de mais de um ciclo.",
+  "Com folga de apenas 5 pontos sobre o Ouro, o primeiro objetivo é proteger o selo; o segundo, converter quase integralmente os pacotes Prata e Ouro, única via para o Diamante sem depender das lacunas estruturais. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, checklist de comprovação com a exigência literal do Anexo I e medições quinzenais das margens — Codex, saneamento do DataJud, Metas Nacionais, IAD e tempo médio —, lidas sempre contra o limiar de cada faixa (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Dois itens de governabilidade alta: a reserva de vagas nos contratos, perdida pelo link genérico que não identificava os 21 contratos com menos de 25 vagas (20 pontos), e o IPopRuaJud, que depende de capacitação de 12 horas com visita in loco, de fluxo de trabalho em rede e da recomposição do comitê (10). Os 30 pontos levariam o TRE-RN a 1.125 pontos (92,98%) na base de 2026, com folga de 35 pontos sobre o Ouro.",
+  "Ouro": "Quase acertos com correção conhecida: aderência dos casos baixados Codex × DataJud (97,32% contra 98%; 10 pontos), documento do polo passivo por unidade (90% contra 95% das unidades; 5), retorno do IDS à faixa de 75%, patamar superado no ano de 2024 (10), e Iper de 70% (5). Com o Prata, o tribunal chegaria a 1.155 pontos (95,45%), 5 acima do limiar do Diamante.",
+  "Diamante": "Lacunas estruturais: quadro permanente de TIC de 23 para ao menos 29 servidores(as) efetivos(as) (30 pontos), proporção de servidoras em chefia e assessoramento (10) e faixas superiores do IDS e do Iper (15). Dependem de provimento ou relotação de pessoal, de política de designação e de ciclos completos de apuração: horizonte 2027–2028."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma, lida contra o limiar de cada faixa (seção 9.2).",
+    "Conferir o envio completo e consistente dos dados do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, a inconsistência também causa perda integral [GOV.09.III].",
+    "Acompanhar até o fechamento do ano as Metas Nacionais 1, 2, 4 e 9, todas tudo ou nada; a Meta 9 ficou exatamente em 100% nas duas últimas apurações [PRO.10.IV].",
+    "Primeiro report à Administração, com a folga sobre o Ouro (5 pontos), a distância para o Diamante (55) e os requisitos que ganham peso em 2027."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Publicar os contratos de cada grupo (com cláusula, sem cláusula e com menos de 25 vagas) em links próprios, com quantidades iguais às informadas [GOV.09.XVI].",
+    "Planejar a capacitação de 12 horas com visita in loco, formalizar o fluxo de trabalho em rede e recompor o comitê da política para a população em situação de rua [GOV.09.XXIII].",
+    "Iniciar a conciliação mensal Codex × DataJud dos casos baixados e o saneamento do documento do polo passivo por unidade [DAT.12.VII, DAT.12.III].",
+    "Mapear as exigências dos requisitos que ganham peso em 2027: Plano Pena Justa no BNMP (de 20 para 55 pontos), Pontos de Inclusão Digital (de 30 para 40) e DJEN (20 pontos) [DAT.12.IX, DAT.12.VIII, DAT.12.XI]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Levar as servidoras em chefia e assessoramento a ao menos 53 das 120 funções, na base de 2026, conferindo o cálculo no MPM [GOV.09.X].",
+    "Concluir a capacitação e o fluxo em rede do IPopRuaJud e enviar os links dos atos constitutivos dos coletivos, com eventos próprios de sensibilização racial e capacitação de magistrados(as) [GOV.09.XXIII, GOV.09.XX].",
+    "Manter a nota máxima em Produtividade e Transparência: tempo médio dos pendentes, processos antigos, IAD com a fórmula de 2027 e Ranking da Transparência [PRO.10.II, PRO.10.V, PRO.10.XI, TRA.11.I].",
+    "Conferir a evidência de cada requisito documental por pessoa diferente de quem a preparou, em especial os links dos contratos [GOV.09.XVI]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Quadro permanente de TIC com ao menos 29 servidores(as) efetivos(as) (70% do referencial de 41, de 2026) até a data do iGov-TIC-JUD, preservando a faixa de excelência [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável para o IDS voltar a 75% ou mais no ano-base 2027, com alvo de 80% [GOV.09.III].",
+    "Política de promoção da equidade racial e de paridade nas chefias com alvo de Iper de 90% no ciclo 2028 [GOV.09.XX, GOV.09.X]."
+   ]
+  ]
+ ]
+}

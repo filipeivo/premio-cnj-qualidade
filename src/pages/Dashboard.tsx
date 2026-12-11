@@ -1,9 +1,11 @@
+import { useEffect, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useApp } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { dataBR, mesLongo, num, pct } from '../lib/format';
 import { percentual, rotuloPontuacao } from '../lib/score';
-import { Empty, Erro, Loading, NomeCriterio, SeloChip, StatusSituacao, ProgressCell } from '../components/ui';
+import { Btn, Empty, Erro, Loading, NomeCriterio, SeloChip, StatusSituacao, ProgressCell } from '../components/ui';
+import { baixarRelatorio, getRelatorioPremio, type RelatorioPremio } from '../lib/data';
 import { MedidorSelo, Trajetoria, EixosBullet, RadialCriterios, MapaCalor, BarraSituacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 import { AvisoMedicao } from '../components/AvisoMedicao';
@@ -165,6 +167,7 @@ export default function Dashboard() {
             <div class="card-head"><div><h3>Situação dos planos de ação</h3><p>Distribuição dos critérios por situação</p></div></div>
             <BarraSituacao situacoes={res.situacoes} />
           </div>
+          {!soUnidade && (isGestor || isAdmin) && <RelatorioCard certameId={certame.id} ano={certame.ano} tribunalId={tribunal.id} sigla={tribunal.sigla} />}
         </div>
         <div class="card">
           <div class="card-head"><div><h3>Mapa radial dos critérios</h3><p>Clique em uma fatia para abrir o critério</p></div></div>
@@ -218,6 +221,52 @@ export default function Dashboard() {
         </div>
       )}
     </>
+  );
+}
+
+/** Relatório analítico do Prêmio (gerado ao final do certame e publicado no storage privado). */
+function RelatorioCard({ certameId, ano, tribunalId, sigla }: { certameId: string; ano: number; tribunalId: string; sigla: string }) {
+  const [rel, setRel] = useState<RelatorioPremio | null | undefined>(undefined);
+  const [baixando, setBaixando] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  useEffect(() => {
+    let vivo = true;
+    setRel(undefined); setMsg(null);
+    getRelatorioPremio(certameId, tribunalId).then((r) => vivo && setRel(r)).catch(() => vivo && setRel(null));
+    return () => { vivo = false; };
+  }, [certameId, tribunalId]);
+
+  const gerar = async () => {
+    setMsg(null);
+    if (!rel) { setMsg(`O relatório do ${sigla} para este certame ainda não foi gerado. Ele é produzido ao final do certame, depois da publicação das fichas avaliativas do CNJ.`); return; }
+    setBaixando(true);
+    try {
+      const blob = await baixarRelatorio(rel.arquivo_pdf);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `relatorio-premio-${ano}-${sigla.toLowerCase()}.pdf`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch {
+      setMsg('Não foi possível baixar o relatório agora. Tente de novo em instantes.');
+    } finally {
+      setBaixando(false);
+    }
+  };
+
+  return (
+    <div class="card">
+      <div class="card-head"><div><h3>Relatório do Prêmio</h3><p>Resultado, comparação com o ano anterior e com os pares, análise por requisito e recomendações para os selos</p></div></div>
+      <div class="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <span class="small muted">
+          {rel === undefined ? 'Verificando…' : rel
+            ? `PDF${rel.paginas ? ` de ${rel.paginas} páginas` : ''} · gerado em ${dataBR(rel.gerado_em.slice(0, 10))}`
+            : 'Disponível ao final do certame, após as fichas avaliativas do CNJ.'}
+        </span>
+        <Btn class="btn primary" type="button" carregando={baixando} disabled={rel === undefined} onClick={gerar}>Gerar relatório</Btn>
+      </div>
+      {msg && <div class="alert info small" style={{ marginTop: 10 }} role="status">{msg}</div>}
+    </div>
   );
 }
 

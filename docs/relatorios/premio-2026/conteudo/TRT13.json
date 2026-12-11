@@ -1,0 +1,416 @@
+{
+ "tribunal": "TRT13",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "61,44%",
+   "exigido": "≥ 72,87%",
+   "margem": "11,43 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "e",
+   "rotulo": "Orçamento não vinculado no 1º grau",
+   "perda": 15,
+   "apurado": "61% (74,84% em 2025)",
+   "exigido": "≥ 72,87%",
+   "margem": "11,87 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 15
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 20,
+   "apurado": "70,3% (ano-base 2025)",
+   "exigido": "≥ 75% (+10) · ≥ 80% (50 pts)",
+   "margem": "4,7 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "50% (1 de 2 contratos; recurso indeferido)",
+   "exigido": "cláusula de reserva em 100% dos contratos vigentes",
+   "margem": "1 contrato",
+   "quase": true,
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "69%",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "1 p.p.",
+   "quase": true,
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.PRO.10.I",
+   "item": null,
+   "rotulo": "IPC-Jus",
+   "perda": 40,
+   "apurado": "84,11% (100% em 2025)",
+   "exigido": "≥ 90% (+20) · 100% (90 pts)",
+   "margem": "5,89 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 40
+   }
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "a",
+   "rotulo": "Conciliação no 1º grau",
+   "perda": 10,
+   "apurado": "27,3%",
+   "exigido": "≥ 38%",
+   "margem": "10,7 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   },
+   "p2027": 15
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "c",
+   "rotulo": "Conciliação no 2º grau",
+   "perda": 10,
+   "apurado": "1,8% (8% em 2025)",
+   "exigido": "≥ 2,5%",
+   "margem": "0,7 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "f",
+   "rotulo": "Conciliação na execução e no cumprimento de sentença",
+   "perda": 10,
+   "apurado": "10,4%",
+   "exigido": "≥ 11%",
+   "margem": "0,6 p.p.",
+   "quase": true,
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m3",
+   "rotulo": "Meta Nacional 3 – estimular a conciliação",
+   "perda": 20,
+   "apurado": "96,52%",
+   "exigido": "≥ 100%",
+   "margem": "3,48 p.p.",
+   "quase": true,
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 30,
+   "apurado": "7,14% (64,29% em 2025)",
+   "exigido": "> 30% (+10) · > 80% (30 pts)",
+   "margem": "22,87 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "b",
+   "rotulo": "Aderência de casos baixados Codex × DataJud",
+   "perda": 10,
+   "apurado": "97,64% (recurso indeferido)",
+   "exigido": "≥ 98%",
+   "margem": "0,36 p.p.",
+   "quase": true,
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "Três dos cinco itens foram atendidos: servidores(as) no 1º grau (74,04%, acima da referência de 72,87% de casos novos) e apoio indireto (29,46% dos servidores(as) e 24,81% dos valores de FC/CJ, contra o teto de 30%). Perderam-se os valores de FC/CJ do 1º grau (61,44%, 11,43 p.p. abaixo da referência) e o orçamento não vinculado do 1º grau (61%), que em 2025 fora atendido com 74,84%. Em 2025 as funções comissionadas (68,52%) e os cargos em comissão (52,79%) eram itens separados e ambos ficaram abaixo; a junção num só item reduziu a perda em 20 pontos, compensada em parte pelos 15 do orçamento. Nenhum dos 9 pares obteve a nota máxima (média de 55%).",
+   "acao": "Item e: conferir a distribuição do orçamento não vinculado por grau na LOA 2027, cujas republicações contam até 30/6/2027. Item b: plano plurianual de redistribuição dos valores de FC/CJ para o 1º grau (Res. CNJ 219/2016), com metas anuais. Vigiar o apoio indireto, a 0,54 p.p. do teto de 30% (15 pontos)."
+  },
+  "2026.GOV.09.III": {
+   "diag": "IDS de 70,3% no ano de 2025, na faixa de 70% a 74,99% (30 pontos), 4,7 p.p. abaixo da faixa de 75%. No Prêmio 2025, o IDS de 2024 (72,7%) rendeu os mesmos 30 pontos: o índice caiu 2,4 p.p. sem mudar de faixa. A dificuldade é comum ao grupo: a média dos pares no requisito é de 38%, e nenhum obteve a nota máxima; o TRT13 tem 60%.",
+   "acao": "O Prêmio 2027 usa o IDS de 2026, ano que se encerra: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência ou a falta de envio de informação exigida implica perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 75% ou mais."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "Dos dois contratos vigentes com 25 ou mais vagas, um tinha a cláusula de reserva de vagas e o outro, o Contrato nº 17/2021, não: indicador de 50%, contra 100% exigidos. O recurso alegou que o contrato é anterior à Res. CNJ 497/2023 e foi indeferido, porque o Anexo I exige a cláusula em todos os contratos vigentes, inclusive os anteriores, e orienta o aditamento. Em 2025 o requisito media os editais publicados no período e teve nota máxima. Oito dos 9 pares obtiveram os 20 pontos.",
+   "acao": "Aditivar o Contrato nº 17/2021 e conferir a cláusula de reserva em todos os contratos vigentes em 30/6/2027, data de referência do Prêmio 2027. Com 100% dos contratos com a cláusula, o requisito volta a valer 20 pontos."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 69% (52% em 2025), na faixa de 50% a 69,9% (10 pontos), a 1 p.p. da faixa de 70%, que vale 15. Com a troca da pontuação proporcional por faixas, a melhora de 17 p.p. não se converteu em pontos (10,34 em 2025). Não pontuaram a representatividade de magistrados(as), juízes(as) e servidores(as) negros(as) (art. 2º, I a III: 31,3%, 34,5% e 31,5%), parte do art. 2º, IV e o art. 2º, XII, que o tribunal declarou não cumprir. Nenhum dos 9 pares obteve a nota máxima (média de 64%).",
+   "acao": "Cumprir e documentar o art. 2º, XII, declarado não atendido em 2026, com alvo de Iper ≥ 70% em 2027. A representatividade de magistrados(as) e servidores(as) negros(as) (art. 2º, I a III) é horizonte de longo prazo."
+  },
+  "2026.PRO.10.I": {
+   "diag": "O IPC-Jus caiu de 100% para 84,11%, na faixa de 80% a 90% (50 pontos), 5,89 p.p. abaixo da faixa de 90%, que vale 70. É a maior perda nova de 2026 (40 pontos). O índice compara a produtividade relativa dos tribunais do segmento, com dados do Justiça em Números. Mesmo assim, o TRT13 (56% da pontuação) ficou acima da média dos pares (49%), e nenhum deles obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Justiça em Números de ano-base 2026, ano que se encerra: o resultado está praticamente definido. Para 2028, decompor o IPC-Jus por grau e unidade e atuar nas unidades de menor produtividade relativa."
+  },
+  "2026.PRO.10.III": {
+   "diag": "Os três indicadores de conciliação ficaram abaixo do mínimo do segmento: 1º grau com 27,3% (mínimo de 38%; a base passou a incluir as reclamações pré-processuais), 2º grau com 1,8% (mínimo de 2,5%) e execução e cumprimento de sentença com 10,4% (mínimo de 11%). Em 2025 o 2º grau pontuou, com 8%; a execução, com 11,4%, ficou abaixo do mínimo então vigente (13%), que caiu para 11% em 2026. A média dos pares no requisito é de 67%, e 3 dos 9 obtiveram a nota máxima.",
+   "acao": "Plano de conciliação com metas por grau e fase e medição mensal pelo DataJud; o período do Prêmio 2027 vai de 1º/7/2026 a 30/6/2027. Prioridade aos dois quase acertos (2º grau e execução); o indicador do 1º grau passa a valer 15 pontos em 2027."
+  },
+  "2026.PRO.10.IV": {
+   "diag": "Cinco das seis Metas Nacionais foram cumpridas; a perda está na Meta 3 (estimular a conciliação), com 96,52% de cumprimento, 3,48 p.p. abaixo dos 100% exigidos. Em 2025 a Meta 3 também ficou abaixo (90,68%), com a mesma pontuação (70/90). A Meta 1 foi cumprida com exatamente 100%. Sete dos 9 pares obtiveram a nota máxima (média de 95%).",
+   "acao": "O Prêmio 2027 usa as Metas Nacionais de 2026, aferidas até 31/12/2026 (a Meta 1, até 19/12/2026): acompanhamento diário das Metas 3 e 1 até o fim do ano, com esforço concentrado nos acordos. Em 2027 o requisito passa de 90 para 80 pontos, e cada meta é tudo ou nada."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 2º grau, 81,82% das unidades tiveram IAD adequado (18,18% em 2025), e o item passou de 0 para 20 pontos. No 1º grau ocorreu o inverso: 7,14% das unidades, contra 64,29% em 2025, e o item caiu de 20 para 0 pontos, embora o critério de 2026 (IAD ≥ 100%, ou ≥ 90% com taxa de congestionamento líquida < 25%) seja mais amplo que o de 2025 (IAD acima de 100%). A ficha não detalha as unidades. Nenhum dos 9 pares obteve a nota máxima (média de 48%).",
+   "acao": "Apurar por unidade, no DataJud, os casos novos, baixados e remetidos do 1º grau e implantar painel mensal do IAD; o período de 2027 vai de 1º/7/2026 a 30/6/2027. Em 2027 os processos com movimentos 15730 ou 14702 passam a contar no numerador: conferir o lançamento desses movimentos."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Seis dos sete itens tiveram nota máxima, com latência média de 10 segundos e aderência de 99,67% nos casos novos. Nos casos baixados, a aderência foi de 97,64%, 0,36 p.p. abaixo dos 98% exigidos para 25 pontos. O recurso atribuiu a diferença a 393 processos baixados que deixaram de constar do DataJud na instabilidade de 30 e 31/7/2026 e foi indeferido: o CNJ avisou os tribunais em 4/8/2026, e havia prazo para conferir os protocolos e reenviar os dados até 20/8/2026. Em 2025 o requisito teve nota máxima (98,44% nos baixados, por outra fórmula e com a régua de 95% a 105%).",
+   "acao": "Conferir os protocolos de cada remessa ao DataJud e reenviar, dentro do prazo de carga, os dados não gravados; conciliar mensalmente Codex × DataJud nos casos baixados. O período do Prêmio 2027 vai de 1º/1 a 30/6/2027."
+  }
+ },
+ "req_max": {
+  "2026.TRA.11.I": "Nota máxima com 100% no Ranking da Transparência (99,1% e 80 pontos em 2025); 5 dos 9 pares chegaram a 100%.",
+  "2026.DAT.12.V": "Nota máxima (30/60 em 2025), com iGov-TIC-JUD de 95,28, mas o quadro permanente de TIC está exatamente no mínimo: 56 servidores(as) para o referencial de 80 (70%). Uma saída ou o aumento do referencial custa 30 pontos; a situação de 2027 é aferida em 15/9/2027.",
+  "2026.GOV.09.XXIII": "Requisito novo, com nota máxima após recurso deferido (IPopRuaJud de 73,2% para 100%); a Comissão recomendou completar a composição mínima do comitê (art. 36-A, § 3º, da Res. CNJ 425/2021) nos próximos ciclos. Só 4 dos 9 pares obtiveram os 20 pontos.",
+  "2026.PRO.10.X": "Nota máxima com 5 IACs julgados (10/15 em 2025); 5 dos 9 pares a obtiveram.",
+  "2026.GOV.09.VI": "Nota máxima (10/30 em 2025, quando os termos de eliminação não foram localizados nos links enviados).",
+  "2026.DAT.12.VI": "Em 2026 a integração às remessas digitais não foi avaliada na Justiça do Trabalho; em 2027 entra na base, e o requisito passa de 15 para 30 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição dos valores de FC/CJ para o 1º grau, com metas anuais.",
+  "2026.GOV.09.I|e": "Orçamento não vinculado da LOA 2027 proporcional aos casos novos do 1º grau até 30/6/2027.",
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 75%.",
+  "2026.GOV.09.XVI": "Aditivar o Contrato nº 17/2021 e conferir a cláusula em todos os contratos vigentes em 30/6/2027.",
+  "2026.GOV.09.XX": "Cumprir e documentar o art. 2º, XII, declarado não atendido; alvo de Iper ≥ 70%.",
+  "2026.PRO.10.I": "Ano-base 2026 encerrado; para 2028, atuar nas unidades de menor produtividade relativa.",
+  "2026.PRO.10.III|a": "Metas de acordos e medição mensal da conciliação no 1º grau (≥ 38%); 15 pontos em 2027.",
+  "2026.PRO.10.III|c": "Pautas de conciliação no 2º grau para voltar acima de 2,5% (8% em 2025).",
+  "2026.PRO.10.III|f": "Conciliação na execução acima de 11% (faltaram 0,6 p.p.), com medição mensal.",
+  "2026.PRO.10.IV|m3": "Meta 3 de 2026: acompanhamento diário e esforço concentrado em acordos até 31/12/2026.",
+  "2026.PRO.10.XI|a": "Apurar por unidade a queda do IAD no 1º grau e implantar painel mensal.",
+  "2026.DAT.12.VII|b": "Conferir os protocolos de cada remessa ao DataJud e reenviar no prazo de carga."
+ },
+ "delta_causa": {
+  "2026.GOV.09.I": [
+   [
+    "regra",
+    -20
+   ],
+   [
+    "piora",
+    15
+   ]
+  ],
+  "2026.GOV.09.VI": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.GOV.09.XVI": [
+   [
+    "regra",
+    20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    0.34
+   ]
+  ],
+  "2026.PRO.10.I": [
+   [
+    "piora",
+    40
+   ]
+  ],
+  "2026.PRO.10.III": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.PRO.10.X": [
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "melhora",
+    -30
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "regra",
+    10
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XVI",
+   "mudou": "Reserva de vagas: a base passou dos editais publicados no período para todos os contratos vigentes, inclusive os anteriores à Res. CNJ 497/2023 (aditamento)",
+   "antes": "editais: 20/20",
+   "depois": "50% (1 de 2 contratos) → 0 pts",
+   "efeito": -20
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "mudou": "Aderência Codex × DataJud: nova fórmula (processos presentes nas duas bases) e 25 pts só com ≥ 98% (antes, razão entre 95% e 105%)",
+   "antes": "casos baixados 98,44% → 25 pts",
+   "depois": "97,64% → 15 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: a pontuação proporcional deu lugar a faixas; de 50% a 69,9% valem 10 pts",
+   "antes": "52% → 10,34 pts",
+   "depois": "69% → 10 pts",
+   "efeito": -0.34
+  }
+ ],
+ "mudancas_nota": "As maiores perdas novas de 2026 não decorrem de regra nova, mas de piora de resultado: o IPC-Jus caiu de 100% para 84,11% (40 pontos), o orçamento não vinculado do 1º grau passou de 74,84% para 61% (15) e a conciliação no 2º grau, de 8% para 1,8% (10); no IAD, a queda do 1º grau (de 64,29% para 7,14% das unidades) foi compensada pela alta do 2º grau.",
+ "trajetoria": "O TRT13 recebeu selo em todas as edições desde 2020: Prata em 2020 (71,05%) e 2021 (79,66%), Diamante de 2022 a 2024 (90,04%, 89,69% e 92,05%) e Ouro em 2025 (85,86%) e 2026 (86,39%). Foi o 1º colocado entre os 24 tribunais do trabalho em 2022 e, quando a comparação passou a ser feita por porte, o 1º entre os 11 de pequeno porte em 2024. Desde então caiu para o 3º lugar em 2025 e o 5º em 2026: o percentual se estabilizou em torno de 86%, enquanto quatro pares de pequeno porte passaram de 91% e receberam o Diamante.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 58 pontos; o Ouro tem folga de 21.",
+   "Com 1.365 de 1.580 pontos (86,39%), o TRT13 ficou 58 pontos abaixo do limiar de 90% (1.423) e 87 abaixo do 2º colocado (TRT19, 91,85%). Os quatro primeiros do grupo, todos com Diamante, passaram de 91%."
+  ],
+  [
+   "Os quase acertos valem mais que a distância para o Diamante.",
+   "Um contrato sem a cláusula de reserva (20 pontos), a Meta 3 com 96,52% (20), a conciliação na execução 0,6 p.p. abaixo do mínimo (10), a aderência Codex × DataJud dos baixados 0,36 p.p. abaixo de 98% (10) e o Iper a 1 p.p. de 70% (5) somam 65 pontos."
+  ],
+  [
+   "A Produtividade explica a distância para os pares.",
+   "O TRT13 superou a média dos pares em Governança, Transparência e Dados e Tecnologia, mas ficou em 71,1% na Produtividade, contra 77,3%: IPC-Jus, conciliação, Metas Nacionais e IAD concentram 120 dos 215 pontos não obtidos."
+  ],
+  [
+   "O IPC-Jus foi a maior perda nova de 2026.",
+   "O índice caiu de 100% para 84,11%, e o requisito, de 90 para 50 pontos. Os ganhos em Transparência, TIC, gestão documental, participação feminina e IACs julgados (95 pontos) compensaram essa e as demais perdas, e o percentual subiu de 85,86% para 86,39%."
+  ],
+  [
+   "Três notas máximas estão no limite e valem 65 pontos.",
+   "O quadro permanente de TIC está em exatamente 70% do referencial (56 de 80; 30 pontos), os servidores(as) no apoio indireto em 29,46%, contra o teto de 30% (15), e a Meta 1 foi cumprida com exatamente 100% (20)."
+  ],
+  [
+   "As perdas estruturais são difíceis para todo o grupo.",
+   "FC/CJ e orçamento no 1º grau, IDS, IPC-Jus e IAD somam 125 pontos; em nenhum desses requisitos algum dos 9 pares obteve a nota máxima."
+  ]
+ ],
+ "conclusao": [
+  "O TRT13 obteve em 2026 o selo Ouro, com 1.365 de 1.580 pontos (86,39%), e o 5º lugar entre os 10 tribunais regionais do trabalho de pequeno porte. O Ouro veio por duas vias: o limiar de 85%, superado com folga de 21 pontos, e a 5ª colocação. O Diamante ficou a 58 pontos pelo limiar de 90% (1.423 pontos) e a 87 pela colocação (TRT19, 91,85%); os quatro primeiros do grupo passaram de 91%.",
+  "Na comparação com 2025, o percentual subiu 0,53 p.p. (85,86% → 86,39%) e os pontos não obtidos caíram de 234,66 para 215, mas o tribunal passou do 3º para o 5º lugar. Os ganhos — Ranking da Transparência integral, quadro permanente de TIC, gestão documental, participação institucional feminina e IACs julgados — reduziram a perda em 95 pontos. Em sentido contrário, a queda do IPC-Jus custou 40 pontos, a nova base da reserva de vagas nos contratos 20, a conciliação no 2º grau 10 e a nova régua da aderência Codex × DataJud 10; na priorização do 1º grau, a perda do orçamento não vinculado (15) foi mais que compensada pela junção dos itens de FC e CJ (20).",
+  "Frente aos pares, o TRT13 ficou acima da média em Governança (81,5% contra 78,3%), Transparência (100% contra 87,3%) e Dados e Tecnologia (98,2% contra 95,8%) e abaixo em Produtividade (71,1% contra 77,3%), eixo que concentra 120 dos 215 pontos não obtidos. A diferença está na conciliação (nenhum dos 30 pontos, contra média de 67% dos pares), nas Metas Nacionais (7 dos 9 pares com nota máxima) e no IAD do 1º grau; na reserva de vagas nos contratos, 8 dos 9 pares obtiveram a nota máxima. Já FC/CJ e orçamento no 1º grau, IDS, IPC-Jus, Iper e IAD são requisitos em que nenhum par obteve a nota máxima.",
+  "Dos 215 pontos não obtidos, 30 são recuperáveis no curto prazo com o aditamento do contrato sem a cláusula de reserva e a conferência das remessas ao DataJud (pacote Prata), e outros 45 dependem de quase acertos de desempenho — Meta 3, conciliação no 2º grau e na execução e Iper na faixa de 70% (pacote Ouro). Somados, 75 pontos levariam o TRT13 a 1.440 pontos (91,14%), acima do limiar do Diamante. Os 140 restantes (pacote Diamante) são estruturais: FC/CJ e orçamento no 1º grau, IPC-Jus, IAD do 1º grau, conciliação no 1º grau, IDS e faixa superior do Iper. Parte do resultado de 2027 já está em formação: o IPC-Jus e o IDS usam o ano-base 2026, e as Metas Nacionais são as de 2026, aferidas até 31/12/2026.",
+  "O resultado de 2026 também tem margens mínimas a proteger: o quadro permanente de TIC está exatamente em 70% do referencial (30 pontos), os servidores(as) no apoio indireto estão 0,54 p.p. abaixo do teto (15) e a Meta 1 foi cumprida com exatamente 100% (20). Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com responsável por requisito e medições quinzenais dos indicadores críticos — conciliação por grau e fase, Metas 1 e 3, IAD por unidade, aderência Codex × DataJud, contratos com cláusula de reserva, quadro de TIC e IDS —, lidos sempre contra o limiar de cada faixa (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Dois itens de governabilidade alta, que não dependem de desempenho: aditivar o Contrato nº 17/2021, para que 100% dos contratos vigentes tenham a cláusula de reserva de vagas, e conferir os protocolos das remessas ao DataJud, para manter a aderência Codex × DataJud dos baixados acima de 98%. São 30 pontos, que levariam o resultado de 2026 a 88,29%.",
+  "Ouro": "Quase acertos de desempenho: Meta 3 (96,52%), conciliação na execução (0,6 p.p. abaixo do mínimo) e no 2º grau (1,8%, contra 8% em 2025) e Iper na faixa de 70% (a 1 p.p.). Com o Prata, são 75 pontos, que levariam o TRT13 a 1.440 pontos (91,14%), acima do limiar do Diamante.",
+  "Diamante": "Lacunas estruturais e ganhos consistentes de desempenho: valores de FC/CJ e orçamento não vinculado no 1º grau, IPC-Jus na faixa de 90%, IAD do 1º grau, conciliação no 1º grau acima do mínimo do segmento, IDS e Iper de 90%. É o horizonte de 2027–2028 para voltar ao patamar de 2022–2024, acima de 90%, com folga."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: pontos focais por requisito, diagnóstico e plano de ação e medição quinzenal na plataforma, com leitura da margem até cada faixa (seção 9.2).",
+    "Acompanhamento diário das Metas Nacionais de 2026, usadas no Prêmio 2027: esforço concentrado na Meta 3 e vigilância da Meta 1, cumprida com exatamente 100% em 2026 e aferida até 19/12/2026 [PRO.10.IV].",
+    "Conferir o envio completo e consistente dos dados de 2026 pelo PLS-Jud; em 2027, inconsistência ou falta de envio implica perda integral [GOV.09.III].",
+    "Iniciar o aditamento do Contrato nº 17/2021 e levantar os demais contratos vigentes sem a cláusula de reserva de vagas [GOV.09.XVI].",
+    "Primeiro report à Administração, com a pontuação esperada para 2027 e a distância para o Diamante."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Concluir o aditamento dos contratos sem a cláusula de reserva e guardar a evidência de cada um [GOV.09.XVI].",
+    "Implantar a conferência dos protocolos de cada remessa ao DataJud e a conciliação mensal Codex × DataJud dos casos baixados; período de 1º/1 a 30/6/2027 [DAT.12.VII].",
+    "Apurar por unidade a queda do IAD no 1º grau, implantar painel mensal e conferir o lançamento dos movimentos 15730 e 14702, que passam a contar em 2027 [PRO.10.XI].",
+    "Plano de conciliação com metas por grau e fase e medição mensal pelo DataJud [PRO.10.III].",
+    "Cumprir e documentar o art. 2º, XII, do Iper, declarado não atendido em 2026 [GOV.09.XX]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Conciliação acima do mínimo do segmento no 2º grau (2,5%) e na execução (11%), e avanço no 1º grau, que passa a valer 15 pontos [PRO.10.III].",
+    "Orçamento não vinculado da LOA 2027 proporcional aos casos novos do 1º grau, com republicações até 30/6/2027, e servidores(as) no apoio indireto abaixo de 30% com folga [GOV.09.I].",
+    "Cláusula de reserva de vagas em 100% dos contratos vigentes em 30/6/2027 [GOV.09.XVI].",
+    "Elevar acima de 30% as unidades de 1º grau com IAD adequado, rumo ao patamar de 2025 (64,29%) [PRO.10.XI]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Manter o quadro permanente de TIC em pelo menos 70% do referencial até a situação de 15/9/2027, com reposição imediata de saídas [DAT.12.V].",
+    "Projeto plurianual de redistribuição dos valores de FC/CJ para o 1º grau (Res. CNJ 219/2016) [GOV.09.I].",
+    "Plano de produtividade para levar o IPC-Jus de volta à faixa de 90% ou mais no ciclo 2028 [PRO.10.I].",
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS (alvo de 75%) e ações de representatividade para o Iper [GOV.09.III, GOV.09.XX]."
+   ]
+  ]
+ ]
+}

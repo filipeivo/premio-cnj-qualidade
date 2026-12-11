@@ -1,0 +1,205 @@
+{
+ "tribunal": "TRE-BA",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "69,04%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "0,96 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 15,
+   "apurado": "42,9% (após recurso)",
+   "exigido": "≥ 50% (+5) · ≥ 70% (+10) · ≥ 90% (20 pts)",
+   "margem": "7,1 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Prata": 5,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "b",
+   "rotulo": "Quadro permanente de TIC",
+   "perda": 30,
+   "apurado": "28,57% (28 de 98)",
+   "exigido": "≥ 70% (≥ 69)",
+   "margem": "41 servidores(as)",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 30
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "IDS de 69,04% no Balanço da Sustentabilidade de ano-base 2025, 0,96 p.p. abaixo da faixa de 70%, que vale 30 pontos; a nota máxima exige 80%. Em 2025 o IDS foi de 70,9% e rendeu 30 pontos: os 10 pontos a menos vêm da queda do índice, não de mudança de regra. Nenhum par obteve a nota máxima, mas a média dos pares no requisito (56%) supera a do TRE-BA (40%).",
+   "acao": "O Prêmio 2027 usa o Balanço de ano-base 2026: conferir o envio completo e consistente pelo PLS-Jud, porque em 2027 inconsistência ou falta de envio implicam perda integral e retificações posteriores não são aceitas. Para 2028, metas do Plano de Logística Sustentável voltadas a IDS ≥ 75%."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 42,9% após recurso (39,1% na avaliação preliminar), na faixa de 40% a 49,9%, que vale 5 pontos; a faixa de 50% vale 10. O recurso foi deferido em parte — a Comissão excluiu, para todos os TREs, o critério de raça/cor de magistrados(as) não informada no MPM —, e foi indeferido o pedido de retirar do denominador os registros “não informado” e “não declarado”. Não pontuaram o art. 2º, VI (20 eventos eram capacitações e 7 tinham só links que não permitiram a conferência), o X (a capacitação identificada tinha 5 h de conteúdo racial, abaixo do mínimo) e a representatividade dos incisos III e IV (56,1% de servidores(as) negros(as), contra o parâmetro de 56,7%; 47,3% nas chefias); o IX pontuou em parte, sem evidência de formulário, fluxo e sigilo próprios para denúncias de racismo. Em 2025 o Iper foi de 48% (9,57 pontos, pela regra proporcional então vigente); a média dos pares no requisito é de 65%, e só 1 dos 5 obteve a nota máxima.",
+   "acao": "Comprovar eventos de sensibilização distintos das capacitações com documentos verificáveis (art. 2º, VI), ofertar letramento racial com a carga horária mínima a magistrados(as) e servidores(as) (art. 2º, X) e formalizar o canal de denúncia de racismo com formulário, fluxo e sigilo próprios (art. 2º, IX). Promover a autodeclaração de raça/cor no cadastro funcional, pois faltaram 0,6 p.p. no art. 2º, III. Alvo: Iper ≥ 50% em 2027."
+  },
+  "2026.DAT.12.V": {
+   "diag": "Item a com nota máxima: iGov-TIC-JUD de 97,09 (96,28 em 2025), na faixa de excelência. A perda está no item b: 28 servidores(as) efetivos(as) de TIC lotados(as) nas áreas de TIC para um referencial mínimo de 98 (28,57%), contra 70% exigidos (69). Em 2025 eram 24 para um referencial de 91 (26,37%) e o item também não pontuou; a elevação do mínimo de 60% para 70% não alterou o resultado. O referencial cresce com os usuários externos (de 19.745 para 24.075 advogados(as), defensores(as) e procuradores(as)). Só 1 dos 5 pares obteve 60/60 (média de 73%).",
+   "acao": "Plano plurianual para ampliar o quadro permanente de TIC (provimento de cargos, concurso ou relotação de servidores(as) da especialidade), com metas anuais rumo a 70% do referencial; a situação de 2027 é aferida em 15/9/2027. O item só pontua integralmente: pela base de 2026, são 41 servidores(as) a mais."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.X": "Nota máxima em participação institucional feminina; nenhum par a obteve (média de 30%).",
+  "2026.GOV.09.XXIII": "Requisito novo em 2026, com nota máxima; nenhum par a obteve (média de 30%).",
+  "2026.GOV.09.XVI": "Nota máxima na reserva de vagas para mulheres em situação de vulnerabilidade; só 2 dos 5 pares a obtiveram (média de 40%).",
+  "2026.GOV.09.XII": "Subiu de 30/45 em 2025 (6,92% de servidores(as) capacitados(as)) para a nota máxima; em 2027 o período de capacitação volta a 12 meses.",
+  "2026.PRO.10.XI": "Subiu de 45/50 em 2025 (75,76% das unidades de 1º grau com IAD ≥ 100%) para a nota máxima.",
+  "2026.TRA.11.I": "Subiu de 80 pontos em 2025 (98,4%) para a nota máxima; só 1 dos 5 pares a obteve.",
+  "2026.DAT.12.IX": "Em 2027 o requisito passa de 20 para 55 pontos.",
+  "2026.DAT.12.VIII": "Em 2027 o requisito passa de 30 para 40 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 75% em 2028.",
+  "2026.GOV.09.XX": "Comprovar eventos (art. 2º, VI), letramento racial com carga mínima (X) e canal de denúncia (IX).",
+  "2026.DAT.12.V|b": "Plano plurianual para levar o quadro efetivo de TIC de 28 a 69 servidores(as) (base de 2026)."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.GOV.09.XII": [
+   [
+    "regra",
+    -10
+   ],
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    3.58
+   ],
+   [
+    "piora",
+    0.99
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: a pontuação proporcional ao índice foi substituída por faixas (40,0% a 49,9% = 5 pts)",
+   "antes": "48% → 9,57 pts",
+   "depois": "42,9% → 5 pts",
+   "efeito": -3.58
+  }
+ ],
+ "mudancas_nota": "As demais perdas adicionais de 2026 não decorrem de regra nova: o IDS caiu de 70,9% para 69,04% e ficou 0,96 p.p. abaixo da faixa de 70% (10 pontos), e o Iper recuou de 48% para 42,9% (cerca de 1 ponto pela regra de 2025).",
+ "trajetoria": "O TRE-BA obteve selo em todas as edições desde 2020: Ouro em 2020, Diamante em 2021 e 2022, Ouro de 2023 a 2025 e de novo Diamante em 2026. Até 2023 concorria com os 27 tribunais regionais eleitorais (entre o 1º e o 7º lugar); desde 2024, no grupo de grande porte, passou do 3º lugar (2024) ao 2º (2025) e ao 1º (2026). A pontuação variou entre 80,00% (2020) e 95,71% (2023), o melhor resultado da série, que naquela edição rendeu o Ouro; desde 2024 sobe a cada edição — 90,59%, 92,20% e 93,80%.",
+ "mensagens": [
+  [
+   "O Diamante veio pela 1ª colocação, com 0,41 p.p. de vantagem.",
+   "Com 1.135 de 1.210 pontos (93,80%), o TRE-BA ficou cerca de 5 pontos à frente do TRE-PR (93,39%). Pelo limiar de 95%, que independe da colocação, faltaram 15 pontos (1.150)."
+  ],
+  [
+   "Quinze pontos dariam o Diamante pelo limiar.",
+   "O IDS ficou 0,96 p.p. abaixo da faixa de 70% (10 pontos) e o primeiro degrau do Iper (5 pontos) depende de comprovação e capacitação. Com os dois, o TRE-BA chegaria a 1.150 pontos (95,04%) na régua de 2026."
+  ],
+  [
+   "Toda a perda de 2026 está em três requisitos.",
+   "Quadro permanente de TIC (30 pontos), sustentabilidade – IDS (30) e equidade racial – Iper (15). Nos outros 24 requisitos aplicáveis, o tribunal obteve a nota máxima."
+  ],
+  [
+   "O resultado sobe pela segunda edição seguida.",
+   "De 90,59% em 2024 para 92,20% em 2025 e 93,80% em 2026; os pontos não obtidos caíram de 100,43 para 75. Transparência (85,7% → 100%) e Produtividade (98,2% → 100%) chegaram à nota máxima; IDS e Iper recuaram."
+  ],
+  [
+   "O TRE-BA supera os pares nos quatro eixos.",
+   "Governança 86,6% contra 76,4%, Produtividade 100% contra 80,0%, Transparência 100% contra 77,1% e Dados e Tecnologia 93,5% contra 92,5%. As exceções são justamente as três perdas: IDS (40% contra 56%), Iper (25% contra 65%) e governança de TIC (50% contra 73%)."
+  ],
+  [
+   "A disputa pelo 1º lugar é apertada.",
+   "Os três primeiros do grupo ficaram a menos de 1 p.p. um do outro (TRE-BA 93,80%, TRE-PR 93,39%, TRE-RS 92,86%). Enquanto não alcançar o limiar de 95%, o selo depende da colocação, e qualquer perda nova pode custá-lo."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-BA obteve o selo Diamante em 2026 pela 1ª colocação entre os 6 tribunais regionais eleitorais de grande porte, com 1.135 de 1.210 pontos (93,80%). A regra da categoria concede o Diamante ao 1º colocado com 70% ou mais: o tribunal ficou 0,41 p.p. à frente do TRE-PR (93,39%), cerca de 5 pontos. Pelo limiar de 95%, que independe dos pares, faltaram 15 pontos. É o terceiro Diamante da série, depois de 2021 e 2022.",
+  "Na comparação com 2025 (92,20%, 2º lugar, Ouro), a pontuação subiu 1,60 p.p. e os pontos não obtidos caíram de 100,43 para 75. As melhoras vieram do Ranking da Transparência (98,4% → 100%, 20 pontos), da acessibilidade (15 pontos, com a capacitação de servidores(as) acima de 10% e a saída do item de acessibilidade comunicacional) e do IAD das unidades de 1º grau (5 pontos). Em sentido contrário, o IDS caiu de 70,9% para 69,04% (10 pontos) e o Iper, de 48% para 42,9%, agora pontuado por faixas (4,57 pontos). O quadro permanente de TIC seguiu sem pontuar, como em 2025.",
+  "Na comparação com os pares, o TRE-BA supera a média nos quatro eixos — Governança 86,6% contra 76,4%, Produtividade 100% contra 80,0%, Transparência 100% contra 77,1% e Dados e Tecnologia 93,5% contra 92,5% — e foi o único do grupo com nota máxima em participação institucional feminina e na política para pessoas em situação de rua. As três perdas, porém, estão em requisitos em que fica abaixo da média dos pares: sustentabilidade (40% contra 56%), equidade racial (25% contra 65%) e governança de TIC (50% contra 73%).",
+  "Dos 75 pontos não obtidos, 5 são recuperáveis no curto prazo, com governabilidade alta (pacote Prata: comprovação e capacitação no Iper), e 10 dependem de um quase acerto no IDS (pacote Ouro). Juntos, 15 pontos levariam o TRE-BA a 1.150 pontos (95,04%) — o Diamante pelo limiar, sem depender da colocação. Os 60 restantes (pacote Diamante) são estruturais: quadro permanente de TIC (30), faixas superiores do IDS (20) e representatividade racial no Iper (10).",
+  "Com cerca de 5 pontos de vantagem sobre o 2º colocado, a manutenção do Diamante depende de acompanhamento contínuo ao longo do ciclo de 2027, que já está em curso, e da preservação das 24 notas máximas — inclusive em requisitos que ganham peso em 2027, como o Pena Justa no BNMP (de 20 para 55 pontos) e os Pontos de Inclusão Digital (de 30 para 40). Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, medições quinzenais registradas pelas áreas e reports à Administração sempre que a margem de um item se estreitar (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Um item de governabilidade alta: o primeiro degrau do Iper (5 pontos), que depende de comprovar os eventos de sensibilização com documentos verificáveis, ofertar letramento racial com a carga horária mínima e formalizar o canal de denúncia de racismo. Com o selo já obtido, o pacote amplia a margem sobre os pares.",
+  "Ouro": "O quase acerto do IDS, 0,96 p.p. abaixo da faixa de 70% (10 pontos). Somado ao pacote Prata, leva o TRE-BA a 1.150 pontos (95,04%) na régua de 2026 — o Diamante pelo limiar de 95%, independentemente da colocação.",
+  "Diamante": "Lacunas estruturais: quadro permanente de TIC (28 servidores(as) para um referencial de 98; 30 pontos), faixas superiores do IDS (20) e representatividade racial no Iper (10). São 60 pontos que separam o tribunal da nota máxima; o quadro de TIC é a maior perda isolada e a de menor governabilidade — horizonte de dois ciclos (2027–2028), com início imediato."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal registrada pelas áreas (seção 9.2).",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, inconsistência ou falta de envio implicam perda integral [GOV.09.III].",
+    "Designar responsáveis pelas dimensões do Iper que não pontuaram em 2026 (art. 2º, VI, IX e X) e definir a forma de evidência de cada uma [GOV.09.XX].",
+    "Mapear as mudanças de 2027 nos requisitos com nota máxima, em especial os que ganham peso: Pena Justa no BNMP (de 20 para 55 pontos) e Pontos de Inclusão Digital (de 30 para 40) [DAT.12.IX, DAT.12.VIII]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Formalizar na Ouvidoria o canal de denúncia de racismo, com formulário, fluxo, garantia de sigilo e estratégias de responsabilização próprios [GOV.09.XX].",
+    "Programar os eventos de sensibilização racial separados das capacitações e guardar evidência verificável de cada um, não apenas links [GOV.09.XX].",
+    "Campanha de autodeclaração de raça/cor no cadastro funcional: registros não informados contam como não negros(as), e o art. 2º, III ficou 0,6 p.p. abaixo do parâmetro [GOV.09.XX].",
+    "Iniciar o dimensionamento do quadro permanente de TIC frente ao referencial da ENTIC-JUD (98 servidores(as) em 2026) [DAT.12.V]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Concluir o curso de letramento racial com a carga horária mínima do Iper para magistrados(as) e servidores(as), com registro no MPM [GOV.09.XX].",
+    "Capacitar em acessibilidade (12 horas-aula) ao menos 10% dos(as) servidores(as) ativos(as) em 30/6/2027, agora em período de 12 meses [GOV.09.XII].",
+    "Preservar as notas máximas de Produtividade e Transparência: IAD por unidade, processos antigos e revisão da lista do Ranking da Transparência [PRO.10.XI, PRO.10.V, TRA.11.I]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Ampliar o quadro permanente de TIC rumo a 70% do referencial (69 servidores(as) pela base de 2026), com situação aferida em 15/9/2027, e manter o iGov-TIC-JUD na faixa de excelência [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável para IDS ≥ 75% no Balanço de ano-base 2027 [GOV.09.III].",
+    "Considerar a representatividade racial nas designações para chefias e funções comissionadas, rumo a Iper ≥ 70% [GOV.09.XX]."
+   ]
+  ]
+ ]
+}

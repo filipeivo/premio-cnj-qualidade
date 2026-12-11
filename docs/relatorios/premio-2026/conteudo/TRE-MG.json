@@ -1,0 +1,453 @@
+{
+ "tribunal": "TRE-MG",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "65,24%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "4,76 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.V",
+   "item": "d",
+   "rotulo": "Magistrados(as) capacitados(as) em prevenção ao assédio",
+   "perda": 10,
+   "apurado": "1,94% (6 de 309)",
+   "exigido": "≥ 6,0% (≈ 19)",
+   "margem": "≈ 13 magistrados(as)",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "c",
+   "rotulo": "Magistradas na alta administração",
+   "perda": 10,
+   "apurado": "0 de 5",
+   "exigido": "≥ 2 de 5",
+   "margem": "2 designações",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em chefia e assessoramento",
+   "perda": 10,
+   "apurado": "224 de 457 (após reprocessamento)",
+   "exigido": "≥ 228 de 457 (paridade)",
+   "margem": "4 servidoras",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.XII",
+   "item": "c",
+   "rotulo": "Magistrados(as) capacitados(as) em acessibilidade",
+   "perda": 10,
+   "apurado": "1,9% (6 de 309)",
+   "exigido": "≥ 7,0% (≈ 22)",
+   "margem": "≈ 16 magistrados(as)",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "80% (8 de 10 contratos com a cláusula)",
+   "exigido": "100% dos contratos vigentes",
+   "margem": "2 contratos",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 5,
+   "apurado": "71,4% (após recurso)",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "18,6 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 10,
+   "apurado": "78,6% (após recurso)",
+   "exigido": "≥ 90%",
+   "margem": "11,4 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.IX",
+   "item": "a",
+   "rotulo": "Tempo médio das ações penais pendentes líquidas",
+   "perda": 10,
+   "apurado": "599 dias",
+   "exigido": "≤ 500 dias",
+   "margem": "99 dias",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 20,
+   "apurado": "0% (nenhuma unidade com classificação válida)",
+   "exigido": "> 30% (+5) · > 80% (20 pts)",
+   "margem": "classificação no MPM",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 20
+   }
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 100,
+   "apurado": "93,85%",
+   "exigido": "≥ 95% (80 pts) · 100% (100 pts)",
+   "margem": "1,15 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 80,
+    "Diamante": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 10,
+   "apurado": "84,25 (aprimorado)",
+   "exigido": "≥ 90 (excelência)",
+   "margem": "5,75",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "a",
+   "rotulo": "Aderência de casos novos Codex × DataJud",
+   "perda": 10,
+   "apurado": "97,62%",
+   "exigido": "≥ 98%",
+   "margem": "0,38 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "b",
+   "rotulo": "Aderência de casos baixados Codex × DataJud",
+   "perda": 10,
+   "apurado": "97,82%",
+   "exigido": "≥ 98%",
+   "margem": "0,18 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "c",
+   "rotulo": "Correlação de órgãos julgadores (SCA × MPM)",
+   "perda": 10,
+   "apurado": "97,19%",
+   "exigido": "≥ 98%",
+   "margem": "0,81 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "IDS de 65,24% no ano de 2025, na faixa de 60% a 69,99% (20 pontos); em 2024 havia sido de 68,1%, com a mesma pontuação. A faixa seguinte (70%) vale 30 pontos e ficou a 4,76 p.p. A dificuldade é comum ao grupo: a média dos pares no requisito é de 56% e nenhum obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026, já encerrado: a ação possível agora é garantir o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também implica perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas a IDS ≥ 70%."
+  },
+  "2026.GOV.09.V": {
+   "diag": "Campanha, semana de combate ao assédio e capacitação de chefias atendidas (53 de 467, 11,35%, contra o mínimo de 6%). A perda está na capacitação de magistrados(as), item novo em 2026: 6 de 309 (1,94%), quando o mínimo de 6% exigia 19. A declaração dos itens c e d, assinada pela Direção Executiva da Escola Judiciária Eleitoral, foi aceita com ressalva do CNJ. Em 2025 o requisito teve nota máxima (40/40), e 4 dos 5 pares a obtiveram em 2026.",
+   "acao": "Capacitar em prevenção ao assédio, com ao menos 8 horas-aula, no mínimo 19 magistrados(as) entre 1º/8/2026 e 30/6/2027, somando as capacitações no órgão de origem, que valem na Justiça Eleitoral. Em 2027 a base inclui os(as) magistrados(as) de todos os graus ativos em 30/6/2027; conferir também o signatário da declaração antes do envio."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Os dois itens aplicáveis à Justiça Eleitoral ficaram sem pontuação (10/20 em 2025). Na alta administração, as 5 designações eram de homens, para um mínimo de 2 magistradas; em 2025 havia uma juíza auxiliar da presidência. Nas chefias e assessoramentos, 224 servidoras em 457 cargos, 4 abaixo da paridade (228). O critério alternativo (e.2), atendido na apuração preliminar, deixou de ser no reprocessamento de ofício, que retirou do total geral 665 servidores(as) requisitados(as) do 1º grau: 24,43% das servidoras em chefia, contra 27,76% no conjunto.",
+   "acao": "Levar à Presidência, antes das próximas designações, o efeito de cada nomeação no item c (ao menos 2 magistradas, pela base de 5, na situação de 30/6/2027). Nas chefias e assessoramentos, acompanhar mensalmente pelo MPM a proporção de servidoras, que precisa chegar à paridade em 30/6/2027."
+  },
+  "2026.GOV.09.XII": {
+   "diag": "Ação de capacitação realizada e servidores(as) capacitados(as) exatamente no mínimo exigido (231 de 2.311, 10%). A perda está nos magistrados(as): apenas 6 de 309 (1,9%) cumpriram a capacitação de 12 horas-aula, contra o mínimo de 7% (22). Em 2025 o requisito teve nota máxima (45/45).",
+   "acao": "Turma de 12 horas-aula em acessibilidade e inclusão para ao menos 22 magistrados(as) entre 1º/8/2026 e 30/6/2027, somando as capacitações no órgão de origem. Ampliar também a capacitação de servidores(as), hoje sem folga sobre os 10%; em 2027 o item a deixa de aceitar capacitações em parceria."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "O requisito passou a valer 20 pontos para o tribunal em 2026 (0/0 em 2025). O TRE-MG informou 8 contratos com a cláusula de reserva e 2 sem ela (80%, contra 100% exigidos); o CNJ apontou ainda contratos informados como vigentes sem prova de prorrogação e links que remetiam a um mesmo contrato. O recurso, que alegou serem os dois contratos anteriores à Lei 14.133/2021 e à Res. CNJ 497/2023, não foi acolhido: o Anexo I exige a cláusula em todos os contratos, com aditamento dos antigos, e a discussão da regra caberia na fase de impugnação.",
+   "acao": "Aditivar os contratos vigentes sem a cláusula antes de 30/6/2027 (data de referência de 2027) e publicar um link por contrato contabilizado, com prova de vigência ou prorrogação, conferindo quantidades e arquivos antes do envio."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 71,4% após recurso (65,2% na apuração preliminar), na faixa de 70% a 89,9% (15 pontos); em 2025 o índice foi de 43% (8,70 pontos). O recurso foi deferido porque a Comissão excluiu, para todos os TREs, o critério de raça/cor não informada de magistrados(as), registrada pelo órgão de origem. Seguem sem pontuar a representatividade de servidores(as) negros(as) em chefia (27,84%, contra parâmetro de 28,7%), o art. 2º, VI, que o tribunal declarou não cumprir, e a capacitação de magistrados(as) em questões raciais (0%).",
+   "acao": "Cumprir o art. 2º, VI, capacitar magistrados(as) em questões raciais (art. 2º, X) e considerar a representatividade racial nas designações para chefia, a 0,86 p.p. do parâmetro. Alvo: Iper ≥ 90% (20 pontos)."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. O IPopRuaJud subiu de 42,9% para 78,6% após recurso parcialmente deferido, que reconheceu as dimensões multinível, multissetorial e interinstitucional do comitê. Seguiram sem pontuar a capacitação, concluída em 8/6/2026, depois da data-limite de 31/5/2026, e o fluxo permanente, que atende 3 das 8 alíneas por tratar de forma genérica a participação dos órgãos, a celeridade e a prioridade. A média dos pares no requisito é de 40%.",
+   "acao": "Concluir a capacitação (12 horas, com visita in loco) com folga dentro do período de 2027, que termina em 30/6/2027, e reeditar o ato do fluxo nomeando os órgãos participantes e as medidas concretas de atendimento, celeridade e prioridade. Completar a composição mínima do comitê (art. 36-A, § 3º, da Res. CNJ 425/2021), recomendada pela Comissão."
+  },
+  "2026.PRO.10.IX": {
+   "diag": "Tempo médio das ações penais pendentes líquidas de 599 dias, na faixa de 501 a 700 dias (10 pontos). Em 2025 o tribunal obteve 20 pontos com 613 dias, quando o limite da Justiça Eleitoral era de 700 dias; em 2026 a nota máxima passou a exigir até 500. O resultado melhorou 14 dias, mas ficou 99 dias acima do novo limite.",
+   "acao": "Esforço concentrado nas ações penais mais antigas, com acompanhamento mensal do tempo médio, para chegar a 500 dias na situação de 30/6/2027 (mesma régua em 2027)."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 1º grau, nota máxima (30/30, contra 10/30 em 2025). No 2º grau, nenhuma unidade entrou no cálculo: o próprio tribunal cadastrou suas unidades no MPM como O2ºS, Corr e Presi, classificações não previstas ou excluídas pelo Anexo II, que reserva a categoria Gab2ºS aos gabinetes dos membros de corte eleitoral. O recurso, baseado no IAD de 214,83% do 2º grau no painel, foi indeferido — como em 2025, pelo mesmo motivo. Quatro dos 5 pares obtiveram a nota máxima no requisito.",
+   "acao": "Reclassificar no MPM os gabinetes dos membros da Corte como Gab2ºS (dado prestado pelo tribunal, que não pode ser corrigido na fase recursal) e acompanhar o IAD de cada gabinete. O período de 2027 vai de 1º/7/2026 a 30/6/2027 e passa a aceitar IAD ≥ 90% com taxa de congestionamento líquida abaixo de 25%."
+  },
+  "2026.TRA.11.I": {
+   "diag": "Ranking da Transparência de 93,85%, 1,15 p.p. abaixo da faixa de 95% (80 pontos): o requisito, que rendeu 80 pontos em 2025 (97,4%), ficou zerado. É a maior perda isolada do tribunal e, sozinha, supera a distância para a Prata. A média dos pares no requisito é de 88%, e 2 dos 5 chegaram a 100%.",
+   "acao": "Revisão item a item da lista do Ranking, com responsável por item e prioridade para os itens não atendidos em 2026, antes da apuração do Ranking publicado até agosto de 2027; alvo de 100%, que vale 100 pontos."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O iGov-TIC-JUD caiu de 87,48 (2025) para 84,25 e seguiu na faixa 'aprimorado' (20 de 30 pontos); a excelência exige 90. O quadro permanente de TIC passou de 58 para 70 servidores(as) efetivos(as) e atendeu o item b (74,47% do referencial de 94, contra 70%), com folga de 4 servidores(as). Só 1 dos 5 pares obteve a nota máxima.",
+   "acao": "Plano de ação do iGov-TIC-JUD dirigido às práticas abaixo da faixa de excelência, com situação aferida em 15/9/2027, e preservação do quadro de TIC acima de 70% do referencial, que acompanha o número de usuários de TIC."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Requisito com nota máxima em 2025 (80/80). Em 2026 os 25 pontos das aderências Codex × DataJud e os 10 da correlação SCA × MPM passaram a exigir 98%, e o TRE-MG ficou logo abaixo nos três: casos novos 97,62%, baixados 97,82% e correlação 97,19% (30 pontos). Classes e assuntos válidos foram atendidos. O recurso sobre a correlação foi indeferido: cabe ao tribunal ajustar os registros no SCA Corporativo e ressincronizar os processos.",
+   "acao": "Conciliação mensal Codex × DataJud de casos novos e baixados (período de 1º/1 a 30/6/2027) e revisão dos mapeamentos de órgãos SCA × MPM, com ressincronização dos processos no Codex, antes da situação de 30/6/2027."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.II": "Nota máxima pela primeira vez (35/50 em 2025, com 183,9 dias). Risco em 2027: a faixa de 70 pontos da Justiça Eleitoral passa de até 150 para até 80 dias.",
+  "2026.PRO.10.IV": "As quatro Metas Nacionais aplicáveis cumpridas; em 2025 a Meta 4 ficou em 97,48%. O Prêmio 2027 usa as Metas de 2026, aferidas até 31/12/2026.",
+  "2026.PRO.10.V": "Processos antigos com nota máxima (70/70), contra média de 60% dos pares.",
+  "2026.DAT.12.II": "MPM sem perda em 2026; em 2025 as serventias tinham 3,7% de registros inconsistentes ou ausentes (40/60).",
+  "2026.DAT.12.IV": "Nota máxima em 2026; em 2025, 99,92% dos pendentes eram eletrônicos (30/50)."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 70% em 2028.",
+  "2026.GOV.09.V|d": "Capacitar ao menos 19 magistrados(as) em assédio (8 h-aula) até 30/6/2027, contando o órgão de origem.",
+  "2026.GOV.09.X|c": "Ao menos 2 magistradas entre os 5 cargos da alta administração em 30/6/2027.",
+  "2026.GOV.09.X|e": "Acompanhar mensalmente no MPM a proporção de servidoras em chefia e assessoramento (alvo: paridade).",
+  "2026.GOV.09.XII|c": "Turma de 12 h-aula em acessibilidade para ao menos 22 magistrados(as) até 30/6/2027.",
+  "2026.GOV.09.XVI": "Aditivar os contratos sem a cláusula e publicar um link por contrato, com prova de vigência.",
+  "2026.GOV.09.XX": "Cumprir o art. 2º, VI, capacitar magistrados(as) em questões raciais e acompanhar o art. 2º, IV.",
+  "2026.GOV.09.XXIII": "Capacitação concluída dentro do período e ato do fluxo com órgãos e medidas especificados.",
+  "2026.PRO.10.IX|a": "Esforço concentrado nas ações penais mais antigas para ficar abaixo de 500 dias em 30/6/2027.",
+  "2026.PRO.10.XI|b": "Reclassificar no MPM os gabinetes da Corte como Gab2ºS e acompanhar o IAD de cada gabinete.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item; alvo de 100%.",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90) até 15/9/2027.",
+  "2026.DAT.12.VII|a": "Conciliação mensal Codex × DataJud dos casos novos (alvo ≥ 98% com folga).",
+  "2026.DAT.12.VII|b": "Conciliação mensal Codex × DataJud dos casos baixados (alvo ≥ 98% com folga).",
+  "2026.DAT.12.VII|c": "Revisar os mapeamentos SCA × MPM e ressincronizar os processos no Codex."
+ },
+ "delta_causa": {
+  "2026.GOV.09.V": [
+   ["novo", 10]
+  ],
+  "2026.GOV.09.X": [
+   ["piora", 10]
+  ],
+  "2026.GOV.09.XII": [
+   ["piora", 10]
+  ],
+  "2026.GOV.09.XVI": [
+   ["novo", 20]
+  ],
+  "2026.GOV.09.XX": [
+   ["melhora", -6.3]
+  ],
+  "2026.PRO.10.II": [
+   ["melhora", -15]
+  ],
+  "2026.PRO.10.IV": [
+   ["melhora", -5]
+  ],
+  "2026.PRO.10.IX": [
+   ["regra", 10]
+  ],
+  "2026.PRO.10.XI": [
+   ["melhora", -20]
+  ],
+  "2026.TRA.11.I": [
+   ["piora", 80]
+  ],
+  "2026.DAT.12.I": [
+   ["melhora", -5]
+  ],
+  "2026.DAT.12.II": [
+   ["melhora", -20]
+  ],
+  "2026.DAT.12.III": [
+   ["melhora", -5]
+  ],
+  "2026.DAT.12.IV": [
+   ["melhora", -20]
+  ],
+  "2026.DAT.12.VII": [
+   ["regra", 10],
+   ["piora", 20]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XVI",
+   "mudou": "Reserva de vagas para mulheres vulneráveis: passou a ser medida sobre 100% dos contratos vigentes, inclusive os anteriores à Lei 14.133/2021 (antes, sobre os editais publicados no período)",
+   "antes": "0/0 (só edital com menos de 25 vagas)",
+   "depois": "80% → 0/20",
+   "efeito": -20
+  },
+  {
+   "req": "2026.GOV.09.V",
+   "mudou": "Assédio: novo item de capacitação de ao menos 6% dos(as) magistrados(as), com 8 horas-aula",
+   "antes": "—",
+   "depois": "1,94% → 0 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.PRO.10.IX",
+   "mudou": "Ações penais na Justiça Eleitoral: 20 pts passaram a exigir tempo médio de até 500 dias (antes, até 700)",
+   "antes": "613 dias → 20 pts",
+   "depois": "599 dias → 10 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "mudou": "Codex: os 25 pts das aderências Codex × DataJud passaram a exigir ≥ 98% (antes, 95% a 105%) e a correlação SCA × MPM, ≥ 98% (antes, ≥ 95%)",
+   "antes": "baixados 97,83% → 25 pts",
+   "depois": "baixados 97,82% → 15 pts",
+   "efeito": -10
+  }
+ ],
+ "mudancas_nota": "As demais perdas adicionais de 2026 vêm de piora de resultado, e não de regra nova: o Ranking da Transparência caiu de 97,4% para 93,85% (80 pontos); no Codex, a aderência de casos novos (99,73% → 97,62%) e a correlação SCA × MPM (99,85% → 97,19%), que pela régua de 2025 ainda pontuariam, ficaram abaixo do novo limiar de 98% (20); a capacitação de magistrados(as) em acessibilidade ficou em 1,9% (10); e as servidoras em chefia ficaram abaixo da paridade (10).",
+ "trajetoria": "O TRE-MG obteve selo em cinco das sete edições: Ouro em 2020 e Prata de 2022 a 2025; ficou sem selo em 2021 e em 2026. A pontuação subiu de 69,96% (2020) para 89,89% (2024), o melhor resultado da série, e desde então recua — 84,90% em 2025 e 77,27% em 2026. No grupo dos tribunais regionais eleitorais de grande porte, em que concorre desde 2024, foi 4º colocado em 2024 e 2025 e caiu para 5º em 2026, enquanto os três primeiros passaram de 92%; a distância para a média dos pares chegou a 9,48 p.p. (86,75%).",
+ "mensagens": [
+  [
+   "A Prata ficou a 21 pontos, pela colocação.",
+   "Com 935 de 1.210 pontos (77,27%), o TRE-MG ficou em 5º lugar, 1,66 p.p. atrás do TRE-SP (78,93%), último a receber a Prata pela 4ª colocação. Pelo limiar de 85%, faltaram 94 pontos; o Ouro exigia mais 155 e o Diamante, mais 200."
+  ],
+  [
+   "O Ranking da Transparência custou, sozinho, mais que a distância para a Prata.",
+   "O índice caiu de 97,4% para 93,85%, 1,15 p.p. abaixo da faixa de 95%, e os 80 pontos de 2025 viraram zero. Com eles, o tribunal teria 1.015 pontos (83,88%) e o 4º lugar."
+  ],
+  [
+   "A queda frente a 2025 está em Transparência e Governança.",
+   "Transparência caiu de 85,7% para 28,6% e Governança, de 87,0% para 68,7%. Produtividade (78,6% → 88,9%) e Dados e Tecnologia (86,7% → 91,4%) melhoraram, com seis requisitos que passaram à nota máxima."
+  ],
+  [
+   "Cento e vinte pontos se perderam por margens mínimas.",
+   "Ranking da Transparência 1,15 p.p. abaixo de 95% (80 pontos), aderências e correlação do Codex entre 0,18 e 0,81 p.p. abaixo de 98% (30) e 4 servidoras a menos para a paridade nas chefias (10)."
+  ],
+  [
+   "A capacitação de magistrados(as) custou 20 pontos.",
+   "Só 6 dos 309 magistrados(as) foram capacitados(as) em prevenção ao assédio (1,94%, mínimo de 6%) e em acessibilidade (1,9%, mínimo de 7%); em questões raciais (Iper), nenhum(a). Na Justiça Eleitoral, a capacitação feita no órgão de origem também vale."
+  ],
+  [
+   "A classificação das unidades no MPM zerou o IAD do 2º grau pelo segundo ano.",
+   "Os gabinetes da Corte estão cadastrados como O2ºS, Corr e Presi, e não como Gab2ºS; o CNJ indeferiu o recurso em 2025 e em 2026 pelo mesmo motivo. A correção é cadastral e vale 20 pontos."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-MG ficou sem selo em 2026, pela segunda vez na série (a primeira foi em 2021), com 935 de 1.210 pontos (77,27%) e o 5º lugar entre os 6 tribunais regionais eleitorais de grande porte. A Prata, concedida até a 4ª colocação com 60% ou mais, ficou a 21 pontos — o necessário para superar o TRE-SP (78,93%); pelo limiar de 85%, faltaram 94 pontos. A maior perda isolada foi o Ranking da Transparência, 1,15 p.p. abaixo da faixa de 95%, que custou 80 pontos.",
+  "Na comparação com 2025 (84,90%, Prata), a queda foi de 7,63 p.p. e os pontos não obtidos passaram de 191,30 para 275. O recuo se concentrou em Transparência (85,7% → 28,6%) e Governança (87,0% → 68,7%): Ranking da Transparência, reserva de vagas nos contratos (que passou a valer 20 pontos e a exigir a cláusula em todos os contratos vigentes), capacitação de magistrados(as) em assédio e em acessibilidade e paridade nas chefias, perdida no reprocessamento de ofício. No sentido contrário, Produtividade (78,6% → 88,9%) e Dados e Tecnologia (86,7% → 91,4%) melhoraram, com seis requisitos que passaram à nota máxima; a régua mais alta do Codex e das ações penais custou 20 pontos.",
+  "Frente aos pares, o TRE-MG fica acima da média em Produtividade (88,9% contra 82,2%) e perto dela em Dados e Tecnologia (91,4% contra 92,9%), mas abaixo em Governança (68,7% contra 80,0%) e, sobretudo, em Transparência (28,6% contra 91,4%). Parte das perdas está em requisitos em que quase todos os pares obtiveram a nota máxima — prevenção ao assédio, IAD e Codex (4 de 5 em cada um) —, o que indica falhas próprias e corrigíveis. Em sustentabilidade, equidade racial, população em situação de rua e governança de TIC, a dificuldade é comum ao grupo: no IDS nenhum par tem nota máxima e, nos demais, apenas um.",
+  "Dos 275 pontos não obtidos, 140 são recuperáveis no curto prazo, com governabilidade alta (pacote Prata), e 80 deles vêm de um único requisito, o Ranking da Transparência. Outros 60 dependem de quase acertos e de ajustes de dados com correção conhecida (pacote Ouro). Juntos, 200 pontos levariam o TRE-MG a 1.135 pontos (93,80%), acima do limiar do Ouro (90%). Os 75 restantes (pacote Diamante) são estruturais ou de prazo mais longo — IDS (30), Ranking integral (20), ações penais (10), iGov-TIC-JUD (10) e Iper (5) —, e 15 deles bastariam para o limiar do Diamante.",
+  "A recuperação depende de acompanhamento contínuo ao longo do ciclo de 2027, que já está em curso: o IAD de 2027 é medido desde 1º/7/2026, as capacitações contam desde 1º/8/2026 e cadastros, contratos e designações são aferidos na situação de 30/6/2027. As perdas de 2026 — índice 1,15 p.p. abaixo da faixa, curso concluído oito dias depois do prazo, aderências a décimos do limiar, classificação cadastral já apontada em 2025 — são as que um acompanhamento quinzenal detecta a tempo. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, medições quinzenais registradas pelas áreas e reports à Administração sempre que a margem de um item se estreitar (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Itens de governabilidade alta, que não dependem de desempenho jurisdicional: a volta do Ranking da Transparência à faixa de 95% (80 pontos), a cláusula de reserva de vagas em todos os contratos vigentes, com documentação conferida (20), a capacitação de magistrados(as) em assédio e em acessibilidade (20), a capacitação no prazo e o fluxo da política para pessoas em situação de rua (10) e a correlação SCA × MPM no Codex (10). Sozinho, o pacote leva o tribunal a 1.075 pontos (88,84%), acima do limiar da Prata (85%).",
+  "Ouro": "Quase acertos e ajustes de dados com correção conhecida: as aderências Codex × DataJud de casos novos e baixados, a 0,38 e 0,18 p.p. de 98% (20 pontos), a classificação das unidades de 2º grau no MPM para o IAD (20) e a paridade de gênero na alta administração e nas chefias (20). Somado ao Prata, leva a 1.135 pontos (93,80%), acima do limiar do Ouro (90%).",
+  "Diamante": "Lacunas estruturais ou de prazo mais longo: faixas superiores do IDS (30 pontos, com o ano-base 2026 já encerrado), Ranking da Transparência integral (20), tempo médio das ações penais abaixo de 500 dias (10), excelência no iGov-TIC-JUD (10) e Iper ≥ 90% (5). O Diamante pelo limiar (1.150 pontos) exige, além dos pacotes Prata e Ouro integrais, 15 pontos deste pacote — horizonte de dois ciclos (2027–2028)."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item, medição quinzenal registrada pelas áreas e reports à Administração (seção 9.2).",
+    "Assegurar as Metas Nacionais 1, 2, 4 e 9 de 2026, aferidas até 31/12/2026 e usadas no Prêmio 2027; cada meta é tudo ou nada [PRO.10.IV].",
+    "Reclassificar no MPM os gabinetes dos membros da Corte como Gab2ºS — o período do IAD de 2027 começou em 1º/7/2026 — e revisar os mapeamentos de órgãos SCA × MPM, com ressincronização no Codex [PRO.10.XI, DAT.12.VII].",
+    "Revisar, item a item, a lista do Ranking da Transparência, com responsável por item e prioridade para os itens não atendidos em 2026 [TRA.11.I].",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, inconsistência também implica perda integral [GOV.09.III]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Capacitar magistrados(as) em prevenção ao assédio (8 h-aula, ao menos 19), em acessibilidade (12 h-aula, ao menos 22) e em questões raciais, somando as capacitações no órgão de origem onde o regulamento admite [GOV.09.V, GOV.09.XII, GOV.09.XX].",
+    "Aditivar os contratos vigentes sem a cláusula de reserva de vagas e montar a página com um link por contrato e a prova de vigência ou prorrogação [GOV.09.XVI].",
+    "Reeditar o ato do fluxo permanente da política para pessoas em situação de rua, com os órgãos participantes e as medidas de atendimento, celeridade e prioridade, e programar a capacitação para terminar com folga dentro do período [GOV.09.XXIII].",
+    "Iniciar a conciliação mensal Codex × DataJud dos casos novos e baixados (período de 1º/1 a 30/6/2027) [DAT.12.VII].",
+    "Preparar os requisitos que ganham peso em 2027: o DJEN passa a valer 20 pontos (período de 1º/1 a 30/6/2027) e o Pena Justa no BNMP, de 20 para 55 [DAT.12.XI, DAT.12.IX]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Paridade de gênero na situação de 30/6/2027: ao menos 2 magistradas na alta administração e metade de servidoras nas chefias e assessoramentos [GOV.09.X].",
+    "Reduzir o tempo médio das ações penais pendentes líquidas para até 500 dias e o dos pendentes líquidos rumo a 80 dias, novo limite da faixa máxima em 2027 [PRO.10.IX, PRO.10.II].",
+    "Concluir a capacitação do IPopRuaJud (12 horas, com visita in loco) antes do fim do período e cumprir o art. 2º, VI do Iper, com evidências datadas [GOV.09.XXIII, GOV.09.XX].",
+    "Manter as notas máximas de Dados e Tecnologia, com conferência mensal do DataJud e do MPM [DAT.12.I, DAT.12.II, DAT.12.III]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90) e quadro permanente de TIC acima de 70% do referencial, com situação aferida em 15/9/2027 [DAT.12.V].",
+    "Ranking da Transparência integral (100%) na publicação até agosto de 2027 [TRA.11.I].",
+    "Metas do Plano de Logística Sustentável para IDS ≥ 70% no Balanço de ano-base 2027 e representatividade racial nas chefias, rumo a Iper ≥ 90% [GOV.09.III, GOV.09.XX]."
+   ]
+  ]
+ ]
+}

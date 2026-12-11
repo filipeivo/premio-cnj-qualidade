@@ -1,0 +1,437 @@
+{
+ "tribunal": "TJMRS",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "a",
+   "rotulo": "Servidores(as) lotados(as) no 1º grau",
+   "perda": 20,
+   "apurado": "38,46%",
+   "exigido": "≥ 59%",
+   "margem": "20,54 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "14,48%",
+   "exigido": "≥ 59%",
+   "margem": "44,52 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "63,15%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "6,85 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.VI",
+   "item": "a",
+   "rotulo": "Editais de eliminação com listagens e termos publicados",
+   "perda": 20,
+   "apurado": "edital publicado 1 dia após o prazo; termos de eliminação não publicados",
+   "exigido": "2 editais até 10/6/2026, com listagens e termos de eliminação no link único",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 5,
+   "apurado": "75,9%",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "14,1 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m1",
+   "rotulo": "Meta Nacional 1 – julgar mais processos que os distribuídos",
+   "perda": 20,
+   "apurado": "91,62%",
+   "exigido": "≥ 100%",
+   "margem": "8,38 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 10,
+   "apurado": "50%",
+   "exigido": "> 65% (+5) · > 80% (30 pts)",
+   "margem": "15 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 12,
+   "apurado": "50,00% (3 de 6 unidades)",
+   "exigido": "> 50% (+4) · > 65% (+7) · > 80% (20 pts)",
+   "margem": "1 unidade",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 7,
+    "Diamante": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 20,
+   "apurado": "95,05%",
+   "exigido": "100%",
+   "margem": "4,95 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 20
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 20,
+   "apurado": "64,86 (satisfatório)",
+   "exigido": "≥ 70 (aprimorado, +10) · ≥ 90 (excelência, 30 pts)",
+   "margem": "5,14 pontos",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "a",
+   "rotulo": "Aderência de casos novos Codex × DataJud",
+   "perda": 10,
+   "apurado": "97,81%",
+   "exigido": "≥ 98%",
+   "margem": "0,19 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "b",
+   "rotulo": "Aderência de casos baixados Codex × DataJud",
+   "perda": 10,
+   "apurado": "93,87%",
+   "exigido": "≥ 98%",
+   "margem": "4,13 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "f",
+   "rotulo": "Latência de transmissão ao Codex",
+   "perda": 15,
+   "apurado": "5 min 05 s",
+   "exigido": "< 5 min",
+   "margem": "5 segundos",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 15
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b5",
+   "rotulo": "Situação de moradia no BNMP",
+   "perda": 10,
+   "apurado": "36,67% (após recurso)",
+   "exigido": "≥ 70%",
+   "margem": "33,33 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "O percentual de casos novos do 1º grau considerado foi de 59% (o mínimo dos últimos três anos, menos 1%). Os servidores(as) do 1º grau somam 38,46% (item a) e os valores de FC/CJ do 1º grau, 14,48% (item b): distâncias de 20,54 p.p. e 44,52 p.p. Os itens de apoio indireto e de orçamento foram atendidos — servidores(as) no apoio indireto em 27,78%, orçamento não vinculado do 1º grau em 77% —, mas os valores de FC/CJ no apoio indireto (29,65%) ficaram a só 0,35 p.p. do teto de 30%. Resultado idêntico ao de 2025 (45/85) e acima da média dos pares no requisito (53% contra 41%; nenhum deles obteve a nota máxima).",
+   "acao": "Itens a e b: plano plurianual de redistribuição de servidores(as) e de FC/CJ para o 1º grau (Res. CNJ 219/2016), com metas anuais; a data-base de 2027 é 30/6/2027. Item d: monitorar os valores de FC/CJ no apoio indireto para não ultrapassar o teto de 30%, o que custaria 15 pontos."
+  },
+  "2026.GOV.09.III": {
+   "diag": "O IDS do ano de 2025 foi de 63,15%: 20 pontos pela faixa de 60% a 69,99%. Em 2025 o tribunal obteve 40 pontos, com IDS de 75,8% no ano de 2024: a queda de 12,65 p.p. custou 20 pontos. A faixa de 70% (30 pontos) ficou a 6,85 p.p. Ainda assim, o TJMRS ficou acima da média dos pares no requisito (40% contra 30%), e nenhum deles obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026, já encerrado: a ação possível agora é garantir o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também causa perda integral. Para 2028, metas do Plano de Logística Sustentável para retomar o IDS de 70% ou mais (75,8% em 2024)."
+  },
+  "2026.GOV.09.VI": {
+   "diag": "Os ambientes físico e virtual de preservação da memória (itens b1 e b2) foram atendidos. O item a, de 20 pontos e sem pontuação parcial, foi zerado: um dos editais de eliminação foi publicado em 11/6/2026, um dia após o prazo de 10/6/2026, e os termos de eliminação não foram disponibilizados no portal até 31/7/2026. O recurso foi indeferido: o CNJ verificou que os termos relativos aos editais n. 1 e 2/2026 ainda não estavam publicados no link informado. Em 2025 o requisito teve nota máxima (30/30), como os dois pares em 2026.",
+   "acao": "Em 2027, os editais devem ser publicados entre 1º/8/2026 e 10/5/2027 — um mês antes do prazo de 2026 — e as listagens e os termos assinados até 30/6/2027. Publicar no link único do portal o inteiro teor dos editais, das listagens (Anexo E) e dos termos de eliminação (Anexo G), com conferência antes do envio."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 75,9% (83% em 2025), na faixa de 70% a 89,9% (15 pontos), a 14,1 p.p. da faixa de 90%. Não pontuaram as dimensões de representatividade de juízes(as) negros(as) (0 de 6, parâmetro de inclusão de 0,053) e de servidores(as) negros(as) (10 de 82, 12,2%, contra o parâmetro de 12,5%). Com a pontuação por faixas, a perda de 1,55 ponto frente a 2025 decorre da regra: o Iper de 83% também renderia 15 pontos. Os dois pares também obtiveram 15 pontos.",
+   "acao": "Considerar a representatividade racial no provimento de cargos e nas designações — o percentual de servidores(as) negros(as) ficou 0,3 p.p. abaixo do parâmetro de inclusão — e manter as dimensões já pontuadas. Alvo: Iper de 90% ou mais."
+  },
+  "2026.PRO.10.IV": {
+   "diag": "Quatro das cinco metas foram cumpridas (Metas 2, 4, 5 e 9, entre 100% e 103,79%). A Meta 1 — julgar mais processos que os distribuídos — ficou em 91,62% e, como cada meta é tudo ou nada, custou 20 pontos. Em 2025 o requisito teve nota máxima (70/70). Um dos dois pares obteve a nota máxima (média de 86%).",
+   "acao": "O Prêmio 2027 usa a Meta 1 de 2026, com distribuídos e julgados de 20/12/2025 a 19/12/2026: esforço concentrado de julgamento até 19/12/2026 e acompanhamento das demais metas até 31/12/2026."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 1º grau, 50% das unidades tiveram IAD adequado (20 pontos), contra 0% em 2025. No 2º grau, 3 das 6 unidades com classificação válida no MPM atingiram IAD de 100% ou mais (50,00%, 8 pontos); a faixa seguinte começa em 50,01%. O recurso, que contou 4 de 7 unidades (57%), foi indeferido: a unidade adicional está cadastrada pelo próprio tribunal no MPM como gabinete da corregedoria, classificação excluída pelo Anexo II, e a única unidade com IAD entre 90% e 100% teve taxa de congestionamento líquida de 29,8%, acima do limite de 25%. Em 2025 o 2º grau teve nota máxima (20/20).",
+   "acao": "Revisar a classificação das unidades de 2º grau no MPM conforme o Anexo II (dado do tribunal, que não pode ser corrigido em recurso) e acompanhar mensalmente o IAD e a taxa de congestionamento líquida de cada unidade; na base de 2026, uma unidade a mais com IAD adequado vale 7 pontos. O período de 2027 vai de 1º/7/2026 a 30/6/2027."
+  },
+  "2026.TRA.11.I": {
+   "diag": "O índice no Ranking da Transparência subiu de 93% (0 pontos em 2025) para 95,05%, o que rendeu 80 pontos. A margem sobre o piso da faixa é de 0,05 p.p.: abaixo de 95%, o requisito volta a zero. Só o atendimento integral (100%) vale 100 pontos; nenhum dos dois pares chegou a ele (média de 80%).",
+   "acao": "Revisão item a item da lista do Ranking de 2027, com responsável por item e prioridade para os itens não atendidos em 2026, antes da avaliação (Ranking publicado até agosto de 2027)."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O quadro permanente de TIC foi atendido com folga (4 servidores(as) efetivos(as), 133,33% do mínimo de 3). A perda está no índice de governança: iGov-TIC-JUD de 64,86, na faixa satisfatória (10 pontos), praticamente igual ao de 2025 (64,47). A faixa aprimorada (70) vale 20 pontos e a de excelência (90), 30. Os dois pares obtiveram a nota máxima no requisito.",
+   "acao": "Plano de ação do iGov-TIC-JUD, com responsável e prazo, para chegar à faixa aprimorada (70 ou mais) na apuração de 15/9/2027 e à de excelência no ciclo 2028."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Requisito com nota máxima em 2025 (115/115). Em 2026, a aderência passou a ser medida pela proporção de processos presentes nas duas bases, e os 25 pontos passaram a exigir 98% ou mais (antes, 95% a 105%): os casos novos ficaram em 97,81% (0,19 p.p. abaixo) e os baixados em 93,87%, 15 pontos cada. A latência média de transmissão foi de 5 min 05 s, 5 segundos acima do limite de 5 minutos que vale 35 pontos. Correlação de órgãos (100%), classes e assuntos (99,97%) e download de binários (99,94%) foram atendidos. Um dos dois pares obteve a nota máxima.",
+   "acao": "Monitorar a latência de envio ao Codex, com alvo bem abaixo de 5 minutos, e conciliar quinzenalmente Codex × DataJud os casos novos e baixados; o período de 2027 vai de 1º/1 a 30/6/2027."
+  },
+  "2026.DAT.12.IX": {
+   "diag": "CPF preenchido em 100% das peças e eventos (20 pontos). Nos dados sociais, a apuração preliminar zerou o item b; após o recurso, o CNJ reconheceu erro material e recalculou as médias só com os 5 meses em que houve audiência de custódia. Raça/cor (95,00%), identidade de gênero (93,33%), orientação sexual (86,67%) e escolaridade (95,00%) passaram do mínimo de 70% (25 pontos); a situação de moradia ficou em 36,67% e não pontuou (10 pontos). Nenhum dos dois pares obteve a nota máxima.",
+   "acao": "Registrar a situação de moradia em todos os eventos de audiência de custódia expedidos; em 2027 esse campo não aceita 'sem declaração'. O período de 2027 começou em 1º/10/2026 e vai até 30/6/2027."
+  }
+ },
+ "req_max": {
+  "2026.DAT.12.XI": "Nota máxima em 2026 (15/20 em 2025, com 28,5% dos atos proferidos intimados pelo DJEN); só 1 dos 2 pares a obteve."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|a": "Plano plurianual de lotação de servidores(as) no 1º grau (38,46% contra 59%).",
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição de FC/CJ para o 1º grau (14,48% contra 59%).",
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.VI|a": "Editais até 10/5/2027; listagens e termos de eliminação no link único até 30/6/2027.",
+  "2026.GOV.09.XX": "Representatividade racial no provimento e nas designações; manter as demais dimensões.",
+  "2026.PRO.10.IV|m1": "Meta 1 de 2026: esforço concentrado de julgamento até 19/12/2026.",
+  "2026.PRO.10.XI|a": "Acompanhar mensalmente o IAD das unidades de 1º grau abaixo de 100%.",
+  "2026.PRO.10.XI|b": "Revisar a classificação no MPM (Anexo II) e reduzir a TCL da unidade com IAD entre 90% e 100%.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item; o piso de 95% ficou a 0,05 p.p.",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para a faixa aprimorada (≥ 70) até 15/9/2027.",
+  "2026.DAT.12.VII|a": "Conciliação quinzenal Codex × DataJud dos casos novos (faltaram 0,19 p.p.).",
+  "2026.DAT.12.VII|b": "Conciliação quinzenal Codex × DataJud dos casos baixados.",
+  "2026.DAT.12.VII|f": "Monitorar a latência de envio ao Codex (5 min 05 s; limite de 5 min).",
+  "2026.DAT.12.IX|b5": "Registrar a moradia em toda audiência de custódia; em 2027, 'sem declaração' não conta."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.GOV.09.VI": [
+   [
+    "doc",
+    20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    1.55
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -20
+   ],
+   [
+    "regra",
+    4
+   ],
+   [
+    "piora",
+    8
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -80
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "regra",
+    20
+   ],
+   [
+    "piora",
+    15
+   ]
+  ],
+  "2026.DAT.12.IX": [
+   [
+    "novo",
+    10
+   ]
+  ],
+  "2026.DAT.12.XI": [
+   [
+    "melhora",
+    -5
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.DAT.12.VII",
+   "mudou": "Aderência Codex × DataJud: nova fórmula (processos presentes nas duas bases) e 25 pts só com ≥ 98% (antes, 95% a 105%)",
+   "antes": "95% a 105% → 50 pts",
+   "depois": "97,81% e 93,87% → 30 pts",
+   "efeito": -20
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "mudou": "IAD do 2º grau: base restrita às classificações do MPM do Anexo II (exclui presidência, vice-presidência e corregedoria)",
+   "antes": "20/20",
+   "depois": "57% com a unidade excluída (12 pts) → 50,00% (8 pts)",
+   "efeito": -4
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: pontuação passou a ser por faixas (70,0% a 89,9% = 15 pts)",
+   "antes": "83% → 16,55 pts",
+   "depois": "75,9% → 15 pts",
+   "efeito": -1.55
+  }
+ ],
+ "mudancas_nota": "As demais perdas que cresceram em 2026 não decorrem de regra nova: o IDS caiu de 75,8% para 63,15% (20 pontos), a Meta 1 não foi cumprida (91,62%, 20 pontos), a gestão documental foi zerada por comprovação (20 pontos), a latência do Codex passou do limite de 5 minutos (15 pontos) e o IAD do 2º grau caiu da nota máxima para 50% das unidades (8 pontos).",
+ "trajetoria": "O TJMRS obteve selo em todas as sete edições de 2020 a 2026: Diamante em 2020 (72,62%) e 2021 (81,02%), em 1º lugar entre os três tribunais de justiça militar estaduais; Ouro em 2022 (64,50%, 2º lugar); Prata em 2023 (63,24%) e 2024 (65,84%), em 3º lugar; e Ouro em 2025 (84,01%, 2º lugar) e 2026 (83,85%, 3º lugar). Depois de três edições entre 63% e 66%, a pontuação subiu mais de 18 p.p. em 2025 e se manteve em 2026. Os dois pares, porém, passaram de 85% e receberam o Diamante (TJMMG, 91,34%, e TJMSP, 86,40%), e o TJMRS voltou ao 3º lugar do grupo.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 16 pontos.",
+   "Com 1.153 de 1.375 pontos (83,85%), o TJMRS manteve o Ouro com 52 pontos de folga sobre o limiar de 80% e ficou 16 pontos abaixo do limiar do Diamante (85%, 1.169 pontos). Pela colocação, seria preciso superar o TJMMG (91,34%), 103 pontos à frente."
+  ],
+  [
+   "Um dia de atraso e 5 segundos de latência custaram mais que o dobro dessa distância.",
+   "Um edital de eliminação publicado um dia após o prazo, sem os termos de eliminação no portal, zerou a gestão documental (20 pontos), e a latência do Codex ficou em 5 min 05 s, contra o limite de 5 minutos (15 pontos). Os 35 pontos levariam o TJMRS a 86,40%."
+  ],
+  [
+   "A Transparência sustentou o resultado, mas está no limite.",
+   "O Ranking da Transparência passou de 93% para 95,05%, de 0 para 80 pontos. A margem sobre o piso de 95% é de 0,05 p.p.: abaixo dele, o requisito volta a zero."
+  ],
+  [
+   "O ganho na Transparência foi consumido por recuos em outros requisitos.",
+   "Plataforma Codex (35 pontos, 20 deles pela nova régua de aderência), IDS (de 75,8% para 63,15%, 20 pontos), Meta 1 (91,62%, 20 pontos) e gestão documental (20 pontos) explicam por que a pontuação ficou estável (84,01% em 2025, 83,85% em 2026)."
+  ],
+  [
+   "Os dois pares passaram de 85%, e o TJMRS caiu para o 3º lugar.",
+   "O TJMMG (91,34%) e o TJMSP (86,40%) receberam o Diamante. O TJMRS ficou abaixo da média dos pares em Produtividade (85,0% contra 94,3%) e em Dados e Tecnologia (88,7% contra 95,2%); os dois pares obtiveram a nota máxima em gestão documental e no iGov-TIC-JUD."
+  ],
+  [
+   "Há quase acertos a recuperar e margens mínimas a proteger.",
+   "Faltaram 0,19 p.p. na aderência dos casos novos ao Codex (10 pontos) e uma unidade de 2º grau com IAD adequado (7 pontos). No sentido inverso, os valores de FC/CJ no apoio indireto estão a 0,35 p.p. do teto de 30%: 15 pontos em risco."
+  ]
+ ],
+ "conclusao": [
+  "O TJMRS obteve em 2026 o segundo Ouro consecutivo, com 1.153 de 1.375 pontos (83,85%), e ficou em 3º lugar entre os três tribunais de justiça militar estaduais. O selo veio com 52 pontos de folga sobre o limiar de 80%; o Diamante, pelo limiar de 85%, ficou a 16 pontos e foi obtido pelos dois pares (TJMMG, 91,34%, e TJMSP, 86,40%).",
+  "Na comparação com 2025 (84,01%, 2º lugar), o resultado ficou estável: os pontos não obtidos passaram de 223,45 para 222, com o máximo do Prêmio caindo de 1.397 para 1.375. O Ranking da Transparência (de 93% para 95,05%, 80 pontos), o IAD do 1º grau (de 0% para 50% das unidades, 20 pontos), o DJEN (5 pontos) e a extinção de um requisito em que o tribunal perdia 15 pontos compensaram os recuos na Plataforma Codex (35 pontos, 20 deles por regra nova), no IDS (de 75,8% para 63,15%, 20 pontos), na Meta 1 (20 pontos), na gestão documental (20 pontos, por comprovação), no IAD do 2º grau (12 pontos) e no requisito novo do BNMP (10 pontos). Por eixo, a Transparência subiu de 28,6% para 85,7% e a Produtividade ficou estável (84,5% e 85,0%); a Governança caiu de 88,4% para 75,0% e Dados e Tecnologia, de 95,1% para 88,7%.",
+  "Frente aos pares, o TJMRS ficou abaixo da média em Produtividade (85,0% contra 94,3%) e em Dados e Tecnologia (88,7% contra 95,2%), e próximo dela em Governança (75,0% contra 76,6%) e Transparência (85,7%, igual à média). Os dois pares obtiveram a nota máxima em gestão documental e no iGov-TIC-JUD, requisitos em que o TJMRS perdeu 20 pontos cada; nas Metas Nacionais, no IAD e na Plataforma Codex, um deles chegou à nota máxima. O TJMRS ficou acima da média do grupo na priorização do 1º grau (53% contra 41%), no IDS (40% contra 30%) e no DJEN (100% contra 88%).",
+  "Dos 222 pontos não obtidos, 35 são recuperáveis no curto prazo (pacote Prata): a comprovação da gestão documental e a latência do Codex. Sozinhos, superam a distância para o Diamante e levariam o TJMRS a 1.188 pontos (86,40%, na base de 2026). Outros 77 dependem de quase acertos de desempenho e de qualidade de dados (Ouro): Meta 1, Ranking da Transparência a 100%, aderências do Codex, uma unidade de 2º grau com IAD adequado e a faixa aprimorada do iGov-TIC-JUD; com os dois pacotes, a pontuação chegaria a 1.265 pontos (92,00%), acima do 1º colocado de 2026. Os 110 restantes (Diamante) são estruturais: distribuição de servidores(as) e de FC/CJ entre os graus, IDS, Iper, IAD do 1º grau, situação de moradia no BNMP e as faixas máximas do IAD do 2º grau e do iGov-TIC-JUD.",
+  "A distância para o Diamante é pequena e se concentra em itens que se perdem por detalhe — um edital publicado um dia após o prazo, 5 segundos de latência, 0,19 p.p. de aderência, uma unidade de 2º grau —, enquanto dois requisitos estão no limite da faixa: o Ranking da Transparência, a 0,05 p.p. do piso, e os valores de FC/CJ no apoio indireto, a 0,35 p.p. do teto. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, checklist de comprovação e medições quinzenais das margens dos itens em risco (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Itens de governabilidade alta, que não dependem de desempenho: os dois editais de eliminação publicados no prazo (em 2027, até 10/5), com listagens e termos de eliminação no link único do portal, e a latência de envio ao Codex abaixo de 5 minutos (ficou 5 segundos acima). São 35 pontos que, sozinhos, levariam o TJMRS acima do limiar do Diamante (86,40% na base de 2026).",
+  "Ouro": "Quase acertos de desempenho e de qualidade de dados com correção conhecida: Meta 1 (91,62%), Ranking da Transparência a 100% (95,05%), aderência dos casos novos (97,81%) e baixados (93,87%) no Codex, uma unidade de 2º grau a mais com IAD adequado e o iGov-TIC-JUD na faixa aprimorada (64,86, contra 70). São 77 pontos que, com o pacote Prata, levariam o TJMRS a 92,00%, acima do 1º colocado de 2026.",
+  "Diamante": "Lacunas estruturais: distribuição de servidores(as) e de FC/CJ entre os graus (38,46% e 14,48%, contra 59%), IDS (63,15%), representatividade racial no Iper, IAD do 1º grau, situação de moradia no BNMP (36,67%) e as faixas máximas do IAD do 2º grau e do iGov-TIC-JUD. São 110 pontos, de horizonte plurianual (2027–2028)."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Esforço concentrado de julgamento até 19/12/2026, fim do período da Meta 1 de 2026, usada no Prêmio 2027, e acompanhamento das demais metas até 31/12/2026 [PRO.10.IV].",
+    "Conferir o envio completo e consistente dos dados do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, a inconsistência também causa perda integral [GOV.09.III].",
+    "Tornar obrigatório o registro da situação de moradia nos eventos de audiência de custódia, cujo período de 2027 começou em 1º/10/2026 [DAT.12.IX].",
+    "Primeiro report à Administração, com a distância para o Diamante (16 pontos) e os itens em risco [TRA.11.I, GOV.09.I]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Publicar os dois editais de ciência de eliminação com folga sobre o novo prazo de 10/5/2027 e preparar as listagens (Anexo E) e os termos de eliminação (Anexo G) para o link único do portal [GOV.09.VI].",
+    "Ajustar a rotina de envio ao Codex (latência abaixo de 5 minutos) e iniciar a conciliação quinzenal Codex × DataJud dos casos novos e baixados [DAT.12.VII].",
+    "Revisar a classificação das unidades de 2º grau no MPM conforme o Anexo II e acompanhar mensalmente o IAD e a taxa de congestionamento líquida das unidades de 1º e 2º grau [PRO.10.XI].",
+    "Levantar os itens do Ranking da Transparência não atendidos em 2026 e designar um responsável por item [TRA.11.I]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Publicar no link único os termos de eliminação assinados até 30/6/2027 e conferir o conteúdo antes do envio [GOV.09.VI].",
+    "Chegar a 98% ou mais de aderência dos casos novos e baixados no Codex [DAT.12.VII] e a mais de 50% das unidades de 2º grau com IAD adequado [PRO.10.XI].",
+    "Manter os valores de FC/CJ no apoio indireto abaixo de 30% e iniciar a redistribuição de servidores(as) e de FC/CJ para o 1º grau [GOV.09.I].",
+    "Atender todos os itens do Ranking da Transparência antes da avaliação de 2027 [TRA.11.I]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Plano de ação do iGov-TIC-JUD para a faixa aprimorada (70 ou mais) na apuração de 15/9/2027 e a de excelência no ciclo 2028 [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável para retomar o IDS de 70% ou mais (75,8% em 2024) [GOV.09.III].",
+    "Plano plurianual de redistribuição de servidores(as) e de FC/CJ para o 1º grau [GOV.09.I] e representatividade racial no provimento e nas designações [GOV.09.XX]."
+   ]
+  ]
+ ]
+}

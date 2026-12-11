@@ -1,0 +1,110 @@
+{
+ "tribunal": "TRE-RR",
+ "ano": 2026,
+ "perdas": [],
+ "req": {},
+ "req_max": {
+  "2026.GOV.09.III": "Nota máxima pela faixa de IDS de 80% ou mais; em 2025, o IDS de 72,2% (ano de 2024) rendeu 30 de 50 pontos. O TRE-RR foi o único do grupo com a nota máxima: nenhum dos 11 pares a obteve (média de 42%). Em 2027, a inconsistência das informações enviadas pelo PLS-Jud também passa a causar perda integral.",
+  "2026.GOV.09.XX": "Nota máxima pela faixa de 90% ou mais. Em 2025, o Iper de 87% rendeu 17,39 pontos, e a fase de recurso não alterou a nota: o CNJ lembrou que o indicador é apurado com os dados do MPM na data de referência (30/6/2025). Pelas faixas de 2026, 87% renderiam 15 pontos. Só 5 dos 11 pares obtiveram a nota máxima (média de 58%).",
+  "2026.GOV.09.X": "Nota máxima, como em 2025; só 4 dos 11 pares a obtiveram (média de 64%).",
+  "2026.GOV.09.XXIII": "Requisito novo em 2026, com nota máxima; só 5 dos 11 pares a obtiveram (média de 57%).",
+  "2026.PRO.10.IX": "Nota máxima, como em 2025; só 6 dos 11 pares a obtiveram (média de 68%).",
+  "2026.TRA.11.I": "Nota máxima, como em 2025 (100/100); só 3 dos 11 pares a obtiveram (média de 71%). É o requisito de maior peso do eixo.",
+  "2026.DAT.12.V": "Nota máxima, como em 2025; só 6 dos 11 pares a obtiveram (média de 76%).",
+  "2026.DAT.12.VII": "Nota máxima, como em 2025 (80/80); só 5 dos 11 pares a obtiveram, embora a média dos pares seja de 92%.",
+  "2026.DAT.12.VIII": "Nota máxima, como todos os pares; em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Nota máxima (20/20), como os 9 pares avaliados. No Prêmio 2027 o requisito soma até 55 pontos: verificar desde já os itens aplicáveis ao tribunal."
+ },
+ "acao_item": {},
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "melhora",
+    -2.61
+   ]
+  ]
+ },
+ "mudancas": [],
+ "mudancas_nota": "Nenhuma regra nova pesou contra o TRE-RR em 2026: o tribunal não perdeu pontos, e as duas variações em relação a 2025 (IDS e Iper, 22,61 pontos) vieram de melhora de resultado — no Iper, as faixas de 2026 dariam 15 pontos ao índice de 87% de 2025, e a nota máxima exigiu chegar a 90% ou mais.",
+ "trajetoria": "O TRE-RR foi o último colocado entre os 27 tribunais regionais eleitorais em 2020 (57,87%, sem selo) e, desde então, obteve selo em todas as edições: Ouro em 2021 (84,77%, 7º de 27), Diamante em 2022 (85,95%, 3º de 27) e 2023 (96,43%, 5º de 27), Ouro em 2024 (93,76%, 7º de 11, já na comparação por porte), Excelência em 2025 (98,22%, 1º de 12) e Diamante em 2026 (100%, 1º de 12). Foram 42,13 p.p. de ganho na série, com a pontuação acima de 93% desde 2023. Entre os pares de pequeno porte, o tribunal passou do 7º lugar em 2024 à liderança em 2025 e 2026, à frente do TRE-RO, que também recebeu o Diamante em 2026 (99,17%).",
+ "mensagens": [
+  [
+   "O Diamante veio com a pontuação máxima e 59 pontos de folga.",
+   "Com 1.190 de 1.190 pontos (100%), o TRE-RR superou em 59 pontos o limiar de 95% (1.131 pontos) e ficou 0,83 p.p. à frente do TRE-RO (99,17%), 2º colocado. Não deixou de obter ponto em nenhum dos 26 requisitos."
+  ],
+  [
+   "Os quatro eixos chegaram a 100%, todos acima da média dos pares.",
+   "Governança (315 pontos), Produtividade (270), Transparência (140) e Dados e Tecnologia (465) tiveram nota máxima, contra médias dos pares de 74,1%, 88,0%, 76,6% e 93,7%."
+  ],
+  [
+   "As duas perdas de 2025 foram zeradas por melhora de resultado.",
+   "Em 2025, o tribunal deixou de obter 22,61 pontos, todos em Governança: 20 no IDS (72,2%, 30 de 50 pontos) e 2,61 no Iper (87%, 17,39 de 20). Em 2026, o IDS chegou à faixa de 80% ou mais e o Iper, à de 90% ou mais."
+  ],
+  [
+   "Em vários requisitos, a nota máxima foi exceção no grupo.",
+   "Nenhum dos 11 pares obteve os 50 pontos do IDS (média de 42%); só 3 tiveram nota máxima no Ranking da Transparência (média de 71%), 4 na participação institucional feminina (64%) e 5 no Iper (58%). São os pontos mais difíceis de manter."
+  ],
+  [
+   "Em 2027 há 85 pontos novos a disputar.",
+   "Entre os requisitos de 2026, quatro ganham peso no Prêmio 2027: inclusão de mulheres em situação de vulnerabilidade nos contratos (de 0 para 20 pontos), DJEN (de 0 para 20), Pontos de Inclusão Digital (de 30 para 40) e Plano Pena Justa (de 20 para 55)."
+  ],
+  [
+   "Do último lugar em 2020 à pontuação máxima em 2026.",
+   "O TRE-RR saiu de 57,87% (27º de 27) em 2020 para 100% em 2026, com selo em todas as edições desde 2021 e o 1º lugar da categoria em 2025 e 2026."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-RR obteve em 2026 a pontuação máxima do Prêmio — 1.190 de 1.190 pontos (100%) —, o 1º lugar entre os 12 tribunais regionais eleitorais de pequeno porte e o selo Diamante, o mais alto previsto nas regras da categoria em 2026. O selo veio pelos dois caminhos: o limiar de 95% (1.131 pontos), superado em 59 pontos, e a colocação até o 2º lugar. Foi o único tribunal do grupo sem perda de pontos; o TRE-RO, 2º colocado e também Diamante, ficou 0,83 p.p. atrás (99,17%).",
+  "Na comparação com 2025 (98,22%, 1º de 12, selo Excelência), os pontos não obtidos caíram de 22,61 para zero, com o máximo do Prêmio passando de 1.267 para 1.190. As duas perdas de 2025 estavam em Governança e foram eliminadas por melhora de resultado: o IDS passou de 72,2% (30 de 50 pontos) para a faixa de 80% ou mais (50 pontos), e o Iper, de 87% (17,39 de 20) para a faixa de 90% ou mais (20 pontos). Os cinco requisitos de 2025 extintos em 2026 tinham nota máxima, e nenhuma mudança de regra pesou contra o tribunal.",
+  "Frente aos pares, o TRE-RR ficou acima da média nos quatro eixos: Governança (100% contra 74,1%), Produtividade (100% contra 88,0%), Transparência (100% contra 76,6%) e Dados e Tecnologia (100% contra 93,7%). A média dos 11 pares foi de 85,02%, 14,98 p.p. abaixo do TRE-RR. Em vários requisitos, a nota máxima foi exceção no grupo: nenhum par a obteve no IDS (média de 42%), só 3 no Ranking da Transparência (71%), 4 na participação institucional feminina (64%) e 5 no Iper (58%), no IPopRuaJud (57%) e no Codex (92%).",
+  "Não há pontos a recuperar: os pacotes Prata, Ouro e Diamante somam zero em 2026 e funcionam como horizontes de proteção. Para 2027, o desafio é preservar as notas máximas dos 26 requisitos — inclusive no IDS, em que a inconsistência dos dados enviados pelo PLS-Jud passa a causar perda integral — e pontuar nos requisitos que ganham peso: inclusão de mulheres em situação de vulnerabilidade nos contratos e DJEN, sem pontuação para o tribunal em 2026 e com 20 pontos cada em 2027, Pontos de Inclusão Digital (de 30 para 40) e Plano Pena Justa (de 20 para 55).",
+  "Com a pontuação máxima, a manutenção do Diamante depende de não perder os pontos já obtidos. Na base de 2026, a folga de 59 pontos sobre o limiar é menor que o peso de requisitos como o DataJud (135 pontos), o Ranking da Transparência (100) ou o Codex (80): um só requisito perdido por evidência, por margem ou por mudança de regra pode consumi-la. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, checklist de comprovação e medições quinzenais das margens e dos itens em risco (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "O TRE-RR não teve perdas por comprovação, capacitação ou ajuste técnico em 2026: o pacote não tem pontos a recuperar. Funciona como horizonte de proteção: evidências na forma exigida pela Portaria, capacitações em dia e envios ao PLS-Jud, ao MPM e ao DataJud nas datas de referência.",
+  "Ouro": "Não há quase acertos a converter. O horizonte é preservar a margem dos indicadores de desempenho e de qualidade de dados com nota máxima — tempo médio dos pendentes, processos antigos, ações penais, IAD das unidades, DataJud e Codex —, medidos contra o limiar ao longo do ciclo.",
+  "Diamante": "Não há lacunas estruturais. O horizonte é sustentar os resultados que poucos pares alcançam (IDS de 80% ou mais, Iper de 90% ou mais, nota máxima no Ranking da Transparência) e pontuar nos requisitos que ganham 85 pontos no Prêmio 2027."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Conferir o envio completo e consistente dos dados do Balanço da Sustentabilidade pelo PLS-Jud; em 2027, a inconsistência também causa perda integral [GOV.09.III].",
+    "Acompanhar o cumprimento das Metas Nacionais até o fechamento do ano [PRO.10.IV].",
+    "Primeiro report à Administração, com a folga sobre o limiar do Diamante (59 pontos na base de 2026) e os requisitos que ganham peso em 2027."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Mapear com as áreas responsáveis as condições para pontuar nos requisitos sem pontuação para o tribunal em 2026 e com 20 pontos cada no Prêmio 2027: inclusão de mulheres em situação de vulnerabilidade nos contratos e DJEN [GOV.09.XVI, DAT.12.XI].",
+    "Verificar os itens aplicáveis ao tribunal no Plano Pena Justa, que passa de 20 para 55 pontos, e nos Pontos de Inclusão Digital, de 30 para 40 [DAT.12.IX, DAT.12.VIII].",
+    "Conferir o cadastro no MPM antes da data de referência, base do Iper e do módulo de pessoal [GOV.09.XX, DAT.12.II]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Preservar as notas máximas de Produtividade, com medição quinzenal do tempo médio dos pendentes, dos processos antigos, das ações penais e do IAD das unidades [PRO.10.II, PRO.10.V, PRO.10.IX, PRO.10.XI].",
+    "Manter a nota máxima no Ranking da Transparência e na Ouvidoria [TRA.11.I, TRA.11.II].",
+    "Manter a participação institucional feminina e as ações do IPopRuaJud, requisitos em que poucos pares têm nota máxima [GOV.09.X, GOV.09.XXIII].",
+    "Monitorar a qualidade dos dados no DataJud, o saneamento por unidade e a integração com o Codex [DAT.12.I, DAT.12.III, DAT.12.VII]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Preservar o resultado no Índice de Governança, Gestão e Infraestrutura de TIC até a apuração [DAT.12.V].",
+    "Manter as metas de sustentabilidade que sustentam o IDS de 80% ou mais [GOV.09.III].",
+    "Simular, a cada nova Portaria, o efeito das mudanças de regra sobre o resultado de 2026, para antecipar riscos à nota máxima."
+   ]
+  ]
+ ]
+}

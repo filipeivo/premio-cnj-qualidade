@@ -1,0 +1,272 @@
+{
+ "tribunal": "TRT3",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "64,23%",
+   "exigido": "≥ 74,45%",
+   "margem": "10,22 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "69,17%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "0,83 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "58,6% (após recurso)",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "11,4 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "a",
+   "rotulo": "Conciliação no 1º grau",
+   "perda": 10,
+   "apurado": "34,6%",
+   "exigido": "≥ 38%",
+   "margem": "3,4 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   },
+   "p2027": 15
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 15,
+   "apurado": "40,85%",
+   "exigido": "> 50% (+5) · > 80% (30 pts)",
+   "margem": "9,16 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 5,
+   "apurado": "66,04%",
+   "exigido": "> 80% (20 pts)",
+   "margem": "13,97 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "Quatro dos cinco itens foram atendidos: servidores(as) no 1º grau (77,05%, contra 74,45% de casos novos), apoio indireto (17,11% dos servidores(as) e 16,44% dos valores de FC/CJ, teto de 30%) e orçamento não vinculado (85%). A perda está nos valores de FC/CJ do 1º grau: 64,23%, 10,22 p.p. abaixo do exigido. Em 2025 a lacuna já existia nas funções comissionadas (68,72%) e nos cargos em comissão (59,98%), avaliados em itens separados; com a junção em um só item, a perda caiu de 40 para 20 pontos. O TRT3 tem 76% do requisito, contra 72% da média dos pares; só 1 dos 4 obteve a nota máxima.",
+   "acao": "Projeto plurianual de redistribuição dos valores de funções comissionadas e cargos em comissão para o 1º grau (Res. CNJ 219/2016), com metas anuais. O item só pontua com a convergência completa ao percentual de casos novos, apurado na data-base de 30/6/2027."
+  },
+  "2026.GOV.09.III": {
+   "diag": "IDS de 69,17% no ano de 2025 (71% em 2024): 20 pontos pela faixa de 60% a 69,99%, 10 a menos que em 2025, com a mesma regra. A faixa seguinte (70%) vale 30 pontos e ficou a 0,83 p.p. É o único requisito em que o TRT3 ficou abaixo da média dos pares (40% contra 45%); nenhum par obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026: garantir o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também passa a causar perda integral. Para 2028, metas do Plano de Logística Sustentável para levar o IDS de volta a 70% ou mais, com alvo de 80%."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "O Iper preliminar foi de 51,7%; em recurso deferido, o inciso XII do art. 2º passou a pontuar e o índice subiu para 58,6%, mantidos os 10 pontos da faixa de 50% a 69,9%. Os indicadores de representatividade não pontuaram (magistrados(as) negros(as): 18,7%; servidores(as) negros(as): 23,6%, abaixo do parâmetro de 28,7%), e o tribunal informou não cumprir os incisos VI e X do art. 2º. Com a troca da pontuação proporcional (13,10 pontos em 2025, com Iper de 65,52%) por faixas, a perda subiu 3,10 pontos. Nenhum par obteve a nota máxima (média de 50%).",
+   "acao": "Cumprir os incisos VI e X do art. 2º — este último, a capacitação de magistrados(as) e servidores(as) em equidade racial —, declarados não atendidos em 2026, e manter o inciso XII obtido em recurso. Alvo: Iper de 70% ou mais (15 pontos) no cálculo de 2027."
+  },
+  "2026.PRO.10.III": {
+   "diag": "Dois dos três indicadores aplicáveis foram atendidos: 2º grau (2,9%, mínimo de 2,5%) e execução (12,9%, mínimo de 11%), ambos zerados em 2025 (2,4% contra 2,5% e 12,9% contra 13%, com recursos indeferidos). Na execução, o ganho veio da redução do mínimo, com o índice estável. A perda está no 1º grau: 34,6%, 3,4 p.p. abaixo do mínimo de 38% (em 2025, 35,9% contra 39%). O TRT3 tem 67% do requisito, contra 42% da média dos pares; nenhum obteve a nota máxima.",
+   "acao": "Em 2027 o indicador do 1º grau passa a valer 15 pontos, e o mínimo da Justiça do Trabalho sobe para 45%; o do 2º grau sobe para 3,0%, acima dos 2,9% de 2026. Metas de acordos por unidade no 1º grau e acompanhamento mensal do 2º grau; período de 1º/7/2026 a 30/6/2027."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 1º grau, 40,85% das unidades com IAD adequado (56,96% em 2025): 15 pontos pela faixa de 40,01% a 50%, só 0,84 p.p. acima do corte inferior e 9,16 p.p. abaixo da faixa seguinte. No 2º grau, 66,04% (90,38% em 2025): 15 de 20 pontos. A queda ocorreu mesmo com o critério ampliado em 2026, que passou a aceitar também unidades com IAD de 90% e taxa de congestionamento líquida abaixo de 25%. Ainda assim, o TRT3 tem 60% do requisito, contra 27% da média dos pares; nenhum obteve a nota máxima.",
+   "acao": "Painel mensal do IAD por unidade de 1º e 2º grau, com apoio às unidades entre 90% e 100% e atenção à taxa de congestionamento líquida. Em 2027 o IAD passa a contar também os processos com movimentos 15730 ou 14702; período de 1º/7/2026 a 30/6/2027."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.I": "IPC-Jus de 100%; só 1 dos 4 pares obteve a nota máxima (média de 68%). O Prêmio 2027 usa o Justiça em Números de ano-base 2026.",
+  "2026.PRO.10.II": "Risco em 2027: na Justiça do Trabalho, a faixa de 70 pontos passa a exigir até 140 dias (em 2026, abaixo de 180); o TRT3 teve 136,7 dias.",
+  "2026.PRO.10.IV": "Seis Metas cumpridas, mas as Metas 1, 3, 9 e 10 ficaram exatamente em 100%. O Prêmio 2027 usa as Metas de 2026, aferidas até 31/12/2026; as Metas 1, 3 e 9 valem 50 dos 80 pontos do requisito.",
+  "2026.PRO.10.X": "Três IRDRs julgados, exatamente o necessário para os 15 pontos; só 1 dos 4 pares obteve a nota máxima. Em 2027 contam os julgados de 1º/8/2026 a 30/6/2027.",
+  "2026.TRA.11.I": "100% no Ranking da Transparência (98,6% em 2025): 20 pontos a mais. Qualquer item não atendido derruba o requisito para 80 pontos.",
+  "2026.DAT.12.VII": "Nota máxima (95/115 em 2025, com latência de 15 min 01 s). Em 2026, latência de 12 segundos e aderência Codex × DataJud de 99,26% nos casos novos e 98,55% nos baixados, esta a 0,55 p.p. do limiar de 98%.",
+  "2026.DAT.12.V": "iGov-TIC-JUD de 93,49 (excelência) e 112 servidores(as) efetivos(as) de TIC para um mínimo de 150 (74,67%); abaixo de 105, o item b (30 pontos) zera na apuração de 15/9/2027.",
+  "2026.DAT.12.VI": "Em 2026 o item de remessas digitais da PDPJ-Br não foi avaliado na Justiça do Trabalho; em 2027 ele vale 15 pontos, com situação apurada em 30/6/2027.",
+  "2026.GOV.09.XII": "Nota máxima recuperada (40/45 em 2025, com 9,83% de servidores(as) capacitados(as) e recurso indeferido). Em 2026, 17,1% dos servidores(as) e 8,3% dos magistrados(as) (mínimo de 7%); em 2027 o período de capacitação vai de 1º/8/2026 a 30/6/2027."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição de FC/CJ para o 1º grau, com metas anuais.",
+  "2026.GOV.09.III": "Envio consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.XX": "Cumprir os incisos VI e X do art. 2º (capacitação em equidade racial).",
+  "2026.PRO.10.III|a": "Metas de acordos por unidade no 1º grau; em 2027, mínimo de 45% e 15 pontos.",
+  "2026.PRO.10.XI|a": "Painel mensal do IAD das unidades de 1º grau; apoio às que estão entre 90% e 100%.",
+  "2026.PRO.10.XI|b": "Painel mensal do IAD dos órgãos de 2º grau, para voltar acima de 80%."
+ },
+ "delta_causa": {
+  "2026.GOV.09.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.GOV.09.III": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.GOV.09.XII": [
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    3.1
+   ]
+  ],
+  "2026.PRO.10.III": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "melhora",
+    -20
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: pontuação proporcional ao índice substituída por faixas (50% a 69,9% = 10 pts)",
+   "antes": "65,52% → 13,10 pts",
+   "depois": "58,6% → 10 pts",
+   "efeito": -3.1
+  }
+ ],
+ "mudancas_nota": "As demais perdas que cresceram em 2026 não decorrem de regra nova: o IDS caiu de 71% para 69,17% (10 pontos), e as unidades com IAD adequado caíram de 56,96% para 40,85% no 1º grau e de 90,38% para 66,04% no 2º grau, mesmo com o critério ampliado (10 pontos).",
+ "trajetoria": "O TRT3 obteve selo em todas as edições desde 2020: Ouro em 2020 (81,30%), 2021 (81,35%) e 2023 (87,50%) e Diamante em 2022 (82,94%) e de 2024 em diante. Até 2023, entre os 24 tribunais regionais do trabalho, ficou entre o 3º e o 8º lugar; desde 2024, quando a comparação passou a ser feita por porte, foi 1º em 2024 (90,40%), 3º em 2025 (90,54%) e 1º em 2026 (94,27%), o melhor resultado da série. A pontuação cresceu em todas as edições, e o salto de 3,73 p.p. em 2026 ampliou a distância para os pares: só o TRT2 (91,27%) também passou de 90%.",
+ "mensagens": [
+  [
+   "O Diamante veio com 66 pontos de folga e o 1º lugar no grupo.",
+   "Com 1.480 de 1.570 pontos (94,27%), o TRT3 superou em 66 pontos o limiar de 90% (1.414 pontos) e ficou 3,00 p.p. à frente do TRT2 (91,27%). Ainda deixou de obter 90 pontos, dois terços (60) em Governança."
+  ],
+  [
+   "Transparência e Dados e Tecnologia chegaram a 100%.",
+   "Os dois eixos não tiveram perda em 2026 (85,71% e 96,60% em 2025): o Ranking da Transparência passou de 98,6% para 100%, e a Plataforma Codex, de 95 de 115 para 135 de 135 pontos."
+  ],
+  [
+   "Em Produtividade, o TRT3 está muito acima dos pares.",
+   "Foram 92,77%, contra 67,1% da média do grupo, com nota máxima em IPC-Jus, tempo médio dos pendentes, Metas Nacionais, processos antigos e IRDRs. As perdas do eixo (30 pontos) estão na conciliação do 1º grau e no IAD das unidades."
+  ],
+  [
+   "O IDS ficou a 0,83 p.p. da faixa seguinte.",
+   "O IDS de 69,17% (71% no ano anterior) rendeu 20 dos 50 pontos; com 70%, seriam 30. É o único requisito em que o TRT3 ficou abaixo da média dos pares (40% contra 45%)."
+  ],
+  [
+   "As demais perdas são estruturais e comuns ao grupo.",
+   "Valores de FC/CJ no 1º grau (64,23% contra 74,45%), conciliação no 1º grau (34,6% contra 38%), Iper (58,6%) e IAD das unidades: nos cinco requisitos com perda, só um par obteve a nota máxima, e apenas na priorização do 1º grau."
+  ],
+  [
+   "Parte dos pontos de 2026 foi obtida sem margem.",
+   "As Metas 1, 3 e 9 ficaram em exatamente 100% (50 pontos em 2027), três IRDRs julgados bastaram para os 15 pontos e, pelas regras de 2027, a conciliação no 2º grau (2,9%) e o tempo médio dos pendentes (136,7 dias) ficam a um passo dos novos limites de 3,0% e 140 dias."
+  ]
+ ],
+ "conclusao": [
+  "O TRT3 obteve em 2026 o terceiro Diamante consecutivo, com 1.480 de 1.570 pontos (94,27%), o melhor resultado da série, e o 1º lugar entre os 5 tribunais regionais do trabalho de grande porte. A folga sobre o limiar de 90% é de 66 pontos, e o selo também estaria assegurado pela 1ª colocação; a vantagem sobre o TRT2 (91,27%) é de 3,00 p.p.",
+  "Na comparação com 2025 (90,54%, 3º lugar), os pontos não obtidos caíram de 156,90 para 90, com o máximo do Prêmio passando de 1.659 para 1.570. As maiores contribuições vieram do Ranking da Transparência (de 98,6% para 100%, 20 pontos), da latência de envio ao Codex (15 min 01 s em 2025, 20 pontos), da conciliação no 2º grau e na execução (20 pontos, esta pela redução do mínimo), da junção dos itens de FC/CJ na priorização do 1º grau (20 pontos) e da capacitação de servidores(as) em acessibilidade (5 pontos). Em sentido contrário pesaram a queda do IDS (de 71% para 69,17%, 10 pontos), a das unidades com IAD adequado (10 pontos) e a troca da pontuação proporcional do Iper por faixas (3,10 pontos).",
+  "Frente aos pares, o TRT3 ficou acima da média nos quatro eixos, com a maior distância em Produtividade (92,77% contra 67,1%). Em Governança a diferença é menor (86,67% contra 84,2%), e é ali que estão dois terços das perdas. No IDS, o TRT3 ficou abaixo da média do grupo (40% contra 45% do requisito); no Iper, na média (50%). Nos cinco requisitos com perda, só um par obteve a nota máxima, na priorização do 1º grau.",
+  "Dos 90 pontos não obtidos, nenhum decorre de falha de comprovação ou de capacitação: o pacote Prata não tem pontos a recuperar. Outros 25 pontos dependem de quase acertos e da volta a níveis já alcançados — IDS a 0,83 p.p. de 70%, unidades com IAD adequado nos patamares de 2025 e parte do Iper (Ouro) — e levariam o TRT3 a cerca de 96%. Os 65 restantes são estruturais (Diamante): FC/CJ no 1º grau, IDS de 80%, conciliação no 1º grau, IAD em mais de 80% das unidades e representatividade racial. Ao mesmo tempo, parte dos pontos de 2026 foi obtida sem margem, e as regras de 2027 apertam o tempo médio dos pendentes e a conciliação, em que o TRT3 está perto dos novos cortes.",
+  "Manter a liderança depende de acompanhamento contínuo ao longo do ciclo, e não apenas no fim, quando a ficha do CNJ já não admite correção. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito e medições quinzenais das margens e dos itens em risco (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "O TRT3 não teve perdas por falha de comprovação ou de capacitação em 2026: o pacote não tem pontos a recuperar. Funciona como horizonte de proteção: garantir evidências e envios dos requisitos com nota máxima, em especial o Balanço da Sustentabilidade pelo PLS-Jud, cuja inconsistência passa a causar perda integral em 2027, e as Metas Nacionais de 2026, aferidas até 31/12/2026.",
+  "Ouro": "Quase acertos e retorno a níveis já alcançados: IDS de volta a 70% ou mais (71% no ano-base 2024), unidades de 1º e 2º grau com IAD adequado nos patamares de 2025 (56,96% e 90,38%) e parte do Iper. São 25 pontos, que levariam o TRT3 a cerca de 96% na base de 2026.",
+  "Diamante": "Lacunas estruturais: valores de FC/CJ do 1º grau (64,23% contra 74,45%), IDS de 80%, conciliação no 1º grau (34,6% contra 38%, com mínimo de 45% em 2027), IAD adequado em mais de 80% das unidades de 1º grau e representatividade racial no Iper. São 65 pontos; para um tribunal que já lidera o grupo, é o horizonte de 2027–2028 para se aproximar da pontuação máxima."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Assegurar as Metas Nacionais de 2026 até o fechamento do ano, com atenção às Metas 1, 3 e 9, cumpridas exatamente em 100% no Prêmio 2026 [PRO.10.IV].",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, a inconsistência também causa perda integral [GOV.09.III].",
+    "Primeiro report à Administração, com os itens no limite (Metas, IRDRs, conciliação no 2º grau, tempo médio dos pendentes, quadro de TIC) e os riscos das regras de 2027."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Simular a conciliação pelos mínimos de 2027 (45% no 1º grau e 3,0% no 2º grau) e fixar metas de acordos por unidade [PRO.10.III].",
+    "Painel mensal do IAD por unidade de 1º e 2º grau, já com os movimentos 15730 e 14702 que passam a contar em 2027 [PRO.10.XI].",
+    "Cumprir os incisos VI e X do art. 2º da política de equidade racial, com capacitação de magistrados(as) e servidores(as) [GOV.09.XX].",
+    "Levantar os IRDRs e IACs admitidos e definir a pauta de julgamento até junho [PRO.10.X]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Elevar a conciliação no 1º grau, que passa a valer 15 pontos, e manter o 2º grau acima de 3,0% [PRO.10.III].",
+    "Recuperar a proporção de unidades com IAD adequado: acima de 50% no 1º grau e de 80% no 2º grau [PRO.10.XI].",
+    "Manter o tempo médio dos pendentes líquidos em até 140 dias, novo limite da faixa de 70 pontos [PRO.10.II], e julgar ao menos três IRDRs ou IACs [PRO.10.X].",
+    "Concluir a integração às remessas digitais da PDPJ-Br, item de 15 pontos que passa a ser avaliado na Justiça do Trabalho [DAT.12.VI]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Preservar o quadro permanente de TIC em ao menos 105 servidores(as) efetivos(as) (70% do referencial de 150) até a apuração de 15/9/2027 [DAT.12.V].",
+    "Plano plurianual de redistribuição dos valores de FC/CJ para o 1º grau [GOV.09.I] e metas do Plano de Logística Sustentável para IDS de 70% ou mais [GOV.09.III].",
+    "Ações de representatividade racial na magistratura e no quadro de servidores(as), para Iper de 70% ou mais [GOV.09.XX]."
+   ]
+  ]
+ ]
+}

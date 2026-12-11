@@ -1,0 +1,197 @@
+{
+ "tribunal": "TRE-AP",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.II",
+   "item": "b",
+   "rotulo": "Reuniões com magistrados(as) e servidores(as) sobre as Metas Nacionais",
+   "perda": 30,
+   "apurado": "reunião de 24/7/2026 não reconhecida (devolutiva)",
+   "exigido": "atividade com interação e canal de manifestação dos participantes",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 40,
+   "apurado": "55,48%",
+   "exigido": "≥ 60% (+10) · ≥ 80% (50 pts)",
+   "margem": "4,52 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "5 contratos com menos de 25 vagas sem identificação no link",
+   "exigido": "link que identifique cada contrato informado",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 20,
+   "apurado": "98,32%",
+   "exigido": "100%",
+   "margem": "1,68 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.II": {
+   "diag": "Requisito com nota máxima em 2025 (60/60) e com 30/60 em 2026. A consulta e a audiência públicas (item a) foram reconhecidas; a reunião interna de 24/7/2026 (item b) não, porque a ata registra a leitura das redações já consolidadas das Metas Nacionais 1, 2, 4 e 9 para 2027, caracterizada pelo próprio tribunal como devolutiva, sem espaço para manifestação dos participantes. A participação foi ampla — 87 de 176 servidores(as) (49,43%) e 12 de 23 magistrados(as) (52,17%) —, mas o critério quantitativo não supre a ausência dos requisitos materiais da atividade, e o recurso foi indeferido. Dez dos 11 pares obtiveram a nota máxima.",
+   "acao": "Estruturar as reuniões com magistrados(as) e servidores(as) do ciclo 2027 como consulta sobre as propostas de Metas Nacionais, antes da consolidação, com canal para sugestões e registro em ata das manifestações. Cada atividade deve comprovar, por si, a interação dos participantes; em 2027 a base do item b passa a ser o quadro ativo em 30/6/2027."
+  },
+  "2026.GOV.09.III": {
+   "diag": "O IDS do ano de 2025 foi de 55,48% e rendeu 10 pontos, pela faixa de 50% a 59,99%; a faixa seguinte (60%, 20 pontos) está a 4,52 p.p. No Prêmio 2025, o IDS de 2024 (78,3%) havia rendido 40 pontos: a queda de 22,8 p.p. custou 30 pontos. Pela régua de 2025, que só pontuava a partir de 65%, o requisito teria sido zerado. A dificuldade é comum ao grupo: a média dos pares é de 49%, e apenas 1 dos 11 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano-base 2026, que se encerra em dezembro: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência ou a falta de envio de informação exigida implica perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 75% ou mais, patamar já alcançado com o IDS de 2024."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "Perda formal. O tribunal informou 1 contrato com cláusula de reserva de vagas, conferido e de acordo, nenhum sem cláusula e 5 com menos de 25 vagas; o indicador a.1/(a.1+a.2) foi de 100%. Os 5 contratos com menos de 25 vagas não puderam ser conferidos: o link reunia diversos contratos sem indicar quais eram eles, e o Anexo I trata a inconsistência como perda da pontuação. O recurso, que atribuiu a falha ao campo único de link do formulário, foi indeferido, e os documentos juntados não puderam ser considerados (art. 16, § 5º). Em 2025 o requisito teve nota máxima; em 2026, só 2 dos 8 pares a obtiveram.",
+   "acao": "Publicar os contratos de cada grupo (com cláusula, sem cláusula e com menos de 25 vagas) em links próprios, um por item (a.4 a a.6), com quantidade de arquivos igual à informada. Conferência do envio por pessoa diferente de quem o preparou."
+  },
+  "2026.TRA.11.I": {
+   "diag": "Ranking da Transparência de 98,32%: a faixa de 95% a 99,99% vale 80 pontos, e só o atendimento integral (100%) vale 100. O TRE-AP repete os 80 pontos de 2025 (98,4%). Quatro dos 11 pares chegaram à nota máxima, e a média do grupo no requisito é de 73%.",
+   "acao": "Revisão item a item da lista do Ranking antes da avaliação de 2027, com responsável por item; os itens não atendidos em 2026 são a primeira prioridade."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.X": "Nota máxima, obtida por apenas 4 dos 11 pares (média de 64%).",
+  "2026.GOV.09.XX": "Iper com nota máxima, como em 2025; só 5 dos 11 pares a obtiveram (média de 58%).",
+  "2026.GOV.09.XXIII": "Requisito novo em 2026, com nota máxima; 5 dos 11 pares a obtiveram (média de 57%).",
+  "2026.DAT.12.VII": "Codex com nota máxima, como em 2025; 5 dos 11 pares a obtiveram.",
+  "2026.DAT.12.VIII": "Em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Em 2027 o requisito passa de 20 para 55 pontos: é o maior acréscimo de peso entre os requisitos do tribunal."
+ },
+ "acao_item": {
+  "2026.GOV.09.II|b": "Reuniões como consulta, antes da consolidação das Metas, com manifestações registradas em ata.",
+  "2026.GOV.09.III": "Envio íntegro ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 75% em 2028.",
+  "2026.GOV.09.XVI": "Um link por grupo de contratos, com quantidades iguais às informadas.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item."
+ },
+ "delta_causa": {
+  "2026.GOV.09.II": [
+   [
+    "doc",
+    30
+   ]
+  ],
+  "2026.GOV.09.III": [
+   [
+    "piora",
+    40
+   ],
+   [
+    "regra",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XVI": [
+   [
+    "doc",
+    20
+   ]
+  ]
+ },
+ "mudancas": [],
+ "mudancas_nota": "Nenhuma mudança de regra pesou contra o TRE-AP em 2026: as perdas adicionais vêm de falhas de comprovação na gestão participativa (30 pontos) e nos contratos com reserva de vagas (20) e da queda do IDS de 78,3% para 55,48% (30), atenuada pela faixa inicial de 50% a 59,99%, que passou a pontuar em 2026.",
+ "trajetoria": "O TRE-AP passou de 64,89% em 2020 e 74,67% em 2021, sem selo e entre os últimos dos 27 tribunais eleitorais, para o Ouro em 2022 (83,24%, 9º) e o Diamante em 2023 (97,49%, 2º de 27). Manteve o Diamante em 2024 (95,84%, 4º de 11) e em 2025 (97,67%, 2º de 12), já na comparação com os TREs de pequeno porte, adotada em 2024. Em 2026 recuou para 90,91% e para o 6º lugar, com o Ouro: foi a primeira pontuação abaixo de 95% desde 2022, enquanto dois pares passaram de 99%.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 50 pontos — o que se perdeu por comprovação.",
+   "Com 1.100 de 1.210 pontos (90,91%), o TRE-AP ficou em 6º entre os 12 TREs de pequeno porte e manteve o Ouro pelo limiar de 90%. O Diamante exigia 1.150 pontos (acima de 95%): 50 a mais, a soma das perdas na gestão participativa (30) e na reserva de vagas nos contratos (20)."
+  ],
+  [
+   "A folga sobre o Ouro é de 10 pontos.",
+   "O limiar de 90% equivale a 1.090 pontos, e o 6º lugar fica fora das cinco colocações que também dão o Ouro (o 5º, TRE-SE, estava 20 pontos à frente). Na régua de 2026, 11 pontos a menos levariam o tribunal à Prata."
+  ],
+  [
+   "Toda a queda frente a 2025 veio da Governança.",
+   "Os pontos não obtidos passaram de 30 para 110. A Governança caiu de 97,6% para 73,1%, abaixo da média dos pares (76,6%); Produtividade e Dados e Tecnologia mantiveram 100%, e a Transparência repetiu 85,7%."
+  ],
+  [
+   "Cinquenta pontos se perderam pela forma da evidência.",
+   "A reunião sobre as Metas Nacionais foi feita como devolutiva, sem espaço para manifestação (30 pontos), e o link dos contratos não identificava os 5 com menos de 25 vagas (20). Os dois recursos foram indeferidos; na gestão participativa, 10 dos 11 pares tiveram a nota máxima."
+  ],
+  [
+   "O IDS é a maior perda isolada.",
+   "O índice caiu de 78,3% (ano de 2024) para 55,48% (ano de 2025): 40 pontos não obtidos, 30 a mais que em 2025. A dificuldade é comum ao grupo: média dos pares de 49%, e só 1 dos 11 obteve a nota máxima."
+  ],
+  [
+   "Produtividade e Dados e Tecnologia seguem na nota máxima.",
+   "São 100% nos dois eixos, contra médias dos pares de 88,0% e 93,7%. Na Transparência (85,7%, pares 77,9%), o Ranking de 98,32% ficou a 1,68 p.p. dos 100% que valem 20 pontos a mais."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-AP obteve em 2026 o selo Ouro, com 1.100 de 1.210 pontos (90,91%), 10 pontos acima do limiar de 90% (1.090). Ficou em 6º lugar entre os 12 tribunais regionais eleitorais de pequeno porte, fora das cinco colocações que também dão o Ouro, e a 50 pontos do Diamante, que exigia passar de 95% (1.150 pontos). Os dois primeiros colocados, TRE-RR (100%) e TRE-RO (99,17%), receberam o Diamante; do 3º ao 6º lugar, quatro tribunais ficaram entre 90,91% e 93,70%, todos com Ouro.",
+  "Na comparação com 2025, o tribunal deixou o Diamante (97,67%, 2º lugar) e recuou 6,76 p.p. Os pontos não obtidos passaram de 30 para 110, e toda a diferença está na Governança, que caiu de 97,6% para 73,1%: a gestão participativa (30 pontos) e a reserva de vagas nos contratos (20), com nota máxima em 2025, foram perdidas por comprovação, e a queda do IDS de 78,3% para 55,48% acrescentou 30 pontos de perda. Produtividade e Dados e Tecnologia mantiveram a nota máxima, e a Transparência repetiu os 80 pontos do Ranking.",
+  "Na comparação com os pares, o TRE-AP está acima da média do grupo em Produtividade (100% contra 88,0%), em Dados e Tecnologia (100% contra 93,7%) e em Transparência (85,7% contra 77,9%). Fica abaixo apenas em Governança (73,1% contra 76,6%), por perdas de natureza distinta: na gestão participativa, 10 dos 11 pares obtiveram a nota máxima; no IDS e na reserva de vagas, a dificuldade é comum — só 1 de 11 e 2 de 8 pares chegaram à nota máxima.",
+  "Dos 110 pontos não obtidos, 50 são recuperáveis no curto prazo com a forma correta da evidência (pacote Prata) — exatamente a distância para o Diamante na base de 2026 (1.150 pontos, 95,04%), sem folga. Outros 30 dependem de quase acertos — Ranking da Transparência e retorno do IDS à faixa de 60% (pacote Ouro) — e levariam o tribunal a 1.180 pontos (97,52%). Os 30 pontos restantes (pacote Diamante) são as faixas superiores do IDS, que dependem de mais de um ciclo.",
+  "Recuperar o Diamante depende menos de desempenho do que do controle da evidência e da margem. Recomenda-se instituir, ainda em dezembro de 2026, a gestão centralizada do Prêmio, com responsável por requisito, checklist de comprovação com a exigência literal do Anexo I, revisão por pessoa diferente de quem preparou a evidência e medições quinzenais dos indicadores críticos — Ranking da Transparência, envio ao PLS-Jud e os requisitos de Produtividade e de Dados e Tecnologia hoje na nota máxima —, lidas sempre contra o limiar de cada faixa (seção 9.2). Com folga de apenas 10 pontos sobre o limiar do Ouro, o acompanhamento também protege o selo atual."
+ ],
+ "pacotes": {
+  "Prata": "Dois itens de comprovação, de governabilidade alta: reuniões sobre as Metas Nacionais estruturadas como consulta, com manifestação dos participantes registrada em ata (30 pontos), e links que identifiquem cada contrato informado na reserva de vagas (20). Os 50 pontos levariam o TRE-AP a 1.150 pontos (95,04%) na base de 2026, no limiar do Diamante, sem folga.",
+  "Ouro": "Dois quase acertos: o Ranking da Transparência, a 1,68 p.p. dos 100% (20 pontos), e o retorno do IDS à faixa de 60%, 4,52 p.p. acima do resultado de 2025 (10 pontos). Com o Prata, o tribunal chegaria a 1.180 pontos (97,52%) na base de 2026, 30 pontos acima do limiar do Diamante.",
+  "Diamante": "As faixas superiores do IDS, de 60% até 80% ou mais (30 pontos), que dependem das metas do Plano de Logística Sustentável e de ciclos completos de apuração. Para um tribunal que já teve IDS de 78,3% (ano de 2024), é o horizonte de 2027–2028 para a nota máxima."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: pontos focais por requisito, diagnóstico e plano de ação e medição quinzenal na plataforma, lida sempre contra o limiar de cada faixa (seção 9.2).",
+    "Conferir o envio completo e consistente dos dados do ano-base 2026 pelo PLS-Jud; em 2027, inconsistência ou falta de envio implica perda integral [GOV.09.III].",
+    "Levantar os itens do Ranking da Transparência não atendidos em 2026 e designar responsável por item [TRA.11.I].",
+    "Primeiro report à Administração, com a pontuação esperada para 2027, a folga sobre o Ouro e a distância para o Diamante."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Publicar os contratos de cada grupo (com cláusula, sem cláusula e com menos de 25 vagas) em links próprios, com quantidades iguais às informadas [GOV.09.XVI].",
+    "Definir o roteiro das reuniões de gestão participativa sobre as Metas Nacionais: pauta de consulta, canal para sugestões e registro em ata das manifestações [GOV.09.II].",
+    "Diagnosticar os indicadores do IDS que mais caíram entre os anos de 2024 e 2025 e dirigir a eles as metas do Plano de Logística Sustentável [GOV.09.III].",
+    "Planejar as entregas dos requisitos que ganham peso em 2027: Pena Justa no BNMP (de 20 para 55 pontos), Pontos de Inclusão Digital (de 30 para 40) e DJEN (20 pontos) [DAT.12.IX, DAT.12.VIII, DAT.12.XI]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Realizar as reuniões com magistrados(as) e servidores(as) como etapa de consulta, antes da consolidação das propostas, mantendo a participação de 2026 (cerca de metade de cada público); a base do item passa a ser o quadro ativo em 30/6/2027 [GOV.09.II].",
+    "Conferir a evidência de cada atividade de gestão participativa e dos contratos por pessoa diferente de quem a preparou [GOV.09.II, GOV.09.XVI].",
+    "Corrigir no portal os itens pendentes do Ranking da Transparência e conferi-los antes da avaliação [TRA.11.I].",
+    "Manter Produtividade e Dados e Tecnologia na nota máxima, com medição quinzenal do tempo médio, dos processos antigos e da qualidade do DataJud [PRO.10.II, PRO.10.V, DAT.12.I]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 75% ou mais, patamar alcançado com o IDS de 2024 [GOV.09.III].",
+    "Consolidar o checklist de comprovação por requisito, com a exigência literal do Anexo I e revisão independente, para todo o ciclo 2028 [GOV.09.II, GOV.09.XVI, TRA.11.I]."
+   ]
+  ]
+ ]
+}

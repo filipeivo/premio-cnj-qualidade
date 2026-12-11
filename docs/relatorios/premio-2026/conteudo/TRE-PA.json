@@ -1,0 +1,222 @@
+{
+ "tribunal": "TRE-PA",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "66,83%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "3,17 p.p.",
+   "quase": true,
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 10,
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.V",
+   "item": "d",
+   "rotulo": "Magistrados(as) capacitados(as) em assédio e discriminação",
+   "perda": 10,
+   "apurado": "5,9% (8 de 135)",
+   "exigido": "≥ 6,0% (9 de 135)",
+   "margem": "1 magistrado(a)",
+   "quase": true,
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10,
+    "Ouro": 0,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "36,29% (90 de 248 servidoras)",
+   "exigido": "≥ 38,72% (e.2) ou ≥ 111 de 223 (e.1)",
+   "margem": "2,43 p.p. (≈ 7 servidoras)",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 5,
+   "apurado": "87%",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "3 p.p.",
+   "quase": true,
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 5,
+    "Diamante": 0
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS do ano de 2025 foi de 66,83% e rendeu 20 pontos, pela faixa de 60% a 69,99%: faltaram 3,17 p.p. para a faixa de 70%, que vale 30, e a nota máxima exige 80%. No Prêmio 2025, o IDS de 2024 (63,1%) não pontuou; em recurso, o tribunal pediu a memória de cálculo, e o CNJ informou que a metodologia, a base de dados e os scripts do IDS são publicados na página do Balanço da Sustentabilidade. O TRE-PA ficou abaixo da média dos pares no requisito (40% contra 45%), mas a dificuldade é comum ao grupo: nenhum dos 8 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano-base 2026, que se encerra em dezembro: conferir o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também implica perda integral e retificações após a data de referência do Balanço não são aceitas. Com a base e os scripts publicados pelo CNJ, simular o índice e dirigir as metas do Plano de Logística Sustentável aos indicadores que o afastam de 70%, com alvo de 80% no ciclo 2028."
+  },
+  "2026.GOV.09.V": {
+   "diag": "Campanha (item a), semana de combate ao assédio (b) e capacitação de chefias (c: 17 de 239, 7,11%, contra 6,0%) atendidas. O item d, novo em 2026, não pontuou: 8 dos 135 magistrados(as) ativos no MPM foram capacitados(as), 5,9% com uma casa decimal, contra o mínimo de 6,0% — faltou um(a) magistrado(a). O recurso pediu a exclusão de dois magistrados(as) do denominador e o arredondamento, e foi indeferido: as saídas constavam só de registro interno, não do MPM, cuja fidedignidade é responsabilidade do tribunal e não pode ser corrigida em recurso. Em 2025 o requisito teve nota máxima; em 2026, 7 dos 8 pares a obtiveram.",
+   "acao": "Capacitar, com 8 horas-aula, ao menos 12 magistrados(as) entre 1º/8/2026 e 30/6/2027 — 9 bastariam pela base de 2026 —, considerando que em 2027 a base inclui os(as) magistrados(as) de todos os graus ativos em 30/6/2027. Registrar no MPM as saídas de magistrados(as) antes da data-base e informar, na declaração, o cargo e o vínculo de cada capacitado(a)."
+  },
+  "2026.GOV.09.X": {
+   "diag": "O item c (magistradas na alta administração) foi atendido. No item e, a apuração preliminar atribuiu 10 pontos, mas o CNJ reprocessou de ofício o critério para todos os TREs (art. 16, § 6º) e excluiu do total geral os 351 servidores(as) requisitados(as) do 1º grau (de 927 para 576). Com a correção, as servidoras em chefia ou assessoramento (90 de 248, 36,29%) ficaram 2,43 p.p. abaixo da proporção geral (223 de 576, 38,72%), e a paridade exigiria 111 servidoras. Em 2025 o critério também não foi atendido (86 servidoras e 137 servidores em chefia), e só 3 dos 8 pares obtiveram a nota máxima no requisito em 2026.",
+   "acao": "Avaliar o efeito de cada designação para chefia ou assessoramento sobre as duas proporções do critério e.2, já com a base corrigida pelo CNJ (576 servidores(as)); mantido o total de 223 chefias, cerca de 7 servidoras a mais nessas funções atenderiam o critério. Em 2027 o item passa a considerar também os demais cargos em comissão e funções comissionadas, com situação em 30/6/2027."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 87%, na faixa de 70% a 89,9%, que vale 15 pontos; faltaram 3 p.p. para a faixa de 90%. A dimensão sem pontuação foi a representatividade (art. 2º, IV): servidores(as) negros(as) são 64,8% do quadro, mas 54,35% das chefias e 59,4% dos cargos em comissão e funções comissionadas que não são chefia, contra o parâmetro de inclusão de 60,9%. O cadastro de raça/cor no MPM está completo (nenhum registro não informado), e os eventos de sensibilização e a capacitação pontuaram. Em 2025 o Iper foi de 65% (13,04 pontos, pela regra proporcional); o TRE-PA ficou acima da média dos pares no requisito (75% contra 61%), e 3 dos 8 obtiveram a nota máxima.",
+   "acao": "Considerar a representatividade racial nas designações para chefias e funções comissionadas, que precisam chegar a 60,9% de servidores(as) negros(as) — hoje 54,35% nas chefias e 59,4% nas demais funções (art. 2º, IV). Manter as dimensões já atendidas, com evidências guardadas. Alvo: Iper ≥ 90% em 2027."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.XI": "Nota máxima (23/50 em 2025, com IAD de 100% ou mais em 46,53% das unidades de 1º grau e em 40% das de 2º grau).",
+  "2026.TRA.11.I": "100% no Ranking da Transparência (98,4% e 80 pontos em 2025); só 5 dos 8 pares obtiveram a nota máxima. Abaixo de 100%, o requisito cai para 80 pontos.",
+  "2026.DAT.12.V": "Nota máxima (30/60 em 2025, quando o quadro permanente de TIC não pontuou), mesmo com o mínimo elevado para 70% do referencial; só 4 dos 8 pares obtiveram 60/60.",
+  "2026.GOV.09.XXIII": "Requisito novo em 2026, com nota máxima; só 3 dos 8 pares a obtiveram (média de 62%).",
+  "2026.GOV.09.XVI": "Nota máxima na reserva de vagas para mulheres em situação de vulnerabilidade; 5 dos 8 pares a obtiveram (média de 62%).",
+  "2026.DAT.12.VIII": "Nota máxima, como todos os pares; em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Em 2027 o requisito passa de 20 para 55 pontos: é o maior acréscimo de peso entre os requisitos do tribunal.",
+  "2026.DAT.12.XI": "Sem pontuação para o TRE-PA em 2026 (0 de 0); em 2027 a implantação do DJEN passa a valer 20 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.V|d": "Capacitar ao menos 12 magistrados(as) (8 h-aula) até 30/6/2027 e manter o MPM atualizado.",
+  "2026.GOV.09.X|e": "Simular cada designação no critério e.2; cerca de 7 servidoras a mais em chefia atenderiam (base 2026).",
+  "2026.GOV.09.XX": "Representatividade negra nas chefias e funções comissionadas (art. 2º, IV), rumo a 60,9%."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   ["melhora", -20]
+  ],
+  "2026.GOV.09.V": [
+   ["novo", 10]
+  ],
+  "2026.GOV.09.XX": [
+   ["regra", 2.4],
+   ["melhora", -4.36]
+  ],
+  "2026.PRO.10.XI": [
+   ["melhora", -27]
+  ],
+  "2026.TRA.11.I": [
+   ["melhora", -20]
+  ],
+  "2026.DAT.12.V": [
+   ["melhora", -30]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.V",
+   "mudou": "Assédio: item novo de capacitação de ao menos 6,0% dos(as) magistrados(as), com 8 horas-aula",
+   "antes": "40/40",
+   "depois": "5,9% (8 de 135) → 30/40",
+   "efeito": -10
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: a pontuação proporcional (Iper × 20) passou a ser por faixas (70,0% a 89,9% = 15 pts)",
+   "antes": "65% → 13,04 pts",
+   "depois": "87% → 15 pts (17,4 pela regra anterior)",
+   "efeito": -2.4
+  }
+ ],
+ "mudancas_nota": "As demais perdas de 2026 não decorrem de regra nova e já existiam em 2025: o IDS (30 pontos, contra 50 em 2025) e as servidoras em chefia ou assessoramento (10), item que pontuou na apuração preliminar e foi zerado na correção de ofício do total geral, aplicada a todos os TREs.",
+ "trajetoria": "O TRE-PA obteve selo em todas as edições desde 2020: Ouro em 2020 (76,28%), Prata em 2021 (82,08%), Diamante em 2022 (81,38%), Ouro em 2023 (92,75%) e Prata em 2024 (89,02%) e 2025 (88,64%). Até 2023 concorria com os 27 tribunais regionais eleitorais, entre o 10º e o 14º lugar; no grupo de médio porte, ficou em 8º de 10 em 2024 e em 7º de 10 em 2025, abaixo da maioria dos pares. Em 2026, com 95,45%, alcançou a maior pontuação da série, superou pela primeira vez o limiar de 95% e subiu ao 3º lugar entre 9, com o segundo Diamante.",
+ "mensagens": [
+  [
+   "O Diamante veio com 5 pontos de folga.",
+   "Com 1.155 de 1.210 pontos (95,45%), o TRE-PA superou em 5 pontos o limiar de 95% (1.150) e ficou em 3º entre os 9 TREs de médio porte, 15 pontos atrás do TRE-MA (96,69%). Na régua de 2026, uma perda adicional de 10 pontos o deixaria abaixo do limiar."
+  ],
+  [
+   "Toda a perda de 2026 está em quatro requisitos de Governança.",
+   "IDS (30 pontos), capacitação de magistrados(as) contra o assédio (10), servidoras em chefia ou assessoramento (10) e Iper (5). Produtividade, Transparência e Dados e Tecnologia chegaram a 100%, contra médias dos pares de 92,4%, 80,4% e 94,6%."
+  ],
+  [
+   "O resultado subiu 6,81 p.p. sobre 2025.",
+   "De 88,64% (Prata, 7º de 10) para 95,45%: os pontos não obtidos caíram de 143,96 para 55. Contribuíram o quadro permanente de TIC (30 pontos), o IAD das unidades (27), o Ranking da Transparência (20) e o IDS (20)."
+  ],
+  [
+   "Um(a) magistrado(a) capacitado(a) a mais teria valido 10 pontos.",
+   "Foram 8 de 135 (5,9%), contra o mínimo de 6,0%; o recurso, que pedia retirar do denominador dois magistrados(as) cuja saída não constava do MPM, foi indeferido. Sete dos 8 pares obtiveram a nota máxima no requisito."
+  ],
+  [
+   "Vinte e cinco pontos estão ao alcance de quase acertos.",
+   "Um(a) magistrado(a) capacitado(a) a mais (10 pontos), o IDS em 70% (10) e o Iper em 90% (5) levariam o TRE-PA a 1.180 pontos (97,52%), à frente do TRE-MA (96,69%) e com o Diamante assegurado também pela colocação."
+  ],
+  [
+   "Em 2027, Dados e Tecnologia ganha 65 pontos de peso.",
+   "O Plano Pena Justa no BNMP passa de 20 para 55 pontos, os Pontos de Inclusão Digital, de 30 para 40, e o DJEN, sem pontuação para o TRE-PA em 2026, passa a valer 20. Com 5 pontos de folga, manter os 100% do eixo é parte da defesa do selo."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-PA obteve o selo Diamante em 2026, com 1.155 de 1.210 pontos (95,45%), 5 pontos acima do limiar de 95% (1.150), e o 3º lugar entre os 9 tribunais regionais eleitorais de médio porte. É o segundo Diamante da série, depois de 2022, e a maior pontuação do tribunal desde 2020. Como o Diamante pela colocação alcança só os dois primeiros, o selo veio pelo limiar: o TRE-MA (2º, 96,69%) ficou 15 pontos à frente, e o TRE-PB (4º, 94,54%, Ouro), 0,91 p.p. atrás.",
+  "Na comparação com 2025 (88,64%, 7º de 10, Prata), a pontuação subiu 6,81 p.p. e os pontos não obtidos caíram de 143,96 para 55, com o máximo do Prêmio passando de 1.267 para 1.210. As melhoras vieram de Dados e Tecnologia, com o quadro permanente de TIC (30 pontos), atendido mesmo com o mínimo elevado para 70% do referencial; de Produtividade, com o IAD das unidades de 1º e 2º grau (27); da Transparência, com 100% no Ranking (20); e da Governança, com o IDS, que passou de 63,1% para 66,83% (20), e o Iper, de 65% para 87% (1,96). Em sentido contrário, pesou só o item novo de capacitação de magistrados(as) contra o assédio (10 pontos). A Governança (83,6%, contra 83,0% em 2025) é o único eixo abaixo de 100%.",
+  "Frente aos pares, o TRE-PA ficou acima da média nos quatro eixos: Governança com 83,6% contra 77,4%, Produtividade com 100% contra 92,4%, Transparência com 100% contra 80,4% e Dados e Tecnologia com 100% contra 94,6%. Nos requisitos com perda, ficou acima da média no Iper (75% contra 61%) e abaixo nos demais: IDS (40% contra 45%), participação feminina (50% contra 56%) e prevenção do assédio (75% contra 88%), em que 7 dos 8 pares obtiveram a nota máxima. O IDS é dificuldade comum, já que nenhum par chegou aos 50 pontos.",
+  "Dos 55 pontos não obtidos, 10 são recuperáveis no curto prazo, com governabilidade alta (pacote Prata: um(a) magistrado(a) a mais capacitado(a) contra o assédio), e 15 dependem de quase acertos no IDS e no Iper (pacote Ouro). Juntos, 25 pontos levariam o TRE-PA a 1.180 pontos (97,52%) na régua de 2026, à frente do 2º colocado. Os 30 restantes (pacote Diamante) são estruturais: as faixas superiores do IDS (20) e a proporção de servidoras em chefia ou assessoramento (10), não atendida em 2025 nem em 2026.",
+  "Com apenas 5 pontos de folga sobre o limiar, a manutenção do Diamante em 2027 depende de preservar as 23 notas máximas e de preparar os requisitos que ganham peso — Plano Pena Justa no BNMP (de 20 para 55 pontos), Pontos de Inclusão Digital (de 30 para 40) e DJEN (20). Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, medições quinzenais registradas pelas áreas e reports à Administração sempre que a margem de um item se estreitar (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Um item de governabilidade alta: a capacitação de magistrados(as) contra o assédio, em que faltou um(a) magistrado(a) (8 de 135, contra 6,0%). São 10 pontos; com 5 pontos de folga sobre o limiar, o pacote inclui também a proteção das 23 notas máximas, com evidências e envios conferidos antes de cada prazo.",
+  "Ouro": "Quase acertos do IDS (66,83%, a 3,17 p.p. da faixa de 70%; 10 pontos) e do Iper (87%, a 3 p.p. da faixa de 90%; 5 pontos). Com o pacote Prata, levariam o TRE-PA a 1.180 pontos (97,52%) na régua de 2026, à frente do 2º colocado; o IDS do Prêmio 2027 é o do ano-base 2026, já em formação.",
+  "Diamante": "Lacunas estruturais: as faixas superiores do IDS, de 70% a 80% (20 pontos), e a proporção de servidoras em chefia ou assessoramento (10), não atendida em 2025 nem em 2026. São 30 pontos que dependem de metas do Plano de Logística Sustentável e de uma política de designações — horizonte de dois ciclos (2027–2028), com início imediato."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal registrada pelas áreas (seção 9.2).",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, inconsistência ou falta de envio implicam perda integral [GOV.09.III].",
+    "Atualizar no MPM as saídas de magistrados(as) e planejar a capacitação em assédio e discriminação (8 horas-aula) para ao menos 12 magistrados(as) [GOV.09.V].",
+    "Acompanhar até o fechamento do ano as Metas Nacionais de 2026, usadas no Prêmio 2027 e todas tudo ou nada [PRO.10.IV].",
+    "Primeiro report à Administração, com a folga sobre o Diamante (5 pontos), a distância para o 2º lugar (15) e os requisitos que ganham peso em 2027."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Realizar a capacitação de magistrados(as) em assédio e discriminação, com lista nominal, cargo e vínculo de cada participante [GOV.09.V].",
+    "Simular o critério e.2 a cada designação para chefia ou assessoramento, com a base corrigida pelo CNJ e as demais funções comissionadas que entram em 2027 [GOV.09.X].",
+    "Simular o IDS com a base e os scripts publicados pelo CNJ e definir as metas do Plano de Logística Sustentável para 2027 [GOV.09.III].",
+    "Mapear as exigências e as evidências dos requisitos que ganham peso em 2027: Plano Pena Justa no BNMP (55 pontos), Pontos de Inclusão Digital (40) e DJEN (20) [DAT.12.IX, DAT.12.VIII, DAT.12.XI]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Concluir a capacitação de magistrados(as) e manter a de chefias acima de 6,0% (17 de 239 em 2026), com base no MPM de 30/6/2027 [GOV.09.V].",
+    "Considerar a representatividade racial e de gênero nas designações para chefias e funções comissionadas, rumo ao parâmetro de 60,9% do Iper e à proporção geral do critério e.2 [GOV.09.XX, GOV.09.X].",
+    "Implantar o DJEN e cumprir as exigências ampliadas do Plano Pena Justa no BNMP e dos Pontos de Inclusão Digital [DAT.12.XI, DAT.12.IX, DAT.12.VIII].",
+    "Preservar as notas máximas de Produtividade e Transparência: tempo médio dos pendentes, processos antigos, IAD das unidades e lista do Ranking da Transparência [PRO.10.II, PRO.10.V, PRO.10.XI, TRA.11.I]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Preservar a nota máxima no índice de governança de TIC e no quadro permanente de TIC, aferidos em 15/9/2027 [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável para IDS de 70% ou mais no ano-base 2027, com alvo de 80% [GOV.09.III].",
+    "Política de designações para chefia e assessoramento que leve as servidoras à proporção geral e, no longo prazo, à paridade (111 de 223 pela base de 2026) [GOV.09.X]."
+   ]
+  ]
+ ]
+}

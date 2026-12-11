@@ -1,0 +1,223 @@
+{
+ "tribunal": "TRE-PI",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "63,93%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "6,07 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "links com “acesso negado” na avaliação",
+   "exigido": "contratos acessíveis nos links informados",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 10,
+   "apurado": "87,5% (após recurso)",
+   "exigido": "≥ 90%",
+   "margem": "2,5 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 20,
+   "apurado": "98,32%",
+   "exigido": "100%",
+   "margem": "1,68 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 20
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS do ano de 2025 foi de 63,93%, na faixa de 60% a 69,99%, que vale 20 pontos; a faixa seguinte (70%) está a 6,07 p.p., e a nota máxima exige 80%. No Prêmio 2025, o IDS de 2024 (65,5%) também rendeu 20 pontos. A dificuldade é comum ao grupo: a média dos pares no requisito é de 45%, e nenhum dos 8 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026: a ação imediata é garantir o envio completo e consistente pelo PLS-Jud, porque em 2027 a inconsistência também implica perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 70%."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "O tribunal informou 2 contratos vigentes com cláusula de reserva, nenhum sem a cláusula e 4 com menos de 25 vagas, mas os links do Google Drive retornaram “acesso negado” na avaliação; segundo o próprio tribunal, o compartilhamento público foi removido por medida de segurança depois do envio das informações. O recurso alegou indisponibilidade técnica temporária e, por ofício, o bloqueio preventivo de redes no 2º turno das Eleições Gerais de 2026, e foi indeferido: a disponibilidade dos links durante a avaliação é responsabilidade do tribunal (art. 17, § 2º), e a fase recursal não admite nova verificação de documentos (art. 16, § 5º). Em 2025 o requisito teve nota máxima; em 2026, 6 dos 8 pares a obtiveram.",
+   "acao": "Manter os contratos em repositório público, sem senha e estável até a outorga, como passa a exigir a Portaria de 2027, com um link por contrato e conferência da quantidade de arquivos com a quantidade informada. Calibrar as medidas de segurança da rede para não bloquear os links informados ao CNJ e testar o acesso externo no início da avaliação; a base são os contratos vigentes em 30/6/2027."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. O recurso foi parcialmente deferido: com deliberações da Comissão Avaliadora sobre a composição do comitê (multinível, em caráter excepcional para 2026, multissetorial e interinstitucional), o IPopRuaJud passou de 51,8% para 87,5% e a pontuação de 5 para 10. Continuaram sem pontuação três das oito alíneas do fluxo permanente (participação obrigatória dos órgãos, celeridade no julgamento e priorização de provas e audiências, tratadas de forma genérica) e o marcador processual, sem processos no DataJud e com declaração sem imagem de uso. Faltam 2,5 p.p. para a faixa de 90%, que vale 20 pontos; 4 dos 8 pares a alcançaram.",
+   "acao": "Reeditar o ato do fluxo permanente nomeando os órgãos participantes e as medidas concretas de celeridade e de priorização de provas e audiências, e comprovar o marcador 'populacaoderua' com processos no DataJud ou declaração com imagem de uso. Como a aferição de 2026 foi excepcional, incluir no comitê um(a) desembargador(a) ou juiz(a) auxiliar da presidência e completar a composição mínima do art. 36-A, § 3º, da Res. CNJ 425/2021; o período de 2027 vai de 1º/6/2026 a 30/6/2027."
+  },
+  "2026.TRA.11.I": {
+   "diag": "O Ranking da Transparência de 2026 ficou em 98,32% (96,8% em 2025): a faixa de 95% a 99,99% vale 80 pontos, e só o atendimento integral (100%) vale 100. O índice melhorou 1,52 p.p., mas a pontuação repetiu os 80 pontos de 2025. Seis dos 8 pares chegaram à nota máxima.",
+   "acao": "Revisão item a item do Ranking antes da avaliação de 2027 (Ranking publicado até agosto), com um responsável por item e registro da data de cada atualização no portal; os itens não atendidos em 2026 são a primeira prioridade."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.X": "Subiu de 10/20 em 2025 (perda no item das servidoras em chefia) para a nota máxima; só 2 dos 8 pares a obtiveram.",
+  "2026.GOV.09.XX": "Iper na faixa máxima (≥ 90%) em 2026, contra 65% e 13,04 pontos em 2025; só 2 dos 8 pares obtiveram 20 pontos.",
+  "2026.PRO.10.II": "Subiu de 35/50 em 2025 (182 dias) para a nota máxima. Risco em 2027: os 70 pontos da Justiça Eleitoral passam a exigir até 80 dias (81 a 100 dias = 50), e o tempo médio de 2026 foi de 87,7 dias.",
+  "2026.PRO.10.XI": "Subiu de 40/50 em 2025 (55,41% das unidades de 1º grau com IAD superior a 100%) para a nota máxima.",
+  "2026.DAT.12.V": "Subiu de 30/60 em 2025 (perda no quadro permanente de TIC) para a nota máxima; só 4 dos 8 pares obtiveram 60/60.",
+  "2026.DAT.12.VIII": "Nota máxima em 2026; em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Nota máxima em 2026 (20/20); o regulamento de 2027 prevê até 55 pontos no requisito, o que aumenta o peso de mantê-la.",
+  "2026.DAT.12.XI": "Sem pontuação para o TRE-PI em 2026 (0/0); em 2027 o DJEN passa a valer 20 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.XVI": "Links públicos e estáveis até a outorga, um por contrato; testar o acesso externo na avaliação.",
+  "2026.GOV.09.XXIII": "Fluxo permanente com as alíneas c, f e g e comprovação do marcador processual no DataJud.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item; alvo de 100%."
+ },
+ "delta_causa": {
+  "2026.GOV.09.X": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XVI": [
+   [
+    "doc",
+    20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "melhora",
+    -6.96
+   ]
+  ],
+  "2026.PRO.10.II": [
+   [
+    "melhora",
+    -15
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "melhora",
+    -30
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XXIII",
+   "mudou": "Requisito novo: IPopRuaJud, com 20 pts só a partir de 90% (10 pts de 70% a 89,9%)",
+   "antes": "—",
+   "depois": "87,5% → 10 pts",
+   "efeito": -10
+  }
+ ],
+ "mudancas_nota": "A outra perda nova de 2026 não decorre de regra: o requisito dos contratos com reserva de vagas, com nota máxima em 2025, foi zerado porque os links dos contratos retornaram “acesso negado” durante a avaliação (20 pontos).",
+ "trajetoria": "O TRE-PI passou de 65,64% (2020) e 77,92% (2021), sem selo, à Prata em 2022 (78,38%) e ao Diamante em 2023 (96,71%, 4º entre os 27 tribunais regionais eleitorais), o melhor resultado da série. Desde 2024, no grupo de médio porte, mantém o Ouro: 92,64% (5º de 10), 90,52% (6º de 10) e 93,39% (6º de 9) em 2026, quando interrompeu duas quedas seguidas. A melhora de 2026 não mudou a colocação: o grupo ficou concentrado, os três primeiros passaram de 95% e receberam o Diamante, e o TRE-PI ficou 0,82 p.p. atrás do 5º colocado.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 20 pontos.",
+   "Com 1.130 de 1.210 pontos (93,39%), o TRE-PI manteve o Ouro e ficou em 6º entre 9. O limiar do Diamante (95%) exigia 1.150 pontos; pela colocação, seria preciso superar o TRE-MA (96,69%), cerca de 40 pontos acima."
+  ],
+  [
+   "Os links inacessíveis dos contratos custaram exatamente essa distância.",
+   "Os 20 pontos da reserva de vagas para mulheres em situação de vulnerabilidade se perderam porque os links dos contratos retornaram “acesso negado” na avaliação, e o recurso foi indeferido. Com eles, o TRE-PI teria 1.150 pontos (95,04%) e o Diamante."
+  ],
+  [
+   "Produtividade e Dados e Tecnologia chegaram à nota máxima.",
+   "Os dois eixos passaram de 91,1% e 93,4% em 2025 para 100% em 2026, acima da média dos pares (92,4% e 94,6%). Os pontos não obtidos caíram de 121,96 para 80, e a pontuação subiu 2,87 p.p."
+  ],
+  [
+   "O TRE-PI supera a média dos pares nos quatro eixos, num grupo concentrado.",
+   "Governança 82,1% contra 77,5%, Produtividade 100% contra 92,4%, Transparência 85,7% contra 82,1% e Dados e Tecnologia 100% contra 94,6%. Ainda assim ficou em 6º, 0,82 p.p. atrás do 5º (TRE-PE) e 1,15 p.p. atrás do 4º (TRE-PB)."
+  ],
+  [
+   "Cinquenta dos 80 pontos não obtidos são recuperáveis no curto prazo.",
+   "Links acessíveis durante a avaliação (20) e a comprovação do IPopRuaJud, a 2,5 p.p. da faixa de 90% (10), levariam o TRE-PI a 95,87% na base de 2026; com o Ranking da Transparência em 100% (98,32% em 2026; 20 pontos), a 97,52%."
+  ],
+  [
+   "O tempo médio dos processos é o principal risco para 2027.",
+   "Os 87,7 dias de 2026 renderam a nota máxima, mas em 2027 os 70 pontos da Justiça Eleitoral passam a exigir até 80 dias (81 a 100 dias = 50). Sem redução até 30/6/2027, o tribunal perderia 20 pontos."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-PI obteve o selo Ouro em 2026, com 1.130 de 1.210 pontos (93,39%), em 6º entre os 9 tribunais regionais eleitorais de médio porte. O Diamante exigia passar de 95% (1.150 pontos, mais 20) ou alcançar a 2ª colocação (superar o TRE-MA, com 96,69%, cerca de 40 pontos). É o terceiro Ouro seguido, depois do Diamante de 2023.",
+  "Na comparação com 2025 (90,52%, Ouro, 6º de 10), a pontuação subiu 2,87 p.p. e os pontos não obtidos caíram de 121,96 para 80. As melhoras vieram de requisitos perdidos em 2025: quadro permanente de TIC (30 pontos), tempo médio dos pendentes líquidos (15), IAD das unidades (10), participação institucional feminina (10) e Iper (6,96). Com elas, Produtividade e Dados e Tecnologia chegaram a 100%. Em sentido contrário, o tribunal perdeu 20 pontos por comprovação em requisito que cumpria em 2025 (contratos com reserva de vagas) e 10 no requisito novo do IPopRuaJud; IDS e Ranking da Transparência repetiram as perdas de 2025.",
+  "Frente aos pares, o TRE-PI supera a média nos quatro eixos: Governança 82,1% contra 77,5%, Produtividade 100% contra 92,4%, Transparência 85,7% contra 82,1% e Dados e Tecnologia 100% contra 94,6%. A 6ª colocação reflete um grupo concentrado: o tribunal ficou 0,82 p.p. atrás do 5º (TRE-PE) e 1,15 p.p. atrás do 4º (TRE-PB). Na reserva de vagas e no Ranking da Transparência, 6 dos 8 pares obtiveram a nota máxima; no IDS, nenhum.",
+  "Dos 80 pontos não obtidos, 30 são recuperáveis no curto prazo com comprovação (pacote Prata: links dos contratos e IPopRuaJud) e bastam para o Diamante pelo limiar, com 95,87% na base de 2026. Outros 20 dependem do quase acerto do Ranking da Transparência (pacote Ouro), que levaria o tribunal a 97,52%. Os 30 restantes (pacote Diamante) são o IDS, lacuna comum a todo o grupo. Há riscos fora dessa conta: as faixas de 2027 do tempo médio dos pendentes (até 80 dias para 70 pontos) e a aferição excepcional do comitê do IPopRuaJud em 2026.",
+  "Os 20 pontos que separaram o TRE-PI do Diamante se perderam porque o compartilhamento público dos links foi removido, por medida de segurança, depois do envio das informações — falha que só se previne com acompanhamento ao longo do ciclo, e não no fim, quando a ficha do CNJ já não admite correção. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, verificação periódica do acesso externo às evidências, medições quinzenais das margens e reports à Administração sempre que um item se aproximar do limite (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Dois itens de governabilidade alta, que dependem de comprovação: manter acessíveis, durante toda a avaliação, os links dos contratos com reserva de vagas (20 pontos) e completar o fluxo permanente e o marcador processual do IPopRuaJud, a 2,5 p.p. da faixa de 90% (10). São 30 pontos, que levariam o TRE-PI a 1.160 pontos (95,87%) na base de 2026, acima do limiar do Diamante.",
+  "Ouro": "O quase acerto do Ranking da Transparência, de 98,32% para 100% (20 pontos). Somado ao Prata, leva o TRE-PI a 1.180 pontos (97,52%) na base de 2026, com folga sobre o limiar do Diamante.",
+  "Diamante": "A única lacuna estrutural é o IDS (63,93%), que depende dos resultados do Plano de Logística Sustentável: 30 pontos entre as faixas de 70% e 80%. Como o Prêmio 2027 usa o Balanço de ano-base 2026, o ganho é de horizonte 2028; nenhum dos 8 pares obteve a nota máxima."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: pontos focais por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, a inconsistência também implica perda integral [GOV.09.III].",
+    "Definir com a área de TI um repositório público e estável para as evidências do Prêmio, que não seja alcançado por bloqueios preventivos, e um teste periódico de acesso externo aos links [GOV.09.XVI].",
+    "Medir o tempo médio dos pendentes líquidos contra as faixas de 2027 (até 80 dias para 70 pontos) e identificar os processos que mais pesam no indicador [PRO.10.II]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Reeditar o ato do fluxo permanente com os órgãos participantes e as medidas concretas de celeridade e de priorização de provas e audiências (alíneas c, f e g) [GOV.09.XXIII].",
+    "Comprovar o marcador 'populacaoderua' com processos no DataJud ou declaração com imagem de uso, e completar o comitê com desembargador(a) ou juiz(a) auxiliar da presidência e a composição mínima da Res. CNJ 425/2021 [GOV.09.XXIII].",
+    "Levantar os itens do Ranking da Transparência não atendidos em 2026, com um responsável por item e registro da data de cada atualização [TRA.11.I].",
+    "Conferir a cláusula de reserva de vagas em todos os contratos vigentes, aditivando os anteriores, e preparar um link por contrato [GOV.09.XVI]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Contratos vigentes em 30/6/2027 com a cláusula, em links públicos, sem senha e estáveis até a outorga, com a quantidade de arquivos conferida com a informada [GOV.09.XVI].",
+    "Tempo médio dos pendentes líquidos em até 80 dias na data-base, para preservar os 70 pontos [PRO.10.II].",
+    "Ranking da Transparência em 100%, com revisão item a item antes da publicação de agosto [TRA.11.I].",
+    "Preservar as notas máximas de Produtividade e de Dados e Tecnologia e preparar a implantação do DJEN, que passa a valer 20 pontos em 2027 [PRO.10.XI, DAT.12.IX, DAT.12.XI]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Manter os links das evidências acessíveis durante toda a avaliação e a fase recursal, com verificação periódica do acesso externo [GOV.09.XVI].",
+    "Preservar o quadro permanente de TIC e a faixa de excelência do iGov-TIC-JUD, que renderam 30 pontos a mais que em 2025 [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 70% [GOV.09.III].",
+    "Incluir, no planejamento de segurança da rede para o período eleitoral de 2028, a preservação do acesso externo às evidências do Prêmio [GOV.09.XVI]."
+   ]
+  ]
+ ]
+}

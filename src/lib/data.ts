@@ -112,3 +112,16 @@ export const getCiclosTribunal = (certameId: string, tribunalId: string) =>
     q<{ hoje: string; config: MedicaoConfig | null; ciclos: CicloResumo[] }>(sb.rpc('ciclos_tribunal', { p_certame: certameId, p_tribunal: tribunalId })));
 
 export { q };
+
+/** Relatório analítico do Prêmio publicado para o tribunal e o certame (null se ainda não foi gerado). */
+export interface RelatorioPremio { arquivo_pdf: string; arquivo_html: string | null; paginas: number | null; gerado_em: string }
+export const getRelatorioPremio = (certameId: string, tribunalId: string) =>
+  q<RelatorioPremio | null>(sb.from('relatorios_premio').select('arquivo_pdf, arquivo_html, paginas, gerado_em')
+    .eq('certame_id', certameId).eq('tribunal_id', tribunalId).maybeSingle());
+
+/** Baixa um arquivo do bucket privado de relatórios (a RLS do storage limita ao tribunal do gestor). */
+export async function baixarRelatorio(caminho: string): Promise<Blob> {
+  const { data, error } = await sb.storage.from('relatorios').download(caminho);
+  if (error || !data) throw error ?? new Error('Arquivo não encontrado.');
+  return data;
+}
