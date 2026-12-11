@@ -1,0 +1,243 @@
+{
+ "tribunal": "TRE-PB",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 40,
+   "apurado": "55,64%",
+   "exigido": "≥ 60% (+10) · ≥ 80% (50 pts)",
+   "margem": "4,36 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 40
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em cargos de chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "129 de 175 (73,71% das servidoras)",
+   "exigido": "≥ 75,60% das servidoras ou ≥ 158 de 316",
+   "margem": "1,89 p.p. (≈ 4 servidoras)",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 5,
+   "apurado": "81,0% (após recurso)",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "9,0 p.p. (um quesito de 10 pontos)",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 10,
+   "apurado": "85,55 (aprimorado)",
+   "exigido": "≥ 90 (excelência)",
+   "margem": "4,45",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS de 2025 foi de 55,64% e rendeu 10 de 50 pontos, pela faixa de 50% a 59,99%, que passou a pontuar em 2026. Em 2025, o IDS de 52,2% não pontuou: o ganho de 10 pontos veio da regra nova, com resultado na mesma faixa. A faixa seguinte (60%) está a 4,36 p.p. e vale 20 pontos. É a maior perda do tribunal (40 dos 65 pontos) e o requisito em que mais se distancia dos pares (20% da pontuação, contra média de 48%), embora nenhum dos 8 tenha obtido a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano-base 2026, que se encerra em dezembro: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também implica perda integral e retificações posteriores não são aceitas. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 60% e, em seguida, de 70%."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Dos dois itens aplicáveis à Justiça Eleitoral, a alta administração (item c) pontuou, com 2 magistradas e 2 magistrados, no limite da paridade. O item e pontuou na apuração preliminar, mas foi zerado na retificação de ofício feita pelo CNJ para todos os TREs, que excluiu do total geral 236 servidores(as) requisitados(as) do 1º grau (418 em vez de 654). Com a base corrigida, as servidoras em chefia ou assessoramento são 73,71% do total de servidoras (129 de 175), contra 75,60% na proporção geral (316 de 418), e a paridade exigiria 158 servidoras. A diferença de 1,89 p.p. equivale a 4 servidoras a mais em chefia no lugar de servidores, mantido o total de cargos. Em 2025 o requisito foi zerado (0/20); em 2026, 3 dos 8 pares tiveram a nota máxima.",
+   "acao": "Item e: simular o critério com a base corrigida pelo CNJ e orientar as designações para chefias e assessoramentos de modo que a proporção de servidoras supere a proporção geral até 30/6/2027 — 4 servidoras a mais em chefia bastariam na base de 2026. Item c: levar à Presidência o efeito de cada designação para a alta administração, já que a troca de uma magistrada por um magistrado zera o item."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "O Iper de 2026 ficou em 81,0% e rendeu 15 pontos, pela faixa de 70% a 89,9%; a nota máxima exige 90%. O recurso foi parcialmente deferido: a Comissão excluiu, para todos os TREs, o quesito de raça/cor dos(as) magistrados(as) no MPM, e o índice passou de 73,9% para 81,0%, mantidos os 15 pontos. Os 20 pontos que faltaram no índice (85 de 105) estão em dois quesitos de 10 pontos: servidores(as) negros(as) em chefia (art. 2º, IV, a), com 39,44% dos cargos de chefia contra o parâmetro de inclusão de 39,9%, e o art. 2º, VI, em que os Círculos de Construção da Paz não foram computados, porque os links remetiam a uma única notícia e a prática se aproximava de capacitação — nesse ponto, o recurso foi indeferido. Em 2025, com Iper de 48%, o tribunal obteve 9,57 pontos; em 2026 ficou acima da média dos pares no requisito (75% contra 61%).",
+   "acao": "Comprovar os eventos institucionais do art. 2º, VI com link individual por evento, sem caráter de capacitação, e acompanhar no MPM a proporção de servidores(as) negros(as) em chefia, hoje a 0,46 p.p. do parâmetro. Recuperar qualquer um dos dois quesitos leva o Iper a cerca de 90,5% e à nota máxima (20 pontos)."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O iGov-TIC-JUD subiu de 74,63 (2025) para 85,55, ainda na faixa aprimorado (20 pontos); a excelência (≥ 90) vale 30 e está a 4,45. O quadro permanente de TIC, zerado em 2025 porque o item 17.1 do iGov ficou sem informação, rendeu 30 pontos em 2026, mas no limite exato: 28 servidores(as) efetivos(as) de TIC para um referencial mínimo de 40 (70%). O referencial depende da contagem de usuários internos e externos informada no iGov (844 e 3.171 em 2026) e foi calculado em 59 em 2025. Cinco dos 8 pares obtiveram 60/60.",
+   "acao": "Plano de ação do iGov-TIC-JUD dirigido à faixa de excelência (≥ 90) até 15/9/2027. Preservar ao menos 28 servidores(as) efetivos(as) de TIC, com folga sobre o referencial, e conferir antes do envio a contagem de usuários e o item 17.1, que definem o mínimo exigido."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.II": "Nota máxima (30/60 em 2025, quando a reunião de gestão participativa não foi considerada por falta de evidência da participação efetiva na elaboração das Metas).",
+  "2026.GOV.09.XII": "Nota máxima no requisito reorganizado em 2026 (35/45 em 2025, com perda na acessibilidade comunicacional). Em 2027, o item a não aceita capacitação ofertada em parceria.",
+  "2026.PRO.10.II": "Nota máxima (70/70). Em 2025, o tempo médio de 224,5 dias rendera 20 de 50 pontos.",
+  "2026.PRO.10.XI": "Nota máxima (35/50 em 2025, com 45,59% das unidades de 1º grau com IAD acima de 100%).",
+  "2026.TRA.11.I": "100% no Ranking da Transparência (98,4% e 80 pontos em 2025); só 5 dos 8 pares obtiveram a nota máxima (média de 72%).",
+  "2026.DAT.12.VIII": "Nota máxima, como todos os pares; em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Sem pontuação para o TRE-PB em 2026 (0 de 0); na tabela de 2027 o requisito vale 55 pontos, o maior acréscimo de peso entre os requisitos do tribunal.",
+  "2026.DAT.12.XI": "Sem pontuação para o TRE-PB em 2026 (0 de 0); em 2027 a implantação do DJEN passa a valer 20 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 60% e, depois, 70%.",
+  "2026.GOV.09.X|e": "Servidoras em chefia acima da proporção geral (≈ 4 designações a mais) até 30/6/2027.",
+  "2026.GOV.09.XX": "Comprovar os eventos do art. 2º, VI (link por evento) e acompanhar negros(as) em chefia.",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90), sem perder o quadro de TIC."
+ },
+ "delta_causa": {
+  "2026.GOV.09.II": [
+   [
+    "melhora",
+    -30
+   ]
+  ],
+  "2026.GOV.09.III": [
+   [
+    "regra",
+    -10
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XII": [
+   [
+    "regra",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "melhora",
+    -6.63
+   ],
+   [
+    "regra",
+    1.2
+   ]
+  ],
+  "2026.PRO.10.II": [
+   [
+    "melhora",
+    -30
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -15
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "melhora",
+    -30
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: pontuação por faixas (70,0% a 89,9% = 15 pts), no lugar da pontuação proporcional ao índice",
+   "antes": "Iper × 20 (48% → 9,57 pts)",
+   "depois": "81,0% → 15 pts (16,2 pela regra de 2025)",
+   "efeito": -1.2
+  }
+ ],
+ "mudancas_nota": "Nenhuma perda de 2026 cresceu em relação a 2025: o IDS, as servidoras em chefia e o iGov-TIC-JUD abaixo da excelência já custavam pontos em 2025, e o item das servidoras em chefia só foi zerado em 2026 na retificação de ofício da base, aplicada a todos os TREs.",
+ "trajetoria": "O TRE-PB recebeu o Ouro em 2020 (77,55%, 8º entre os 27 tribunais regionais eleitorais) e a Prata em 2021 (82,92%, 11º), e ficou sem selo nas quatro edições seguintes: 74,94% em 2022 (20º de 27), 85,76% em 2023 (22º de 27) e, já na comparação por porte, 83,80% em 2024 e 82,21% em 2025, ambas em 9º de 10. Entre 2021 e 2025 a pontuação oscilou entre 75% e 86%, mas a colocação ficou entre as últimas do grupo. Em 2026, o salto de 12,33 p.p. levou o tribunal a 94,54%, o melhor resultado da série, ao 4º lugar entre 9 e ao primeiro selo desde 2021.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 6 pontos.",
+   "Com 1.125 de 1.190 pontos (94,54%), o TRE-PB ficou 6 pontos abaixo do limiar do Diamante (95%, 1.131 pontos) e 0,91 p.p. atrás do TRE-PA, 3º colocado e último Diamante do grupo. Pela colocação, o Diamante exigiria 26 pontos a mais, para superar o TRE-MA."
+  ],
+  [
+   "A retificação de um único item separou o tribunal do Diamante.",
+   "O item das servidoras em chefia (10 pontos) pontuou na apuração preliminar e foi zerado no reprocessamento de ofício da base, aplicado a todos os TREs. Com ele, o TRE-PB teria 1.135 pontos (95,38%), acima do limiar."
+  ],
+  [
+   "A melhora de 2025 para 2026 alcançou os quatro eixos.",
+   "De 82,21% e sem selo em 2025, o tribunal foi a 94,54%, sem nenhum requisito com perda maior que no ano anterior. Gestão participativa nas Metas Nacionais, tempo médio dos pendentes líquidos e quadro de TIC (30 pontos cada), Ranking da Transparência (20) e IAD do 1º grau (15) explicam 125 dos 160,43 pontos de perda a menos."
+  ],
+  [
+   "O IDS responde por 40 dos 65 pontos não obtidos.",
+   "O IDS de 55,64% rendeu 10 de 50 pontos, e a faixa seguinte (60%) está a 4,36 p.p. É o requisito em que o TRE-PB mais se distancia dos pares (20% contra média de 48%), embora nenhum deles tenha a nota máxima."
+  ],
+  [
+   "Dois resultados de 2026 foram obtidos no limite.",
+   "O quadro permanente de TIC ficou em exatamente 70% do referencial (28 de 40), e a alta administração tem 2 magistradas e 2 magistrados. Um(a) servidor(a) de TIC a menos custaria 30 pontos; a troca de uma magistrada por um magistrado, 10."
+  ],
+  [
+   "Quinze pontos ao alcance do tribunal bastam para o Diamante.",
+   "Comprovar os eventos do Iper (5 pontos) e levar 4 servidoras a mais a cargos de chefia (10) levariam o TRE-PB a 1.140 pontos (95,80%) na base de 2026. Os 50 pontos restantes, no IDS e no iGov-TIC-JUD, são o horizonte da pontuação máxima."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-PB obteve o selo Ouro em 2026, com 1.125 de 1.190 pontos (94,54%), 4º lugar entre os 9 tribunais regionais eleitorais de médio porte. É o melhor resultado da série iniciada em 2020 e o primeiro selo desde 2021, assegurado tanto pelo limiar de 90% quanto pela colocação. O Diamante ficou a 6 pontos pelo limiar de 95% (1.131 pontos); os três primeiros colocados o obtiveram, e o 3º, TRE-PA, com 95,45%.",
+  "Na comparação com 2025 (82,21%, 9º de 10, sem selo), os pontos não obtidos caíram de 225,43 para 65, com o máximo do Prêmio passando de 1.267 para 1.190. Todos os eixos melhoraram: Produtividade e Transparência chegaram a 100% (83,9% e 85,7% em 2025), Dados e Tecnologia passou de 91,2% para 97,8% e Governança de 69,5% para 83,6%. Os maiores ganhos vieram da gestão participativa nas Metas Nacionais, do tempo médio dos pendentes líquidos e do quadro permanente de TIC (30 pontos cada), do Ranking da Transparência (20) e do IAD das unidades de 1º grau (15). Nenhum requisito teve perda maior que em 2025, e a única mudança de regra desfavorável, a pontuação do Iper por faixas, custou 1,2 ponto.",
+  "Frente aos pares, o TRE-PB ficou 6,69 p.p. acima da média do grupo (87,85%) e acima da média nos quatro eixos: Governança com 83,6% contra 77,4%, Produtividade com 100% contra 92,4%, Transparência com 100% contra 80,4% e Dados e Tecnologia com 97,8% contra 94,9%. As perdas estão em requisitos difíceis para todo o grupo — nenhum dos 8 pares obteve a nota máxima no IDS, e só 3 no Iper e na participação feminina —, mas o IDS (20% da pontuação, contra média de 48%) é o requisito em que o tribunal mais se distancia dos demais.",
+  "Dos 65 pontos não obtidos, 5 são recuperáveis no curto prazo com a comprovação dos eventos do Iper (Prata) e 10 dependem de um quase acerto nas designações de servidoras para chefia e assessoramento (Ouro): juntos, levariam o TRE-PB a 1.140 pontos (95,80%) na base de 2026, acima do limiar do Diamante. Os 50 restantes (Diamante) são estruturais — IDS entre 60% e 80% e iGov-TIC-JUD na excelência — e dão a folga para o selo e a disputa pelos primeiros lugares. Em 2027, o risco maior está em dois resultados obtidos no limite (quadro de TIC em 70% e paridade de 2 por 2 na alta administração) e nos 85 pontos que podem entrar na base (DAT.12.IX, DAT.12.XI e DAT.12.VIII).",
+  "Com o Diamante a 6 pontos e margens de uma única pessoa em dois itens, o resultado de 2027 depende de acompanhamento contínuo ao longo do ciclo, e não apenas no fim, quando a ficha do CNJ já não admite correção. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, medições quinzenais das margens e dos itens em risco e reports à Administração sempre que um item se aproximar do limite (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Comprovação dos eventos institucionais do art. 2º, VI do Iper, com link individual por evento e sem caráter de capacitação, o que leva o índice à faixa de 90% (5 pontos). Sozinho, o pacote deixa o TRE-PB a 1 ponto do Diamante na base de 2026 (1.130 pontos); funciona também como proteção das 22 notas máximas, com evidências conferidas antes de cada envio.",
+  "Ouro": "Quase acerto nas servidoras em chefia ou assessoramento: 73,71% contra 75,60% na base corrigida pelo CNJ, o equivalente a 4 servidoras a mais em chefia (10 pontos). Com o Prata, são 15 pontos, que levariam o TRE-PB a 1.140 pontos (95,80%), acima do limiar do Diamante.",
+  "Diamante": "Lacunas estruturais: IDS de 55,64% rumo a 80% (40 pontos), que no Prêmio 2027 depende do resultado de 2026, já em formação, e plenamente das metas do Plano de Logística Sustentável a partir do ciclo 2028; e iGov-TIC-JUD na faixa de excelência (10). São 50 pontos que dão folga ao Diamante e permitiriam disputar o 1º lugar do grupo."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Conferir o envio completo e consistente dos dados do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, a inconsistência também implica perda integral, e retificações posteriores não são aceitas [GOV.09.III].",
+    "Simular o item das servidoras em chefia com a base corrigida pelo CNJ (sem os(as) requisitados(as) do 1º grau) e informar à Administração quantas designações separam o tribunal do critério [GOV.09.X].",
+    "Acompanhar até o fechamento do ano as Metas Nacionais de 2026, usadas no Prêmio 2027, em que cada meta é tudo ou nada [PRO.10.IV].",
+    "Primeiro report à Administração, com a distância para o Diamante (6 pontos na base de 2026), os dois resultados obtidos no limite e os requisitos que ganham peso em 2027."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Planejar os eventos institucionais do art. 2º, VI do Iper, com link individual por evento e sem caráter de capacitação, e conferir o relatório no modelo do CNJ antes do envio [GOV.09.XX].",
+    "Acompanhar no MPM a proporção de servidores(as) negros(as) em cargos de chefia (39,44% contra o parâmetro de 39,9%) [GOV.09.XX].",
+    "Rever com a área de TIC a contagem de usuários informada no iGov-TIC-JUD e o item 17.1, que definem o referencial mínimo do quadro de TIC (hoje 28 servidores(as) para 40) [DAT.12.V].",
+    "Mapear as exigências e as evidências dos requisitos que ganham peso em 2027: Plano Pena Justa no BNMP (55 pontos), DJEN (20) e Pontos de Inclusão Digital (40) [DAT.12.IX, DAT.12.XI, DAT.12.VIII]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Designações para chefias e assessoramentos que levem a proporção de servidoras acima da proporção geral (ao menos 4 servidoras a mais em chefia) e preservação da paridade na alta administração (2 magistradas em 4 cargos) [GOV.09.X].",
+    "Manter a nota máxima em Produtividade: tempo médio dos pendentes líquidos, processos antigos, IAD das unidades e celeridade nas ações penais [PRO.10.II, PRO.10.V, PRO.10.XI, PRO.10.IX].",
+    "Revisar item a item a lista do Ranking da Transparência e guardar as evidências da gestão participativa nas Metas Nacionais e das capacitações em acessibilidade, que em 2027 não aceitam parceria no item a [TRA.11.I, GOV.09.II, GOV.09.XII]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Preservar o quadro permanente de TIC acima de 70% do referencial, com folga, e executar o plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90) [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 60% no ano-base 2027 e de 70% em seguida [GOV.09.III].",
+    "Consolidar a representatividade de servidoras e de servidores(as) negros(as) nas chefias, que sustenta os itens de participação feminina e do Iper [GOV.09.X, GOV.09.XX]."
+   ]
+  ]
+ ]
+}
