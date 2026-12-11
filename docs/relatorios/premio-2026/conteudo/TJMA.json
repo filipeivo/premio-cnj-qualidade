@@ -1,0 +1,503 @@
+{
+ "tribunal": "TJMA",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "51,02%",
+   "exigido": "≥ 79,48%",
+   "margem": "28,46 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "67,83%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "2,17 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "c",
+   "rotulo": "Magistradas na alta administração",
+   "perda": 10,
+   "apurado": "6 de 16",
+   "exigido": "≥ 8 de 16",
+   "margem": "2 designações",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "cláusula comprovada em 2 de 8 contratos",
+   "exigido": "cláusula em 100% dos contratos vigentes, informados de forma consistente",
+   "margem": "6 contratos",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "55,2%",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "14,8 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.I",
+   "item": null,
+   "rotulo": "IPC-Jus",
+   "perda": 60,
+   "apurado": "78,87%",
+   "exigido": "≥ 80% (+20) · 100% (90 pts)",
+   "margem": "1,13 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20,
+    "Diamante": 40
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 10,
+   "apurado": "63,31%",
+   "exigido": "> 65% (+5) · > 80% (30 pts)",
+   "margem": "1,70 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 15,
+   "apurado": "36,17%",
+   "exigido": "> 40% (+3) · > 80% (20 pts)",
+   "margem": "3,84 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 3,
+    "Diamante": 12
+   }
+  },
+  {
+   "req": "2026.PRO.10.XV",
+   "item": null,
+   "rotulo": "Atos infracionais com até 180 dias",
+   "perda": 5,
+   "apurado": "89,72%",
+   "exigido": "> 90%",
+   "margem": "0,28 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "item": "c2",
+   "rotulo": "Unidades com documento válido no polo passivo",
+   "perda": 5,
+   "apurado": "59% das unidades",
+   "exigido": "≥ 95% das unidades",
+   "margem": "36 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "b",
+   "rotulo": "Aderência de casos baixados Codex × DataJud",
+   "perda": 10,
+   "apurado": "96,17%",
+   "exigido": "≥ 98%",
+   "margem": "1,83 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b1",
+   "rotulo": "Raça/cor no BNMP",
+   "perda": 10,
+   "apurado": "36,14%",
+   "exigido": "≥ 70%",
+   "margem": "33,86 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b2",
+   "rotulo": "Identidade de gênero no BNMP",
+   "perda": 5,
+   "apurado": "31,84%",
+   "exigido": "≥ 70%",
+   "margem": "38,16 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b3",
+   "rotulo": "Orientação sexual no BNMP",
+   "perda": 5,
+   "apurado": "31,33%",
+   "exigido": "≥ 70%",
+   "margem": "38,67 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b4",
+   "rotulo": "Escolaridade no BNMP",
+   "perda": 5,
+   "apurado": "22,31%",
+   "exigido": "≥ 70%",
+   "margem": "47,69 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.IX",
+   "item": "b5",
+   "rotulo": "Situação de moradia no BNMP",
+   "perda": 10,
+   "apurado": "10,25%",
+   "exigido": "≥ 70%",
+   "margem": "59,75 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "Percentual de casos novos do 1º grau considerado: 79,48%. Servidores(as) no 1º grau (85,36%), apoio indireto (24,3% dos servidores(as) e 19,45% dos valores de FC/CJ, contra o teto de 30%) e orçamento não vinculado (86%) foram atendidos. A perda está nos valores de FC/CJ do 1º grau: 51,02%, 28,46 p.p. abaixo do exigido. Em 2025, com FC e CJ em itens separados, as funções comissionadas do 1º grau estavam em 93,82% e os cargos em comissão em 43,98%, o que indica que a distância está nos cargos em comissão. Resultado idêntico ao de 2025 (65/85) e acima da média dos pares (61%); nenhum par obteve a nota máxima.",
+   "acao": "Projeto plurianual de redistribuição dos valores de cargos em comissão para o 1º grau (Res. CNJ 219/2016), com metas anuais e medição na data-base de 30/6/2027. O item só pontua com a convergência completa ao percentual de casos novos."
+  },
+  "2026.GOV.09.III": {
+   "diag": "IDS de 67,83% no ano de 2025 (68,3% no ano anterior): 20 pontos pela segunda edição seguida, a 2,17 p.p. da faixa de 70%, que vale 30. A dificuldade é comum ao grupo: a média dos pares no requisito é de 45% e nenhum obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026: garantir o envio completo e consistente pelo PLS-Jud, já que em 2027 a inconsistência também implica perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 70% ou mais."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Itens a, d e e atendidos; o item b ficou fora da base. No item c, a alta administração tinha 6 magistradas e 10 magistrados (16 cargos), e a paridade exigia ao menos 8 mulheres. Em 2025 o requisito teve nota máxima (30/30), sem o item c na base; em 2026 o item passou a considerar a ocupação dos cargos no fim do período. A média dos pares no requisito é de 83%, com 4 dos 8 na nota máxima.",
+   "acao": "Levar à Presidência, antes das próximas designações, o efeito de cada nomeação no item c: com 16 cargos, são necessárias ao menos 8 magistradas na situação de 30/6/2027."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "O tribunal informou 8 contratos vigentes com cláusula de reserva e nenhum sem cláusula. O CNJ confirmou a cláusula completa, incluída por termo aditivo, só em 2 (CT 27/2022 e CT 122/2023); os outros 6 (CT 125/2024 e CT 17, 18, 19, 20 e 50/2026) não a trazem em nenhum documento apresentado. Para os contratos de 2026, com editais posteriores ao prazo da Res. CNJ 497/2023, o CNJ apontou lacuna de conformidade, e os seis deveriam ter sido informados como contratos sem cláusula. Em 2025, quando o requisito era aferido sobre os editais, a nota foi máxima; em 2026, 7 dos 8 pares pontuaram integralmente.",
+   "acao": "Aditar os seis contratos sem a cláusula (5% das vagas, metade para vítimas de violência doméstica, como nos aditivos já firmados) e exigir a cláusula em todo novo edital. No envio de 2027 (contratos vigentes em 30/6/2027), informar à parte qualquer contrato sem cláusula e conferir a correspondência entre quantidades e arquivos."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 55,2% (55% em 2025), na faixa de 50% a 69,9%, que vale 10 pontos. Os componentes de representatividade (art. 2º, I a IV) não pontuaram: magistrados(as) negros(as) 28,7%, desembargadores(as) negros(as) 17,1% e servidores(as) negros(as) 52,1%, contra o parâmetro de 56,9%; o percentual de juízes(as) negros(as) (29,9%) coincidiu com o parâmetro (0,299), sem pontuar. O tribunal declarou não cumprir o art. 2º, XII, e um dos cursos de capacitação não foi contado por não tratar de raça. A diferença de 1,03 ponto frente a 2025 decorre da troca da pontuação proporcional por faixas.",
+   "acao": "Cumprir o art. 2º, XII e comprovar conteúdo racial em todas as capacitações informadas. A faixa de 70% (15 pontos) depende também dos componentes de representatividade, de horizonte plurianual."
+  },
+  "2026.PRO.10.I": {
+   "diag": "O IPC-Jus passou de 56,77% (0 ponto em 2025) para 78,87%, na faixa de 70% a 80% (30 pontos), a 1,13 p.p. da faixa seguinte, que vale 50. Ainda assim é a maior perda do tribunal (60 pontos) e fica abaixo da média dos pares no requisito (46%); 2 dos 8 pares obtiveram a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Justiça em Números de ano-base 2026: o resultado está praticamente definido. Para 2028, decompor o IPC-Jus por grau e unidade e atuar nas unidades de menor produtividade relativa, com alvo de 80% e, depois, 90%."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 1º grau, 63,31% das unidades com IAD adequado (68,91% e 25 pontos em 2025), a 1,70 p.p. da faixa de 65%. No 2º grau, 36,17% (40% e 8 pontos em 2025), a 3,84 p.p. da faixa de 40%. A queda ocorreu mesmo com o critério de 2026 mais amplo, que passou a aceitar IAD ≥ 90% com taxa de congestionamento líquida abaixo de 25%. Nenhum par obteve a nota máxima (média de 58%).",
+   "acao": "Painel mensal do IAD por unidade no período de 1º/7/2026 a 30/6/2027, com reforço nas unidades entre 90% e 100%. Em 2027 o numerador do IAD passa a incluir os processos com os movimentos 15730 ou 14702: conferir o lançamento desses movimentos."
+  },
+  "2026.PRO.10.XV": {
+   "diag": "89,72% dos processos de apuração de ato infracional com até 180 dias, contra 31,74% (0 ponto) em 2025. Faltaram 0,28 p.p. para superar 90% e obter os 20 pontos. A média dos pares é de 28%, e só 1 dos 8 obteve a nota máxima.",
+   "acao": "Lista quinzenal dos processos que se aproximam de 180 dias nas varas da infância, com priorização até a situação de 30/6/2027."
+  },
+  "2026.DAT.12.III": {
+   "diag": "Classes, assuntos e documento do polo ativo atendidos. No polo passivo, 59% das unidades têm documento válido em mais de 98% dos processos, contra 95% das unidades exigidos. Em 2025 eram 66% das unidades, com a régua de 95% dos processos por unidade. A média dos pares é de 77%.",
+   "acao": "Ranking interno por unidade do documento do polo passivo, com saneamento do estoque nas unidades abaixo de 98% e validação no cadastro das partes, antes do envio de 15/7/2027."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Seis dos sete itens com nota máxima, incluída a latência (34 segundos). Os casos baixados tiveram aderência de 96,17% ao DataJud, na faixa de 90% a 97,99% (15 pontos): em 2026, os 25 pontos passaram a exigir 98% (em 2025, de 95% a 105%), e o requisito tivera nota máxima (115/115). Os casos novos ficaram em 98,03%, apenas 0,03 p.p. acima do mínimo para 25 pontos.",
+   "acao": "Conciliação mensal Codex × DataJud dos casos baixados e novos no período de 1º/1 a 30/6/2027, com alvo acima de 98,5% para criar margem."
+  },
+  "2026.DAT.12.IX": {
+   "diag": "Requisito reformulado em 2026 (não exigido em 2025). O CPF foi preenchido em 95,1% das peças e eventos (20 pontos), mas nenhum dos cinco campos sociais da audiência de custódia chegou a 70%: raça/cor 36,14%, identidade de gênero 31,84%, orientação sexual 31,33%, escolaridade 22,31% e moradia 10,25%. A média dos pares é de 69%, com 2 dos 8 na nota máxima.",
+   "acao": "Tornar obrigatório o preenchimento dos cinco campos na audiência de custódia, com acompanhamento mensal por unidade; o período de 2027 vai de 1º/10/2026 a 30/6/2027. Em 2027, escolaridade e moradia deixam de aceitar 'sem declaração'."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.XIII": "De 0/60 em 2025 (1,84% de incidentes vencidos, em média) para a nota máxima (70/70): o maior ganho do TJMA em 2026. 4 dos 8 pares chegaram ao máximo.",
+  "2026.PRO.10.IV": "As dez Metas Nacionais cumpridas (100/120 em 2025, com a Meta 1 em 92,99%); 4 dos 8 pares tiveram a nota máxima. O Prêmio 2027 usa as Metas de 2026, aferidas até 31/12/2026.",
+  "2026.PRO.10.II": "Tempo médio dos pendentes líquidos com nota máxima (534 dias e 35/50 em 2025); 4 dos 8 pares chegaram ao máximo.",
+  "2026.PRO.10.III": "Conciliação com nota máxima, alcançada por só 1 dos 8 pares (média de 58%).",
+  "2026.PRO.10.VII": "Celeridade e conciliação na saúde com nota máxima, contra 56% da média dos pares (1 dos 8 com o máximo).",
+  "2026.GOV.09.XXI": "Adoção e acolhimento com nota máxima (50/60 em 2025, com 21,1% das destituições em até 120 dias); 3 dos 8 pares chegaram ao máximo.",
+  "2026.DAT.12.I": "DataJud com nota máxima (170/170), alcançada por 3 dos 8 pares."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição dos cargos em comissão para o 1º grau, com metas anuais.",
+  "2026.GOV.09.III": "Envio consistente ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 70% em 2028.",
+  "2026.GOV.09.X|c": "Ao menos 8 magistradas entre os 16 cargos da alta administração em 30/6/2027.",
+  "2026.GOV.09.XVI": "Aditar os seis contratos sem a cláusula e informá-los de forma consistente com os arquivos.",
+  "2026.GOV.09.XX": "Cumprir o art. 2º, XII, comprovar conteúdo racial nas capacitações e metas de representatividade.",
+  "2026.PRO.10.I": "Ano-base 2026 encerrado; para 2028, atuar nas unidades de menor produtividade relativa.",
+  "2026.PRO.10.XI|a": "Painel mensal do IAD do 1º grau; reforço nas unidades entre 90% e 100%.",
+  "2026.PRO.10.XI|b": "Painel mensal do IAD dos órgãos de 2º grau; alvo acima de 40% das unidades.",
+  "2026.PRO.10.XV": "Lista quinzenal dos processos próximos de 180 dias nas varas da infância.",
+  "2026.DAT.12.III|c2": "Saneamento do documento do polo passivo nas unidades abaixo de 98%.",
+  "2026.DAT.12.VII|b": "Conciliação mensal Codex × DataJud dos casos baixados (alvo acima de 98,5%).",
+  "2026.DAT.12.IX|b1": "Raça/cor obrigatória na audiência de custódia ('sem declaração' conta).",
+  "2026.DAT.12.IX|b2": "Identidade de gênero obrigatória na audiência de custódia ('sem declaração' conta).",
+  "2026.DAT.12.IX|b3": "Orientação sexual obrigatória na audiência de custódia ('sem declaração' conta).",
+  "2026.DAT.12.IX|b4": "Escolaridade obrigatória na audiência de custódia; em 2027 não aceita 'sem declaração'.",
+  "2026.DAT.12.IX|b5": "Situação de moradia obrigatória na custódia; em 2027 não aceita 'sem declaração'."
+ },
+ "delta_causa": {
+  "2026.GOV.09.VII": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "regra",
+    10
+   ]
+  ],
+  "2026.GOV.09.XVI": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    1.03
+   ]
+  ],
+  "2026.GOV.09.XXI": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.PRO.10.I": [
+   [
+    "melhora",
+    -30
+   ]
+  ],
+  "2026.PRO.10.II": [
+   [
+    "melhora",
+    -15
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.PRO.10.IX": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.PRO.10.X": [
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "piora",
+    8
+   ]
+  ],
+  "2026.PRO.10.XIII": [
+   [
+    "melhora",
+    -60
+   ]
+  ],
+  "2026.PRO.10.XV": [
+   [
+    "melhora",
+    -15
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "regra",
+    10
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.DAT.12.IX",
+   "mudou": "BNMP: passa a medir o CPF e os dados sociais nas audiências de custódia (55 pts)",
+   "antes": "— (não exigido em 2025)",
+   "depois": "CPF 95,1%; campos sociais de 10,25% a 36,14% → 20/55",
+   "efeito": -35
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "mudou": "Alta administração: o item passou a medir a ocupação dos cargos no fim do período, e não só as designações feitas nele",
+   "antes": "sem designações no período → fora da base (30/30)",
+   "depois": "6 de 16 → 0 pts (30/40)",
+   "efeito": -10
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "mudou": "Aderência Codex × DataJud: 25 pts passaram a exigir ≥ 98% (antes, 95% a 105%)",
+   "antes": "115/115",
+   "depois": "baixados 96,17% → 15 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: a pontuação proporcional deu lugar a faixas (50% a 69,9% = 10 pts)",
+   "antes": "55% → 11,03 pts",
+   "depois": "55,2% → 10 pts",
+   "efeito": -1.03
+  }
+ ],
+ "mudancas_nota": "As demais perdas de 2026 frente a 2025 não decorrem de regra nova: seis dos oito contratos vigentes não comprovaram a cláusula de reserva de vagas (20 pontos) e as unidades com IAD adequado caíram no 1º grau (de 68,91% para 63,31%) e no 2º grau (de 40% para 36,17%), mesmo com um critério mais amplo (8 pontos).",
+ "trajetoria": "O TJMA obteve selo em todas as edições de 2020 a 2026: Prata de 2020 a 2022, Ouro em 2023 e 2024 e Diamante em 2025 e 2026. A pontuação subiu de 53,86% em 2020 para 90,40% em 2026 — mais de 36 p.p. —, com alta em todos os anos desde 2021 (53,11%). Na Justiça Estadual, o tribunal passou do 20º lugar entre 27 (2020) para o 10º (2023); no grupo de médio porte, adotado a partir de 2024, foi 5º, 4º e, em 2026, 2º de 9, num grupo em que seis tribunais receberam o Diamante.",
+ "mensagens": [
+  [
+   "O Diamante veio com folga de 129 pontos, e a liderança ficou a 0,85 p.p.",
+   "Com 2.165 de 2.395 pontos (90,40%), o TJMA superou em 5,40 p.p. o limiar de 85% e ficou em 2º no grupo, 0,85 p.p. atrás do TJGO e 0,19 p.p. à frente do TJMT. Ainda se perdem 230 pontos, um quarto deles no IPC-Jus (60)."
+  ],
+  [
+   "O avanço de 2026 veio da Produtividade.",
+   "O eixo passou de 68,9% para 88,4% (pares: 72,1%). Incidentes vencidos no SEEU (de 0/60 para 70/70), IPC-Jus, Metas Nacionais, tempo médio dos pendentes e atos infracionais reduziram as perdas em 140 pontos."
+  ],
+  [
+   "O TJMA está acima da média dos pares nos quatro eixos.",
+   "Produtividade com 88,4% (pares: 72,1%), Dados e Tecnologia com 92,4% (89,9%), Governança com 89,0% (86,8%) e Transparência com 100% (91,1%). Abaixo do grupo ficaram reserva de vagas nos contratos (0% contra 88%), BNMP (36% contra 69%), IPC-Jus (33% contra 46%) e IAD por unidade (50% contra 58%)."
+  ],
+  [
+   "Cinco itens ficaram a menos de 2,2 p.p. da faixa seguinte.",
+   "Atos infracionais a 0,28 p.p. de 90%, IPC-Jus a 1,13 p.p. de 80%, IAD do 1º grau a 1,70 p.p. de 65%, baixados no Codex a 1,83 p.p. de 98% e IDS a 2,17 p.p. de 70%: juntos, valeriam 50 pontos."
+  ],
+  [
+   "Dados sociais no BNMP e reserva de vagas custaram 55 pontos.",
+   "Nenhum dos cinco campos sociais das audiências de custódia chegou a 70% de preenchimento (de 10,25% a 36,14%), e seis dos oito contratos vigentes não comprovaram a cláusula de reserva de vagas, requisito em que 7 dos 8 pares tiveram a nota máxima."
+  ]
+ ],
+ "conclusao": [
+  "O TJMA obteve em 2026 o segundo Diamante consecutivo, com 2.165 de 2.395 pontos (90,40%), a melhor pontuação de sua série histórica, e a 2ª colocação entre os 9 tribunais de justiça de médio porte. A folga sobre o limiar de 85% é de 129 pontos. O 1º colocado (TJGO, 91,25%) ficou 0,85 p.p. à frente, e o 3º (TJMT, 90,21%), apenas 0,19 p.p. atrás.",
+  "Na comparação com 2025 (86,10%, 4º de 9), os pontos não obtidos caíram de 321 para 230. A melhora veio sobretudo da Produtividade, que passou de 68,9% para 88,4%: incidentes vencidos no SEEU (de 0/60 para 70/70), IPC-Jus (de 56,77% para 78,87%), todas as Metas Nacionais, tempo médio dos pendentes líquidos e atos infracionais (de 31,74% para 89,72%). Em sentido contrário, perderam-se pontos com o novo requisito de dados sociais no BNMP (35), a reserva de vagas nos contratos (20), a nova régua de aderência no Codex (10), a nova base da alta administração (10) e o IAD por unidade (8).",
+  "Frente aos pares, o TJMA ficou acima da média nos quatro eixos, com a maior vantagem em Produtividade (88,4% contra 72,1%), onde se destacam conciliação, saúde e atos infracionais. Os requisitos em que perdeu mais que o grupo são a reserva de vagas nos contratos (0% contra 88%), os dados sociais no BNMP (36% contra 69%), o IPC-Jus (33% contra 46%), o IAD por unidade (50% contra 58%), a participação feminina (75% contra 83%), o Iper (50% contra 56%) e o IDS (40% contra 45%).",
+  "Dos 230 pontos não obtidos, 20 são recuperáveis no curto prazo com o aditamento dos contratos e a informação correta ao CNJ (Prata), e 83 dependem de quase acertos e de correções de dados conhecidas (Ouro). Esses 103 pontos, somados ao resultado de 2026, levariam o TJMA a cerca de 94,7%, acima do 1º colocado de 2026 (TJGO, 91,25%). Os 127 restantes são estruturais: cargos em comissão no 1º grau, IPC-Jus de 90% ou mais, IDS, Iper, IAD acima de 80% das unidades, polo passivo por unidade e escolaridade e moradia no BNMP.",
+  "Manter o Diamante e disputar a liderança, decidida em 2026 por menos de 1 p.p., depende de acompanhamento contínuo ao longo do ciclo, e não apenas no fim, quando a ficha do CNJ já não admite correção. Vários períodos de apuração de 2027 já estão correndo — o do IAD desde 1º/7/2026 e o do BNMP desde 1º/10/2026. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito e medições quinzenais das margens e dos itens no limite, como os casos novos no Codex (98,03%) (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Um item de governabilidade alta, que não depende de desempenho: aditar os seis contratos vigentes sem a cláusula de reserva de vagas e informar ao CNJ, de forma consistente com os arquivos, a situação dos contratos em 30/6/2027 (20 pontos).",
+  "Ouro": "Quase acertos e correções de dados conhecidas: IPC-Jus a 1,13 p.p. de 80%, IDS a 2,17 p.p. de 70%, atos infracionais a 0,28 p.p. de 90%, IAD do 1º e do 2º grau, aderência dos baixados ao Codex, duas magistradas a mais na alta administração e raça/cor, identidade de gênero e orientação sexual no BNMP, em que o registro 'sem declaração' conta. Com o Prata, são 103 pontos, que levariam o TJMA a cerca de 94,7% na base de 2026.",
+  "Diamante": "Lacunas estruturais e ganhos consistentes de desempenho: valores de cargos em comissão no 1º grau, IPC-Jus de 90% ou mais, IDS de 80%, Iper, IAD acima de 80% das unidades, documento do polo passivo por unidade e escolaridade e moradia no BNMP. Para um tribunal que já tem o Diamante, é o horizonte de 2027–2028 para disputar a liderança do grupo."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: pontos focais por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Tornar obrigatório o registro dos cinco campos sociais nas audiências de custódia, cujo período de 2027 começou em 1º/10/2026 [DAT.12.IX].",
+    "Assegurar as Metas Nacionais de 2026 até o fechamento do ano [PRO.10.IV]; cada meta é tudo ou nada.",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade de ano-base 2026 pelo PLS-Jud [GOV.09.III].",
+    "Primeiro report à Administração com a pontuação esperada para 2027, os itens no limite e a distância para a 1ª colocação."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Aditar os seis contratos sem a cláusula de reserva de vagas e conferir a correspondência entre contratos informados e arquivos [GOV.09.XVI].",
+    "Conciliação mensal Codex × DataJud dos casos baixados e novos desde o início do período, em 1º/1/2027 [DAT.12.VII].",
+    "Força-tarefa de saneamento do documento do polo passivo nas unidades abaixo de 98% [DAT.12.III].",
+    "Painel mensal do IAD por unidade de 1º e 2º grau [PRO.10.XI] e lista quinzenal dos atos infracionais próximos de 180 dias [PRO.10.XV]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Ao menos 8 magistradas entre os 16 cargos da alta administração [GOV.09.X].",
+    "Elevar acima de 65% as unidades de 1º grau e acima de 40% as de 2º grau com IAD adequado [PRO.10.XI], e acima de 90% os atos infracionais com até 180 dias [PRO.10.XV].",
+    "Cumprir o art. 2º, XII do Iper e comprovar conteúdo racial nas capacitações [GOV.09.XX].",
+    "Manter o tempo médio das ações de violência doméstica abaixo do novo limite de 300 dias [PRO.10.VI] e a aderência dos casos novos e baixados no Codex acima de 98% [DAT.12.VII]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Plano plurianual de redistribuição dos valores de cargos em comissão para o 1º grau [GOV.09.I].",
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 70% e depois 80% [GOV.09.III].",
+    "Decompor o IPC-Jus por unidade e atuar nas de menor produtividade relativa, rumo a 80% e 90% [PRO.10.I].",
+    "Política de representatividade racial com metas frente aos parâmetros do Diagnóstico Étnico-Racial [GOV.09.XX]."
+   ]
+  ]
+ ]
+}
