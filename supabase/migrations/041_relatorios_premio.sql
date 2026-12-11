@@ -1,4 +1,4 @@
--- 039 · Relatório do Prêmio por tribunal e certame
+-- 041 · Relatório do Prêmio por tribunal e certame
 -- O relatório analítico (scripts/gerar-relatorio-premio.py) é gerado ao final de cada certame e publicado no
 -- bucket privado "relatorios" (scripts/publicar-relatorios.py). O botão "Gerar relatório" do painel baixa o PDF
 -- do tribunal em foco. Leitura: gestores do próprio tribunal e administradores; gravação: só administradores.

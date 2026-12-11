@@ -1,5 +1,5 @@
 import { sb } from './supabase';
-import type { Certame, CicloResumo, Criterio, MedicaoConfig, Eixo, Estrutura, Painel, Ramo, Requisito, Selo, SeloConcedido, SeloFaixa, SubPremio, Tribunal, TribunalPorte, Unidade } from './types';
+import type { Certame, CicloResumo, Criterio, Eixo, Estrutura, MedicaoConfig, Painel, Ramo, Requisito, Selo, SeloConcedido, SeloFaixa, SubPremio, SubpremioEdicao, SubpremioResultado, Tribunal, TribunalPorte, Unidade } from './types';
 
 const cache = new Map<string, Promise<unknown>>();
 function memo<T>(k: string, f: () => Promise<T>): Promise<T> {
@@ -61,6 +61,24 @@ async function getCriterios(certameId: string): Promise<Criterio[]> {
     };
   });
 }
+
+/** Resultados do tribunal nas edições publicadas de um sub-prêmio (039), da mais recente para a mais antiga. */
+export const getHistoricoSubpremio = (sigla: string, tribunalId: string) =>
+  memo(`hist-sub:${sigla}:${tribunalId}`, async () => {
+    const eds = await q<SubpremioEdicao[]>(sb.from('subpremio_edicoes').select('*').eq('sigla', sigla).order('ano', { ascending: false }));
+    if (!eds.length) return [] as { edicao: SubpremioEdicao; resultado: SubpremioResultado | null }[];
+    const rs = await q<SubpremioResultado[]>(sb.from('subpremio_resultados').select('*').eq('tribunal_id', tribunalId).in('edicao_id', eds.map((e) => e.id)));
+    const por = new Map(rs.map((r) => [r.edicao_id, r]));
+    return eds.map((e) => ({ edicao: e, resultado: por.get(e.id) ?? null }));
+  });
+
+/** Quantos tribunais têm resultado em cada edição publicada dos sub-prêmios (tela do admin). */
+export const getEdicoesSubpremios = () =>
+  memo('edicoes-sub', async () => {
+    const eds = await q<(SubpremioEdicao & { subpremio_resultados: { count: number }[] })[]>(
+      sb.from('subpremio_edicoes').select('*, subpremio_resultados(count)').order('ano'));
+    return eds.map((e) => ({ ...e, tribunais: e.subpremio_resultados?.[0]?.count ?? 0 }));
+  });
 
 export const getPainel = (certameId: string, tribunalId: string) =>
   memo(`painel:${certameId}:${tribunalId}`, () =>

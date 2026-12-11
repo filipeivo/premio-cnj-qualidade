@@ -12,7 +12,7 @@ Uso (Windows, PowerShell):
     python scripts\\publicar-relatorios.py 2026 [SIGLA ...]
 
 Sobe o PDF e o HTML de cada tribunal para o bucket privado "relatorios" (caminho <certame_id>/<SIGLA>.pdf) e grava a
-linha em relatorios_premio (migração 039). Sem siglas, publica todos os relatórios gerados para o ano; rodar de novo
+linha em relatorios_premio (migração 041). Sem siglas, publica todos os relatórios gerados para o ano; rodar de novo
 substitui os arquivos. Aceita a chave service_role (JWT, "eyJ...") ou a chave secreta nova ("sb_secret_..."). A chave
 ignora a RLS: use só no seu computador, nunca a grave em arquivo do repositório nem no front-end.
 """
@@ -69,7 +69,7 @@ def main():
         chamada("GET", f"{url}/rest/v1/relatorios_premio?select=tribunal_id&limit=1", chave)
     except ErroApi as e:
         sys.exit(f"Não foi possível acessar o banco: {e}\n"
-                 "Confira a URL do projeto, se a chave é a secreta (service_role) e se a migração 039 foi aplicada.")
+                 "Confira a URL do projeto, se a chave é a secreta (service_role) e se a migração 041 foi aplicada.")
     if not certames:
         sys.exit(f"Não há certame de {ano} no banco.")
     certame = certames[0]["id"]

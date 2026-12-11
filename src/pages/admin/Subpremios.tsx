@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { useApp, useAsync } from '../../lib/app';
 import { sb, msgErro } from '../../lib/supabase';
-import { getEstrutura, invalidar } from '../../lib/data';
+import { getEdicoesSubpremios, getEstrutura, invalidar } from '../../lib/data';
 import { nomeCurtoCriterio, num, rotuloCriterio } from '../../lib/format';
 import type { Estrutura, SubPremio } from '../../lib/types';
 import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, toast } from '../../components/ui';
@@ -13,6 +13,7 @@ const MOSTRAR = 12;
 
 export default function AdminSubpremios() {
   const { certame } = useApp();
+  const eds = useAsync(() => getEdicoesSubpremios().catch(() => []), []);
   const st = useAsync(async () => {
     if (!certame) return null;
     invalidar('estrutura:' + certame.id);
@@ -67,6 +68,13 @@ export default function AdminSubpremios() {
                     + (internos.length > MOSTRAR ? ` · e mais ${internos.length - MOSTRAR} (lista completa em Critérios do certame)` : '')
                     : <span class="faint">nenhum — cadastre em Critérios do certame escolhendo este sub-prêmio</span>}
                 </div>
+                {(() => {
+                  const hist = (eds.data ?? []).filter((e) => s.sigla && e.sigla === s.sigla);
+                  return hist.length > 0 && (
+                    <div class="small"><span class="muted">Resultados anteriores carregados: </span>
+                      {hist.map((e) => `${e.ano} (${e.tribunais} tribunais)`).join(' · ')}</div>
+                  );
+                })()}
                 {s.url && <a class="small" href={s.url} target="_blank" rel="noopener">Regulamento do sub-prêmio</a>}
               </div>
             );

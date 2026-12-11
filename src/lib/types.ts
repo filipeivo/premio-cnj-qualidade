@@ -47,6 +47,19 @@ export interface SubPremio {
   criterio_id: string | null;
   /** requisito do Prêmio apurado pelo sub-prêmio: todos os itens dele (035) */
   requisito_id?: string | null;
+  /** chave do sub-prêmio entre edições (IDS, IGOV, POPRUA, CONC, IPER, VERDE, TRANSP) — 039 */
+  sigla?: string | null;
+}
+/** Edição publicada de um sub-prêmio (039). codigos: código do critério na edição -> nome curto. */
+export interface SubpremioEdicao {
+  id: string; sigla: string; ano: number; edicao: string; indicador: string | null; unidade: string;
+  maximo: number | null; fonte: string | null; publicado_em: string | null; observacao: string | null;
+  codigos: Record<string, string>;
+}
+/** Resultado de um tribunal numa edição do sub-prêmio (039). */
+export interface SubpremioResultado {
+  edicao_id: string; tribunal_id: string; resultado: number | null; maximo: number | null; classificacao: string | null;
+  posicao: number | null; posicao_escopo: string | null; premiado: string | null; detalhes: Record<string, number | string | null>;
 }
 export interface CriterioRamo { criterio_id: string; ramo: string; pontuacao_maxima: number; parametros?: string | null }
 /** Exceção por tribunal: pontuação máxima própria (null = não se aplica ao tribunal). */
