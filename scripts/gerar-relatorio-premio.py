@@ -40,6 +40,10 @@ BASE = RAIZ / "docs/relatorios/premio-2026"
 ANO, ANT, PROX, TRIB = 2026, 2025, 2027, ARGS.tribunal.upper()
 SAIDA = BASE / TRIB
 ANOS = list(range(2020, ANO + 1))
+# acompanhamento do ciclo anterior (planilha mestre do tribunal, fora do controle de versão): quando existe, o
+# relatório ganha o capítulo 7 (execução do ciclo anterior) e os capítulos seguintes avançam um número
+TM_ARQ = RAIZ / "supabase/data/acompanhamentos" / TRIB / f"tabela_mestre_{ANT}.json"
+DESLOC = 1 if TM_ARQ.exists() and not ARGS.dossie else 0
 EIXOS = [("GOV", "Governança", "Art. 9º"), ("PRO", "Produtividade", "Art. 10"),
          ("TRA", "Transparência", "Art. 11"), ("DAT", "Dados e Tecnologia", "Art. 12")]
 EIXO_NOME = {c: n for c, n, _ in EIXOS}
@@ -148,7 +152,7 @@ for i, (ec, _, _) in enumerate(EIXOS, 1):
     for rq in REQS26:
         if rq["eixo_codigo"] == ec:
             n += 1
-            ROT[rq["codigo"]] = (f"A.{i}.{n}", f"7.{i}.{n}")
+            ROT[rq["codigo"]] = (f"A.{i}.{n}", f"{7 + DESLOC}.{i}.{n}")
 RQ26 = {rq["codigo"]: rq for rq in REQS26}
 IT26 = {it["codigo"]: it for rq in REQS26 for it in rq["itens"]}
 RQ27_DE = {rq["codigo_anterior"]: rq for rq in P27["requisitos"] if rq.get("codigo_anterior")}
@@ -334,6 +338,34 @@ if T is not None:
     PAC = {s: sum(p["pac"].get(s, 0) for p in T.PERDAS) for s in SELOS3}
     QUASE = [p for p in T.PERDAS if p.get("quase")]
     QUASE_PTS = sum(p["pac"].get("Prata", 0) + p["pac"].get("Ouro", 0) for p in QUASE)
+
+
+# ------------------------------------------------------- execução do ciclo anterior (planilha mestre)
+TM, TM_REQ = None, {}
+if DESLOC:
+    TM = json.loads(TM_ARQ.read_text(encoding="utf-8"))
+    TM_REQ = defaultdict(list)
+    for _i in TM["itens"]:
+        TM_REQ[_i["requisito"]].append(_i)
+        _i["res_pre"] = _i["res"] = _i["resultado"] or 0.0
+        _ef = [m["expectativa"] for m in _i["medicoes"] if m["expectativa"] is not None]
+        _pf = [m["pontos"] for m in _i["medicoes"] if m["pontos"] is not None]
+        _i["ef"] = _ef[-1] if _ef else (_i["expectativa_inicio"] or 0.0)        # expectativa na última medição
+        _i["pf"] = _pf[-1] if _pf else (_i["pontos_inicio"] or 0.0)             # pontos registrados na última medição
+        _e1 = [m["expectativa"] for m in _i["medicoes"][:1] if m["expectativa"] is not None]
+        _i["ei_def"] = _i["expectativa_inicio"] is not None                     # expectativa inicial definida
+        _i["ei"] = _i["expectativa_inicio"] if _i["ei_def"] else (_e1[0] if _e1 else _i["ef"])
+    # o resultado da planilha é o preliminar do CNJ; o oficial (após recursos) é distribuído pelos itens do requisito
+    TM["recursos"] = []
+    for _c, _lst in TM_REQ.items():
+        _v = por_req.get((ANT, TRIB, _c))
+        _gap = (_v[0] if _v else 0.0) - sum(i["res_pre"] for i in _lst)
+        if abs(_gap) > 0.01:
+            _base = [(i, i["maximo"] - i["res_pre"]) for i in _lst] if _gap > 0 else [(i, i["res_pre"]) for i in _lst]
+            _tot = sum(b for _, b in _base) or 1.0
+            for i, b in _base:
+                i["res"] = i["res_pre"] + _gap * b / _tot
+            TM["recursos"].append((_c, _gap))
 
 
 # --------------------------------------------------------------------------------- formatação
@@ -773,6 +805,8 @@ TOC = []   # (nível, id, título)
 
 def h(nivel, ident, titulo, classe=""):
     import re
+    if DESLOC and nivel < 3 and not ident.startswith("sx"):
+        titulo = re.sub(r"^(\d+)(?=[ .])", lambda m: str(int(m.group(1)) + (DESLOC if int(m.group(1)) >= 7 else 0)), titulo)
     titulo = re.sub(r"^((?:\d+|A)(?:\.\d+)*) ", r"\1. ", titulo)   # "4.1 Título" -> "4.1. Título"
     TOC.append((nivel, ident, titulo))
     return f'<h{nivel} id="{ident}" class="{classe}">{e(titulo)}</h{nivel}>'
@@ -1277,6 +1311,14 @@ def card_requisito(rq):
     out.append('<div class="stats">' + "".join(
         f'<div><span class="sl">{a}</span><span class="sv">{b}</span><span class="sd">{d}</span></div>' for a, b, d in stats)
         + f'<div class="apref">Critério: <a class="ref" href="#ap-{c}">[{a_rot}]</a></div></div>')
+    lst = TM_REQ.get(REQ[c]["codigo_anterior"]) if TM and REQ[c]["codigo_anterior"] else None
+    if lst:
+        us = sorted({i["unidade"] for i in lst}, key=lambda u: -sum(i["maximo"] for i in lst if i["unidade"] == u))
+        ef, res, mx = (sum(i[k] for i in lst) for k in ("ef", "res", "maximo"))
+        acerto = sum(tm_ig(i["ef"], i["res"]) for i in lst)
+        out.append(f'<p class="exec25"><b>Execução em {ANT}</b> · responsável: {e(", ".join(us))} · expectativa em '
+                   f'{tm_data(TM["medicoes"][-1])}: {fpt(ef)} de {fpt(mx)} pts · resultado: {fpt(res)} pts · '
+                   f'previsão correta em {acerto} de {len(lst)} {"item" if len(lst) == 1 else "itens"}</p>')
     g = graf_historico(c)
     perdas = [p for p in T.PERDAS if p["req"] == c]
     texto = T.REQ.get(c)
@@ -1311,6 +1353,341 @@ def card_requisito(rq):
         tags = " ".join(f"{tag_selo(s)} {fpt(pacs[s])} pts" for s in ("Prata", "Ouro", "Diamante") if s in pacs)
         out.append(f'<p class="acao"><b>Ação para 2027.</b> {e(texto["acao"])} <span class="pacs">{tags}</span></p>')
     out.append("</div>")
+    return "".join(out)
+
+
+def tm_ig(a, b):
+    return abs(a - b) < 0.01
+
+
+def tm_data(d):
+    return f"{int(d[8:10])}/{int(d[5:7])}"
+
+
+def tm_agrega(itens):
+    r = dict(n=len(itens), mx=sum(i["maximo"] for i in itens), res=sum(i["res"] for i in itens),
+             ef=sum(i["ef"] for i in itens), ei=sum(i["ei"] for i in itens),
+             full=sum(tm_ig(i["res"], i["maximo"]) for i in itens),
+             ass=sum(tm_ig(i["ef"], i["res"]) for i in itens),
+             ass_i=sum(tm_ig(i["ei"], i["res"]) for i in itens if i["ei_def"]), n_ei=sum(i["ei_def"] for i in itens),
+             nprev=sum(max(0.0, i["ef"] - i["res"]) for i in itens), ganho=sum(max(0.0, i["res"] - i["ef"]) for i in itens),
+             n_nprev=sum(1 for i in itens if i["ef"] - i["res"] > 0.01))
+    r["suc"] = 100 * r["res"] / r["mx"] if r["mx"] else 0.0
+    r["prevista"] = sum(i["maximo"] - max(i["ef"], i["res"]) for i in itens)   # perda assumida no planejamento
+    return r
+
+
+def tm_series():
+    """pontos registrados e expectativa, por medição (valor anterior do item quando a medição está em branco)."""
+    reg, esp = [], []
+    ult = {i["id"]: (i["pontos_inicio"] or 0.0, i["ei"] or 0.0) for i in TM["itens"]}
+    for k in range(len(TM["medicoes"])):
+        for i in TM["itens"]:
+            m = i["medicoes"][k]
+            p0, e0 = ult[i["id"]]
+            ult[i["id"]] = (m["pontos"] if m["pontos"] is not None else p0, m["expectativa"] if m["expectativa"] is not None else e0)
+        reg.append(sum(v[0] for v in ult.values()))
+        esp.append(sum(v[1] for v in ult.values()))
+    return reg, esp
+
+
+def tm_garantidos():
+    """pontos finais de cada item contados na primeira medição a partir da qual não caíram mais."""
+    acum = [0.0] * len(TM["medicoes"])
+    for i in TM["itens"]:
+        pts = [m["pontos"] if m["pontos"] is not None else 0.0 for m in i["medicoes"]]
+        if not pts or pts[-1] <= 0:
+            continue
+        for k in range(len(pts)):
+            if all(x >= pts[-1] - 0.01 for x in pts[k:]):
+                for j in range(k, len(pts)):
+                    acum[j] += pts[-1]
+                break
+    return acum
+
+
+def tm_unidade(req26, item26):
+    """unidade de referência de um item de 2026: a responsável pelo requisito correspondente no ciclo anterior."""
+    ant = REQ[req26]["codigo_anterior"]
+    lst = TM_REQ.get(ant) if ant else None
+    if not lst:
+        return None
+    letra = (item26 or "")[:1]
+    pool = [i for i in lst if letra and i["item"][:1] == letra] or lst
+    peso = defaultdict(float)
+    for i in pool:
+        peso[i["unidade"]] += i["maximo"]
+    return max(peso, key=peso.get)
+
+
+def tm_rotulo(i):
+    import re
+    rq = REQ.get(i["requisito"])
+    grau = re.search(r"\.(\d)G$", i["id"])
+    item = re.sub(r"\.\d+g$", "", i["item"] or "")
+    base = (rq["referencia"] if rq else i["requisito"]) + (f", {item}" if item else "")
+    return base + (f" ({grau.group(1)}º grau)" if grau else "")
+
+
+def graf_execucao(w=640, h=230):
+    ml, mr, mt, mb = 44, 132, 26, 34
+    pw, ph = w - ml - mr, h - mt - mb
+    reg, esp = tm_series()
+    tot = tm_agrega(TM["itens"])
+    ini_reg = sum(i["pontos_inicio"] or 0.0 for i in TM["itens"])
+    datas = ["início"] + [tm_data(d) for d in TM["medicoes"]] + ["CNJ"]
+    regs = [ini_reg] + reg
+    esps = [tot["ei"]] + esp
+    lim = {s_: num(FX[(ANT, s_)]["acima_de"]) * tot["mx"] / 100 for s_ in SELOS3 if (ANT, s_) in FX}
+    vals = regs + esps + [tot["res"]] + list(lim.values())
+    lo = 100 * math.floor((min(vals) - 50) / 100)
+    hi = max(tot["mx"], 100 * math.ceil(max(vals) / 100))
+    n = len(datas)
+    X = lambda k: ml + pw * k / (n - 1)
+    Y = lambda v: mt + ph * (hi - v) / (hi - lo)
+    b = []
+    passo = 200 if hi - lo > 800 else 100
+    g = lo
+    while g <= hi:
+        b.append(f'<line x1="{ml}" x2="{ml + pw}" y1="{Y(g):.1f}" y2="{Y(g):.1f}" stroke="{C["grid"]}"/>')
+        b.append(txt(ml - 6, Y(g) + 3, f0(g), 8.5, C["ink3"], "end"))
+        g += passo
+    for nome, v in [("máximo", tot["mx"])] + [(f"{s_} {ANT}", lim[s_]) for s_ in SELOS3 if s_ in lim]:
+        b.append(f'<line x1="{ml}" x2="{ml + pw + 24}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{C["ink3"]}" '
+                 f'stroke-width="1" stroke-dasharray="{"0" if nome == "máximo" else "3 3"}"/>')
+        b.append(txt(ml + pw + 28, Y(v) + 3, f"{nome}: {fpt(v)}", 8.5, C["ink2"]))
+    for nome, serie, cor, tr in (("Expectativa de pontos na data-base", esps, C["navy"], "5 3"),
+                                 ("Pontos registrados pelas unidades", regs, C["s1"], "0")):
+        d = " ".join(f"{'M' if k == 0 else 'L'}{X(k):.1f},{Y(v):.1f}" for k, v in enumerate(serie))
+        b.append(f'<path d="{d}" fill="none" stroke="{cor}" stroke-width="2" stroke-dasharray="{tr}" stroke-linejoin="round"/>')
+        for k, v in enumerate(serie):
+            b.append(f'<circle cx="{X(k):.1f}" cy="{Y(v):.1f}" r="2.6" fill="{cor}"><title>{nome}, {datas[k]}: {fpt(v)}</title></circle>')
+        b.append(txt(X(len(serie) - 1) + 5, Y(serie[-1]) + (-4 if cor == C["navy"] else 11), fpt(serie[-1]), 8.5, cor, "start", 600))
+    b.append(txt(X(0) + 4, Y(regs[0]) + 12, fpt(regs[0]), 8.5, C["s1"], "start", 600))
+    b.append(txt(X(0) + 4, Y(esps[0]) - 6, fpt(esps[0]), 8.5, C["navy"], "start", 600))
+    xr, yr = X(n - 1), Y(tot["res"])
+    b.append(f'<rect x="{xr - 5:.1f}" y="{yr - 5:.1f}" width="10" height="10" transform="rotate(45 {xr:.1f} {yr:.1f})" '
+             f'fill="{C["ouro"]}"><title>Resultado oficial: {fpt(tot["res"])}</title></rect>')
+    b.append(txt(xr, yr - 10, fpt(tot["res"]), 8.5, C["ink"], "middle", 700))
+    for k, d in enumerate(datas):
+        b.append(txt(X(k), h - mb + 14, d, 8, C["ink3"], "middle"))
+    lx = ml
+    for nome, cor, tr in (("pontos registrados", C["s1"], "0"), ("expectativa na data-base", C["navy"], "5 3")):
+        b.append(f'<line x1="{lx}" x2="{lx + 18}" y1="10" y2="10" stroke="{cor}" stroke-width="2" stroke-dasharray="{tr}"/>')
+        b.append(txt(lx + 23, 13, nome, 9))
+        lx += 23 + len(nome) * 5.2 + 16
+    b.append(f'<rect x="{lx - 4}" y="6" width="8" height="8" transform="rotate(45 {lx} 10)" fill="{C["ouro"]}"/>'
+             + txt(lx + 9, 13, "resultado oficial do CNJ (após recursos)", 9))
+    return svg(w, h, "".join(b), f"Pontos registrados e expectativa das unidades nas medições de {ANT}")
+
+
+def graf_unidades(linhas, w=640, passo=15):
+    ml, mr, mt = 92, 52, 30
+    pw = w - ml - mr
+    h = mt + passo * len(linhas) + 8
+    mx = max(r["mx"] for _, r in linhas)
+    Xw = lambda v: pw * v / mx
+    b = []
+    lx = ml
+    for nome, cor in (("pontos obtidos", C["s1"]), ("perda assumida no planejamento", C["par"]),
+                      ("perda não prevista", C["neg"])):
+        b.append(f'<rect x="{lx}" y="5" width="10" height="10" rx="2" fill="{cor}"/>' + txt(lx + 14, 14, nome, 9))
+        lx += 14 + len(nome) * 5.1 + 18
+    for k, (u, r) in enumerate(linhas):
+        y = mt + k * passo
+        b.append(txt(ml - 6, y + 9, u, 8.5, C["ink"], "end"))
+        x = ml
+        for v, cor in ((r["res"], C["s1"]), (r["prevista"], C["par"]), (r["nprev"], C["neg"])):
+            if v > 0.001:
+                b.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{Xw(v):.1f}" height="11" fill="{cor}">'
+                         f'<title>{e(u)}: {fpt(v)} pts</title></rect>')
+                x += Xw(v)
+        b.append(txt(x + 5, y + 9, fp(r["suc"], 0), 8.5, C["ink2"]))
+    return svg(w, h, "".join(b), f"Pontos em jogo por unidade responsável em {ANT}: obtidos, perdas assumidas e não previstas")
+
+
+def cap_execucao():
+    I = TM["itens"]
+    tot = tm_agrega(I)
+    meds = TM["medicoes"]
+    unid = defaultdict(list)
+    for i in I:
+        unid[i["unidade"]].append(i)
+    U = sorted(((u, tm_agrega(l)) for u, l in unid.items()), key=lambda x: (-x[1]["mx"], x[0]))
+    reg, esp = tm_series()
+    gar = tm_garantidos()
+    meio = min(range(len(meds)), key=lambda k: abs((len(meds) - 1) / 2 - k))
+    pts_fim = gar[-1] or 1.0
+    ini_reg = sum(i["pontos_inicio"] or 0.0 for i in I)
+    res_pre = sum(i["res_pre"] for i in I)
+    rec = tot["res"] - res_pre
+    lim = {s_: num(FX[(ANT, s_)]["acima_de"]) * tot["mx"] / 100 for s_ in SELOS3 if (ANT, s_) in FX}
+    pico = max(esp + [tot["ei"]])
+    sel25 = SELO.get((ANT, TRIB), {}).get("selo")
+    out = [h(1, "sx", f"7 Execução em {ANT}: unidades responsáveis, sucesso e assertividade")]
+    out.append(par(
+        f"Este capítulo examina como o {TRIB} executou o ciclo de {ANT}, a partir da planilha mestre do acompanhamento: "
+        f"{tot['n']} itens sob a responsabilidade de {len(U)} unidades, cada um com expectativa inicial de pontos, "
+        f"stakeholders e {len(meds)} medições quinzenais entre {tm_data(meds[0])} e {tm_data(meds[-1])}/{ANT}, nas quais a "
+        "unidade registrou os pontos já assegurados e a expectativa de pontos na data-base. O resultado de cada item foi "
+        f"conferido com a ficha oficial do CNJ de {ANT}. A análise responde a três perguntas: quem respondia por cada "
+        "ponto, quanto da expectativa virou resultado e quão precisas foram as previsões das unidades."))
+    tiles = [
+        (fp(100 * tot["ass"] / tot["n"], 1), "assertividade das previsões",
+         f"{tot['ass']} de {tot['n']} itens: expectativa de {tm_data(meds[-1])} igual ao resultado"),
+        (fp(tot["suc"], 1), "taxa de sucesso", f"{fpt(tot['res'])} de {fpt(tot['mx'])} pts; {tot['full']} itens com nota máxima"),
+        (fp(100 * tot["res"] / tot["ef"], 1) if tot["ef"] else "–", "conversão da expectativa",
+         f"expectativa final de {fpt(tot['ef'])} pts"),
+        (fp(100 * gar[meio] / pts_fim, 0), f"dos pontos já garantidos em {tm_data(meds[meio])}",
+         f"{fpt(gar[meio])} de {fpt(pts_fim)} pts registrados ao final"),
+    ]
+    out.append('<div class="tiles">' + "".join(
+        f'<div class="tile"><div class="tv{" tvs" if len(a) > 9 else ""}">{a}</div><div class="tl">{b_}</div>'
+        f'<div class="td">{c}</div></div>' for a, b_, c in tiles) + "</div>")
+
+    # 7.1 -------------------------------------------------------------------------------------------
+    out.append(h(2, "sx-1", "7.1 Da expectativa ao resultado"))
+    frase_pico = ""
+    if lim:
+        alcance = [s_ for s_ in SELOS3 if s_ in lim and pico > lim[s_]]
+        prox = [s_ for s_ in SELOS3 if s_ in lim and pico <= lim[s_]]
+        if prox:
+            frase_pico = (f" No ponto mais alto, a expectativa chegou a {fpt(pico)} pontos ({fp(100 * pico / tot['mx'], 1)}), "
+                          f"abaixo do limiar do {prox[0]} de {ANT} ({fpt(lim[prox[0]])} pontos): o ciclo foi planejado para o "
+                          f"selo {alcance[-1] if alcance else 'mínimo'}, sem rota declarada para o {prox[-1]}.")
+    out.append(par(
+        f"No início do ciclo, as unidades registravam {fpt(ini_reg)} pontos assegurados e esperavam {fpt(tot['ei'])} "
+        f"({fp(100 * tot['ei'] / tot['mx'], 1)} da pontuação máxima). Ao longo das medições, os pontos registrados subiram "
+        f"para {fpt(reg[-1])} e a expectativa fechou em {fpt(esp[-1])}. O CNJ apurou {fpt(res_pre)} pontos no resultado "
+        f"preliminar e {fpt(tot['res'])} no resultado oficial"
+        + (f", após recursos que acrescentaram {fpt(rec)} pontos" if rec > 0.01 else "")
+        + f" — {fp(100 * tot['res'] / tot['ef'], 1)} da expectativa final"
+        + (f", suficiente para o selo {sel25}" if sel25 else "") + "." + frase_pico))
+    out.append(figura(graf_execucao(),
+                      f"Figura 8 – Pontos registrados e expectativa das unidades em cada medição de {ANT}.",
+                      "Fonte: planilha mestre do acompanhamento do Prêmio (TABELA_MESTRE) e ficha oficial do CNJ. As "
+                      "linhas tracejadas horizontais são os limiares de selo da categoria em pontos."))
+    exp_final = tot["ef"]
+    linhas = [
+        ["Pontuação máxima", "", fpt(tot["mx"])],
+        ["(–) Perdas assumidas no planejamento", f"itens com expectativa final abaixo do máximo", "–" + fpt(tot["mx"] - exp_final)],
+        [f"<b>(=) Expectativa em {tm_data(meds[-1])}</b>", "", f"<b>{fpt(exp_final)}</b>"],
+        ["(–) Perdas não previstas", f"{tot['n_nprev']} itens com resultado abaixo da expectativa", "–" + fpt(tot["nprev"])],
+        ["(+) Ganhos não previstos", f"{sum(1 for i in I if i['res'] - i['ef'] > 0.01)} itens com resultado acima da expectativa"
+         + (", inclusive recursos" if rec > 0.01 else ""), "+" + fpt(tot["ganho"])],
+        ["<b>(=) Resultado oficial do CNJ</b>", "", f"<b>{fpt(tot['res'])}</b>"],
+    ]
+    out.append(tabela(["Da pontuação máxima ao resultado", "Composição", "Pontos"], linhas, classe="inteira",
+                      larguras=["38%", "47%", "15%"], num_cols=(2,)))
+    out.append(par(
+        f"A precisão agregada esconde erros que se compensam: {tot['n_nprev']} itens deixaram de render "
+        f"{fpt(tot['nprev'])} pontos esperados, e outros renderam {fpt(tot['ganho'])} pontos não esperados. A maior parte da "
+        f"perda de {ANT} ({fpt(tot['mx'] - tot['res'])} pontos) já estava assumida no planejamento: eram lacunas conhecidas, "
+        "não surpresas da avaliação. O resultado, portanto, dependeu sobretudo do que as unidades decidiram — ou "
+        "conseguiram — buscar."))
+
+    # 7.2 -------------------------------------------------------------------------------------------
+    out.append(h(2, "sx-2", "7.2 Desempenho por unidade responsável"))
+    top = sorted(U, key=lambda x: -(x[1]["mx"] - x[1]["res"]))[:4]
+    conc = sum(r["mx"] - r["res"] for _, r in top) / max(tot["mx"] - tot["res"], 1e-9)
+    surp = [(u, r) for u, r in U if r["nprev"] > 0.01]
+    out.append(par(
+        f"As {len(U)} unidades respondiam por parcelas muito desiguais do Prêmio: as três maiores "
+        f"({', '.join(u for u, _ in U[:3])}) concentravam {fp(100 * sum(r['mx'] for _, r in U[:3]) / tot['mx'], 0)} dos "
+        f"pontos. Quatro unidades responderam por {fp(100 * conc, 0)} dos pontos não obtidos: "
+        + "; ".join(f"{u} ({fpt(r['mx'] - r['res'])} pts, sucesso de {fp(r['suc'], 0)})" for u, r in top) + ". "
+        + (f"Perdas não previstas ocorreram em {len(surp)} unidades — "
+           + ", ".join(f"{u} ({fpt(r['nprev'])} pts)" for u, r in sorted(surp, key=lambda x: -x[1]['nprev'])) + "."
+           if surp else "Nenhuma unidade teve perda não prevista.")))
+    out.append(figura(graf_unidades(U), f"Figura 9 – Pontos em jogo por unidade responsável em {ANT}.",
+                      "Fonte: planilha mestre do acompanhamento e ficha oficial do CNJ. À direita de cada barra, a taxa de "
+                      "sucesso (resultado ÷ pontos em jogo)."))
+    linhas = [[f"<b>{e(u)}</b>", f0(r["n"]), fpt(r["mx"]), fpt(r["ef"]), fpt(r["res"]), fp(r["suc"], 0),
+               f"{r['full']}/{r['n']}", fp(100 * r["ass"] / r["n"], 0), fpt(r["nprev"]) if r["nprev"] > 0.01 else "–"]
+              for u, r in U]
+    linhas.append(["<b>Total</b>", f0(tot["n"]), fpt(tot["mx"]), fpt(tot["ef"]), fpt(tot["res"]), fp(tot["suc"], 1),
+                   f"{tot['full']}/{tot['n']}", fp(100 * tot["ass"] / tot["n"], 1), fpt(tot["nprev"])])
+    out.append(tabela(["Unidade", "Itens", "Pts em jogo", f"Expect. {tm_data(meds[-1])}", "Resultado", "Sucesso",
+                       "Nota máx.", "Assertiv.", "Perda não prevista"], linhas, classe="compacta",
+                      larguras=["17%", "7%", "11%", "11%", "11%", "9%", "10%", "10%", "14%"],
+                      num_cols=(1, 2, 3, 4, 5, 6, 7, 8)))
+
+    # 7.3 -------------------------------------------------------------------------------------------
+    out.append(h(2, "sx-3", "7.3 Assertividade das previsões"))
+    erro = sorted([i for i in I if not tm_ig(i["ef"], i["res"])], key=lambda i: i["res"] - i["ef"])
+    out.append(par(
+        f"A expectativa inicial coincidiu com o resultado em {tot['ass_i']} dos {tot['n_ei']} itens em que foi definida "
+        f"({fp(100 * tot['ass_i'] / max(tot['n_ei'], 1), 1)}); a expectativa informada na última medição, em {tot['ass']} de "
+        f"{tot['n']} itens ({fp(100 * tot['ass'] / tot['n'], 1)}). O ganho de "
+        f"{fp(100 * tot['ass'] / tot['n'] - 100 * tot['ass_i'] / max(tot['n_ei'], 1), 1).replace('%', ' pontos percentuais')} mostra o valor das medições "
+        "quinzenais: cada rodada corrigiu previsões e antecipou riscos. Os itens em que a previsão final errou estão abaixo, "
+        "dos maiores aos menores desvios; os negativos são as perdas não previstas, que pedem revisão do critério de "
+        "aferição usado pela unidade."))
+    linhas = [[e(tm_rotulo(i)), e(i["apelido"]), e(i["unidade"]), fpt(i["maximo"]), fpt(i["ef"]), fpt(i["res"]),
+               ("+" if i["res"] > i["ef"] else "–") + fpt(abs(i["res"] - i["ef"]))] for i in erro]
+    out.append(tabela(["Item (Portaria de " + str(ANT) + ")", "Tema", "Unidade", "Máx.", f"Expect. {tm_data(meds[-1])}",
+                       "Resultado", "Desvio"], linhas, classe="compacta",
+                      larguras=["20%", "28%", "13%", "8%", "11%", "10%", "10%"], num_cols=(3, 4, 5, 6)))
+
+    # 7.4 -------------------------------------------------------------------------------------------
+    out.append(h(2, "sx-4", "7.4 Eixos, dependência entre unidades e ritmo de entrega"))
+    ex = defaultdict(list)
+    for i in I:
+        ex[i["eixo"]].append(i)
+    linhas = []
+    for _, nome, _ in EIXOS:
+        if nome in ex:
+            r = tm_agrega(ex[nome])
+            linhas.append([nome, f0(r["n"]), fpt(r["mx"]), fpt(r["res"]), fp(r["suc"], 1), fp(100 * r["ass"] / r["n"], 1),
+                           fpt(r["nprev"]) if r["nprev"] > 0.01 else "–"])
+    out.append(tabela(["Eixo", "Itens", "Pts em jogo", "Resultado", "Sucesso", "Assertividade", "Perda não prevista"],
+                      linhas, larguras=["24%", "10%", "14%", "13%", "12%", "13%", "14%"], num_cols=(1, 2, 3, 4, 5, 6)))
+    sem = tm_agrega([i for i in I if not i["stakeholders"]])
+    com = tm_agrega([i for i in I if i["stakeholders"]])
+    linhas = [[nome, f0(r["n"]), fpt(r["mx"]), fp(r["suc"], 1), fp(100 * r["ass"] / r["n"], 1) if r["n"] else "–",
+               fpt(r["nprev"]) if r["nprev"] > 0.01 else "–"]
+              for nome, r in (("Só a unidade responsável", sem), ("Com outras unidades envolvidas (stakeholders)", com)) if r["n"]]
+    out.append(tabela(["Execução do item", "Itens", "Pts em jogo", "Sucesso", "Assertividade", "Perda não prevista"],
+                      linhas, larguras=["40%", "10%", "14%", "12%", "12%", "12%"], num_cols=(1, 2, 3, 4, 5)))
+    ultima = gar[-1] - gar[-2] if len(gar) > 1 else 0.0
+    tres = gar[-1] - gar[-4] if len(gar) > 3 else 0.0
+    rep_todas = sum(1 for i in I if all(m["report"] for m in i["medicoes"]))
+    pior = min(((nome, tm_agrega(l)) for nome, l in ex.items()), key=lambda x: x[1]["suc"])
+    out.append(par(
+        f"Por eixo, o menor sucesso esteve em {pior[0]} ({fp(pior[1]['suc'], 1)}). Itens que dependiam de outras unidades "
+        f"tiveram sucesso de {fp(com['suc'], 1)}, contra {fp(sem['suc'], 1)} nos executados só pela unidade responsável"
+        + (" — a coordenação entre unidades é, em si, um fator de risco a acompanhar." if com["suc"] < sem["suc"] else ".")
+        + f" Quanto ao ritmo, {fp(100 * gar[meio] / pts_fim, 0)} dos pontos registrados ao final já estavam garantidos em "
+        f"{tm_data(meds[meio])}, mas {fpt(tres)} pontos ({fp(100 * tres / pts_fim, 0)}) só se firmaram nas três últimas "
+        f"medições e {fpt(ultima)} ({fp(100 * ultima / pts_fim, 0)}) na última, em {tm_data(meds[-1])}: a véspera da data-base "
+        f"concentra risco. {rep_todas} de {tot['n']} itens tiveram report em todas as {len(meds)} medições."))
+
+    # 7.5 -------------------------------------------------------------------------------------------
+    out.append(h(2, "sx-5", f"7.5 Unidades de referência para as perdas de {ANO}"))
+    por_u = defaultdict(lambda: defaultdict(float))
+    nitens = defaultdict(int)
+    for pp in T.PERDAS:
+        u = tm_unidade(pp["req"], pp["item"]) or f"Requisito novo em {ANO} (sem responsável em {ANT})"
+        por_u[u]["perda"] += pp["perda"]
+        nitens[u] += 1
+        for s_, x in pp["pac"].items():
+            por_u[u][s_] += x
+    ordem = sorted(por_u, key=lambda u: (u.startswith("Requisito novo"), -por_u[u]["perda"]))
+    sucesso = dict(U)
+    linhas = [[f"<b>{e(u)}</b>" if not u.startswith("Requisito novo") else f"<i>{e(u)}</i>", f0(nitens[u]),
+               fpt(por_u[u]["perda"]), fpt(por_u[u]["Prata"]), fpt(por_u[u]["Ouro"]), fpt(por_u[u]["Diamante"]),
+               fp(sucesso[u]["suc"], 0) if u in sucesso else "–"] for u in ordem]
+    novos = next((por_u[u]["perda"] for u in ordem if u.startswith("Requisito novo")), 0.0)
+    out.append(par(
+        f"Para orientar a designação de responsáveis em {PROX}, cada perda de {ANO} foi associada à unidade que respondia "
+        f"pelo requisito correspondente em {ANT} (pelo item de mesma letra, quando existe). "
+        f"{', '.join(ordem[:3])} concentram {fp(100 * sum(por_u[u]['perda'] for u in ordem[:3]) / max(mx26 - pt26, 1e-9), 0)} "
+        f"dos {fpt(mx26 - pt26)} pontos não obtidos em {ANO}."
+        + (f" Outros {fpt(novos)} pontos estão em requisitos criados em {ANO}, sem unidade designada no ciclo anterior: "
+           "a primeira providência é nomear o responsável por cada um." if novos > 0.01 else "")))
+    out.append(tabela(["Unidade de referência (" + str(ANT) + ")", "Itens", f"Perda {ANO}", "Pacote Prata", "Pacote Ouro",
+                       "Pacote Diamante", f"Sucesso {ANT}"], linhas, classe="compacta",
+                      larguras=["30%", "8%", "12%", "12%", "12%", "13%", "13%"], num_cols=(1, 2, 3, 4, 5, 6)))
     return "".join(out)
 
 
@@ -1367,7 +1744,7 @@ def cap_recomendacoes():
     out.append(par("A meta com folga acrescenta cerca de 2 p.p. ao limiar para absorver riscos: perdas em requisitos "
                    "hoje com nota máxima, mudanças de regra de 2027 e decisões da Comissão Avaliadora. A via da colocação "
                    f"não é recomendada como estratégia{exemplo}."))
-    out.append(figura(graf_escada(), "Figura 8 – Potencial acumulado dos pacotes de recomendação.",
+    out.append(figura(graf_escada(), f"Figura {8 + 2 * DESLOC} – Potencial acumulado dos pacotes de recomendação.",
                       f"Percentuais sobre {f0(mx26)} pontos, mantidos os requisitos com nota máxima em 2026."))
     out.append(cap_acompanhamento())
     padrao = {
@@ -1549,6 +1926,17 @@ def apendice_c():
         "<b>Pacotes de recomendação.</b> A recuperação de cada item foi atribuída a um pacote de selo pela governabilidade "
         "e pelo prazo. O potencial é calculado com os pesos de 2026; as diferenças de peso em 2027 estão indicadas. A "
         "simulação supõe a manutenção dos requisitos com nota máxima em 2026.",
+    ]
+    if TM:
+        itens.append(
+            f"<b>Execução de {ANT}.</b> Dados da planilha mestre do acompanhamento do {TRIB} (aba TABELA_MESTRE): unidade "
+            "responsável, stakeholders, expectativa inicial e medições quinzenais de cada item. O resultado por item é o "
+            "preliminar do CNJ, ajustado ao resultado oficial de cada requisito após recursos. <i>Taxa de sucesso</i>: "
+            "resultado ÷ pontos em jogo. <i>Assertividade</i>: itens em que a expectativa informada na última medição "
+            "coincidiu com o resultado. <i>Perda assumida</i>: pontos que a própria unidade não esperava obter; <i>perda não "
+            "prevista</i>: expectativa acima do resultado. A unidade de referência de uma perda de "
+            f"{ANO} é a responsável pelo requisito correspondente em {ANT} (pelo item de mesma letra, quando existe).")
+    itens += [
         "<b>Reprodutibilidade.</b> O relatório é gerado por <code>scripts/extrair-dados-relatorio.py</code> e "
         "<code>scripts/gerar-relatorio-premio.py</code>; os textos gerais estão em "
         f"<code>scripts/relatorio_textos.py</code> e o conteúdo analítico do {TRIB}, em "
@@ -1652,6 +2040,7 @@ h2.nova-pag { break-before: page; margin-top: 0; }
 .sl { font-size: 7pt; color: #6b6b6b; text-transform: uppercase; letter-spacing: .03em; }
 .sv { font-size: 10.5pt; font-weight: 700; color: #191919; }
 .sd { font-size: 7.4pt; color: #6b6b6b; }
+.exec25 { font-size: 8pt; color: #5c5c5c; margin: -2pt 0 5pt; }
 .stats .apref { margin-left: auto; font-size: 8pt; color: #6b6b6b; }
 .card-corpo { display: grid; grid-template-columns: 88mm 1fr; gap: 5mm; break-inside: avoid; }
 .card-graf .gleg { font-size: 7pt; color: #8a8a8a; }
@@ -1698,8 +2087,23 @@ table.ap-tab { font-size: 7.6pt; }
 def montar(pg=None, web=False):
     TOC.clear()
     corpo = [capa(), sumario(), cap_introducao(), cap_sintese(), cap_contexto(), cap_perspectiva1(),
-             cap_perspectiva2(), cap_matriz(), cap_indicadores(), cap_conclusao(), cap_recomendacoes(),
+             cap_perspectiva2(), cap_matriz()] + ([cap_execucao()] if TM else []) + [
+             cap_indicadores(), cap_conclusao(), cap_recomendacoes(),
              cap_referencias(), apendice_a(), apendice_b(), apendice_c()]
+    if DESLOC:   # referências textuais a capítulos e seções a partir do 7 (exceto no capítulo novo)
+        import re
+
+        def _sh(m):
+            n = int(m.group(2))
+            return m.group(1) + str(n + DESLOC if n >= 7 else n)
+        for k, x in enumerate(corpo):
+            if x.startswith('<h1 id="sx"'):
+                continue
+            x = re.sub(r"(capítulos? |seç(?:ão|ões) )(\d+)", _sh, x)
+            x = re.sub(r"(capítulos \d+ e )(\d+)", _sh, x)
+            corpo[k] = x.replace("numa matriz; o capítulo 8 examina",
+                                 f"numa matriz; o capítulo 7 analisa a execução do ciclo de {ANT} por unidade responsável, "
+                                 "com taxas de sucesso e de assertividade; o capítulo 8 examina")
     toc = ['<ul class="toc">']
     for nivel, ident, titulo in TOC:
         if nivel > 2 and not ident.startswith("r-"):

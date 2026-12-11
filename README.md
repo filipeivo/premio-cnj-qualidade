@@ -222,6 +222,11 @@ analítico de cada tribunal (perdas por item, diagnósticos, ações, causas da 
 `docs/relatorios/premio-2026/conteudo/<SIGLA>.json`; os textos comuns, em `scripts/relatorio_textos.py`. O gerador confere a
 soma das perdas, dos pacotes e das causas com as fichas antes de gerar, e preenche o sumário com as páginas do PDF.
 
+Quando o tribunal tem a planilha mestre do acompanhamento, o relatório ganha o capítulo 7 (execução do ciclo anterior: unidades responsáveis, taxa de sucesso, assertividade das previsões, perdas assumidas e não previstas, ritmo das medições e unidades de referência para as perdas do ano) e uma linha de execução em cada cartão de requisito:
+```bash
+python3 scripts/extrair-tabela-mestre.py PLANILHA_MESTRE.xlsx --tribunal TJSC   # aba TABELA_MESTRE → supabase/data/acompanhamentos/TJSC/ (não versionado)
+```
+
 No painel, o card **Relatório do Prêmio** (gestores e administradores) baixa o PDF do tribunal quando ele existe na tabela
 `relatorios_premio` (migração `039_relatorios_premio.sql`, com o bucket privado `relatorios`). A publicação é feita por
 ```bash

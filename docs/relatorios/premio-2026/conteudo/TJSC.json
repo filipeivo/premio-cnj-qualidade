@@ -1062,6 +1062,10 @@
   [
    "Os pares de médio porte mostram que a régua é alcançável.",
    "Seis dos nove tribunais da categoria passaram de 85% e receberam o Diamante. O TJSC ficou em último no grupo, mas à frente da média em Produtividade em vários requisitos (IPC-Jus, processos antigos, violência doméstica)."
+  ],
+  [
+   "Em 2025, o acompanhamento previu o resultado — e apontou onde estavam os riscos.",
+   "A expectativa das 29 unidades na última medição (1.876 pontos) ficou a 0,4% do resultado oficial (1.884,34), e 146 dos 163 itens foram previstos com exatidão. As perdas não previstas (81 pontos) concentraram-se em Produtividade, sobretudo no 2º grau; em 2026, CGJ, DTI e DGP são as unidades de referência de metade dos pontos perdidos."
   ]
  ],
  "conclusao": [
@@ -1069,6 +1073,7 @@
   "Na comparação com 2025, a queda de 7,95 p.p. não reflete piora da prestação jurisdicional: a Produtividade melhorou e a Transparência se manteve. O resultado foi puxado por Dados e Tecnologia e por Governança, onde se somaram três efeitos — regras mais rígidas (quadro de TIC, aderência e latência do Codex, IAD do 2º grau, saneamento do DataJud), itens novos (raça/cor no DataJud, remessas digitais, BNMP) e falhas de comprovação em requisitos que o tribunal cumpria em 2025 (gestão documental, juizados de violência doméstica, contratos).",
   "Na comparação com os pares de médio porte, o TJSC perdeu mais que a média sobretudo em Dados e Tecnologia e em requisitos de Governança de natureza documental, nos quais os demais tribunais obtiveram a nota máxima. Em Produtividade, o TJSC esteve acima da média em vários requisitos, mas perdeu pontos em conciliação, saúde e atos infracionais — dificuldades que também atingem parte do grupo.",
   "Dos 645 pontos não obtidos, 120 são recuperáveis no curto prazo com comprovação, capacitação e ajustes técnicos, e outros 168 dependem de pequenas melhoras de desempenho e de qualidade de dados — 288 pontos que, somados ao resultado de 2026, levariam o TJSC a cerca de 85%. Os 357 pontos restantes são estruturais (quadro de TIC, distribuição de FC/CJ, conciliação, IPC-Jus, sustentabilidade) e definem a distância para o Diamante de forma consistente.",
+  "A planilha mestre de 2025 (capítulo 7) mostra que o modelo funcionou e onde ele precisa ser reforçado. A expectativa final das unidades errou o resultado oficial em menos de 10 pontos, e as medições quinzenais elevaram a assertividade das previsões de 75,0% para 89,6% dos itens. Três fragilidades, porém, se repetem em 2026: os itens que dependem de mais de uma unidade tiveram sucesso 13 p.p. menor (77,4% contra 90,4%); 22% dos pontos só se firmaram nas três últimas medições, na véspera da data-base; e as perdas não previstas ficaram em Produtividade, justamente o eixo de menor sucesso. Para 2027, CGJ, DTI e DGP respondem, como unidades de referência, por 51% dos pontos não obtidos em 2026, e quatro itens de requisitos novos ainda não têm responsável designado.",
   "A recuperação desses pontos depende de acompanhamento contínuo ao longo do ciclo. Em 2025, ano do melhor resultado da série, o TJSC acompanhou o Prêmio de forma centralizada, com medições quinzenais das áreas responsáveis; para 2026, a plataforma não registra esse acompanhamento. Retomar o modelo de 2025 é a primeira recomendação deste relatório (seção 9.2)."
  ],
  "pacotes": {
@@ -1089,7 +1094,7 @@
     "Instituir o acompanhamento centralizado do ciclo 2027 nos moldes de 2025: pontos focais designados, diagnóstico e plano de ação por requisito e medição quinzenal configurada na plataforma (seção 9.2).",
     "Esforço concentrado nas Metas Nacionais 3 e 8 de 2026, que serão usadas no Prêmio 2027 [PRO.10.IV]; cada meta é tudo ou nada.",
     "Conferir o envio integral dos dados do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud [GOV.09.III].",
-    "Designar, por requisito, um responsável pela evidência e um revisor independente (gestão do Prêmio).",
+    "Designar, por requisito, um responsável pela evidência e um revisor independente (gestão do Prêmio), começando pelos 4 itens de requisitos novos sem unidade em 2025 e pelos itens que dependem de várias unidades (seção 7.5).",
     "Primeiro report consolidado à Administração, com a pontuação esperada para 2027 e a distância para cada selo."
    ]
   ],
@@ -1121,7 +1126,7 @@
  ],
  "acompanhamento": {
   "recomendacao": "Recomenda-se retomar, já no ciclo 2027, o modelo de acompanhamento adotado em 2025: <b>gestão centralizada</b> do Prêmio, com um responsável por requisito em cada área, <b>medições quinzenais</b> registradas pelas próprias áreas responsáveis e <b>reports à Administração sempre que necessário</b> — e não apenas no fim do ciclo, quando a ficha do CNJ já não admite correção. Como vários períodos de apuração de 2027 já estão correndo (a maioria desde 1º/7 ou 1º/8/2026), o modelo deve estar em funcionamento ainda em dezembro de 2026.",
-  "evidencia": "Em 2025, a plataforma registra {itens} itens acompanhados, com diagnóstico em {diagnosticos} e plano de ação em {planos}, a cargo de {unidades} unidades responsáveis, e {medicoes} medições entre {inicio} e {fim}, consolidadas a partir dos reports quinzenais das áreas. Esse ciclo teve o melhor resultado da série histórica do TJSC (81,08%, selo Ouro). Para o ciclo 2026, a plataforma não registra diagnósticos, planos de ação nem medições. A coincidência não demonstra, sozinha, causa e efeito, mas as perdas de 2026 analisadas neste relatório — falhas de comprovação e margens mínimas — são exatamente as que um acompanhamento quinzenal detecta a tempo de corrigir."
+  "evidencia": "Em 2025, a plataforma registra {itens} itens acompanhados, com diagnóstico em {diagnosticos} e plano de ação em {planos}, a cargo de {unidades} unidades responsáveis, e {medicoes} medições entre {inicio} e {fim}, consolidadas a partir dos reports quinzenais das áreas. Esse ciclo teve o melhor resultado da série histórica do TJSC (81,08%, selo Ouro). Para o ciclo 2026, a plataforma não registra diagnósticos, planos de ação nem medições. A coincidência não demonstra, sozinha, causa e efeito, mas as perdas de 2026 analisadas neste relatório — falhas de comprovação e margens mínimas — são exatamente as que um acompanhamento quinzenal detecta a tempo de corrigir. A planilha mestre do ciclo (capítulo 7) confirma o efeito: ao longo das 11 medições quinzenais, a assertividade das previsões subiu de 75,0% para 89,6% dos itens, e a expectativa final ficou a 0,4% do resultado oficial."
  },
  "contexto_nota": "Seis tribunais passaram de 85% e receberam o Diamante pelo limiar; nenhum ficou entre 75% e 85%. O TJES (73,88%) recebeu a Prata pela 7ª colocação. O TJCE (73,42%) e o TJSC (73,13%) ficaram sem selo, separados do 7º colocado por menos de 1 p.p.",
  "mudancas_intro": "Elas explicam por que requisitos tradicionalmente fortes — Dados e Tecnologia em especial — caíram em 2026."
