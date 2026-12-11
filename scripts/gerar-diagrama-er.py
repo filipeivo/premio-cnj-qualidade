@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Diagrama ER do banco (Graphviz): docs/esquema-banco.dot, .png e .svg.
 
-Estado retratado: depois da migração 032. A lista de tabelas e relacionamentos é mantida à mão (colunas principais, sem as de
+Estado retratado: depois da migração 040. A lista de tabelas e relacionamentos é mantida à mão (colunas principais, sem as de
 auditoria); ao criar tabela ou chave estrangeira, acrescente aqui. Conferência: com --conferir <arquivo> (saída de
 `select conrelid::regclass, string_agg(coluna), confrelid::regclass` das FKs), o script lista as FKs do banco que faltam no desenho.
 Uso: python3 scripts/gerar-diagrama-er.py   (precisa do Graphviz para gerar .png/.svg)
@@ -15,13 +15,14 @@ SAIDA = Path(__file__).resolve().parent.parent / 'docs'
 FONTE = 'DejaVu Sans'
 
 # cor do cabeçalho de cada grupo
-REGRAS, PESSOAS, ACOMP, OFIC, CICLO, AUDIT, EXT = '#1a56b8', '#1e7b3a', '#a86400', '#a0306e', '#3949ab', '#455a64', '#616161'
+REGRAS, PESSOAS, ACOMP, OFIC, CICLO, INTEG, AUDIT, EXT = '#1a56b8', '#1e7b3a', '#a86400', '#a0306e', '#3949ab', '#00838f', '#455a64', '#616161'
 GRUPOS = [
     (REGRAS, 'Regras do certame · leitura pública, escrita do administrador'),
     (PESSOAS, 'Pessoas e unidades do tribunal'),
     (ACOMP, 'Acompanhamento e medições (RLS por tribunal / unidade)'),
-    (OFIC, 'Resultado oficial, porte, selos e página pública'),
+    (OFIC, 'Resultado oficial, porte, selos, página pública e histórico dos sub-prêmios'),
     (CICLO, 'Medição do período e e-mails'),
+    (INTEG, 'Integração com o tribunal (coleta por link / envio por token)'),
     (AUDIT, 'Auditoria'),
     (EXT, 'Supabase Auth'),
 ]
@@ -37,7 +38,8 @@ T = {
     'selos': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('nome', 'text', ''), ('percentual_minimo', 'numeric · limiar geral', ''), ('ordem', 'int', '')]),
     'selo_faixas': (REGRAS, [('id', 'uuid', 'pk'), ('selo_id', 'uuid', 'fk'), ('ramo', 'text', 'fk'), ('porte', 'text', ''),
                              ('acima_de / piso', 'numeric', ''), ('colocacao', 'int', ''), ('escopo', 'text', '')]),
-    'subpremios': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('criterio_id', 'uuid', 'fk'), ('nome', 'text', '')]),
+    'subpremios': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('criterio_id', 'uuid', 'fk'), ('requisito_id', 'uuid', 'fk'),
+                            ('nome', 'text', ''), ('sigla', 'text · estável entre edições', '')]),
     'requisitos': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('eixo_id', 'uuid', 'fk'), ('codigo', 'text', 'uk'),
                             ('teto', 'numeric', ''), ('requisito_anterior_id', 'uuid', 'fk'), ('serie', 'text', '')]),
     'criterios': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('requisito_id', 'uuid', 'fk'), ('eixo_id', 'uuid · do requisito', 'der'),
@@ -78,9 +80,14 @@ T = {
     'selos_concedidos': (OFIC, [('certame_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('selo_id', 'uuid', 'fk'), ('selo_apurado_id', 'uuid', 'fk'),
                                 ('percentual / colocacao', 'numeric / int', ''), ('origem', 'text', '')]),
     'resultados_publicos_cache': (OFIC, [('certame_id', 'uuid', 'pkfk'), ('dados', 'jsonb', ''), ('gerado_em', 'timestamptz · 10 min', '')]),
+    'subpremio_edicoes': (OFIC, [('id', 'uuid', 'pk'), ('(sigla, ano)', 'text / int', 'uk'), ('edicao / indicador', 'text', ''),
+                                 ('unidade / maximo', 'text / numeric', ''), ('fonte / publicado_em', 'text / date', ''), ('codigos', 'jsonb', '')]),
+    'subpremio_resultados': (OFIC, [('edicao_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('resultado / maximo', 'numeric', ''),
+                                    ('classificacao / premiado', 'text', ''), ('posicao / posicao_escopo', 'int / text', ''), ('detalhes', 'jsonb', '')]),
 
     'medicao_config': (CICLO, [('certame_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('periodicidade', 'text', ''), ('prazo_dias', 'int', ''),
-                               ('inicio', 'date', ''), ('atualizado_por', 'uuid', 'fk')]),
+                               ('inicio', 'date · a partir de', ''), ('regra', 'text · dia_fixo | dia_semana', ''),
+                               ('dias / semanas / dia_semana', 'int[] / int[] / int', ''), ('atualizado_por', 'uuid', 'fk')]),
     'ciclos_medicao': (CICLO, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('tribunal_id', 'uuid', 'fk'), ('data_referencia', 'date', 'uk'),
                                ('abre_em / fecha_em', 'date', ''), ('aviso/lembrete/resumo_em', 'timestamptz', '')]),
     'ciclo_envios': (CICLO, [('ciclo_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('unidade_id', 'uuid', 'pkfk'), ('enviado_em / _por', 'ts / uuid', '')]),
@@ -89,18 +96,26 @@ T = {
                             ('ciclo_id', 'uuid', 'fk'), ('tribunal_id', 'uuid', 'fk'), ('enviado_em / tentativas', 'ts / int · 180 dias', '')]),
     'config_sistema': (CICLO, [('chave', 'text', 'pk'), ('valor', 'text', '')]),
 
+    'integracoes_tribunal': (INTEG, [('id', 'uuid', 'pk'), ('tribunal_id', 'uuid · 1 por tribunal', 'fk'), ('url / formato', 'text', ''),
+                                     ('auth_tipo / auth_nome', 'text', ''), ('mapeamento', 'jsonb', ''), ('coleta_ativa', 'bool · diária', ''),
+                                     ('envio_token_hash', 'text · sha256', 'uk'), ('ultima_execucao_em / _status', 'ts / text', ''), ('atualizado_por', 'uuid', 'fk')]),
+    'integracao_segredos': (INTEG, [('integracao_id', 'uuid · 1:1', 'pkfk'), ('valor', 'text · só o servidor lê', '')]),
+    'integracao_execucoes': (INTEG, [('id', 'uuid', 'pk'), ('integracao_id', 'uuid', 'fk'), ('tribunal_id', 'uuid', 'fk'),
+                                     ('origem / status', 'text', ''), ('lidas / gravadas / rejeitadas…', 'int', ''), ('erro / detalhes', 'text / jsonb', '')]),
+
     'auditoria': (AUDIT, [('id', 'bigint', 'pk'), ('em', 'timestamptz', ''), ('usuario_id', 'uuid', ''), ('tabela / operacao', 'text', ''),
                           ('registro', 'text', ''), ('tribunal_id / criterio_id', 'uuid · sem FK', ''), ('antes / depois', 'jsonb', ''),
                           ('(trigger em 16 tabelas)', 'só ações do app', '')]),
 }
 
-# (filha, coluna de saída, mãe, tipo, ao excluir)  tipo: n1 | 11 | self | comp (FK composta com o tribunal) | sigla | trig
+# (filha, coluna de saída, mãe, tipo, ao excluir)  tipo: n1 | 11 | self | comp (FK composta com o tribunal) | sigla | trig | logico (sem FK)
 # ao excluir: c = cascade, r = restrict (dado de negócio protegido), n = set null, a = no action
 E = [
     ('tribunais', 'ramo', 'ramos', 'n1', 'a'),
     ('eixos', 'certame_id', 'certames', 'n1', 'c'), ('selos', 'certame_id', 'certames', 'n1', 'c'),
     ('selo_faixas', 'selo_id', 'selos', 'n1', 'c'), ('selo_faixas', 'ramo', 'ramos', 'n1', 'a'),
     ('subpremios', 'certame_id', 'certames', 'n1', 'c'), ('subpremios', 'criterio_id', 'criterios', 'n1', 'n'),
+    ('subpremios', 'requisito_id', 'requisitos', 'n1', 'n'),
     ('requisitos', 'certame_id', 'certames', 'n1', 'c'), ('requisitos', 'eixo_id', 'eixos', 'n1', 'n'), ('requisitos', 'requisito_anterior_id', 'requisitos', 'self', 'n'),
     ('criterios', 'certame_id', 'certames', 'n1', 'c'), ('criterios', 'requisito_id', 'requisitos', 'n1', 'n'), ('criterios', 'eixo_id', 'eixos', 'n1', 'n'),
     ('criterios', 'subpremio_id', 'subpremios', 'n1', 'c'), ('criterios', 'criterio_anterior_id', 'criterios', 'self', 'n'),
@@ -130,12 +145,17 @@ E = [
     ('selos_concedidos', 'certame_id', 'certames', 'n1', 'c'), ('selos_concedidos', 'tribunal_id', 'tribunais', 'n1', 'r'),
     ('selos_concedidos', 'selo_id', 'selos', 'n1', 'n'), ('selos_concedidos', 'selo_apurado_id', 'selos', 'n1', 'n'),
     ('resultados_publicos_cache', 'certame_id', 'certames', '11', 'c'),
+    ('subpremio_resultados', 'edicao_id', 'subpremio_edicoes', 'n1', 'c'), ('subpremio_resultados', 'tribunal_id', 'tribunais', 'n1', 'c'),
+    ('subpremio_edicoes', '(sigla, ano)', 'subpremios', 'logico', ''),
 
     ('medicao_config', 'certame_id', 'certames', 'n1', 'c'), ('medicao_config', 'tribunal_id', 'tribunais', 'n1', 'c'),
     ('ciclos_medicao', 'certame_id', 'certames', 'n1', 'c'), ('ciclos_medicao', 'tribunal_id', 'tribunais', 'n1', 'c'),
     ('ciclo_envios', 'ciclo_id', 'ciclos_medicao', 'n1', 'c'), ('ciclo_envios', 'tribunal_id', 'tribunais', 'n1', 'r'), ('ciclo_envios', 'unidade_id', 'unidades', 'comp', 'c'),
     ('ciclo_reaberturas', 'ciclo_id', 'ciclos_medicao', 'n1', 'c'), ('ciclo_reaberturas', 'tribunal_id', 'tribunais', 'n1', 'r'), ('ciclo_reaberturas', 'unidade_id', 'unidades', 'comp', 'c'),
     ('emails_fila', 'ciclo_id', 'ciclos_medicao', 'n1', 'c'), ('emails_fila', 'tribunal_id', 'tribunais', 'n1', 'c'),
+
+    ('integracoes_tribunal', 'tribunal_id', 'tribunais', '11', 'c'), ('integracao_segredos', 'integracao_id', 'integracoes_tribunal', '11', 'c'),
+    ('integracao_execucoes', 'integracao_id', 'integracoes_tribunal', 'n1', 'c'), ('integracao_execucoes', 'tribunal_id', 'tribunais', 'n1', 'c'),
 ]
 
 MARCA = {'pk': ('PK', '#b8860b'), 'fk': ('FK', '#5b6270'), 'pkfk': ('PK FK', '#b8860b'), 'uk': ('UK', '#2e7d32'),
@@ -169,14 +189,15 @@ def dot():
     leg += ('<TR><TD COLSPAN="2" ALIGN="LEFT"><FONT POINT-SIZE="11" COLOR="#5b6270">Linha cinza: N:1 (pé de galinha = lado N) · azul: 1:1 · '
             '<B>preta grossa: exclusão protegida (RESTRICT)</B><BR ALIGN="LEFT"/>verde: FK composta (unidade, tribunal) · '
             '<FONT COLOR="#a86400">pontilhada: cópia por trigger</FONT>'
+            + (' · tracejada: vínculo lógico, sem FK' if any(e[3] == 'logico' for e in E) else '')
             + (' · <FONT COLOR="#c62828">vermelha: FK pela sigla</FONT>' if any(e[3] == 'sigla' for e in E) else '') + '<BR ALIGN="LEFT"/>'
             '<FONT COLOR="#1565c0">≡ coluna derivada, mantida pelo banco</FONT>'
             + (' · <FONT COLOR="#c62828">! ponto de atenção</FONT>' if any(m == 'warn' for _, cols in T.values() for *_, m in cols) else '')
             + '</FONT></TD></TR>')
     out = ['digraph ER {',
            f'  graph [rankdir=LR, fontname="{FONTE}", fontsize=22, labelloc=t, nodesep=0.35, ranksep=1.1, pad=0.4, splines=true, newrank=true,',
-           '         label=<<B>Prêmio CNJ de Qualidade · esquema do banco (Supabase/Postgres) após a migração 032</B><BR/>'
-           f'<FONT POINT-SIZE="13" COLOR="#5b6270">{len(T) - 1} tabelas (+ auth.users) · {sum(1 for e in E if e[3] != "trig")} relacionamentos · '
+           '         label=<<B>Prêmio CNJ de Qualidade · esquema do banco (Supabase/Postgres) após a migração 040</B><BR/>'
+           f'<FONT POINT-SIZE="13" COLOR="#5b6270">{len(T) - 1} tabelas (+ auth.users) · {sum(1 for e in E if e[3] not in ("trig", "logico"))} relacionamentos · '
            'PK = chave primária · FK = chave estrangeira · UK = chave única · colunas de controle (created_at, updated_by…) omitidas</FONT>>];',
            f'  node [shape=plaintext, fontname="{FONTE}"];',
            f'  edge [fontname="{FONTE}", fontsize=9, color="#8a909a", penwidth=1.1, arrowsize=0.8];',
@@ -199,6 +220,8 @@ def dot():
         elif tipo == 'trig':
             out.append(f'  {a} -> {b} [style=dotted, color="#a86400", fontcolor="#a86400", penwidth=1.6, arrowhead=vee, '
                        f'label="trigger: última do mês vira a mensal"];')
+        elif tipo == 'logico':
+            out.append(f'  {a} -> {b} [style=dashed, color="#6b7280", fontcolor="#6b7280", arrowhead=vee, label="pela sigla (sem FK)"];')
     out.append('}')
     return '\n'.join(out) + '\n'
 
@@ -206,7 +229,7 @@ def dot():
 def conferir(arquivo):
     """Compara as FKs do banco (linhas 'filha | colunas | mãe | ...') com o desenho: quantidade por par de tabelas."""
     from collections import Counter
-    desenho = Counter((f, p) for f, _, p, t, _ in E if t != 'trig' and p != 'auth.users')
+    desenho = Counter((f, p) for f, _, p, t, _ in E if t not in ('trig', 'logico') and p != 'auth.users')
     banco = Counter()
     for l in Path(arquivo).read_text().splitlines():
         partes = [x.strip() for x in l.split('|')]
