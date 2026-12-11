@@ -990,9 +990,9 @@ def cap_sintese():
                       linhas, larguras=["19%", "19%", "9%", "17%", "9%", "12%", "15%"], num_cols=(1, 2, 3, 4, 5, 6)))
     out.append(figura(graf_eixos(), "Figura 2 – Percentual obtido por eixo.",
                       f"Pares: média simples dos {EXTENSO.get(NP, NP)} outros {GRUPO_DESC} em 2026."))
-    linhas = [[T.CAUSAS[k][0], fpt(causa_tot[k]), fp(100 * causa_tot[k] / (mx26 - pt26), 0)]
+    linhas = [[T.CAUSAS[k][0], fpt(causa_tot[k]), fp(100 * causa_tot[k] / max(mx26 - pt26, 1e-9), 0)]
               for k in sorted(causa_tot, key=lambda k: -causa_tot[k])]
-    linhas2 = [[g, fpt(gov_tot[g]), fp(100 * gov_tot[g] / (mx26 - pt26), 0)] for g in ("Alta", "Média", "Baixa")]
+    linhas2 = [[g, fpt(gov_tot[g]), fp(100 * gov_tot[g] / max(mx26 - pt26, 1e-9), 0)] for g in ("Alta", "Média", "Baixa")]
     out.append('<div class="duas">' +
                tabela(["Natureza da perda", "Pontos", "%"], linhas, num_cols=(1, 2), larguras=["60%", "20%", "20%"]) +
                tabela(["Governabilidade", "Pontos", "%"], linhas2, num_cols=(1, 2), larguras=["60%", "20%", "20%"]) +
