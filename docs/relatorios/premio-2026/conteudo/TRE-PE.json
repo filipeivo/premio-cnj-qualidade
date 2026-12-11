@@ -1,0 +1,216 @@
+{
+ "tribunal": "TRE-PE",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "64,58%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "5,42 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em cargos de chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "31,33% das servidoras (120 de 383)",
+   "exigido": "≥ 34,78% (proporção geral) ou paridade (132 de 265)",
+   "margem": "3,45 p.p. (≈ 12 servidoras)",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 20,
+   "apurado": "9,5% (após reprocessamento; questionário fora do prazo)",
+   "exigido": "≥ 30% (+3) · ≥ 50% (+10) · ≥ 70% (+15) · ≥ 90% (20 pts)",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10,
+    "Ouro": 5,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "b",
+   "rotulo": "Aderência de casos baixados Codex × DataJud",
+   "perda": 10,
+   "apurado": "97,60% (691 nas duas bases; 17 divergentes)",
+   "exigido": "≥ 98% (25 pts)",
+   "margem": "0,4 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS do ano de 2025 foi de 64,58% e rendeu 20 pontos, na faixa de 60% a 69,99%. Em 2025 o resultado foi o mesmo (20/50), com IDS de 66,5% no ano de 2024: o índice recuou 1,92 p.p. sem mudar de faixa. A faixa seguinte (70%) vale 30 pontos e ficou a 5,42 p.p. A dificuldade é comum ao grupo: o TRE-PE está pouco abaixo da média dos pares no requisito (40% contra 45%), e nenhum dos 8 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano de 2026, período praticamente encerrado: a ação possível agora é garantir o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também passa a causar perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas ao IDS de 70% ou mais, com alvo de 80%."
+  },
+  "2026.GOV.09.X": {
+   "diag": "O item c (magistradas na alta administração) foi atendido. No item e, a apuração preliminar atribuiu 10 pontos pelo critério e.2 (31,33% contra 26,99%), mas o CNJ reprocessou de ofício o critério para todos os TREs (art. 16, § 6º) e excluiu do total geral os 220 servidores(as) requisitados(as) do 1º grau (de 982 para 762). Com a correção, a proporção de servidoras em chefia ou assessoramento (120 de 383, 31,33%) ficou 3,45 p.p. abaixo da proporção geral (265 de 762, 34,78%), e a paridade exigiria 132 servidoras nesses cargos, contra 120. Em 2025 o mesmo item também não foi atendido, e só 3 dos 8 pares obtiveram a nota máxima no requisito (média de 56%).",
+   "acao": "Avaliar o efeito de cada designação para chefia ou assessoramento sobre as duas proporções do critério e.2, já com a exclusão dos(as) requisitados(as) do 1º grau também do total geral; a situação é aferida em 30/6/2027. Mantida a base de 2026, a paridade exigiria 12 servidoras a mais nesses cargos, em substituição a servidores."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "O Iper caiu de 78% em 2025 (15,65 pontos) para 9,5% em 2026, abaixo da faixa mínima de 30%, e o requisito foi zerado. O questionário eletrônico foi enviado em 13/7/2026, depois do prazo de 1º a 10 de julho, e as informações dos incisos V a X do art. 2º não foram consideradas; o recurso foi indeferido, e os relatórios anexados a ele não puderam ser aceitos (art. 9º, § 3º). A representatividade também não pontuou: servidores(as) negros(as) são 36,3% do quadro e 33,84% dos(as) que ocupam chefia, contra o parâmetro de 39,1%. O índice passou de 8,7% para 9,5% apenas pelo reprocessamento do inciso XI feito de ofício para todos os TREs. A média dos pares no requisito é de 71%, e 3 dos 8 obtiveram a nota máxima.",
+   "acao": "Designar responsável pelo questionário do Iper e enviá-lo com antecedência dentro do prazo, com as evidências dos incisos V a X do art. 2º (eventos de sensibilização, capacitação em temática racial registrada no MPM e demais providências). Alvo: Iper de 50% ou mais em 2027, com retorno ao patamar de 2025 (70% ou mais); a faixa de 90% depende da representatividade nas chefias."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Quatro dos cinco itens com nota máxima: casos novos (99,94%), correlação de órgãos julgadores (99,77%), classes (100%) e assuntos (99,77%). A aderência dos casos baixados ficou em 97,60% — 691 processos nas duas bases, 6 só no Codex e 11 só no DataJud —, 0,4 p.p. abaixo dos 98% que passaram a valer 25 pontos; em 2025, com 95,84%, o item teve nota máxima pela faixa de 95% a 105%. O recurso foi indeferido: as divergências decorrem da ausência ou inadequação dos complementos dos movimentos de alteração e evolução de classe processual, que impedem a identificação das baixas nas duas plataformas. A média dos pares é de 97%, e 6 dos 8 obtiveram a nota máxima.",
+   "acao": "Usar os arquivos semanais de saneamento e o painel diário do Codex para corrigir na origem os complementos dos movimentos de alteração e evolução de classe, com conciliação quinzenal dos casos baixados com o DataJud; o período de 2027 vai de 1º/1 a 30/6/2027. Na base de 2026, a correção de 3 dos 17 processos divergentes bastaria para chegar a 98%."
+  }
+ },
+ "req_max": {
+  "2026.TRA.11.I": "100% no Ranking da Transparência (97,9% em 2025): 20 pontos a mais. Só 5 dos 8 pares obtiveram a nota máxima; abaixo de 100%, o requisito cai para 80 pontos.",
+  "2026.PRO.10.XI": "Nota máxima em 2026, depois de 40/50 em 2025, quando 60,66% das unidades de 1º grau tinham IAD acima de 100%.",
+  "2026.DAT.12.V": "Nota máxima no iGov-TIC-JUD, obtida por só 4 dos 8 pares (média de 81%).",
+  "2026.GOV.09.XXIII": "Requisito novo em 2026, com nota máxima; só 3 dos 8 pares a obtiveram (média de 62%).",
+  "2026.DAT.12.VIII": "Nota máxima, como todos os pares; em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Nota máxima em 2026; em 2027 o requisito passa de 20 para 55 pontos, com eventos expedidos desde 1º/10/2026.",
+  "2026.DAT.12.XI": "Sem pontuação em 2026 (0/0); em 2027 o DJEN passa a valer 20 pontos, com aferição de 1º/1 a 30/6/2027."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano 2026); metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.X|e": "Levar as servidoras em chefia à proporção geral (34,78%) ou à paridade (132 de 265).",
+  "2026.GOV.09.XX": "Questionário do Iper enviado no prazo, com as evidências dos incisos V a X do art. 2º.",
+  "2026.DAT.12.VII|b": "Corrigir os complementos de classe pelo painel do Codex; conciliação quinzenal dos baixados."
+ },
+ "delta_causa": {
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    0.65
+   ],
+   [
+    "doc",
+    15
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "regra",
+    10
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.DAT.12.VII",
+   "mudou": "Aderência Codex × DataJud: 25 pts passaram a exigir ≥ 98% dos processos nas duas bases (antes, razão Codex ÷ DataJud de 95% a 105%)",
+   "antes": "casos baixados 95,84% → 25 pts",
+   "depois": "97,60% → 15 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: a pontuação proporcional ao índice deu lugar a faixas (70,0% a 89,9% = 15 pts; abaixo de 30%, nenhum)",
+   "antes": "78% → 15,65 pts",
+   "depois": "78% valeria 15 pts (2026: 9,5% → 0)",
+   "efeito": -0.65
+  }
+ ],
+ "mudancas_nota": "A maior perda nova de 2026 não decorre de regra: com o questionário do Iper enviado em 13/7/2026, fora do prazo, o índice caiu de 78% para 9,5% e o requisito perdeu 15 pontos além do efeito da regra de faixas.",
+ "trajetoria": "O TRE-PE obteve selo em todas as edições de 2020 a 2026: Diamante em 2020 (87,13%, 1º entre 27 tribunais eleitorais), 2021 (87,90%, 2º) e 2025 (94,22%, 2º entre 10 de médio porte), e Ouro em 2022 (85,18%), 2023 (95,07%), 2024 (91,98%) e 2026 (94,21%). A pontuação ficou entre 85,18% e 95,07% e, desde 2023, sempre acima de 90%. O selo tem dependido da colocação: com 95,07% em 2023, o tribunal foi o 8º entre 27, e com 94,21% em 2026, praticamente o resultado de 2025, passou do 2º para o 5º lugar, porque o grupo avançou.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 10 pontos.",
+   "Com 1.140 de 1.210 pontos (94,21%), o TRE-PE manteve o Ouro com 50 pontos de folga sobre o limiar de 90% e ficou 10 pontos abaixo do limiar do Diamante (95%, 1.150 pontos). Pela colocação, seria preciso superar o TRE-MA (96,69%), 30 pontos à frente."
+  ],
+  [
+   "O resultado ficou estável; o selo caiu pela colocação.",
+   "O percentual de 2026 (94,21%) é praticamente o de 2025 (94,22%), quando o Diamante veio pela 2ª colocação. Em 2026, quatro tribunais do grupo ficaram à frente, três deles acima de 95%, e o TRE-PE passou ao 5º lugar."
+  ],
+  [
+   "Um prazo perdido no Iper custou mais que a distância para o Diamante.",
+   "O questionário do Iper foi enviado em 13/7/2026, após o prazo de 1º a 10 de julho, e os incisos V a X do art. 2º não foram considerados: o índice caiu de 78% (15,65 pontos) para 9,5% (0 ponto). Com os 15 pontos que o resultado de 2025 valeria, o TRE-PE teria 1.155 pontos (95,45%)."
+  ],
+  [
+   "A nova régua do Codex tirou 10 pontos de um resultado melhor.",
+   "A aderência dos casos baixados subiu de 95,84% para 97,60%, mas a nota máxima passou a exigir 98%: faltaram 0,4 p.p., o equivalente a 3 dos 17 processos divergentes."
+  ],
+  [
+   "Produtividade e Transparência chegaram a 100%.",
+   "Os dois eixos não tiveram perda em 2026 (médias dos pares de 92,4% e 80,4%): o Ranking da Transparência passou de 97,9% para 100% (20 pontos) e o IAD das unidades chegou à nota máxima (10 pontos)."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-PE obteve em 2026 o selo Ouro, com 1.140 de 1.210 pontos (94,21%), 5º lugar entre os 9 tribunais regionais eleitorais de médio porte. O selo veio com 50 pontos de folga sobre o limiar de 90%; o Diamante ficou a 10 pontos pelo limiar de 95% e a 30 pela colocação (superar o TRE-MA, 2º colocado, com 96,69%). Receberam o Diamante o TRE-GO (98,35%), o TRE-MA e o TRE-PA (95,45%).",
+  "Na comparação com 2025 (94,22%, 2º lugar, Diamante pela colocação), o percentual ficou praticamente igual, e os pontos não obtidos caíram de 74,35 para 70, com o máximo do Prêmio passando de 1.287 para 1.210. Ganharam-se 20 pontos no Ranking da Transparência (de 97,9% para 100%) e 10 no IAD das unidades. Em sentido contrário, o Iper caiu de 78% para 9,5% (15,65 pontos), porque o questionário foi enviado fora do prazo, e a aderência dos casos baixados no Codex, embora tenha subido de 95,84% para 97,60%, perdeu 10 pontos com a nova régua de 98%. O selo mudou pela colocação: quatro tribunais do grupo ficaram à frente em 2026.",
+  "Frente aos pares, o TRE-PE ficou acima da média nos quatro eixos: Governança (82,09% contra 77,5%), Produtividade (100% contra 92,4%), Transparência (100% contra 80,4%) e Dados e Tecnologia (97,85% contra 94,9%). Ficou abaixo da média do grupo nos quatro requisitos com perda: Iper (0% contra 71%), IDS (40% contra 45%), participação institucional feminina (50% contra 56%) e Plataforma Codex (87,5% contra 97%).",
+  "Dos 70 pontos não obtidos, 10 são recuperáveis no curto prazo (Prata) com o envio do questionário do Iper dentro do prazo e com as evidências exigidas — o suficiente para alcançar o limiar do Diamante (1.150 pontos, 95,04% na base de 2026), sem folga. Outros 15 (Ouro) dependem de quase acertos: a aderência dos casos baixados no Codex (0,4 p.p.) e a volta do Iper ao patamar de 2025; com eles, o TRE-PE chegaria a 1.165 pontos (96,28%). Os 45 restantes (Diamante) são estruturais: IDS (30), servidoras em chefia ou assessoramento (10) e representatividade racial no Iper (5).",
+  "Com resultado estável e pares em alta, a margem passou a decidir o selo: a recuperação do Iper ou 0,4 p.p. a mais no Codex, cada um sozinho, teria levado o TRE-PE ao limiar do Diamante. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, calendário dos prazos de envio, checklist de comprovação e medições quinzenais das margens dos itens em risco (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Governabilidade alta: questionário do Iper enviado com antecedência dentro do prazo, com as evidências dos incisos V a X do art. 2º (eventos de sensibilização e capacitação em temática racial registrada no MPM), para voltar ao menos à faixa de 50%. São 10 pontos que, sozinhos, levariam o TRE-PE ao limiar do Diamante (1.150 pontos, 95,04% na base de 2026), sem folga.",
+  "Ouro": "Quase acertos com correção conhecida: aderência dos casos baixados no Codex (97,60%, contra 98%), pelo saneamento dos complementos dos movimentos de classe, e Iper na faixa de 70%, patamar de 2025 (78%). São 15 pontos que, com o pacote Prata, levariam o TRE-PE a 1.165 pontos (96,28%), com folga sobre o limiar do Diamante.",
+  "Diamante": "Lacunas estruturais: IDS na faixa de 70% a 80% (30 pontos), servidoras em chefia ou assessoramento na proporção geral ou na paridade (10) e representatividade racial para o Iper de 90% (5). São 45 pontos de horizonte 2027–2028; o IDS de 2026, usado no Prêmio 2027, já está praticamente definido."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item, calendário dos prazos de envio e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Designar responsável pelo questionário do Iper e pela guarda das evidências dos incisos V a X do art. 2º ao longo do ano, com envio previsto para o início do prazo [GOV.09.XX].",
+    "Conferir o envio completo e consistente dos dados do Balanço da Sustentabilidade (ano 2026) pelo PLS-Jud; em 2027, a inconsistência também causa perda integral [GOV.09.III].",
+    "Primeiro report à Administração, com a distância para o Diamante (10 pontos pelo limiar, 30 pela colocação) e os itens em risco."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Iniciar o saneamento semanal dos complementos dos movimentos de alteração e evolução de classe com os arquivos e o painel do Codex, e a conciliação quinzenal dos casos baixados com o DataJud [DAT.12.VII].",
+    "Programar eventos de sensibilização e capacitação em temática racial para magistrados(as) e servidores(as), com registro no MPM [GOV.09.XX].",
+    "Simular o item das servidoras em chefia ou assessoramento com a base corrigida pelo CNJ (762 servidores(as), sem os(as) requisitados(as) do 1º grau) e o efeito das designações previstas [GOV.09.X]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Chegar a 98% ou mais de aderência dos casos baixados entre o Codex e o DataJud [DAT.12.VII].",
+    "Concluir e registrar no MPM as capacitações em temática racial e reunir as evidências do art. 2º para o envio do questionário do Iper no prazo [GOV.09.XX].",
+    "Preservar as notas máximas de Produtividade, Transparência e Dados e Tecnologia, com atenção ao Ranking da Transparência, que cai para 80 pontos abaixo de 100% [TRA.11.I], e ao BNMP, que passa a valer 55 pontos [DAT.12.IX].",
+    "Implantar o DJEN, que passa a valer 20 pontos em 2027, com aferição de 1º/1 a 30/6/2027 [DAT.12.XI]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 70% (30 pontos) e de 80% (50 pontos) [GOV.09.III].",
+    "Política de designação para chefias e assessoramentos que leve a proporção de servidoras à proporção geral (31,33% contra 34,78%) ou à paridade [GOV.09.X].",
+    "Ações de representatividade racial nas chefias e funções comissionadas (servidores(as) negros(as): 36,3% do quadro e 33,84% das chefias, contra o parâmetro de 39,1%), para o Iper de 90% ou mais [GOV.09.XX]."
+   ]
+  ]
+ ]
+}
