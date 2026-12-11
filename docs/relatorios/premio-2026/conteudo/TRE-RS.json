@@ -1,0 +1,304 @@
+{
+ "tribunal": "TRE-RS",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 20,
+   "apurado": "71,58%",
+   "exigido": "≥ 75% (+10) · ≥ 80% (50 pts)",
+   "margem": "3,42 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 10,
+    "Diamante": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "99 de 271 (30,00% das servidoras, após reprocessamento)",
+   "exigido": "≥ 34,43% (e.2) ou ≥ 135 de 271 (e.1)",
+   "margem": "4,43 p.p. (≈ 15 servidoras)",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 15,
+   "apurado": "47,6% (após recurso)",
+   "exigido": "≥ 50% (+5) · ≥ 70% (+10) · ≥ 90% (20 pts)",
+   "margem": "2,4 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Prata": 5,
+    "Ouro": 0,
+    "Diamante": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 20,
+   "apurado": "35,7% (recurso indeferido)",
+   "exigido": "≥ 50% (+5) · ≥ 70% (+10) · ≥ 90% (20 pts)",
+   "margem": "14,3 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10,
+    "Ouro": 10,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m9",
+   "rotulo": "Meta Nacional 9 – inovação",
+   "perda": 10,
+   "apurado": "0%",
+   "exigido": "≥ 100%",
+   "margem": "100 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10,
+    "Ouro": 0,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 10,
+   "apurado": "89,47 (aprimorado)",
+   "exigido": "≥ 90 (excelência)",
+   "margem": "0,53",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 10,
+    "Diamante": 0
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "IDS de 71,58% no Balanço da Sustentabilidade de ano-base 2025, na faixa de 70% a 74,99% (30 pontos); a faixa de 75% vale 40 e a nota máxima exige 80%. Em 2025 o IDS foi de 78,5% (40 pontos): os 10 pontos a menos vêm da queda do índice, com a mesma régua. Nenhum par obteve a nota máxima, e a média dos pares no requisito (52%) fica abaixo da do TRE-RS (60%).",
+   "acao": "O Prêmio 2027 usa o Balanço de ano-base 2026: conferir o envio completo e consistente pelo PLS-Jud, porque em 2027 inconsistência ou falta de envio implicam perda integral e retificações posteriores não são aceitas. Para 2028, metas do Plano de Logística Sustentável que retomem o patamar de 2024 (≥ 75%) e mirem 80%."
+  },
+  "2026.GOV.09.X": {
+   "diag": "Item c (alta administração) atendido. A perda está no item e: 99 servidoras e 172 servidores em chefia ou assessoramento (271). A paridade (e.1) exigia 135 servidoras, e a proporção de servidoras em chefia (30,00% de 330) ficou abaixo da proporção geral (34,43% de 787). O item pontuou na apuração preliminar, mas o reprocessamento de ofício para todos os TREs (art. 16, § 6º) retirou do total geral 324 servidores(as) requisitados(as) do 1º grau, e a pontuação passou de 10 para 0. Em 2025 o item também não pontuou (101 servidoras em 272 chefias); a média dos pares no requisito é de 40%.",
+   "acao": "Plano de designações para chefia e assessoramento que leve a proporção de servidoras em chefia acima da proporção geral — pela base de 2026, cerca de 15 servidoras a mais nas funções existentes — ou à paridade (135). Acompanhar mensalmente pelo MPM as condições e.1 e e.2, aferidas em 30/6/2027."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 47,6% após recurso (43,5% na apuração preliminar), na faixa de 40% a 49,9% (5 pontos), a 2,4 p.p. da faixa de 50% (10 pontos). O recurso foi deferido em parte — a Comissão excluiu, para todos os TREs, o critério de raça/cor não informada de magistrados(as), registrada pelo órgão de origem — e indeferido quanto a desconsiderar, na Justiça Eleitoral, a participação de magistrados(as) em eventos e capacitações. Não pontuaram os incisos V (o tribunal declarou não cumprir), VI, VII (as ações informadas eram da Rede de Cooperação e do TSE, sem iniciativa própria) e X (a lista de capacitados(as) não foi apresentada); o IX pontuou em parte, sem procedimento próprio para casos de racismo. Em 2025 o Iper foi de 61% (12,17 pontos, pela regra proporcional então vigente); a média dos pares é de 65%.",
+   "acao": "Apresentar a lista de capacitados(as) no modelo de relatório (art. 2º, X), realizar eventos de sensibilização de iniciativa própria (VII), cumprir os incisos V e VI e criar na Ouvidoria procedimento específico para denúncias de racismo (IX). Alvo: Iper ≥ 50% em 2027 e ≥ 70% em 2028."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. IPopRuaJud de 35,7% (maturidade baixa), sem pontuação. O formulário informou comitê sem juiz(a) de 1º grau e sem dois setores do tribunal, capacitação sem nenhum dado, ausência de fluxo de trabalho colaborativo em rede e sistema processual sem o marcador 'populacaoderua'; só o item IV pontuou integralmente. O recurso, que alegou a participação no Comitê Local PopRuaJud do Rio Grande do Sul (Portaria TRF4 nº 577/2026) e respostas negativas por equívoco, foi indeferido: a fase recursal não retifica o formulário. A média dos pares no requisito é de 50%.",
+   "acao": "Preencher o formulário de 2027 conforme a situação real, com revisão independente e evidência de cada resposta (Comitê Local, composição multinível e multissetorial, fluxo em rede). Realizar a capacitação de 12 horas com visita in loco e lista nominal e implantar o marcador 'populacaoderua' no sistema processual; período de 1º/6/2026 a 30/6/2027."
+  },
+  "2026.PRO.10.IV": {
+   "diag": "Três das quatro Metas Nacionais cumpridas: Meta 1 (103,46%), Meta 2 (140,38%) e Meta 4 (171,12%). A Meta 9 (inovação) teve cumprimento de 0% e custou 10 pontos; no Prêmio 2025 havia sido cumprida com 100%. O TRE-RS foi o único do grupo sem a nota máxima no requisito.",
+   "acao": "O Prêmio 2027 usa as Metas Nacionais de 2026, aferidas até 31/12/2026: verificar de imediato a situação da Meta 9 e concentrar esforços no seu cumprimento, pois cada meta é tudo ou nada. Acompanhar também a Meta 1, cumprida com margem de 3,46 p.p."
+  },
+  "2026.DAT.12.V": {
+   "diag": "No item a, o iGov-TIC-JUD subiu de 81,06 (2025) para 89,47, na faixa 'aprimorado', 0,53 abaixo da excelência (90), que vale 30 pontos. O item b teve nota máxima, mas sem folga: 41 servidores(as) efetivos(as) de TIC para um referencial mínimo de 58 (70,69%, contra 70% exigidos); com 40, o item zeraria. Em 2025 o item b não pontuou por falta da informação do item 17.1, e o requisito ficou em 20/60. A média dos pares é de 67%, e só 1 dos 5 obteve 60/60.",
+   "acao": "Plano de ação do iGov-TIC-JUD para a faixa de excelência, com situação aferida em 15/9/2027. Manter ao menos 41 servidores(as) efetivos(as) de TIC lotados(as) nas áreas de TIC e ampliar a folga, porque o referencial varia com o número de usuários internos e externos."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.II": "Subiu de 30/60 em 2025, quando os documentos não demonstraram a gestão participativa na reunião sobre as Metas Nacionais, para a nota máxima.",
+  "2026.GOV.09.XII": "Subiu de 40/45 em 2025 para a nota máxima; em 2027 o período de capacitação volta a 12 meses.",
+  "2026.PRO.10.II": "Subiu de 35/50 em 2025 (tempo médio de 190 dias) para a nota máxima.",
+  "2026.PRO.10.XI": "Subiu de 15/50 em 2025 (44,85% das unidades de 1º grau e 0% das de 2º grau com IAD adequado) para a nota máxima.",
+  "2026.TRA.11.I": "Subiu de 80 pontos em 2025 (96,8%) para a nota máxima; só 1 dos 5 pares a obteve.",
+  "2026.DAT.12.VIII": "Em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Sem pontuação aplicável ao TRE-RS em 2026 (0/0); em 2027 o requisito vale 55 pontos.",
+  "2026.DAT.12.XI": "Sem pontuação aplicável ao TRE-RS em 2026 (0/0); em 2027 o DJEN vale 20 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 75% e, depois, 80%.",
+  "2026.GOV.09.X|e": "Designações de servidoras para chefia e assessoramento (≈ 15 a mais); acompanhamento mensal pelo MPM.",
+  "2026.GOV.09.XX": "Lista de capacitados(as), eventos próprios, incisos V e VI e procedimento para denúncias de racismo.",
+  "2026.GOV.09.XXIII": "Formulário fiel (Comitê Local e fluxo), capacitação de 12 h com visita in loco e marcador no sistema.",
+  "2026.PRO.10.IV|m9": "Assegurar a Meta 9 de 2026 até 31/12/2026 (100% no Prêmio 2025, 0% no de 2026).",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para a faixa de excelência (faltaram 0,53)."
+ },
+ "delta_causa": {
+  "2026.GOV.09.II": [
+   [
+    "melhora",
+    -30
+   ]
+  ],
+  "2026.GOV.09.III": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.GOV.09.XII": [
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    4.52
+   ],
+   [
+    "piora",
+    2.65
+   ]
+  ],
+  "2026.PRO.10.II": [
+   [
+    "melhora",
+    -15
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -35
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "melhora",
+    -30
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XXIII",
+   "mudou": "Requisito novo: IPopRuaJud (20 pts), com pontos a partir de 50%",
+   "antes": "—",
+   "depois": "35,7% → 0 pts",
+   "efeito": -20
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: a pontuação proporcional ao índice foi substituída por faixas (40,0% a 49,9% = 5 pts)",
+   "antes": "61% → 12,17 pts",
+   "depois": "47,6% → 5 pts",
+   "efeito": -4.52
+  }
+ ],
+ "mudancas_nota": "As demais perdas adicionais de 2026 não decorrem de regra nova: a Meta 9 caiu de 100% para 0% (10 pontos), o IDS recuou de 78,5% para 71,58% e saiu da faixa de 75% (10 pontos) e o Iper caiu de 61% para 47,6% (2,65 pontos pela regra de 2025).",
+ "trajetoria": "O TRE-RS obteve o Ouro em 2020 (73,09%), ficou sem selo em 2021 (78,95%) e recebeu a Prata de 2022 a 2025. Até 2023 concorria com os 27 tribunais regionais eleitorais, entre o 13º e o 21º lugar; em 2024 ficou em 5º de 6 no grupo de grande porte e, em 2025, em 8º de 10 no de médio porte. A pontuação subiu de 73,09% para 88,78% entre 2020 e 2023, recuou em 2024 (87,87%) e em 2025 (85,57%) e saltou para 92,86% em 2026 — o melhor resultado da série, com o 3º lugar no grupo de grande porte, a menos de 1 p.p. dos dois primeiros.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 12 pontos pela colocação e a 26 pelo limiar.",
+   "Com 1.105 de 1.190 pontos (92,86%), o TRE-RS ficou em 3º lugar, 0,94 p.p. atrás do TRE-BA (93,80%, Diamante pela 1ª colocação). Pelo limiar de 95% (1.131 pontos), que independe dos pares, faltaram 26; o Ouro veio pelo limiar de 90%, com 33 pontos de folga."
+  ],
+  [
+   "É o melhor resultado da série e o primeiro Ouro desde 2020.",
+   "De 85,57% (Prata) em 2025 para 92,86%: os pontos não obtidos caíram de 182,83 para 85. Produtividade (82,1% → 96,3%), Transparência (85,7% → 100%) e Dados e Tecnologia (91,2% → 97,8%) puxaram a alta; a Governança ficou estável (81,6% → 80,6%)."
+  ],
+  [
+   "Governança concentra três quartos da perda.",
+   "Dos 85 pontos não obtidos, 65 estão em quatro requisitos de Governança: IPopRuaJud (20), IDS (20), Iper (15) e servidoras em chefia (10). Os outros 20 são a Meta 9 (10), em que o TRE-RS foi o único do grupo sem a nota máxima, e o iGov-TIC-JUD (10)."
+  ],
+  [
+   "Vinte e cinco pontos dependem de formulário, comprovação e de uma meta.",
+   "O IPopRuaJud foi zerado com respostas que o próprio tribunal, em recurso indeferido, atribuiu a equívoco; no Iper, a lista de capacitados(as) não foi apresentada e faltaram 2,4 p.p. para a faixa de 50%; a Meta 9 ficou em 0%. O pacote Prata (metade do IPopRuaJud, o primeiro degrau do Iper e a Meta 9) levaria o TRE-RS a 1.130 pontos (94,96%), acima do 1º colocado de 2026."
+  ],
+  [
+   "Dois quase acertos valem 20 pontos.",
+   "iGov-TIC-JUD de 89,47, a 0,53 da faixa de excelência (10 pontos), e IDS de 71,58%, a 3,42 p.p. da faixa de 75%, superada em 2025 com 78,5% (10). Com os pacotes Prata e Ouro, o tribunal chegaria a 1.160 pontos (97,48%) — o Diamante pelo limiar."
+  ],
+  [
+   "Um item de 30 pontos está no limite.",
+   "O quadro permanente de TIC tem 41 servidores(as) efetivos(as) para um referencial de 58 (70,69%, contra 70% exigidos): com um(a) a menos, o item zera e a folga sobre o Ouro cai para 3 pontos. Em 2027, os PIDs passam de 30 para 40 pontos e constam do regulamento o Pena Justa no BNMP (55) e o DJEN (20), sem pontuação aplicável ao TRE-RS em 2026."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-RS obteve o selo Ouro em 2026 pelo limiar de 90%, com 1.105 de 1.190 pontos (92,86%) e o 3º lugar entre os 6 tribunais regionais eleitorais de grande porte. É o melhor resultado da série e o primeiro Ouro desde 2020. O Diamante ficou a 12 pontos pela colocação — superar o TRE-BA (93,80%) — e a 26 pelo limiar de 95% (1.131 pontos); a folga sobre o limiar do Ouro é de 33 pontos.",
+  "Na comparação com 2025 (85,57%, 8º de 10 no grupo de médio porte, Prata), a pontuação subiu 7,29 p.p. e os pontos não obtidos caíram de 182,83 para 85. As melhoras somaram 145 pontos: IAD das unidades de 1º e 2º graus (35), gestão participativa nas Metas Nacionais (30), quadro permanente de TIC, agora informado e atendido (30), Ranking da Transparência (20), tempo médio dos pendentes (15), capacitação de magistrados(as) em acessibilidade (5) e um requisito de 2025 extinto em 2026 (10). Em sentido contrário, entrou o IPopRuaJud, requisito novo (20), a Meta 9 caiu de 100% para 0% (10), o IDS recuou de 78,5% para 71,58% (10) e o Iper caiu de 61% para 47,6%, agora pontuado por faixas (7,17).",
+  "Na comparação com os pares, o TRE-RS supera a média nos quatro eixos — Governança 80,6% contra 77,6%, Produtividade 96,3% contra 80,7%, Transparência 100% contra 77,1% e Dados e Tecnologia 97,8% contra 91,6% — e fica acima dela também no IDS (60% contra 52%), na participação institucional feminina (50% contra 40%) e no iGov-TIC-JUD (83% contra 67%). As desvantagens estão nas Metas Nacionais, em que foi o único do grupo sem a nota máxima, no Iper (25% contra 65%) e no IPopRuaJud (0% contra 50%).",
+  "Dos 85 pontos não obtidos, 25 são recuperáveis no curto prazo, com governabilidade alta (pacote Prata: formulário e capacitação do IPopRuaJud, comprovação no Iper e Meta 9), e 30 dependem de quase acertos e de uma correção técnica conhecida (pacote Ouro: iGov-TIC-JUD, IDS e marcação dos processos de pessoas em situação de rua). O Prata sozinho levaria o tribunal a 1.130 pontos (94,96%), acima do 1º colocado de 2026; com o Ouro, a 1.160 (97,48%), o Diamante pelo limiar, sem depender da colocação. Os 30 restantes (pacote Diamante) são estruturais: servidoras em chefia, faixa máxima do IDS e faixas superiores do Iper.",
+  "A manutenção do Ouro e a disputa pelo Diamante dependem de acompanhamento contínuo ao longo do ciclo de 2027, que já está em curso: a Meta 9 de 2026 é aferida até 31/12/2026, o período do IPopRuaJud começou em 1º/6/2026 e o quadro permanente de TIC, que atende o mínimo sem folga, é aferido em 15/9/2027. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, medições quinzenais registradas pelas áreas, revisão independente dos formulários antes do envio e reports à Administração sempre que a margem de um item se estreitar (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Três itens de governabilidade alta, que somam 25 pontos: o IPopRuaJud até a faixa de 70% (10), com o formulário preenchido conforme a situação real e a capacitação documentada; o primeiro degrau do Iper (5), com a lista de capacitados(as) e eventos de iniciativa própria; e a Meta 9 (10). Sozinho, o pacote leva o TRE-RS a 1.130 pontos (94,96%), acima do resultado do TRE-BA na régua de 2026 e a 1 ponto do limiar do Diamante.",
+  "Ouro": "Dois quase acertos e uma correção técnica conhecida: iGov-TIC-JUD a 0,53 da excelência (10 pontos), IDS a 3,42 p.p. da faixa de 75%, superada em 2025 (10), e a faixa de 90% do IPopRuaJud (10), que exige também o marcador 'populacaoderua' no sistema processual. Somado ao Prata, leva a 1.160 pontos (97,48%) — o Diamante pelo limiar, independentemente da colocação.",
+  "Diamante": "Lacunas estruturais: servidoras em chefia ou assessoramento (99 de 271, para 34,43% de proporção ou 135 pela paridade; 10 pontos), faixa máxima do IDS (≥ 80%; 10) e faixas superiores do Iper (≥ 70%; 10). São 30 pontos de governabilidade média — horizonte de dois ciclos (2027–2028), com início imediato."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal registrada pelas áreas (seção 9.2).",
+    "Verificar de imediato a situação da Meta 9 de 2026, usada no Prêmio 2027 e aferida até 31/12/2026, e concentrar esforços no seu cumprimento; cada meta é tudo ou nada [PRO.10.IV].",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, inconsistência ou falta de envio implicam perda integral [GOV.09.III].",
+    "Instituir revisão independente dos formulários do IPopRuaJud e do Iper, conferindo cada resposta com a situação real e com a evidência anexada [GOV.09.XXIII, GOV.09.XX].",
+    "Mapear os requisitos que ganham peso em 2027: Pena Justa no BNMP (55 pontos) e DJEN (20), sem pontuação aplicável em 2026, e PIDs, de 30 para 40 [DAT.12.IX, DAT.12.XI, DAT.12.VIII]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Formalizar a participação no Comitê Local PopRuaJud do Rio Grande do Sul, com juiz(a) de 1º grau e servidores(as) de ao menos dois setores, e o fluxo de trabalho colaborativo em rede [GOV.09.XXIII].",
+    "Implantar no sistema processual o marcador 'populacaoderua' (ou a prioridade de pessoa em situação de rua) e comprovar o uso com processos no DataJud [GOV.09.XXIII].",
+    "Programar eventos de sensibilização racial de iniciativa própria do tribunal e criar na Ouvidoria procedimento específico para casos de racismo [GOV.09.XX].",
+    "Plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90; faltaram 0,53 em 2026) [DAT.12.V]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Concluir a capacitação do IPopRuaJud (12 horas, com visita in loco e lista nominal de magistrados(as) e servidores(as)) dentro do período, que termina em 30/6/2027 [GOV.09.XXIII].",
+    "Ofertar letramento racial a magistrados(as) e servidores(as), apresentar a lista de capacitados(as) no modelo de relatório e cumprir os incisos V e VI do art. 2º [GOV.09.XX].",
+    "Plano de designações de servidoras para chefia e assessoramento, com acompanhamento mensal pelo MPM das condições e.1 e e.2, aferidas em 30/6/2027 [GOV.09.X].",
+    "Preservar as notas máximas em Produtividade e Transparência: Metas 1, 2 e 4, IAD por unidade, processos antigos e Ranking da Transparência [PRO.10.IV, PRO.10.XI, PRO.10.V, TRA.11.I]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Manter ao menos 41 servidores(as) efetivos(as) de TIC lotados(as) nas áreas de TIC (70% do referencial de 58) e ampliar a folga até a aferição de 15/9/2027 [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável para IDS ≥ 75% no Balanço de ano-base 2027, com alvo de 80% [GOV.09.III].",
+    "Consolidar a política de equidade racial (eventos, capacitação e canal de denúncia), rumo a Iper ≥ 70% em 2028 [GOV.09.XX].",
+    "Buscar a paridade nas chefias e assessoramentos (135 servidoras pela base de 2026) [GOV.09.X]."
+   ]
+  ]
+ ]
+}
