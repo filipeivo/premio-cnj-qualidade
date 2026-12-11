@@ -206,10 +206,10 @@ export function EixosBullet({ eixos }: { eixos: ResultadoEixo[] }) {
 // 4) Mapa radial de critérios — cada fatia = um critério (ângulo ∝ peso),
 //    raio preenchido ∝ % alcançado; cor = eixo
 // =====================================================================
-export function RadialCriterios({ eixos, onSelect }: { eixos: ResultadoEixo[]; onSelect?: (id: string) => void }) {
+export function RadialCriterios({ eixos, onSelect, tamanhoMax = 380 }: { eixos: ResultadoEixo[]; onSelect?: (id: string) => void; tamanhoMax?: number }) {
   const [ref, w] = useWidth<HTMLDivElement>(360);
   const { tip, mostrar, esconder } = useTip();
-  const S = Math.min(w, 380), c = S / 2, r0 = S * 0.17, R = S / 2 - 6;
+  const S = Math.min(w, tamanhoMax), c = S / 2, r0 = S * 0.17, R = S / 2 - 6;
   const itens = eixos.flatMap((e, ei) => e.criterios.map((r) => ({ r, cor: corSerie(ei), eixo: e.eixo?.nome ?? '—' })));
   const total = itens.reduce((a, i) => a + i.r.max, 0) || 1;
   const gap = itens.length > 40 ? 0.35 : 0.8;
@@ -222,7 +222,7 @@ export function RadialCriterios({ eixos, onSelect }: { eixos: ResultadoEixo[]; o
   };
   const tot = eixos.reduce((s, e) => ({ a: s.a + e.atual, m: s.m + e.max }), { a: 0, m: 0 });
   return (
-    <div class="chart" ref={ref} onMouseLeave={esconder} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+    <div class="chart" ref={ref} onMouseLeave={esconder} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1 }}>
       <svg viewBox={`0 0 ${S} ${S}`} style={{ width: S, maxWidth: '100%' }} role="img" aria-label="Mapa radial de alcance por critério">
         {[0.25, 0.5, 0.75, 1].map((f) => <circle key={f} cx={c} cy={c} r={r0 + (R - r0) * f} fill="none" stroke="var(--grid)" />)}
         {itens.map(({ r, cor, eixo }) => {

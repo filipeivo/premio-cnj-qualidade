@@ -169,9 +169,9 @@ export default function Dashboard() {
           </div>
           {!soUnidade && (isGestor || isAdmin) && <RelatorioCard certameId={certame.id} ano={certame.ano} tribunalId={tribunal.id} sigla={tribunal.sigla} />}
         </div>
-        <div class="card">
+        <div class="card" style={{ alignSelf: 'stretch', display: 'flex', flexDirection: 'column' }}>
           <div class="card-head"><div><h3>Mapa radial dos critérios</h3><p>Clique em uma fatia para abrir o critério</p></div></div>
-          <RadialCriterios eixos={res.eixos} onSelect={abrir} />
+          <RadialCriterios eixos={res.eixos} onSelect={abrir} tamanhoMax={460} />
         </div>
       </div>
 
