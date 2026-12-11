@@ -7,24 +7,28 @@ import { getPreenchimento } from '../lib/data';
 import { usePainel } from '../lib/usePainel';
 import { calcular, percentual, porteNaEdicao } from '../lib/score';
 import {
-  calcularGestao, ENFRENTAMENTO, SITUACAO_EXP,
-  type Agregado, type Enfrentamento, type Gestao as DadosGestao, type ItemGestao, type RegistroPeriodo, type SituacaoExp, type VinculoStakeholder,
+  calcularGestao, ENFRENTAMENTO, JANELA_DIAS, SITUACAO_EXP,
+  type Agregado, type Enfrentamento, type Gestao as DadosGestao, type ItemGestao, type ModoGestao, type RegistroPeriodo, type SituacaoExp,
+  type VinculoStakeholder,
 } from '../lib/gestao';
 import { dataBR, hojeISO, num, pct, rotuloCriterio } from '../lib/format';
-import { CardRecolhivel, Empty, Erro, Loading, NomeCriterio, ProgressCell, SeloChip, corSelo } from '../components/ui';
+import { CardRecolhivel, Empty, Erro, Loading, NomeCriterio, ProgressCell, SeloChip, Seg, corSelo } from '../components/ui';
 import { useWidth, useTip, Tip, TipLinha, ticks, compacto, Legenda } from '../components/charts/base';
 import { ArteCabecalho } from '../components/ArteCabecalho';
 
 /**
  * Gestão do Prêmio (somente gestor do Prêmio e administrador): onde estão os pontos, o que cobrar, o que negociar e o que decidir.
  * Só lê dados que o gestor já acessa (painel, medições do período, stakeholders e preenchimento); não grava nada.
- * O cálculo está em lib/gestao.ts.
+ * Três modos (lib/gestao.ts): medições, resultado oficial (certame apurado) e planejamento (certame ainda sem medição).
  */
 
 type Aba = 'geral' | 'acoes' | 'unidades' | 'stakeholders' | 'alertas';
-const ABAS: [Aba, string][] = [
-  ['geral', 'Visão geral'], ['acoes', 'Plano de ação'], ['unidades', 'Unidades'], ['stakeholders', 'Stakeholders'], ['alertas', 'Alertas'],
-];
+const ABAS: Record<ModoGestao, [Aba, string][]> = {
+  medicoes: [['geral', 'Visão geral'], ['acoes', 'Plano de ação'], ['unidades', 'Unidades'], ['stakeholders', 'Stakeholders'], ['alertas', 'Alertas']],
+  oficial: [['geral', 'Visão geral'], ['unidades', 'Unidades'], ['stakeholders', 'Stakeholders'], ['alertas', 'Pontos não obtidos']],
+  planejamento: [['geral', 'Visão geral'], ['unidades', 'Unidades'], ['stakeholders', 'Stakeholders'], ['alertas', 'Lacunas']],
+};
+type Base = 'oficial' | 'medicoes';
 
 /** Lê todas as linhas de uma consulta, em páginas de 1.000 (limite padrão da API). */
 async function todas<T>(consulta: (de: number, ate: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
@@ -41,9 +45,17 @@ export default function Gestao() {
   const { certame, tribunal, isGestor } = useApp();
   const { est, painel, res, carregando, erro } = usePainel();
   const { query, route } = useLocation();
-  const aba: Aba = ABAS.some(([a]) => a === query.aba) ? (query.aba as Aba) : 'geral';
   const unidade = query.unidade ?? '';
-  const ir = (a: Aba, u = '') => route(`/gestao?aba=${a}${u ? `&unidade=${encodeURIComponent(u)}` : ''}`, true);
+  const ir = (q: { aba?: Aba; unidade?: string; base?: Base }) => {
+    const p = new URLSearchParams();
+    const aba = q.aba ?? (query.aba as Aba | undefined);
+    const base = q.base ?? (query.base as Base | undefined);
+    if (aba && aba !== 'geral') p.set('aba', aba);
+    if (q.unidade) p.set('unidade', q.unidade);
+    if (base) p.set('base', base);
+    const s = p.toString();
+    route('/gestao' + (s ? '?' + s : ''), true);
+  };
 
   const extra = useAsync(async () => {
     if (!isGestor || !certame || !tribunal) return null;
@@ -61,24 +73,38 @@ export default function Gestao() {
     };
   }, [isGestor, certame?.id, tribunal?.id]);
 
-  const g = useMemo(() => {
-    if (!est || !painel || !tribunal || !extra.data) return null;
+  // duas leituras: pelas medições (como durante o certame) e, havendo resultado oficial do CNJ, por ele
+  const leituras = useMemo(() => {
+    if (!est || !painel || !tribunal || !extra.data || !res) return null;
     const porte = porteNaEdicao(est, tribunal.id, tribunal.porte);
-    // acompanhamento pelas medições (como durante o certame), mesmo quando já há resultado oficial
-    const resMed = calcular(est, { ramo: tribunal.ramo, id: tribunal.id, sigla: tribunal.sigla, porte }, { ...painel, oficiais: [] });
-    return calcularGestao({
-      res: resMed, requisitos: est.requisitos, periodos: extra.data.periodos, stakeholders: extra.data.stakeholders,
+    const comum = {
+      requisitos: est.requisitos, periodos: extra.data.periodos, stakeholders: extra.data.stakeholders,
       preenchimento: extra.data.preenchimento, unidades: painel.unidades, hoje: hojeISO(),
-    });
-  }, [est, painel, tribunal?.id, extra.data]);
+    };
+    const resMed = calcular(est, { ramo: tribunal.ramo, id: tribunal.id, sigla: tribunal.sigla, porte }, { ...painel, oficiais: [] });
+    const med = calcularGestao({ ...comum, res: resMed });
+    const of = res.final ? calcularGestao({ ...comum, res, oficial: true }) : null;
+    return { med, of };
+  }, [est, painel, res, tribunal?.id, extra.data]);
 
   if (!isGestor) return <Empty icone="cadeado">Esta página é exclusiva do gestor do Prêmio.</Empty>;
   if (!certame || !tribunal) return <Empty icone="predio">Escolha um tribunal e um certame.</Empty>;
   if (erro || extra.erro) return <Erro msg={erro || extra.erro || ''} />;
-  if (carregando || extra.carregando || !g || !res) return <Loading />;
+  if (carregando || extra.carregando || !leituras || !res) return <Loading />;
 
+  const { med, of } = leituras;
+  const temMedicoes = med.modo === 'medicoes';
+  // com resultado oficial, ele abre a página; as medições ficam como opção (quando existem)
+  const base: Base = of && (query.base !== 'medicoes' || !temMedicoes) ? 'oficial' : 'medicoes';
+  const g = base === 'oficial' && of ? of : med;
+  const abas = ABAS[g.modo];
+  const aba: Aba = abas.some(([a]) => a === query.aba) ? (query.aba as Aba) : 'geral';
   const siglas = new Map((painel?.unidades ?? []).map((u) => [u.id, u.sigla]));
-  const semMedicao = g.fonteJornada === 'nenhuma';
+  const ultimaMedicao = med.periodos.length ? med.periodos[med.periodos.length - 1] : null;
+
+  const sub = g.modo === 'oficial' ? 'resultado oficial do CNJ: onde se ganharam e se perderam os pontos'
+    : g.modo === 'planejamento' ? 'planejamento do ciclo: carga por unidade, prazos de apuração e lacunas'
+    : `onde estão os pontos, o que cobrar, negociar e decidir · situação na medição de ${dataBR(g.dataRef)}`;
 
   return (
     <>
@@ -86,33 +112,30 @@ export default function Gestao() {
         <ArteCabecalho nome="painel" />
         <div>
           <h1>Gestão do Prêmio · {tribunal.sigla}</h1>
-          <p>{certame.nome} · onde estão os pontos, o que cobrar, negociar e decidir · visível só para o gestor do Prêmio
-            {g.periodos.length ? ` · situação na medição de ${dataBR(g.dataRef)}` : ''}</p>
+          <p>{certame.nome} · {sub} · visível só para o gestor do Prêmio</p>
         </div>
       </div>
 
-      {res.final && (
-        <div class="alert info small">
-          Este certame já tem o resultado oficial do CNJ: {num(res.total.atual)} de {num(res.total.max)} pontos
-          {res.seloAtual ? ` (selo ${res.seloAtual.nome})` : ''}. Esta página mostra o acompanhamento pelas medições do período, como estava durante o certame.
+      {of && temMedicoes && (
+        <div class="row wrap" style={{ alignItems: 'center' }}>
+          <Seg<Base> label="Base da análise" valor={base} onChange={(b) => ir({ base: b, aba })}
+            opcoes={[['oficial', 'Resultado oficial do CNJ'], ['medicoes', `Medições do período (até ${dataBR(ultimaMedicao)})`]]} />
+          <span class="small muted">{base === 'oficial'
+            ? 'Nota final publicada pelo CNJ, após recursos.'
+            : 'Como estava durante o certame, pela última medição registrada na plataforma.'}</span>
         </div>
       )}
 
-      {semMedicao ? (
-        <Empty icone="calendario">
-          Ainda não há medições do período neste certame. As análises aparecem a partir da primeira medição.
-          Para ver como ficam com dados reais, escolha no topo um certame anterior que tenha medições.
-        </Empty>
-      ) : <>
-        <div class="tabs" role="tablist" aria-label="Seções da gestão do Prêmio">
-          {ABAS.map(([a, rot]) => <button role="tab" aria-selected={aba === a} onClick={() => ir(a, a === 'acoes' ? unidade : '')}>{rot}</button>)}
-        </div>
-        {aba === 'geral' && <VisaoGeral g={g} siglas={siglas} />}
-        {aba === 'acoes' && <Acoes g={g} siglas={siglas} unidade={unidade} setUnidade={(u) => ir('acoes', u)} />}
-        {aba === 'unidades' && <Unidades g={g} abrir={(u) => ir('acoes', u || '-')} />}
-        {aba === 'stakeholders' && <Stakeholders g={g} siglas={siglas} />}
-        {aba === 'alertas' && <Alertas g={g} siglas={siglas} />}
-      </>}
+      <div class="tabs" role="tablist" aria-label="Seções da gestão do Prêmio">
+        {abas.map(([a, rot]) => <button role="tab" aria-selected={aba === a} onClick={() => ir({ aba: a })}>{rot}</button>)}
+      </div>
+      {aba === 'geral' && (g.modo === 'oficial' ? <VisaoOficial g={g} med={temMedicoes ? med : null} siglas={siglas} />
+        : g.modo === 'planejamento' ? <VisaoPlanejamento g={g} siglas={siglas} />
+        : <VisaoGeral g={g} siglas={siglas} />)}
+      {aba === 'acoes' && <Acoes g={g} siglas={siglas} unidade={unidade} setUnidade={(u) => ir({ aba: 'acoes', unidade: u })} />}
+      {aba === 'unidades' && <Unidades g={g} siglas={siglas} abrir={(u) => ir({ aba: 'acoes', unidade: u || '-' })} />}
+      {aba === 'stakeholders' && <Stakeholders g={g} siglas={siglas} />}
+      {aba === 'alertas' && (g.modo === 'medicoes' ? <Alertas g={g} siglas={siglas} /> : <Lacunas g={g} siglas={siglas} />)}
     </>
   );
 }
@@ -147,14 +170,39 @@ function Cartao({ titulo, sub, direita, flush, children }: { titulo: string; sub
   );
 }
 
+function Kpi({ rotulo, valor, sub, children }: { rotulo: string; valor: string; sub?: ComponentChildren; children?: ComponentChildren }) {
+  return (
+    <div class="card kpi">
+      <span class="label">{rotulo}</span>
+      <span class="value">{valor}</span>
+      {sub && <span class="sub">{sub}</span>}
+      {children}
+    </div>
+  );
+}
+
+function Leitura({ linhas }: { linhas: string[] }) {
+  if (!linhas.length) return null;
+  return (
+    <Cartao titulo="Leitura do gestor" sub="Gerada a partir dos números desta página">
+      <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 6 }}>{linhas.map((l) => <li>{l}</li>)}</ul>
+    </Cartao>
+  );
+}
+
+const prazo = (i: ItemGestao) => (i.diasParaFim == null ? '' : i.encerrado ? 'encerrada'
+  : i.diasParaFim === 0 ? 'termina hoje' : `em ${i.diasParaFim} ${i.diasParaFim === 1 ? 'dia' : 'dias'}`);
+
 type Coluna = 'debito' | 'vivo' | 'situacaoAtuar' | 'perdido' | 'delta' | 'deltaAtual' | 'apuracao' | 'plano' | 'stakeholders';
 const TITULO_COLUNA: Record<Coluna, string> = {
-  debito: 'Débito', vivo: 'Em jogo', situacaoAtuar: 'Pontos', perdido: 'Perdidos', delta: 'Δ expectativa', deltaAtual: 'Δ atual',
+  debito: 'Débito', vivo: 'Em jogo', situacaoAtuar: 'Pontos', perdido: 'Não obtidos', delta: 'Δ expectativa', deltaAtual: 'Δ atual',
   apuracao: 'Apuração até', plano: 'Plano de ação', stakeholders: 'Stakeholders',
 };
 
 /** Lista de itens com as colunas do foco da seção; clique abre o critério. */
-function TabelaItens({ itens, colunas, siglas, limite = 0, vazio }: { itens: ItemGestao[]; colunas: Coluna[]; siglas: Siglas; limite?: number; vazio?: string }) {
+function TabelaItens({ itens, colunas, siglas, modo = 'medicoes', limite = 0, vazio }: {
+  itens: ItemGestao[]; colunas: Coluna[]; siglas: Siglas; modo?: ModoGestao; limite?: number; vazio?: string;
+}) {
   const { route } = useLocation();
   const [todos, setTodos] = useState(false);
   if (!itens.length) return <Empty icone="checkc">{vazio ?? 'Nenhum item.'}</Empty>;
@@ -167,7 +215,7 @@ function TabelaItens({ itens, colunas, siglas, limite = 0, vazio }: { itens: Ite
       case 'perdido': return <td class="n num"><b>{fmt(i.perdido)}</b></td>;
       case 'delta': return <td class="n"><Delta v={i.variacaoExpectativa} /></td>;
       case 'deltaAtual': return <td class="n"><Delta v={i.variacaoAtual} /></td>;
-      case 'apuracao': return <td class="nowrap small">{dataBR(i.periodoFim)}{i.encerrado && <span class="sub">encerrada</span>}</td>;
+      case 'apuracao': return <td class="nowrap small">{dataBR(i.periodoFim)}{modo !== 'oficial' && i.periodoFim && <span class="sub">{prazo(i)}</span>}</td>;
       case 'plano': return <td class="small">{i.plano == null ? '—' : i.plano ? 'registrado' : <b>não registrado</b>}</td>;
       case 'stakeholders': return <td class="small">{i.stakeholders.length ? i.stakeholders.map((s) => siglas.get(s) ?? '?').sort().join(', ') : <span class="faint">nenhum</span>}</td>;
     }
@@ -176,7 +224,10 @@ function TabelaItens({ itens, colunas, siglas, limite = 0, vazio }: { itens: Ite
     <>
       <div class="table-wrap"><table class="t">
         <thead><tr>
-          <th>Critério</th><th>Responsável</th><th class="n">Atual</th><th class="n">Expectativa</th><th class="n">Máx.</th>
+          <th>Critério</th><th>Responsável</th>
+          {modo === 'medicoes' && <><th class="n">Atual</th><th class="n">Expectativa</th></>}
+          {modo === 'oficial' && <th class="n">Nota oficial</th>}
+          <th class="n">Máx.</th>
           {colunas.map((c) => <th class={['apuracao', 'plano', 'stakeholders'].includes(c) ? '' : 'n'}>{TITULO_COLUNA[c]}</th>)}
         </tr></thead>
         <tbody>
@@ -184,8 +235,8 @@ function TabelaItens({ itens, colunas, siglas, limite = 0, vazio }: { itens: Ite
             <tr class="click" onClick={() => route('/criterios/' + i.id)} title="Abrir o critério">
               <td><NomeCriterio c={i.r.criterio} /><span class="sub">{i.r.criterio.titulo}</span></td>
               <td class="nowrap">{i.unidade ? siglas.get(i.unidade) ?? '?' : <b>sem unidade</b>}</td>
-              <td class="n num">{fmt(i.atual)}</td>
-              <td class="n num">{fmt(i.expectativa)}</td>
+              {modo === 'medicoes' && <><td class="n num">{fmt(i.atual)}</td><td class="n num">{fmt(i.expectativa)}</td></>}
+              {modo === 'oficial' && <td class="n num">{fmt(i.atual)}</td>}
               <td class="n num muted">{fmt(i.max)}</td>
               {colunas.map((c) => celula(i, c))}
             </tr>
@@ -202,7 +253,7 @@ function TabelaItens({ itens, colunas, siglas, limite = 0, vazio }: { itens: Ite
 }
 
 // =====================================================================
-// Visão geral
+// Visão geral pelas medições
 // =====================================================================
 type Celula = { e: Enfrentamento; s: SituacaoExp };
 
@@ -213,50 +264,23 @@ function VisaoGeral({ g, siglas }: { g: DadosGestao; siglas: Siglas }) {
   return (
     <>
       <div class="grid g4">
-        <div class="card kpi">
-          <span class="label">Pontuação atual</span>
-          <span class="value">{fmt(t.atual)}</span>
-          <span class="sub">{pct(percentual(t.atual, t.max))} de {fmt(t.max)} · <Delta v={g.variacaoTotal?.atual} titulo="Desde a medição anterior" /></span>
+        <Kpi rotulo="Pontuação atual" valor={fmt(t.atual)} sub={<>{pct(percentual(t.atual, t.max))} de {fmt(t.max)} · <Delta v={g.variacaoTotal?.atual} titulo="Desde a medição anterior" /></>}>
           <SeloChip selo={g.seloAtual} />
-        </div>
-        <div class="card kpi">
-          <span class="label">Expectativa final</span>
-          <span class="value">{fmt(t.expectativa)}</span>
-          <span class="sub">{pct(percentual(t.expectativa, t.max))} de {fmt(t.max)} · <Delta v={g.variacaoTotal?.expectativa} titulo="Desde a medição anterior" /></span>
+        </Kpi>
+        <Kpi rotulo="Expectativa final" valor={fmt(t.expectativa)} sub={<>{pct(percentual(t.expectativa, t.max))} de {fmt(t.max)} · <Delta v={g.variacaoTotal?.expectativa} titulo="Desde a medição anterior" /></>}>
           <SeloChip selo={g.seloProjetado} vazio="Sem selo projetado" />
-        </div>
-        <div class="card kpi">
-          <span class="label">Teto alcançável</span>
-          <span class="value">{fmt(t.teto)}</span>
-          <span class="sub">{fmt(t.perdido)} pontos já perdidos · {fmt(t.vivo)} em jogo fora da expectativa</span>
-        </div>
-        <div class="card kpi">
-          <span class="label">Débito</span>
-          <span class="value">{fmt(t.debito)}</span>
-          <span class="sub">{emDebito.length} {emDebito.length === 1 ? 'item' : 'itens'} com atual abaixo da expectativa: cobrar primeiro</span>
-        </div>
+        </Kpi>
+        <Kpi rotulo="Teto alcançável" valor={fmt(t.teto)} sub={`${fmt(t.perdido)} pontos já perdidos · ${fmt(t.vivo)} em jogo fora da expectativa`} />
+        <Kpi rotulo="Débito" valor={fmt(t.debito)} sub={`${emDebito.length} ${emDebito.length === 1 ? 'item' : 'itens'} com atual abaixo da expectativa: cobrar primeiro`} />
       </div>
 
-      {g.leitura.length > 0 && (
-        <Cartao titulo="Leitura do gestor" sub="Gerada a partir dos números desta página">
-          <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 6 }}>{g.leitura.map((l) => <li>{l}</li>)}</ul>
-        </Cartao>
-      )}
+      <Leitura linhas={g.leitura} />
 
       <div class="grid g2 topo">
         <DistanciaSelos g={g} />
         <Matriz g={g} sel={sel} setSel={setSel} />
       </div>
-
-      {sel && (
-        <Cartao flush titulo={`${ENFRENTAMENTO[sel.e].nome} · ${SITUACAO_EXP[sel.s].nome}`} sub="Itens da célula escolhida na matriz; clique para abrir o critério."
-          direita={<button type="button" class="btn sm ghost" onClick={() => setSel(null)}>Fechar</button>}>
-          <TabelaItens itens={g.itens.filter((i) => i.enfrentamento === sel.e && i.situacao === sel.s)
-            .sort((a, b) => b.debito - a.debito || b.vivo - a.vivo || b.semExpectativa - a.semExpectativa || b.max - a.max)}
-            colunas={sel.s === 'debito' ? ['debito', 'delta', 'apuracao'] : sel.e === 'monitorar' ? ['delta', 'apuracao'] : ['vivo', 'delta', 'apuracao', 'stakeholders']}
-            siglas={siglas} limite={15} />
-        </Cartao>
-      )}
+      <ItensDaCelula g={g} sel={sel} setSel={setSel} siglas={siglas} />
 
       <Cartao titulo="Jornada da pontuação" sub={g.fonteJornada === 'periodo'
         ? 'Pontuação, expectativa e teto alcançável em cada medição do período, frente aos limiares dos selos'
@@ -273,7 +297,7 @@ function VisaoGeral({ g, siglas }: { g: DadosGestao; siglas: Siglas }) {
           <li><b>Enfrentamento</b>: Monitorar (expectativa igual ao máximo), Fomentar (entre zero e o máximo) e Atuar (expectativa zero).</li>
           <li><b>Situação</b>: Expectativa alcançada (atual ≥ expectativa), Em débito (atual abaixo da expectativa) e Zerada (expectativa zero).</li>
           <li><b>Δ</b> = diferença entre a última medição e a anterior. Os selos usam o limiar da categoria do tribunal, sem a colocação alternativa do regulamento.</li>
-          <li>Pontuação e expectativa são as mesmas do Painel (última medição de cada item). Itens fora da base (“não se aplica”) não entram.</li>
+          <li>Pontuação e expectativa são as da última medição de cada item registrada na plataforma. Itens fora da base (“não se aplica”) não entram.</li>
         </ul>
       </CardRecolhivel>
     </>
@@ -282,20 +306,26 @@ function VisaoGeral({ g, siglas }: { g: DadosGestao; siglas: Siglas }) {
 
 function DistanciaSelos({ g }: { g: DadosGestao }) {
   const t = g.total;
+  const oficial = g.modo === 'oficial';
   const falta = (v: number) => (v <= 0 ? <span class="small" style={{ color: 'var(--success-text)' }}>✓ atingido</span> : <b>{fmt(v)}</b>);
   return (
-    <Cartao titulo="Distância dos selos" flush sub={`Máximo ${fmt(t.max)} · teto alcançável ${fmt(t.teto)} · expectativa ${fmt(t.expectativa)} · atual ${fmt(t.atual)}`}>
+    <Cartao titulo="Distância dos selos" flush sub={oficial
+      ? `Máximo considerado ${fmt(t.max)} · resultado ${fmt(t.atual)} · limiar da categoria (o selo concedido também considera a colocação)`
+      : `Máximo ${fmt(t.max)} · teto alcançável ${fmt(t.teto)} · expectativa ${fmt(t.expectativa)} · atual ${fmt(t.atual)}`}>
       <div class="table-wrap"><table class="t">
-        <thead><tr><th>Selo</th><th class="n">Limiar</th><th class="n">Falta do atual</th><th class="n">Falta da expectativa</th><th>Alcançável?</th></tr></thead>
+        <thead><tr><th>Selo</th><th class="n">Limiar</th>
+          {oficial ? <th class="n">Faltou</th> : <><th class="n">Falta do atual</th><th class="n">Falta da expectativa</th><th>Alcançável?</th></>}</tr></thead>
         <tbody>{g.selos.map((m) => (
           <tr>
             <td class="nowrap"><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: corSelo(m.selo.nome), marginRight: 8 }} />{m.selo.nome}
               <span class="sub">{m.selo.faixa ? 'acima de ' : ''}{num(m.selo.percentual_minimo)}%</span></td>
             <td class="n num">{fmt(m.limiar)}</td>
             <td class="n num">{falta(m.faltaAtual)}</td>
-            <td class="n num">{falta(m.faltaExpectativa)}</td>
-            <td class="small nowrap" title={m.faltaExpectativa > 0 && m.alcancavel ? `Faltam ${fmt(m.faltaExpectativa)} dos ${fmt(t.vivo)} pontos em jogo fora da expectativa` : undefined}>
-              {m.faltaExpectativa <= 0 ? 'sim' : m.alcancavel ? <b>sim, se buscar</b> : 'não (acima do teto)'}</td>
+            {!oficial && <>
+              <td class="n num">{falta(m.faltaExpectativa)}</td>
+              <td class="small nowrap" title={m.faltaExpectativa > 0 && m.alcancavel ? `Faltam ${fmt(m.faltaExpectativa)} dos ${fmt(t.vivo)} pontos em jogo fora da expectativa` : undefined}>
+                {m.faltaExpectativa <= 0 ? 'sim' : m.alcancavel ? <b>sim, se buscar</b> : 'não (acima do teto)'}</td>
+            </>}
           </tr>
         ))}</tbody>
       </table></div>
@@ -303,40 +333,74 @@ function DistanciaSelos({ g }: { g: DadosGestao }) {
   );
 }
 
+const ROTULO_OFICIAL: Record<Enfrentamento, { nome: string; regra: string }> = {
+  monitorar: { nome: 'Nota cheia', regra: 'nota igual ao máximo' },
+  fomentar: { nome: 'Nota parcial', regra: 'acima de zero e abaixo do máximo' },
+  atuar: { nome: 'Nota zero', regra: 'nenhum ponto' },
+};
+
 function Matriz({ g, sel, setSel }: { g: DadosGestao; sel: Celula | null; setSel: (c: Celula | null) => void }) {
+  const oficial = g.modo === 'oficial';
+  const rot = oficial ? ROTULO_OFICIAL : ENFRENTAMENTO;
   const celula = (e: Enfrentamento, s: SituacaoExp, colSpan = 1) => {
     const its = g.itens.filter((i) => i.enfrentamento === e && i.situacao === s);
     const ativa = sel?.e === e && sel?.s === s;
-    const max = its.reduce((a, i) => a + i.max, 0), deb = its.reduce((a, i) => a + i.debito, 0);
+    const max = its.reduce((a, i) => a + i.max, 0), deb = its.reduce((a, i) => a + i.debito, 0), perd = its.reduce((a, i) => a + i.perdido, 0);
     return (
       <td class="n" colSpan={colSpan} style={{ padding: 6 }}>
         <button type="button" class="btn sm" aria-pressed={ativa} disabled={!its.length}
-          aria-label={`${ENFRENTAMENTO[e].nome}, ${SITUACAO_EXP[s].nome}: ${its.length} itens`}
+          aria-label={`${rot[e].nome}${oficial ? '' : ', ' + SITUACAO_EXP[s].nome}: ${its.length} itens`}
           style={{ width: '100%', flexDirection: 'column', alignItems: 'flex-end', gap: 0, height: 'auto', padding: '6px 12px', borderRadius: 10,
             background: ativa ? 'var(--accent-soft)' : undefined, borderColor: ativa ? 'var(--accent)' : undefined }}
           onClick={() => setSel(ativa ? null : { e, s })}>
           <span class="num" style={{ fontSize: 18, fontWeight: 600 }}>{its.length}</span>
-          <span class="small muted">{s === 'debito' ? `débito ${fmt(deb)}` : `${fmt(max)} pts máx.`}</span>
+          <span class="small muted">{s === 'debito' ? `débito ${fmt(deb)}` : oficial && e !== 'monitorar' ? `${fmt(perd)} não obtidos` : `${fmt(max)} pts máx.`}</span>
         </button>
       </td>
     );
   };
   const linha = (e: Enfrentamento) => (
-    <th scope="row" style={{ background: 'transparent', position: 'static' }}>{ENFRENTAMENTO[e].nome}<span class="sub">{ENFRENTAMENTO[e].regra}</span></th>
+    <th scope="row" style={{ background: 'transparent', position: 'static' }}>{rot[e].nome}<span class="sub">{rot[e].regra}</span></th>
   );
   return (
     <div class="card flush">
-      <div class="card-head"><div><h3>Enfrentamento × situação</h3>
-        <p>Quanto do máximo se planeja buscar × se o planejado já foi pontuado. Clique numa célula para ver os itens.</p></div></div>
+      <div class="card-head"><div><h3>{oficial ? 'Resultado por item' : 'Enfrentamento × situação'}</h3>
+        <p>{oficial ? 'Itens com nota própria na ficha oficial. Clique para ver os itens.'
+          : 'Quanto do máximo se planeja buscar × se o planejado já foi pontuado. Clique numa célula para ver os itens.'}</p></div></div>
       <div class="table-wrap"><table class="t">
-        <thead><tr><th /><th class="n">{SITUACAO_EXP.alcancada.nome}</th><th class="n">{SITUACAO_EXP.debito.nome}</th></tr></thead>
-        <tbody>
-          <tr>{linha('monitorar')}{celula('monitorar', 'alcancada')}{celula('monitorar', 'debito')}</tr>
-          <tr>{linha('fomentar')}{celula('fomentar', 'alcancada')}{celula('fomentar', 'debito')}</tr>
-          <tr>{linha('atuar')}{celula('atuar', 'zerada', 2)}</tr>
-        </tbody>
+        {oficial ? <>
+          <thead><tr><th /><th class="n">Itens</th></tr></thead>
+          <tbody>
+            <tr>{linha('monitorar')}{celula('monitorar', 'alcancada')}</tr>
+            <tr>{linha('fomentar')}{celula('fomentar', 'alcancada')}</tr>
+            <tr>{linha('atuar')}{celula('atuar', 'zerada')}</tr>
+          </tbody>
+        </> : <>
+          <thead><tr><th /><th class="n">{SITUACAO_EXP.alcancada.nome}</th><th class="n">{SITUACAO_EXP.debito.nome}</th></tr></thead>
+          <tbody>
+            <tr>{linha('monitorar')}{celula('monitorar', 'alcancada')}{celula('monitorar', 'debito')}</tr>
+            <tr>{linha('fomentar')}{celula('fomentar', 'alcancada')}{celula('fomentar', 'debito')}</tr>
+            <tr>{linha('atuar')}{celula('atuar', 'zerada', 2)}</tr>
+          </tbody>
+        </>}
       </table></div>
     </div>
+  );
+}
+
+function ItensDaCelula({ g, sel, setSel, siglas }: { g: DadosGestao; sel: Celula | null; setSel: (c: Celula | null) => void; siglas: Siglas }) {
+  if (!sel) return null;
+  const oficial = g.modo === 'oficial';
+  const itens = g.itens.filter((i) => i.enfrentamento === sel.e && i.situacao === sel.s)
+    .sort((a, b) => b.debito - a.debito || b.vivo - a.vivo || b.semExpectativa - a.semExpectativa || b.max - a.max);
+  const colunas: Coluna[] = oficial ? (sel.e === 'monitorar' ? ['apuracao'] : ['perdido', 'apuracao'])
+    : sel.s === 'debito' ? ['debito', 'delta', 'apuracao'] : sel.e === 'monitorar' ? ['delta', 'apuracao'] : ['vivo', 'delta', 'apuracao', 'stakeholders'];
+  return (
+    <Cartao flush titulo={oficial ? ROTULO_OFICIAL[sel.e].nome : `${ENFRENTAMENTO[sel.e].nome} · ${SITUACAO_EXP[sel.s].nome}`}
+      sub="Itens da célula escolhida; clique para abrir o critério."
+      direita={<button type="button" class="btn sm ghost" onClick={() => setSel(null)}>Fechar</button>}>
+      <TabelaItens itens={itens} colunas={colunas} siglas={siglas} modo={g.modo} limite={15} />
+    </Cartao>
   );
 }
 
@@ -442,7 +506,132 @@ function Jornada({ g }: { g: DadosGestao }) {
 }
 
 // =====================================================================
-// Plano de ação do gestor: cobrar, negociar, decidir
+// Visão geral pelo resultado oficial
+// =====================================================================
+function VisaoOficial({ g, med, siglas }: { g: DadosGestao; med: DadosGestao | null; siglas: Siglas }) {
+  const [sel, setSel] = useState<Celula | null>(null);
+  const t = g.total;
+  const zero = g.itens.filter((i) => i.enfrentamento === 'atuar');
+  const parcial = g.itens.filter((i) => i.enfrentamento === 'fomentar');
+  const leitura = [...g.leitura];
+  if (med?.periodos.length) {
+    const dif = t.atual - med.total.expectativa;
+    leitura.splice(1, 0, `Na última medição registrada na plataforma (${dataBR(med.dataRef)}), a expectativa era ${fmt(med.total.expectativa)} pontos`
+      + ` (${med.seloProjetado ? 'selo ' + med.seloProjetado.nome : 'sem selo'}); o resultado oficial veio ${fmt(Math.abs(dif))} pontos ${dif >= 0 ? 'acima' : 'abaixo'}.`);
+  }
+  return (
+    <>
+      <div class="grid g4">
+        <Kpi rotulo="Resultado oficial" valor={fmt(t.atual)} sub={`${pct(percentual(t.atual, t.max))} de ${fmt(t.max)} pontos considerados`}>
+          <SeloChip selo={g.seloAtual} />
+        </Kpi>
+        <Kpi rotulo="Pontos não obtidos" valor={fmt(t.perdido)} sub={`${pct(percentual(t.perdido, t.max))} do máximo considerado`} />
+        <Kpi rotulo="Itens com nota zero" valor={String(zero.length)} sub={`${fmt(zero.reduce((a, i) => a + i.max, 0))} pontos não obtidos`} />
+        <Kpi rotulo="Itens com nota parcial" valor={String(parcial.length)} sub={`${fmt(parcial.reduce((a, i) => a + i.perdido, 0))} pontos não obtidos`} />
+      </div>
+      <Leitura linhas={leitura} />
+      <div class="grid g2 topo">
+        <DistanciaSelos g={g} />
+        <Matriz g={g} sel={sel} setSel={setSel} />
+      </div>
+      <ItensDaCelula g={g} sel={sel} setSel={setSel} siglas={siglas} />
+      {med?.periodos.length ? <Calibracao med={med} of={g} siglas={siglas} /> : null}
+    </>
+  );
+}
+
+/** Expectativa da última medição × nota oficial, item a item: mostra onde a projeção do tribunal errou. */
+function Calibracao({ med, of, siglas }: { med: DadosGestao; of: DadosGestao; siglas: Siglas }) {
+  const { route } = useLocation();
+  const [todos, setTodos] = useState(false);
+  const porId = new Map(med.itens.map((i) => [i.id, i]));
+  const linhas = of.itens.map((o) => ({ o, m: porId.get(o.id) ?? null }))
+    .map((x) => ({ ...x, dif: x.o.atual - (x.m?.expectativa ?? 0) }))
+    .filter((x) => Math.abs(x.dif) >= 0.005)
+    .sort((a, b) => Math.abs(b.dif) - Math.abs(a.dif));
+  const soma = linhas.reduce((a, x) => a + x.dif, 0);
+  const mostrar = todos ? linhas : linhas.slice(0, 12);
+  return (
+    <Cartao flush titulo="Expectativa × resultado oficial"
+      sub={`Expectativa registrada na última medição (${dataBR(med.dataRef)}) comparada à nota oficial, nos itens com nota própria. Serve para calibrar as expectativas do próximo ciclo.`}
+      direita={<span class="badge">{linhas.length} itens · saldo <Delta v={soma} /></span>}>
+      {linhas.length ? <>
+        <div class="table-wrap"><table class="t">
+          <thead><tr><th>Critério</th><th>Responsável</th><th class="n">Expectativa</th><th class="n">Nota oficial</th><th class="n">Máx.</th><th class="n">Diferença</th></tr></thead>
+          <tbody>{mostrar.map(({ o, m, dif }) => (
+            <tr class="click" onClick={() => route('/criterios/' + o.id)} title="Abrir o critério">
+              <td><NomeCriterio c={o.r.criterio} /><span class="sub">{o.r.criterio.titulo}</span></td>
+              <td class="nowrap">{o.unidade ? siglas.get(o.unidade) ?? '?' : <b>sem unidade</b>}</td>
+              <td class="n num">{m ? fmt(m.expectativa) : '—'}</td>
+              <td class="n num">{fmt(o.atual)}</td>
+              <td class="n num muted">{fmt(o.max)}</td>
+              <td class="n"><Delta v={dif} /></td>
+            </tr>
+          ))}</tbody>
+        </table></div>
+        {linhas.length > 12 && (
+          <div style={{ padding: '8px 16px 12px' }}>
+            <button class="btn sm ghost" type="button" onClick={() => setTodos((v) => !v)}>{todos ? 'Mostrar menos' : `Mostrar todos os ${linhas.length}`}</button>
+          </div>
+        )}
+      </> : <Empty icone="checkc">A nota oficial foi igual à expectativa em todos os itens.</Empty>}
+    </Cartao>
+  );
+}
+
+// =====================================================================
+// Visão geral do planejamento (certame sem medição)
+// =====================================================================
+function VisaoPlanejamento({ g, siglas }: { g: DadosGestao; siglas: Siglas }) {
+  const t = g.total;
+  const prox = g.itens.filter((i) => !i.encerrado && i.diasParaFim != null && i.diasParaFim <= JANELA_DIAS);
+  const porPrazo = [...g.itens].filter((i) => i.periodoFim).sort((a, b) => (a.periodoFim ?? '').localeCompare(b.periodoFim ?? '') || b.max - a.max);
+  const semPlano = g.itens.filter((i) => i.plano === false).length;
+  const semStk = g.itens.filter((i) => !i.stakeholders.length).length;
+  const semUni = g.itens.filter((i) => !i.unidade).length;
+  return (
+    <>
+      <div class="grid g4">
+        <Kpi rotulo="Pontuação máxima" valor={fmt(t.max)} sub={`${g.itens.length} itens · ${g.unidades.filter((u) => u.chave).length} unidades responsáveis`} />
+        <Kpi rotulo={`Apuração termina em até ${JANELA_DIAS} dias`} valor={String(prox.length)} sub={`${fmt(prox.reduce((a, i) => a + i.max, 0))} pontos: definir plano e expectativa já`} />
+        <Kpi rotulo="Sem plano de ação" valor={String(semPlano)} sub={`de ${g.itens.length} itens`} />
+        <Kpi rotulo="Sem stakeholder" valor={String(semStk)} sub={semUni ? `${semUni} sem unidade responsável` : 'todos têm unidade responsável'} />
+      </div>
+      <Leitura linhas={g.leitura} />
+      <div class="grid g2 topo">
+        <Cartao flush titulo="Limiares dos selos" sub={`Pontos necessários sobre o máximo de ${fmt(t.max)} e quanto se pode deixar de fazer`}>
+          <div class="table-wrap"><table class="t">
+            <thead><tr><th>Selo</th><th class="n">Limiar</th><th class="n">Pode deixar de fazer até</th></tr></thead>
+            <tbody>{g.selos.map((m) => (
+              <tr>
+                <td class="nowrap"><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: corSelo(m.selo.nome), marginRight: 8 }} />{m.selo.nome}
+                  <span class="sub">{m.selo.faixa ? 'acima de ' : ''}{num(m.selo.percentual_minimo)}%</span></td>
+                <td class="n num">{fmt(m.limiar)}</td>
+                <td class="n num"><b>{fmt(t.max - m.limiar)}</b></td>
+              </tr>
+            ))}</tbody>
+          </table></div>
+        </Cartao>
+        <Cartao flush titulo="Carga por unidade" sub="Pontos sob responsabilidade de cada unidade (as 8 maiores; todas na aba Unidades)">
+          <div class="table-wrap"><table class="t">
+            <thead><tr><th>Unidade</th><th class="n">Itens</th><th>Pontos</th></tr></thead>
+            <tbody>{g.unidades.filter((u) => u.chave).sort((a, b) => b.max - a.max).slice(0, 8).map((u) => (
+              <tr><td><b>{u.sigla}</b></td><td class="n num">{u.itens.length}</td>
+                <td style={{ minWidth: 160 }}><ProgressCell valor={u.max} max={t.max} /><span class="sub num">{fmt(u.max)} pts</span></td></tr>
+            ))}</tbody>
+          </table></div>
+        </Cartao>
+      </div>
+      <Cartao flush titulo="Apurações que terminam primeiro" direita={<Pontos n={prox.length} pts={prox.reduce((a, i) => a + i.max, 0)} rotulo={`pts em ${JANELA_DIAS} dias`} />}
+        sub="O que não for feito até o fim do período de apuração vira ponto perdido: comece por aqui.">
+        <TabelaItens itens={porPrazo} colunas={['apuracao', 'plano', 'stakeholders']} siglas={siglas} modo="planejamento" limite={15} />
+      </Cartao>
+    </>
+  );
+}
+
+// =====================================================================
+// Plano de ação do gestor: cobrar, negociar, decidir (medições)
 // =====================================================================
 function Acoes({ g, siglas, unidade, setUnidade }: { g: DadosGestao; siglas: Siglas; unidade: string; setUnidade: (u: string) => void }) {
   const its = unidade ? g.itens.filter((i) => (unidade === '-' ? !i.unidade : i.unidade === unidade)) : g.itens;
@@ -487,50 +676,90 @@ function Acoes({ g, siglas, unidade, setUnidade }: { g: DadosGestao; siglas: Sig
 }
 
 // =====================================================================
-// Unidades responsáveis
+// Unidades responsáveis e stakeholders
 // =====================================================================
-function LinhasAgregado({ lista, abrir, rotuloItens }: { lista: Agregado[]; abrir: (a: Agregado) => void; rotuloItens: string }) {
+const zeroFaint = (v: number, forte = true) => (v > 0 ? (forte ? <b>{fmt(v)}</b> : fmt(v)) : <span class="faint">0</span>);
+
+function LinhasAgregado({ lista, modo, abrir, aberta, rotuloItens }: {
+  lista: Agregado[]; modo: ModoGestao; abrir: (a: Agregado) => void; aberta?: string | null; rotuloItens: string;
+}) {
   return (
     <div class="table-wrap"><table class="t">
       <thead><tr>
-        <th>Unidade</th><th class="n">{rotuloItens}</th><th class="n">Máx.</th><th class="n">Atual</th><th class="n">Expectativa</th><th>Expectativa / máx.</th>
-        <th class="n">Débito</th><th class="n">Em jogo</th><th class="n">Perdidos</th><th class="n">Δ expectativa</th>
+        <th>Unidade</th><th class="n">{rotuloItens}</th><th class="n">Máx.</th>
+        {modo === 'medicoes' && <><th class="n">Atual</th><th class="n">Expectativa</th><th>Expectativa / máx.</th>
+          <th class="n">Débito</th><th class="n">Em jogo</th><th class="n">Perdidos</th><th class="n">Δ expectativa</th></>}
+        {modo === 'oficial' && <><th class="n">Nota oficial</th><th>Nota / máx.</th><th class="n">Não obtidos</th><th class="n">Itens com nota zero</th></>}
+        {modo === 'planejamento' && <><th class="n">Apuração em {JANELA_DIAS} dias</th><th class="n">Sem plano</th><th class="n">Sem stakeholder</th></>}
       </tr></thead>
       <tbody>{lista.map((a) => (
-        <tr class="click" onClick={() => abrir(a)}>
+        <tr class="click" onClick={() => abrir(a)} style={aberta === a.chave ? { background: 'var(--accent-soft)' } : undefined}>
           <td><b>{a.sigla}</b>{a.nome && <span class="sub">{a.nome}</span>}</td>
-          <td class="n num">{a.itens.length}{a.atuar > 0 && <span class="sub">{a.atuar} em Atuar</span>}</td>
+          <td class="n num">{a.itens.length}{modo === 'medicoes' && a.atuar > 0 && <span class="sub">{a.atuar} em Atuar</span>}</td>
           <td class="n num">{fmt(a.max)}</td>
-          <td class="n num">{fmt(a.atual)}</td>
-          <td class="n num">{fmt(a.expectativa)}</td>
-          <td style={{ minWidth: 130 }}><ProgressCell valor={a.expectativa} max={a.max} /></td>
-          <td class="n num">{a.debito > 0 ? <b>{fmt(a.debito)}</b> : <span class="faint">0</span>}</td>
-          <td class="n num">{a.vivo > 0 ? <b>{fmt(a.vivo)}</b> : <span class="faint">0</span>}</td>
-          <td class="n num">{a.perdido > 0 ? fmt(a.perdido) : <span class="faint">0</span>}</td>
-          <td class="n"><Delta v={a.variacaoExpectativa} /></td>
+          {modo === 'medicoes' && <>
+            <td class="n num">{fmt(a.atual)}</td>
+            <td class="n num">{fmt(a.expectativa)}</td>
+            <td style={{ minWidth: 130 }}><ProgressCell valor={a.expectativa} max={a.max} /></td>
+            <td class="n num">{zeroFaint(a.debito)}</td>
+            <td class="n num">{zeroFaint(a.vivo)}</td>
+            <td class="n num">{zeroFaint(a.perdido, false)}</td>
+            <td class="n"><Delta v={a.variacaoExpectativa} /></td>
+          </>}
+          {modo === 'oficial' && <>
+            <td class="n num">{fmt(a.atual)}</td>
+            <td style={{ minWidth: 130 }}><ProgressCell valor={a.atual} max={a.max} /></td>
+            <td class="n num">{zeroFaint(a.perdido)}</td>
+            <td class="n num">{zeroFaint(a.atuar, false)}</td>
+          </>}
+          {modo === 'planejamento' && <>
+            <td class="n num nowrap">{a.proximos ? <><b>{a.proximos}</b><span class="sub">{fmt(a.proximosPts)} pts</span></> : <span class="faint">0</span>}</td>
+            <td class="n num">{zeroFaint(a.semPlano, false)}</td>
+            <td class="n num">{zeroFaint(a.semStakeholder, false)}</td>
+          </>}
         </tr>
       ))}</tbody>
     </table></div>
   );
 }
 
-function Unidades({ g, abrir }: { g: DadosGestao; abrir: (unidade: string) => void }) {
-  const somaMax = g.unidades.reduce((a, u) => a + u.max, 0);
+/** Itens de uma unidade (responsável ou colaboradora), com as colunas do modo. */
+function ItensDaUnidade({ g, a, titulo, siglas, fechar }: { g: DadosGestao; a: Agregado; titulo: string; siglas: Siglas; fechar: () => void }) {
+  const itens = [...a.itens].sort(g.modo === 'oficial' ? (x, y) => y.perdido - x.perdido || y.max - x.max
+    : g.modo === 'planejamento' ? (x, y) => (x.periodoFim ?? '9').localeCompare(y.periodoFim ?? '9') || y.max - x.max
+    : (x, y) => y.debito + y.vivo - (x.debito + x.vivo) || y.max - x.max);
+  const colunas: Coluna[] = g.modo === 'oficial' ? ['perdido', 'apuracao'] : g.modo === 'planejamento' ? ['apuracao', 'plano', 'stakeholders'] : ['debito', 'vivo', 'delta'];
   return (
-    <Cartao flush titulo="Unidades responsáveis" sub="Ordenadas pelos pontos a buscar (débito + em jogo). Clique numa unidade para ver o plano de ação dela.">
-      <LinhasAgregado lista={g.unidades} abrir={(a) => abrir(a.chave)} rotuloItens="Itens" />
+    <div style={{ borderTop: '1px solid var(--border)' }}>
+      <div class="card-head" style={{ padding: '12px 16px 4px' }}><div><h3 style={{ fontSize: 14 }}>{titulo}</h3></div>
+        <button type="button" class="btn sm ghost" onClick={fechar}>Fechar</button></div>
+      <TabelaItens itens={itens} colunas={colunas} siglas={siglas} modo={g.modo} limite={15} />
+    </div>
+  );
+}
+
+function Unidades({ g, siglas, abrir }: { g: DadosGestao; siglas: Siglas; abrir: (unidade: string) => void }) {
+  const [aberta, setAberta] = useState<string | null>(null);
+  const somaMax = g.unidades.reduce((a, u) => a + u.max, 0);
+  const sel = g.unidades.find((u) => u.chave === aberta) ?? null;
+  const sub = g.modo === 'oficial' ? 'Ordenadas pelos pontos não obtidos na nota oficial. Clique para ver os itens.'
+    : g.modo === 'planejamento' ? `Ordenadas pelos pontos com apuração nos próximos ${JANELA_DIAS} dias. Clique para ver os itens.`
+    : 'Ordenadas pelos pontos a buscar (débito + em jogo). Clique numa unidade para ver o plano de ação dela.';
+  return (
+    <Cartao flush titulo="Unidades responsáveis" sub={sub}>
+      <LinhasAgregado lista={g.unidades} modo={g.modo} aberta={aberta} rotuloItens="Itens"
+        abrir={(a) => (g.modo === 'medicoes' ? abrir(a.chave) : setAberta(aberta === a.chave ? null : a.chave))} />
+      {sel && <ItensDaUnidade g={g} a={sel} titulo={`Itens de ${sel.sigla}`} siglas={siglas} fechar={() => setAberta(null)} />}
       {Math.abs(somaMax - g.total.max) > 0.01 && (
-        <p class="small muted" style={{ padding: '0 16px 12px' }}>
-          Somas simples por item ({fmt(somaMax)} pts no máximo); o total do tribunal ({fmt(g.total.max)}) aplica o teto de cada requisito.
+        <p class="small muted" style={{ padding: '8px 16px 12px', margin: 0 }}>
+          Somas simples por item ({fmt(somaMax)} pts no máximo); o total do tribunal ({fmt(g.total.max)}) aplica o teto de cada requisito
+          {g.modo === 'oficial' ? ' e inclui as notas publicadas só em conjunto' : ''}.
         </p>
       )}
     </Cartao>
   );
 }
 
-// =====================================================================
-// Stakeholders (unidades que colaboram com o critério)
-// =====================================================================
 function Stakeholders({ g, siglas }: { g: DadosGestao; siglas: Siglas }) {
   const [aberta, setAberta] = useState<string | null>(null);
   const semStk = g.itens.filter((i) => i.enfrentamento !== 'monitorar' && !i.stakeholders.length).sort((a, b) => b.vivo - a.vivo || b.max - a.max);
@@ -539,41 +768,55 @@ function Stakeholders({ g, siglas }: { g: DadosGestao; siglas: Siglas }) {
     <>
       <Cartao flush titulo="Stakeholders" sub="Unidades que colaboram com os critérios (cadastradas na página de cada critério). Um item conta para todas as suas unidades colaboradoras. Clique para ver os itens.">
         {g.stakeholders.length
-          ? <LinhasAgregado lista={g.stakeholders} abrir={(a) => setAberta(aberta === a.chave ? null : a.chave)} rotuloItens="Itens em que colabora" />
-          : <Empty icone="usuarios">Nenhum stakeholder cadastrado neste certame.</Empty>}
-        {sel && (
-          <div style={{ borderTop: '1px solid var(--border)' }}>
-            <div class="card-head" style={{ padding: '12px 16px 4px' }}><div><h3 style={{ fontSize: 14 }}>Itens em que {sel.sigla} colabora</h3></div>
-              <button type="button" class="btn sm ghost" onClick={() => setAberta(null)}>Fechar</button></div>
-            <TabelaItens itens={[...sel.itens].sort((a, b) => b.debito + b.vivo - (a.debito + a.vivo) || b.max - a.max)} colunas={['debito', 'vivo', 'delta']} siglas={siglas} limite={15} />
-          </div>
-        )}
+          ? <LinhasAgregado lista={g.stakeholders} modo={g.modo} aberta={aberta} abrir={(a) => setAberta(aberta === a.chave ? null : a.chave)} rotuloItens="Itens em que colabora" />
+          : <Empty icone="usuarios">Nenhum stakeholder cadastrado neste certame. Cadastre as unidades colaboradoras na página de cada critério.</Empty>}
+        {sel && <ItensDaUnidade g={g} a={sel} titulo={`Itens em que ${sel.sigla} colabora`} siglas={siglas} fechar={() => setAberta(null)} />}
       </Cartao>
-      <Cartao flush titulo="Fomentar e Atuar sem stakeholder" direita={<Pontos n={semStk.length} pts={semStk.reduce((a, i) => a + i.vivo, 0)} rotulo="pts em jogo" />}
-        sub="Itens que precisam de ajuda para subir a expectativa e não têm unidade colaboradora cadastrada.">
-        <TabelaItens itens={semStk} colunas={['vivo', 'apuracao']} siglas={siglas} limite={10} vazio="Todos os itens a fomentar ou atuar têm stakeholder." />
-      </Cartao>
+      {g.modo === 'medicoes' && (
+        <Cartao flush titulo="Fomentar e Atuar sem stakeholder" direita={<Pontos n={semStk.length} pts={semStk.reduce((a, i) => a + i.vivo, 0)} rotulo="pts em jogo" />}
+          sub="Itens que precisam de ajuda para subir a expectativa e não têm unidade colaboradora cadastrada.">
+          <TabelaItens itens={semStk} colunas={['vivo', 'apuracao']} siglas={siglas} limite={10} vazio="Todos os itens a fomentar ou atuar têm stakeholder." />
+        </Cartao>
+      )}
     </>
   );
 }
 
 // =====================================================================
-// Alertas e qualidade dos dados
+// Alertas (medições) e lacunas (oficial e planejamento)
 // =====================================================================
+type Lacuna = { titulo: string; dica: string; itens: ItemGestao[] };
+
+function ListaLacunas({ dados }: { dados: Lacuna[] }) {
+  const MAX = 6;
+  const com = dados.filter((d) => d.itens.length);
+  return (
+    <Cartao titulo="Qualidade dos dados" sub={com.length ? 'Lacunas que distorcem os números desta página; clique para abrir o critério.' : 'Nenhuma lacuna encontrada.'}>
+      {com.length > 0 && (
+        <ul class="pendencias" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+          {com.map((d) => (
+            <li key={d.titulo}>
+              <span class="badge">{d.itens.length}</span>
+              <span><b>{d.titulo}</b> <span class="small muted">· {d.dica}</span><br />
+                <span class="small">
+                  {d.itens.slice(0, MAX).map((i, k) => <>{k > 0 && ', '}<a href={'/criterios/' + i.id}>{rotuloCriterio(i.r.criterio)}</a></>)}
+                  {d.itens.length > MAX && <span class="muted"> e mais {d.itens.length - MAX}</span>}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Cartao>
+  );
+}
+
 function Alertas({ g, siglas }: { g: DadosGestao; siglas: Siglas }) {
   const n = g.periodos.length;
   const comparacao = n > 1 ? `Comparação entre ${dataBR(g.periodos[n - 2])} e ${dataBR(g.periodos[n - 1])}.` : 'É preciso ter duas medições para comparar.';
   const quedaExp = g.itens.filter((i) => (i.variacaoExpectativa ?? 0) < 0).sort((a, b) => (a.variacaoExpectativa ?? 0) - (b.variacaoExpectativa ?? 0));
   const quedaAtual = g.itens.filter((i) => (i.variacaoAtual ?? 0) < 0).sort((a, b) => (a.variacaoAtual ?? 0) - (b.variacaoAtual ?? 0));
   const perdidos = g.itens.filter((i) => i.perdido > 0).sort((a, b) => b.perdido - a.perdido);
-  const dados: { titulo: string; dica: string; itens: ItemGestao[] }[] = [
-    { titulo: 'Sem unidade responsável', dica: 'ninguém responde pelo item', itens: g.itens.filter((i) => !i.unidade) },
-    { titulo: 'Sem expectativa informada', dica: 'a expectativa conta como a pontuação atual', itens: g.itens.filter((i) => i.semExpectativaInformada) },
-    { titulo: 'Sem registro na última medição', dica: n ? `nada informado em ${dataBR(g.periodos[n - 1])}` : '', itens: g.itens.filter((i) => i.semRegistroNoUltimo) },
-    { titulo: 'Fomentar ou Atuar sem plano de ação', dica: 'há pontos a buscar e nenhum plano registrado', itens: g.itens.filter((i) => i.enfrentamento !== 'monitorar' && i.plano === false) },
-    { titulo: 'Pontuação ou expectativa acima do máximo', dica: 'conferir o máximo do item ou o valor informado', itens: g.itens.filter((i) => i.acimaDoMaximo) },
-  ].filter((d) => d.itens.length);
-  const MAX = 6;
   return (
     <>
       <Cartao flush titulo="Expectativa caiu na última medição" direita={<Pontos n={quedaExp.length} pts={quedaExp.reduce((a, i) => a - (i.variacaoExpectativa ?? 0), 0)} rotulo="pts a menos" />}
@@ -588,23 +831,44 @@ function Alertas({ g, siglas }: { g: DadosGestao; siglas: Siglas }) {
         sub="Período de apuração encerrado com expectativa abaixo do máximo. Úteis para a análise do ciclo e para o próximo certame.">
         <TabelaItens itens={perdidos} colunas={['perdido', 'apuracao']} siglas={siglas} limite={10} vazio="Nenhum ponto perdido até agora." />
       </Cartao>
-      <Cartao titulo="Qualidade dos dados" sub={dados.length ? 'Lacunas que distorcem os números desta página; clique para abrir o critério.' : 'Nenhuma lacuna encontrada.'}>
-        {dados.length > 0 && (
-          <ul class="pendencias" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {dados.map((d) => (
-              <li key={d.titulo}>
-                <span class="badge">{d.itens.length}</span>
-                <span><b>{d.titulo}</b> <span class="small muted">· {d.dica}</span><br />
-                  <span class="small">
-                    {d.itens.slice(0, MAX).map((i, k) => <>{k > 0 && ', '}<a href={'/criterios/' + i.id}>{rotuloCriterio(i.r.criterio)}</a></>)}
-                    {d.itens.length > MAX && <span class="muted"> e mais {d.itens.length - MAX}</span>}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Cartao>
+      <ListaLacunas dados={[
+        { titulo: 'Sem unidade responsável', dica: 'ninguém responde pelo item', itens: g.itens.filter((i) => !i.unidade) },
+        { titulo: 'Sem expectativa informada', dica: 'a expectativa conta como a pontuação atual', itens: g.itens.filter((i) => i.semExpectativaInformada) },
+        { titulo: 'Sem registro na última medição', dica: n ? `nada informado em ${dataBR(g.periodos[n - 1])}` : '', itens: g.itens.filter((i) => i.semRegistroNoUltimo) },
+        { titulo: 'Fomentar ou Atuar sem plano de ação', dica: 'há pontos a buscar e nenhum plano registrado', itens: g.itens.filter((i) => i.enfrentamento !== 'monitorar' && i.plano === false) },
+        { titulo: 'Pontuação ou expectativa acima do máximo', dica: 'conferir o máximo do item ou o valor informado', itens: g.itens.filter((i) => i.acimaDoMaximo) },
+      ]} />
+    </>
+  );
+}
+
+function Lacunas({ g, siglas }: { g: DadosGestao; siglas: Siglas }) {
+  if (g.modo === 'oficial') {
+    const perdidos = g.itens.filter((i) => i.perdido > 0).sort((a, b) => b.perdido - a.perdido);
+    return (
+      <>
+        <Cartao flush titulo="Pontos não obtidos na nota oficial" direita={<Pontos n={perdidos.length} pts={perdidos.reduce((a, i) => a + i.perdido, 0)} rotulo="pts" />}
+          sub="Itens com nota própria abaixo do máximo, do maior para o menor: a lista de partida para o próximo certame.">
+          <TabelaItens itens={perdidos} colunas={['perdido', 'apuracao']} siglas={siglas} modo="oficial" vazio="Nenhum ponto perdido." />
+        </Cartao>
+        <ListaLacunas dados={[{ titulo: 'Sem unidade responsável', dica: 'ninguém respondia pelo item', itens: g.itens.filter((i) => !i.unidade) }]} />
+      </>
+    );
+  }
+  const encerrados = g.itens.filter((i) => i.encerrado && i.perdido > 0);
+  return (
+    <>
+      {encerrados.length > 0 && (
+        <Cartao flush titulo="Apuração já encerrada sem expectativa" direita={<Pontos n={encerrados.length} pts={encerrados.reduce((a, i) => a + i.perdido, 0)} rotulo="pts" />}
+          sub="Período de apuração terminou e nenhuma expectativa foi registrada: confirme se os pontos foram mesmo perdidos.">
+          <TabelaItens itens={encerrados} colunas={['apuracao', 'plano']} siglas={siglas} modo="planejamento" />
+        </Cartao>
+      )}
+      <ListaLacunas dados={[
+        { titulo: 'Sem unidade responsável', dica: 'defina na lista de critérios', itens: g.itens.filter((i) => !i.unidade) },
+        { titulo: 'Sem plano de ação', dica: 'a unidade registra na página do critério', itens: g.itens.filter((i) => i.plano === false) },
+        { titulo: 'Sem stakeholder', dica: 'cadastre as unidades colaboradoras na página do critério', itens: g.itens.filter((i) => !i.stakeholders.length) },
+      ]} />
     </>
   );
 }

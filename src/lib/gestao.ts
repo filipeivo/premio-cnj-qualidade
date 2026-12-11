@@ -10,9 +10,16 @@
  * - Período de apuração encerrado (periodo_fim anterior à data de referência = última medição): o que está sem expectativa
  *   já foi perdido.
  *   Teto alcançável = máximo − perdidos (com o teto de cada requisito, como no total do painel).
+ *
+ * Três modos, conforme os dados do certame:
+ * - medicoes: há medições do período (ou mensais) — tudo acima, pela última medição;
+ * - oficial: leitura do resultado oficial do CNJ (certame encerrado): nota = atual = expectativa e o que faltou está perdido;
+ *   itens com nota publicada só em conjunto ficam fora das listas por item (entram no total);
+ * - planejamento: certame sem medição ainda — carga por unidade, prazos de apuração e lacunas para começar o ciclo.
  */
 import type { Criterio, Requisito, Selo } from './types';
 import { percentual, seloPara, type Resultado, type ResultadoCriterio } from './score';
+import { diasEntre } from './format';
 
 export interface RegistroPeriodo { criterio_id: string; data: string; pontuacao: number | null; expectativa_final: number | null }
 export interface VinculoStakeholder { criterio_id: string; unidade_id: string }
@@ -21,6 +28,9 @@ export interface UnidadeRef { id: string; sigla: string; nome: string }
 
 export type Enfrentamento = 'monitorar' | 'fomentar' | 'atuar';
 export type SituacaoExp = 'alcancada' | 'debito' | 'zerada';
+export type ModoGestao = 'medicoes' | 'oficial' | 'planejamento';
+/** Janela, em dias a partir da data de referência, dos prazos de apuração "próximos". */
+export const JANELA_DIAS = 90;
 
 export const ENFRENTAMENTO: Record<Enfrentamento, { nome: string; regra: string }> = {
   monitorar: { nome: 'Monitorar', regra: 'expectativa igual ao máximo' },
@@ -44,6 +54,7 @@ export interface ItemGestao {
   enfrentamento: Enfrentamento;
   situacao: SituacaoExp;
   periodoFim: string | null;
+  diasParaFim: number | null;    // dias da data de referência até o fim da apuração (negativo = já terminou)
   encerrado: boolean;
   perdido: number;
   vivo: number;
@@ -77,10 +88,15 @@ export interface Agregado {
   debito: number; semExpectativa: number; perdido: number; vivo: number;
   variacaoExpectativa: number;
   emDebito: number;            // itens em débito
-  atuar: number;               // itens em Atuar
+  atuar: number;               // itens em Atuar (expectativa ou nota zero)
+  semPlano: number;            // itens sem plano de ação registrado
+  semStakeholder: number;      // itens sem unidade colaboradora
+  proximos: number;            // itens cuja apuração termina na janela (JANELA_DIAS)
+  proximosPts: number;
 }
 
 export interface Gestao {
+  modo: ModoGestao;
   dataRef: string;
   periodos: string[];          // datas das medições (do período; sem elas, as competências mensais)
   fonteJornada: 'periodo' | 'mensal' | 'nenhuma';
@@ -94,6 +110,7 @@ export interface Gestao {
   matriz: Record<Enfrentamento, Record<SituacaoExp, { itens: number; pontos: number }>>;
   unidades: Agregado[];
   stakeholders: Agregado[];
+  conjunto: { linhas: number; max: number; pontos: number };   // resultado oficial publicado só em conjunto
   leitura: string[];
 }
 
@@ -123,7 +140,8 @@ function valoresAte(regs: RegistroPeriodo[], data: string): { pontuacao: number;
 }
 
 export interface EntradaGestao {
-  res: Resultado;                        // calcular() sobre as medições (sem o resultado oficial)
+  res: Resultado;                        // calcular() sobre as medições (sem o resultado oficial) ou, com `oficial`, sobre ele
+  oficial?: boolean;                     // leitura do resultado oficial do CNJ (res.final)
   requisitos: Requisito[];
   periodos: RegistroPeriodo[];           // medições do período (quinzenais); vazio = usa as mensais do painel
   stakeholders: VinculoStakeholder[];
@@ -134,8 +152,9 @@ export interface EntradaGestao {
 
 export function calcularGestao(e: EntradaGestao): Gestao {
   const { res } = e;
+  const oficial = !!e.oficial && res.final;
   const reqs = new Map(e.requisitos.map((r) => [r.id, r]));
-  const base = res.criterios.filter((r) => !r.foraDaBase && r.max > 0);
+  const base = res.criterios.filter((r) => !r.foraDaBase && r.max > 0 && !(oficial && r.oficial?.conjunto));
   const ids = new Set(base.map((r) => r.criterio.id));
   const grupo = (c: Criterio) => c.requisito_id ?? c.id;
   const teto = (g: string) => reqs.get(g)?.teto ?? null;
@@ -143,10 +162,10 @@ export function calcularGestao(e: EntradaGestao): Gestao {
   // registros por item: os da medição do período (quinzenais); o item sem nenhum deles usa as medições mensais do painel
   // (ex.: gravadas direto pelo gestor), para a jornada fechar com o total do painel
   const regsPor = new Map<string, RegistroPeriodo[]>();
-  const doPeriodo = e.periodos.filter((p) => ids.has(p.criterio_id));
+  const doPeriodo = oficial ? [] : e.periodos.filter((p) => ids.has(p.criterio_id));
   for (const p of doPeriodo) { const l = regsPor.get(p.criterio_id) ?? []; l.push({ ...p, data: p.data.slice(0, 10) }); regsPor.set(p.criterio_id, l); }
   for (const r of base) {
-    if (regsPor.has(r.criterio.id) || !r.medicoes.length) continue;
+    if (oficial || regsPor.has(r.criterio.id) || !r.medicoes.length) continue;
     regsPor.set(r.criterio.id, r.medicoes.map((m) => ({ criterio_id: r.criterio.id, data: m.competencia.slice(0, 10), pontuacao: m.pontuacao, expectativa_final: m.expectativa_final })));
   }
   for (const l of regsPor.values()) l.sort((a, b) => a.data.localeCompare(b.data));
@@ -157,9 +176,11 @@ export function calcularGestao(e: EntradaGestao): Gestao {
   const ultimo = periodos[periodos.length - 1] ?? null;
   const anterior = periodos.length > 1 ? periodos[periodos.length - 2] : null;
 
+  const modo: ModoGestao = oficial ? 'oficial' : fonte === 'nenhuma' ? 'planejamento' : 'medicoes';
   // data de referência: a última medição (todos os números da página são dessa medição); sem medição, hoje
   const dataRef = ultimo ?? e.hoje;
-  const encerradoEm = (c: Criterio, d: string) => !!c.periodo_fim && c.periodo_fim < d;
+  // resultado oficial: o certame acabou, todo período de apuração está encerrado
+  const encerradoEm = (c: Criterio, d: string) => oficial || (!!c.periodo_fim && c.periodo_fim < d);
 
   const stk = new Map<string, string[]>();
   for (const s of e.stakeholders) if (ids.has(s.criterio_id)) { const l = stk.get(s.criterio_id) ?? []; l.push(s.unidade_id); stk.set(s.criterio_id, l); }
@@ -180,6 +201,7 @@ export function calcularGestao(e: EntradaGestao): Gestao {
       enfrentamento: expectativa <= 0 ? 'atuar' : expectativa >= max ? 'monitorar' : 'fomentar',
       situacao: expectativa <= 0 ? 'zerada' : atual < expectativa ? 'debito' : 'alcancada',
       periodoFim: r.criterio.periodo_fim ?? null,
+      diasParaFim: r.criterio.periodo_fim ? diasEntre(dataRef, r.criterio.periodo_fim) : null,
       encerrado,
       perdido: encerrado ? semExpectativa : 0,
       vivo: encerrado ? 0 : semExpectativa,
@@ -197,11 +219,13 @@ export function calcularGestao(e: EntradaGestao): Gestao {
 
   const somaItens = (v: (i: ItemGestao) => number) => somaComTeto(itens, (i) => grupo(i.r.criterio), teto, v);
   const tetoTotal = somaItens((i) => (i.encerrado ? Math.min(i.expectativa, i.max) : i.max));
+  // resultado oficial: o teto é a própria nota (com penalidades, pontos extras e as notas publicadas em conjunto)
+  const tetoGeral = oficial ? arred(res.total.atual) : tetoTotal;
   const total = {
     max: arred(res.total.max), atual: arred(res.total.atual), expectativa: arred(res.total.expectativa),
-    teto: tetoTotal,
-    perdido: pos(res.total.max - tetoTotal),
-    vivo: pos(tetoTotal - res.total.expectativa),
+    teto: tetoGeral,
+    perdido: pos(res.total.max - tetoGeral),
+    vivo: pos(tetoGeral - res.total.expectativa),
     debito: pos(res.total.expectativa - res.total.atual),
     semExpectativa: pos(res.total.max - res.total.expectativa),
   };
@@ -231,8 +255,9 @@ export function calcularGestao(e: EntradaGestao): Gestao {
       alcancavel: s.faixa ? total.teto > limiar : total.teto >= limiar,
     };
   });
-  const seloAtual = seloPara(res.selos, percentual(total.atual, total.max));
-  const seloProjetado = seloPara(res.selos, percentual(total.expectativa, total.max));
+  // resultado oficial: o selo concedido (colocação, limiar e piso), como no painel
+  const seloAtual = oficial ? res.seloAtual : seloPara(res.selos, percentual(total.atual, total.max));
+  const seloProjetado = oficial ? res.seloAtual : seloPara(res.selos, percentual(total.expectativa, total.max));
 
   const vazio = () => ({ itens: 0, pontos: 0 });
   const matriz = {
@@ -247,6 +272,7 @@ export function calcularGestao(e: EntradaGestao): Gestao {
   }
 
   const unidadesPor = new Map(e.unidades.map((u) => [u.id, u]));
+  const proximo = (i: ItemGestao) => !i.encerrado && i.diasParaFim != null && i.diasParaFim <= JANELA_DIAS;
   const agregar = (chave: string, its: ItemGestao[]): Agregado => {
     const u = unidadesPor.get(chave);
     const s = (v: (i: ItemGestao) => number) => arred(its.reduce((t, i) => t + v(i), 0));
@@ -257,6 +283,10 @@ export function calcularGestao(e: EntradaGestao): Gestao {
       variacaoExpectativa: s((i) => i.variacaoExpectativa ?? 0),
       emDebito: its.filter((i) => i.situacao === 'debito').length,
       atuar: its.filter((i) => i.enfrentamento === 'atuar').length,
+      semPlano: its.filter((i) => i.plano === false).length,
+      semStakeholder: its.filter((i) => !i.stakeholders.length).length,
+      proximos: its.filter(proximo).length,
+      proximosPts: s((i) => (proximo(i) ? i.max : 0)),
     };
   };
   const porChave = (f: (i: ItemGestao) => string[]) => {
@@ -264,13 +294,23 @@ export function calcularGestao(e: EntradaGestao): Gestao {
     for (const i of itens) for (const k of f(i)) { const l = m.get(k) ?? []; l.push(i); m.set(k, l); }
     return [...m].map(([k, its]) => agregar(k, its));
   };
-  const ordem = (a: Agregado, b: Agregado) => (b.debito + b.vivo) - (a.debito + a.vivo) || b.max - a.max || a.sigla.localeCompare(b.sigla, 'pt-BR');
+  // ordem: pontos a buscar (medições), pontos perdidos (oficial) ou carga (planejamento)
+  const peso = (a: Agregado) => (modo === 'oficial' ? a.perdido : modo === 'planejamento' ? a.proximosPts * 1000 + a.max : a.debito + a.vivo);
+  const ordem = (a: Agregado, b: Agregado) => peso(b) - peso(a) || b.max - a.max || a.sigla.localeCompare(b.sigla, 'pt-BR');
   const unidades = porChave((i) => [i.unidade ?? '']).sort(ordem);
   const stakeholders = porChave((i) => i.stakeholders).sort(ordem);
 
+  const linhasConj = new Map<string, { max: number; pontos: number }>();
+  if (oficial) for (const r of res.criterios) if (r.oficial?.conjunto && !r.foraDaBase) linhasConj.set(r.oficial.linhaId, { max: r.oficial.linhaMaximo, pontos: r.oficial.linhaPontuacao });
+  const conjunto = {
+    linhas: linhasConj.size,
+    max: arred([...linhasConj.values()].reduce((a, l) => a + l.max, 0)),
+    pontos: arred([...linhasConj.values()].reduce((a, l) => a + l.pontos, 0)),
+  };
+
   const g: Gestao = {
-    dataRef, periodos, fonteJornada: fonte, itens, total, variacaoTotal, selos, seloAtual, seloProjetado, jornada, matriz,
-    unidades, stakeholders, leitura: [],
+    modo, dataRef, periodos, fonteJornada: fonte, itens, total, variacaoTotal, selos, seloAtual, seloProjetado, jornada, matriz,
+    unidades, stakeholders, conjunto, leitura: [],
   };
   g.leitura = leituraDoGestor(g);
   return g;
@@ -281,12 +321,11 @@ const listaSiglas = (as: Agregado[]) => as.map((a) => `${a.sigla} (${fmt(a.debit
 
 /** Frases curtas com o que o gestor precisa decidir: selo garantido, o que recuperar e o que perseguir. */
 export function leituraDoGestor(g: Gestao): string[] {
-  const out: string[] = [];
   const { total } = g;
-  if (!total.max) return out;
-  if (!g.itens.some((i) => i.r.medicoes.length) && g.fonteJornada === 'nenhuma') {
-    return ['Ainda não há medições neste certame: a leitura aparece a partir da primeira medição do período.'];
-  }
+  if (!total.max) return [];
+  if (g.modo === 'oficial') return leituraOficial(g);
+  if (g.modo === 'planejamento') return leituraPlanejamento(g);
+  const out: string[] = [];
   const nomeSelo = (s: Selo | null) => (s ? `selo ${s.nome}` : 'sem selo');
   const proj = g.selos.find((m) => m.selo.id === g.seloProjetado?.id) ?? null;
   out.push(`Hoje: ${fmt(total.atual)} pontos (${nomeSelo(g.seloAtual)}). Expectativa: ${fmt(total.expectativa)} pontos (${nomeSelo(g.seloProjetado)}`
@@ -315,5 +354,51 @@ export function leituraDoGestor(g: Gestao): string[] {
   if (quedas.length) {
     out.push(`A expectativa caiu na última medição em ${quedas.map((u) => `${u.sigla} (${fmt(u.variacaoExpectativa)})`).join(', ')}.`);
   }
+  return out;
+}
+
+const nItens = (n: number) => `${n} ${n === 1 ? 'item' : 'itens'}`;
+const pctFmt = (v: number) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+
+/** Resultado oficial: o selo, quanto faltou para o próximo e onde se perderam os pontos. */
+function leituraOficial(g: Gestao): string[] {
+  const { total } = g;
+  const out = [`Resultado oficial: ${fmt(total.atual)} de ${fmt(total.max)} pontos (${pctFmt(percentual(total.atual, total.max))}), `
+    + (g.seloAtual ? `selo ${g.seloAtual.nome}.` : 'sem selo.')];
+  const acima = [...g.selos].reverse().find((m) => m.faltaAtual > 0);
+  if (acima) out.push(`Faltaram ${fmt(acima.faltaAtual)} pontos para o limiar do ${acima.selo.nome} (${fmt(acima.limiar)}).`);
+  const perdas = g.unidades.filter((u) => u.perdido > 0).slice(0, 3);
+  if (total.perdido > 0) {
+    out.push(`${fmt(total.perdido)} pontos não obtidos` + (perdas.length ? `; as maiores perdas por unidade: ${perdas.map((u) => `${u.sigla} (${fmt(u.perdido)})`).join(', ')}.` : '.'));
+  }
+  const zero = g.itens.filter((i) => i.enfrentamento === 'atuar'), parcial = g.itens.filter((i) => i.enfrentamento === 'fomentar');
+  out.push(`Por item: ${nItens(zero.length)} com nota zero (${fmt(zero.reduce((a, i) => a + i.max, 0))} pontos) e ${nItens(parcial.length)} com nota parcial `
+    + `(${fmt(parcial.reduce((a, i) => a + i.semExpectativa, 0))} pontos não obtidos): ponto de partida para o planejamento do próximo certame.`);
+  if (g.conjunto.linhas) out.push(`${g.conjunto.linhas} nota(s) publicada(s) só em conjunto (${fmt(g.conjunto.pontos)} de ${fmt(g.conjunto.max)} pontos) entram no total, mas não nas listas por item.`);
+  return out;
+}
+
+/** Início do ciclo (sem medição): limiares, prazos que vencem primeiro, carga por unidade e lacunas. */
+function leituraPlanejamento(g: Gestao): string[] {
+  const { total } = g;
+  const out = ['Ainda não há medições neste certame: esta é a visão de planejamento do ciclo.'];
+  if (g.selos.length) {
+    out.push(`Máximo de ${fmt(total.max)} pontos. Limiares: ${g.selos.map((m) => `${m.selo.nome} ${fmt(m.limiar)} (pode deixar de fazer até ${fmt(total.max - m.limiar)})`).join(' · ')}.`);
+  }
+  const prox = g.itens.filter((i) => !i.encerrado && i.diasParaFim != null && i.diasParaFim <= JANELA_DIAS);
+  if (prox.length) {
+    const ate = prox.reduce((a, i) => (i.periodoFim! > a ? i.periodoFim! : a), '');
+    out.push(`${nItens(prox.length)} (${fmt(prox.reduce((a, i) => a + i.max, 0))} pontos) ${prox.length === 1 ? 'encerra' : 'encerram'} a apuração até ${ate.split('-').reverse().join('/')}: `
+      + 'definir plano e expectativa já, porque o que não for feito nesse prazo vira ponto perdido.');
+  }
+  const perd = g.itens.filter((i) => i.encerrado && i.perdido > 0);
+  if (perd.length) out.push(`${nItens(perd.length)} já ${perd.length === 1 ? 'encerrou' : 'encerraram'} a apuração sem expectativa registrada (${fmt(perd.reduce((a, i) => a + i.perdido, 0))} pontos).`);
+  const carga = g.unidades.filter((u) => u.chave).sort((a, b) => b.max - a.max).slice(0, 3);
+  if (carga.length) out.push(`Maior carga: ${carga.map((u) => `${u.sigla} (${fmt(u.max)} pontos em ${nItens(u.itens.length)})`).join(', ')}.`);
+  const semUnidade = g.itens.filter((i) => !i.unidade).length;
+  const semPlano = g.itens.filter((i) => i.plano === false).length;
+  const semStk = g.itens.filter((i) => !i.stakeholders.length).length;
+  const lacunas = [semUnidade && `${semUnidade} sem unidade responsável`, semPlano && `${semPlano} sem plano de ação`, semStk && `${semStk} sem stakeholder`].filter(Boolean);
+  if (lacunas.length) out.push(`Lacunas: ${lacunas.join(', ')} (de ${g.itens.length} itens).`);
   return out;
 }
