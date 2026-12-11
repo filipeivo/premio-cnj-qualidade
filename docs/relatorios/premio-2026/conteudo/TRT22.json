@@ -1,0 +1,295 @@
+{
+ "tribunal": "TRT22",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "64,38%",
+   "exigido": "≥ 79,07%",
+   "margem": "14,69 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "68,43%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "1,57 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 5,
+   "apurado": "86,2%",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "3,8 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.I",
+   "item": null,
+   "rotulo": "IPC-Jus",
+   "perda": 40,
+   "apurado": "86,47%",
+   "exigido": "≥ 90% (+20) · 100% (90 pts)",
+   "margem": "3,53 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20,
+    "Diamante": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "a",
+   "rotulo": "Conciliação no 1º grau",
+   "perda": 10,
+   "apurado": "30,2%",
+   "exigido": "≥ 38%",
+   "margem": "7,8 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   },
+   "p2027": 15
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m3",
+   "rotulo": "Meta Nacional 3 – conciliação",
+   "perda": 20,
+   "apurado": "78,01%",
+   "exigido": "≥ 100%",
+   "margem": "21,99 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 10,
+   "apurado": "61,11%",
+   "exigido": "> 65% (+5) · > 80% (30 pts)",
+   "margem": "3,90 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 5
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "Quatro dos cinco itens foram atendidos: servidores(as) no 1º grau (80,06%, contra o parâmetro de 79,07% de casos novos), apoio indireto (24,58% dos servidores(as) e 23,63% dos valores de FC/CJ, contra o teto de 30%) e orçamento não vinculado (80% no 1º grau). A perda está nos valores de FC/CJ: 64,38% no 1º grau, 14,69 p.p. abaixo do parâmetro. Em 2025 (25/85), servidores(as) (58,54%), funções comissionadas (54,95%) e cargos em comissão (40,13%), então avaliados em separado, ficaram abaixo do parâmetro de 76,78%. Nenhum dos 9 pares obteve a nota máxima (média de 53%), mas as margens dos itens de servidores(as) e de orçamento são inferiores a 1 p.p. (0,99 e 0,93 p.p.): 35 pontos em risco.",
+   "acao": "Plano plurianual de redistribuição dos valores de FC/CJ para o 1º grau (Res. CNJ 219/2016), com metas anuais: o item é tudo ou nada. Em 2027 o parâmetro passa a usar a menor média trienal entre 2022–2024, 2023–2025 e 2024–2026, com data-base de 30/6/2027: simular o novo parâmetro no 1º trimestre e avaliar cada movimentação de pessoal e de orçamento contra ele."
+  },
+  "2026.GOV.09.III": {
+   "diag": "O IDS de 2025 foi de 68,43%, na faixa de 60% a 69,99% (20 pontos), 1,57 p.p. abaixo da faixa de 70%, que vale 30. No Prêmio 2025, o IDS de 2024 (76,3%) havia rendido 40 pontos: a queda custou 20 pontos, sob as mesmas faixas. A dificuldade é comum ao grupo: a média dos pares no requisito é de 40%, igual à do TRT22, e nenhum obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS de ano-base 2026, que se encerra: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência ou a falta de envio de informação exigida implica perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 75% ou mais, patamar já alcançado com o IDS de 2024."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 86,2% (59% em 2025), na faixa de 70% a 89,9% (15 pontos), a 3,8 p.p. da nota máxima (90%). Pontuaram, entre outros, a representatividade na magistratura como um todo (19,4% de magistrados(as) negros(as)) e no quadro de servidores(as) (56,6%, acima do parâmetro de 0,564) e os eventos de sensibilização (3). Não pontuaram a proporção de juízes(as) negros(as) (14,3%, abaixo do parâmetro de inclusão de 0,37) e a alínea a do art. 2º, IV, ligada aos cargos de chefia: 51,39% de servidores(as) negros(as), contra o parâmetro de 56,4%. Nenhum dos 9 pares obteve a nota máxima (média de 61%).",
+   "acao": "Ampliar a presença de servidores(as) negros(as) em cargos de chefia nas próximas designações, com os dados do MPM atualizados; o Iper do Prêmio 2027 será calculado em 2027. A proporção de juízes(as) negros(as) depende do ingresso na magistratura e é horizonte de longo prazo."
+  },
+  "2026.PRO.10.I": {
+   "diag": "O IPC-Jus subiu de 77,95% (2025) para 86,47% e passou da faixa de 30 para a de 50 pontos. A faixa seguinte (90%), que vale 70 pontos, está a 3,53 p.p.; os 90 pontos exigem 100%. O índice compara a produtividade relativa dos tribunais do segmento, com dados do Justiça em Números; nenhum dos 9 pares obteve a nota máxima (média de 49%).",
+   "acao": "O Prêmio 2027 usa o Justiça em Números de ano-base 2026, que se encerra: o resultado está praticamente definido. Para 2028, decompor o IPC-Jus por grau e unidade e atuar nas unidades com menor produtividade relativa, com alvo de 90%."
+  },
+  "2026.PRO.10.III": {
+   "diag": "Dois dos três indicadores foram atendidos: 2º grau e execução e cumprimento de sentença, ambos abaixo do mínimo em 2025 (2,4%, contra 2,5%, e 9,9%, contra 13%). A perda está no 1º grau: 30,2% de acordos, contra o mínimo de 38% do segmento (28,9% em 2025, então contra 39%); o indicador de 2026 inclui as reclamações pré-processuais. Três dos 9 pares obtiveram a nota máxima.",
+   "acao": "Em 2027 o indicador do 1º grau passa a valer 15 pontos, com período de 1º/7/2026 a 30/6/2027. Metas de acordos por vara, semanas de conciliação no 1º grau e atenção às reclamações pré-processuais, que entram no indicador, com medição mensal pelo DataJud contra o mínimo do segmento."
+  },
+  "2026.PRO.10.IV": {
+   "diag": "Cinco das seis Metas Nacionais aplicáveis foram cumpridas, com destaque para a Meta 5 (118,22%) e a Meta 2 (106,34%). A Meta 3 (estimular a conciliação) ficou em 78,01%, abaixo de 2025 (80,22%), e repete a única perda do requisito na edição anterior. Sete dos 9 pares obtiveram a nota máxima: é o requisito em que o TRT22 mais se distancia do grupo (77,8% contra 95%).",
+   "acao": "O Prêmio 2027 usa as Metas Nacionais de 2026, aferidas até 31/12/2026: acompanhar a Meta 3 até o fim do ano. Em 2027 o requisito passa a 80 pontos (sai a Meta 10) e a Meta 3 continua valendo 20: plano de conciliação para as Metas de 2027, articulado com o indicador de conciliação do 1º grau, já que os dois medem a conciliação."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 2º grau, nota máxima (mais de 80% das unidades com IAD adequado, contra 12,5% em 2025). No 1º grau, 61,11% das unidades (68,75% em 2025), na faixa de 20 pontos, 3,90 p.p. abaixo da faixa seguinte (acima de 65%), mesmo com a regra de 2026 mais favorável: passou a contar também a unidade com IAD de 90% ou mais e taxa de congestionamento líquida abaixo de 25%. Nenhum dos 9 pares obteve a nota máxima (média de 44%).",
+   "acao": "Painel mensal do IAD por vara, com foco nas unidades entre 90% e 100% e na taxa de congestionamento líquida; o período de 2027 vai de 1º/7/2026 a 30/6/2027. Em 2027 os processos com movimentos 15730 ou 14702 passam a contar no numerador do IAD: conferir o lançamento desses movimentos."
+  }
+ },
+ "acao_item": {
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição dos valores de FC/CJ para o 1º grau (14,69 p.p.), com metas anuais.",
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.XX": "Mais servidores(as) negros(as) em cargos de chefia (51,39%; parâmetro de 56,4%).",
+  "2026.PRO.10.I": "Ano-base 2026 encerrado; para 2028, atuar nas unidades de menor produtividade relativa.",
+  "2026.PRO.10.III|a": "Metas de acordos por vara e semanas de conciliação no 1º grau (≥ 38%); 15 pontos em 2027.",
+  "2026.PRO.10.IV|m3": "Acompanhar a Meta 3 de 2026 até 31/12; plano de conciliação para as Metas de 2027.",
+  "2026.PRO.10.XI|a": "Painel mensal do IAD por vara; foco nas que estão entre 90% e 100%."
+ },
+ "delta_causa": {
+  "2026.GOV.09.I": [
+   [
+    "regra",
+    -20
+   ],
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.GOV.09.III": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "melhora",
+    -3.28
+   ]
+  ],
+  "2026.PRO.10.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.PRO.10.III": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "piora",
+    5
+   ],
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "melhora",
+    -30
+   ]
+  ]
+ },
+ "mudancas": [],
+ "mudancas_nota": "Nenhuma mudança de regra pesou contra o TRT22 em 2026: as duas pioras — IDS de 76,3% para 68,43% (20 pontos) e unidades de 1º grau com IAD adequado de 68,75% para 61,11% (5 pontos) — ocorreram sob regras iguais ou mais favoráveis que as de 2025.",
+ "trajetoria": "O TRT22 obteve selo em todas as edições de 2020 a 2026. Entre os 24 tribunais do trabalho, passou do Ouro em 2020 e 2021 (81,82% e 83,28%, 5º lugar) ao Diamante em 2022 e 2023 (86,71% e 92,36%, 2º lugar), o melhor resultado da série. Desde 2024, na classificação de pequeno porte, recuou para o Ouro (85,47%, 5º de 11) e a Prata (83,63%, 7º de 11), e a vantagem sobre a média dos atuais pares caiu de 12,4 p.p. em 2023 para 1,7 p.p. em 2025. Em 2026 subiu 7,77 p.p., voltou ao Diamante com 91,40% e reabriu a distância para a média dos pares (84,54%) para 6,86 p.p.",
+ "mensagens": [
+  [
+   "O Diamante veio com 21 pontos de folga; ainda se perdem 135.",
+   "Com 1.435 de 1.570 pontos (91,40%), o TRT22 superou em 21 pontos o limiar de 90% (1.414) e ficou em 4º lugar no grupo, a 8 pontos do 2º colocado (TRT19, 91,85%). Os 135 pontos não obtidos estão em sete requisitos, quatro deles de Produtividade."
+  ],
+  [
+   "A folga é menor que os riscos já visíveis.",
+   "Servidores(as) e orçamento no 1º grau superaram o parâmetro de casos novos por menos de 1 p.p. (35 pontos), e o Ranking da Transparência só vale 100 com 100% (em 2025, 98,6% renderam 80). Juntos, somam 55 pontos; abaixo de 90%, só os dois primeiros colocados mantêm o Diamante."
+  ],
+  [
+   "A volta ao Diamante veio de melhora de resultados.",
+   "Os pontos não obtidos caíram de 268,28 para 135: resultados melhores — iGov-TIC-JUD, IPC-Jus, conciliação, IAD do 2º grau, Ranking da Transparência, servidores(as) no 1º grau e Iper — responderam por cerca de 133 pontos, e a fusão de FC e CJ num só item, por 20. IDS e IAD do 1º grau pioraram 25 pontos."
+  ],
+  [
+   "O TRT22 supera a média dos pares em todos os eixos.",
+   "Governança com 87,8% (pares: 77,6%) e Produtividade com 80,7% (76,3%); Transparência e Dados e Tecnologia com nota máxima (pares: 87,3% e 95,6%)."
+  ],
+  [
+   "A exceção desfavorável são as Metas Nacionais.",
+   "Sete dos 9 pares obtiveram a nota máxima nas Metas; o TRT22 perdeu 20 pontos na Meta 3 (78,01%), como em 2025 (80,22%). Nos outros seis requisitos com perda, ficou igual ou acima da média dos pares, e em cinco deles nenhum par obteve a nota máxima."
+  ],
+  [
+   "Quarenta pontos estão ao alcance no médio prazo.",
+   "IPC-Jus a 3,53 p.p. da faixa de 90% (20 pontos), IDS a 1,57 p.p. da faixa de 70% (10), Iper a 3,8 p.p. de 90% (5) e IAD do 1º grau a 3,90 p.p. da faixa de 65% (5). Os 95 restantes são estruturais: FC/CJ no 1º grau, Meta 3, conciliação no 1º grau e as faixas máximas de IPC-Jus, IDS e IAD."
+  ]
+ ],
+ "conclusao": [
+  "O TRT22 voltou ao selo Diamante em 2026, com 1.435 de 1.570 pontos (91,40%), 21 pontos acima do limiar de 90%, e ficou em 4º lugar entre os 10 tribunais regionais do trabalho de pequeno porte. Quatro tribunais do grupo passaram de 90%, separados por 1,13 p.p.: o TRT22 ficou a 0,45 p.p. do 2º colocado (TRT19) e a 1,13 p.p. do 1º (TRT11).",
+  "Na comparação com 2025, o percentual subiu 7,77 p.p. (83,63% → 91,40%) e os pontos não obtidos caíram de 268,28 para 135. O avanço veio de resultados: o iGov-TIC-JUD chegou à nota máxima (30/60 em 2025), o IPC-Jus foi de 77,95% para 86,47%, os indicadores de conciliação do 2º grau e da execução passaram a pontuar, o IAD do 2º grau saiu de 12,5% para a nota máxima, o Ranking da Transparência chegou a 100%, os servidores(as) no 1º grau superaram o parâmetro e o Iper foi de 59% para 86,2%. Em sentido contrário, o IDS caiu de 76,3% para 68,43% (20 pontos) e o IAD do 1º grau, de 68,75% para 61,11% (5 pontos). Nenhuma mudança de regra pesou contra o tribunal.",
+  "Na comparação com os pares, o TRT22 ficou acima da média em todos os eixos — Governança com 87,8% contra 77,6% e Produtividade com 80,7% contra 76,3% — e teve nota máxima em Transparência e em Dados e Tecnologia (pares: 87,3% e 95,6%). Nos requisitos com perda, ficou igual ou acima da média dos pares, com uma exceção: nas Metas Nacionais, 7 dos 9 pares obtiveram a nota máxima, e o TRT22 perdeu 20 pontos na Meta 3, pela segunda edição seguida.",
+  "Dos 135 pontos não obtidos, nenhum se recupera apenas com comprovação ou capacitação (pacote Prata). Quarenta dependem de quase acertos — IPC-Jus na faixa de 90%, IDS na de 70%, Iper de 90% e IAD do 1º grau acima de 65% (pacote Ouro) — e levariam o resultado de 2026 a 1.475 pontos (93,95%). Os 95 restantes (pacote Diamante) são estruturais: valores de FC/CJ no 1º grau, Meta 3, conciliação no 1º grau e as faixas máximas do IPC-Jus, do IDS e do IAD.",
+  "Manter o Diamante depende, antes de recuperar pontos, de não perder os já conquistados: as margens de servidores(as) e de orçamento no 1º grau são inferiores a 1 p.p., o parâmetro de casos novos será recalculado em 2027 e o Ranking da Transparência só vale 100 com 100%. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com responsável por requisito e medições quinzenais dos indicadores críticos, lidas sempre contra o limiar de cada faixa (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Nenhuma perda de 2026 se recupera apenas com comprovação, capacitação ou ajuste técnico. Para o TRT22, o pacote é de proteção: manter servidores(as) e orçamento no 1º grau acima do parâmetro de casos novos (margens de 0,99 e 0,93 p.p.), o Ranking da Transparência em 100% e a comprovação dos 26 requisitos com nota máxima.",
+  "Ouro": "Quase acertos de desempenho: IPC-Jus na faixa de 90% (3,53 p.p.; 20 pontos), IDS de 2026 na faixa de 70% (1,57 p.p.; 10 pontos), Iper de 90% (3,8 p.p.; 5 pontos) e IAD do 1º grau acima de 65% das unidades (3,90 p.p.; 5 pontos). São 40 pontos, que levariam o TRT22 a 93,95% na base de 2026.",
+  "Diamante": "Lacunas estruturais e ganhos consistentes de desempenho: valores de FC/CJ no 1º grau (14,69 p.p. abaixo do parâmetro), Meta 3 (78,01%), conciliação no 1º grau (30,2%, contra 38%) e as faixas máximas do IPC-Jus (100%), do IDS (80%) e do IAD (acima de 80% das unidades). São 95 pontos, horizonte de 2027–2028 para ampliar a folga sobre o limiar e disputar a liderança do grupo."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: pontos focais por requisito, diagnóstico e plano de ação e medição quinzenal na plataforma, com leitura da margem até cada faixa (seção 9.2).",
+    "Acompanhar a Meta 3 de 2026, que será usada no Prêmio 2027, e concentrar esforços de conciliação até o fim do ano [PRO.10.IV].",
+    "Conferir o envio completo e consistente dos dados de 2026 pelo PLS-Jud; em 2027, inconsistência ou falta de envio implica perda integral [GOV.09.III].",
+    "Primeiro report à Administração, com a pontuação esperada para 2027 e os riscos à folga de 21 pontos [GOV.09.I, TRA.11.I]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Simular o parâmetro de casos novos de 2027 (menor média trienal até 2024–2026) e avaliar previamente o efeito de cada movimentação de pessoal e de orçamento sobre os itens do 1º grau [GOV.09.I].",
+    "Implantar o painel mensal do IAD por vara e conferir o lançamento dos movimentos 15730 e 14702, que passam a contar em 2027 [PRO.10.XI].",
+    "Metas de acordos por vara e semanas de conciliação no 1º grau, que passa a valer 15 pontos [PRO.10.III]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Manter servidores(as) e orçamento no 1º grau acima do parâmetro na data-base e iniciar a redistribuição dos valores de FC/CJ [GOV.09.I].",
+    "Conferir item a item o Ranking da Transparência antes da avaliação, para manter os 100% [TRA.11.I].",
+    "Elevar acima de 65% as unidades de 1º grau com IAD adequado e manter o 2º grau acima de 80% [PRO.10.XI].",
+    "Ampliar a presença de servidores(as) negros(as) em cargos de chefia, com dados atualizados no MPM [GOV.09.XX]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Projeto plurianual de redistribuição dos valores de FC/CJ para o 1º grau, com metas anuais [GOV.09.I].",
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 75% ou mais, patamar alcançado em 2024 [GOV.09.III].",
+    "Decompor o IPC-Jus por grau e unidade e atuar nas unidades de menor produtividade relativa, com alvo de 90% [PRO.10.I].",
+    "Plano de conciliação para as Metas Nacionais de 2027, usadas no Prêmio 2028, articulado com o indicador do 1º grau [PRO.10.IV, PRO.10.III]."
+   ]
+  ]
+ ],
+ "req_max": {
+  "2026.TRA.11.I": "Nota máxima em 2026 (98,6% e 80 pontos em 2025). Só o atendimento integral vale 100 pontos; 5 dos 9 pares o obtiveram.",
+  "2026.DAT.12.V": "Nota máxima em 2026 (30/60 em 2025, quando o item do quadro permanente de TIC não pontuou); só 4 dos 9 pares a obtiveram (média dos pares: 72%).",
+  "2026.GOV.09.XXIII": "Requisito novo em 2026, com nota máxima; só 4 dos 9 pares a obtiveram (média dos pares: 61%).",
+  "2026.PRO.10.X": "Nota máxima em 2025 e 2026; só 5 dos 9 pares a obtiveram (média dos pares: 74%).",
+  "2026.GOV.09.X": "Nota máxima em 2026 (20 de 20 pontos); em 2027 o requisito passa a valer 30 pontos.",
+  "2026.DAT.12.VI": "Nota máxima em 2026; em 2027 o requisito passa de 15 para 30 pontos.",
+  "2026.DAT.12.VIII": "Nota máxima em 2026; em 2027 o requisito passa de 30 para 40 pontos."
+ }
+}
