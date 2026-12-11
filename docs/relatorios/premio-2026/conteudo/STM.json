@@ -1,0 +1,240 @@
+{
+  "tribunal": "STM",
+  "ano": 2026,
+  "perdas": [
+    {
+      "req": "2026.GOV.09.III",
+      "item": null,
+      "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+      "perda": 40,
+      "apurado": "58,42%",
+      "exigido": "≥ 60% (+10) · ≥ 80% (50 pts)",
+      "margem": "1,58 p.p.",
+      "quase": true,
+      "causa": "cap",
+      "gov": "Média",
+      "pac": {"Ouro": 10, "Diamante": 30}
+    },
+    {
+      "req": "2026.PRO.10.II",
+      "item": null,
+      "rotulo": "Tempo médio dos processos pendentes líquidos",
+      "perda": 20,
+      "apurado": "319,3 dias",
+      "exigido": "≤ 300 dias (70 pts); em 2027, ≤ 250 dias",
+      "margem": "19,3 dias",
+      "causa": "des",
+      "gov": "Média",
+      "pac": {"Diamante": 20}
+    },
+    {
+      "req": "2026.PRO.10.IV",
+      "item": "m1",
+      "rotulo": "Meta Nacional 1 – julgar mais processos que os distribuídos",
+      "perda": 20,
+      "apurado": "95,18%",
+      "exigido": "≥ 100%",
+      "margem": "4,82 p.p.",
+      "quase": true,
+      "causa": "des",
+      "gov": "Média",
+      "pac": {"Ouro": 20}
+    },
+    {
+      "req": "2026.PRO.10.XI",
+      "item": "b",
+      "rotulo": "Unidades com IAD adequado",
+      "perda": 20,
+      "apurado": "26,67% das unidades",
+      "exigido": "> 30% (+5) · > 40% (+8) · > 80% (20 pts)",
+      "margem": "3,34 p.p.",
+      "causa": "des",
+      "gov": "Média",
+      "pac": {"Ouro": 5, "Diamante": 15}
+    },
+    {
+      "req": "2026.TRA.11.I",
+      "item": null,
+      "rotulo": "Ranking da Transparência",
+      "perda": 20,
+      "apurado": "96,95%",
+      "exigido": "100%",
+      "margem": "3,05 p.p.",
+      "quase": true,
+      "causa": "doc",
+      "gov": "Alta",
+      "pac": {"Ouro": 20}
+    },
+    {
+      "req": "2026.DAT.12.VII",
+      "item": "f",
+      "rotulo": "Latência de transmissão ao Codex",
+      "perda": 20,
+      "apurado": "47 min 22 s (8 min 50 s em 2025)",
+      "exigido": "< 10 min (+5) · < 5 min (35 pts)",
+      "margem": "37 min 22 s",
+      "causa": "dad",
+      "gov": "Alta",
+      "pac": {"Prata": 5, "Ouro": 15}
+    },
+    {
+      "req": "2026.DAT.12.XI",
+      "item": null,
+      "rotulo": "Intimações pelo DJEN sobre atos proferidos",
+      "perda": 5,
+      "apurado": "60,26% (5.805 de 9.634 atos)",
+      "exigido": "> 70% (20 pts)",
+      "margem": "9,74 p.p.",
+      "causa": "dad",
+      "gov": "Alta",
+      "pac": {"Ouro": 5}
+    }
+  ],
+  "req": {
+    "2026.GOV.09.III": {
+      "diag": "O IDS de 2025 foi de 58,42% e rendeu 10 pontos, pela faixa de 50% a 59,99%. No Prêmio 2025, com IDS de 62,8% (ano de 2024), o tribunal não pontuou: o ganho veio da regra, e o índice caiu 4,38 p.p. A faixa seguinte (60%, 20 pontos) está a 1,58 p.p. Os pares também têm 20% do requisito, e nenhum obteve a nota máxima.",
+      "acao": "O Prêmio 2027 usará o IDS de 2026, ano praticamente encerrado: a prioridade imediata é o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também implica perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 60% e, depois, de 70%."
+    },
+    "2026.PRO.10.II": {
+      "diag": "Tempo médio de 319,3 dias nos processos pendentes líquidos, na faixa de 301 a 500 dias (50 de 70 pontos); a nota máxima exigia até 300 dias. O tempo caiu 36 dias em relação a 2025 (355,3 dias, 35 de 50 pontos): a perda cresceu 5 pontos só porque o requisito passou de 50 para 70 pontos. Em 2027, as faixas dos tribunais superiores ficam mais rígidas: 70 pontos até 250 dias, 50 de 251 a 350 dias e 25 de 351 a 450 dias. Um dos 2 pares obteve a nota máxima (média de 86%).",
+      "acao": "Manter a redução do tempo médio para ficar abaixo de 350 dias com folga na data-base de 30/6/2027 e buscar 250 dias, nota máxima pela regra de 2027, até o ciclo 2028, com medição mensal pelo DataJud e prioridade aos processos mais antigos."
+    },
+    "2026.PRO.10.IV": {
+      "diag": "Quatro das cinco metas aplicáveis ao STM foram cumpridas: Meta 2 (102,46%), Meta 4 (102,61%), Meta 5 (102,03%) e Meta 9 (100%). A Meta 1 ficou em 95,18% e, como cada meta é tudo ou nada, custou 20 pontos. Em 2025, o requisito teve nota máxima (70/70). Mesmo assim, o STM tem 71% do requisito, contra 43% da média dos pares; nenhum par obteve a nota máxima.",
+      "acao": "O Prêmio 2027 usará a Meta 1 de 2026 (distribuídos e julgados de 20/12/2025 a 19/12/2026): esforço concentrado de julgamento até 19/12/2026. Confirmar até 31/12/2026 o cumprimento das demais metas, sobretudo da Meta 9, atingida exatamente em 100% no Prêmio 2026."
+    },
+    "2026.PRO.10.XI": {
+      "diag": "26,67% das unidades judiciárias do tribunal tiveram IAD adequado, abaixo da primeira faixa (mais de 30%, 5 pontos). Em 2025, quando só valia o IAD de 100%, o percentual foi de 21,43%; em 2026 o critério passou a aceitar também IAD de 90% com taxa de congestionamento líquida abaixo de 25%. O requisito segue zerado, contra média de 40% dos pares; nenhum obteve a nota máxima.",
+      "acao": "Painel mensal do IAD por unidade judiciária no período de apuração de 2027 (1º/7/2026 a 30/6/2027), com prioridade às unidades próximas de 100% ou de 90% com congestionamento baixo. Em 2027, o IAD passa a contar também os processos com os movimentos 15730 e 14702."
+    },
+    "2026.TRA.11.I": {
+      "diag": "Resultado de 96,95% no Ranking da Transparência de 2026, na faixa de 95% a 99,99% (80 pontos); a nota máxima exige 100%. O resultado repete o de 2025 (97,2%, 80 pontos). O STM tem 80% do requisito, contra 50% da média dos pares; um dos 2 pares obteve a nota máxima.",
+      "acao": "Revisão item a item da lista do Ranking da Transparência antes do envio de 2027, com responsável por item e conferência do que está publicado, para chegar aos 100% no Ranking publicado até agosto de 2027."
+    },
+    "2026.DAT.12.VII": {
+      "diag": "Seis dos sete itens tiveram nota máxima. A aderência dos casos novos ao DataJud chegou a 98,55%, e o recurso sobre os casos baixados (91,14% na apuração preliminar) foi deferido: o CNJ reconheceu que 71 processos de classes que não entram no indicador e as múltiplas distribuições de um mesmo processo distorciam a comparação, e o requisito passou de 105 para 115 pontos. A perda está na latência de envio ao Codex: 47 min 22 s, contra 8 min 50 s em 2025, o que reduziu o item de 20 para 15 pontos (de 35). Em 2025, o requisito teve 70 de 115 pontos.",
+      "acao": "Identificar com a área de tecnologia a causa do aumento da latência e voltar a menos de 10 minutos antes de 1º/1/2027, início do período de apuração; depois, buscar menos de 5 minutos (35 pontos). Manter a conciliação periódica Codex × DataJud, pois os casos novos estão só 0,55 p.p. acima do limiar de 98%."
+    },
+    "2026.DAT.12.XI": {
+      "diag": "O tribunal informou 5.805 intimações no DJEN, 60,26% dos 9.634 atos proferidos registrados no DataJud (2.106 decisões, 6.617 despachos e 911 sentenças), na faixa de 50,01% a 70% (15 pontos). O percentual subiu de 35,57% em 2025, mas a regra ficou mais exigente: os 20 pontos, dados em 2025 acima de 30%, passaram a exigir mais de 70%. Os 2 pares obtiveram a nota máxima.",
+      "acao": "Mapear os atos proferidos sem intimação publicada no DJEN e ajustar o fluxo de publicação no sistema processual, com medição mensal do percentual no período de apuração de 2027 (1º/1 a 30/6/2027); alvo acima de 70%."
+    }
+  },
+  "req_max": {
+    "2026.DAT.12.V": "Nota máxima (60/60), depois de 10 de 60 pontos em 2025, quando o iGov-TIC-JUD ficou em 52,28 ('satisfatório') e o quadro de TIC não pôde ser apurado por falta de informação. Foi a maior melhora do tribunal em 2026 (50 pontos). Só 1 dos 2 pares obteve a nota máxima (média de 67%).",
+    "2026.GOV.09.XX": "Nota máxima pela faixa de 90% ou mais. Em 2025, o Iper de 96% rendeu 19,13 pontos; em 2026, o índice foi de 91,3%, a 1,3 p.p. do piso da faixa — abaixo de 90%, a pontuação cai para 15. Nenhum dos 2 pares obteve a nota máxima (média de 50%).",
+    "2026.GOV.09.XII": "Nota máxima no requisito reorganizado. Em 2025, o tribunal perdeu 10 pontos na acessibilidade comunicacional (69,62%, contra 70%), item que saiu do requisito em 2026. Nenhum dos 2 pares obteve a nota máxima (média de 60%).",
+    "2026.GOV.09.XVI": "Nota máxima, como em 2025; nenhum dos 2 pares pontuou no requisito.",
+    "2026.GOV.09.X": "Nota máxima, como em 2025; nenhum dos 2 pares a obteve (média de 50%).",
+    "2026.PRO.10.V": "Nota máxima (70/70), como em 2025; só 1 dos 2 pares a obteve (média de 50%)."
+  },
+  "acao_item": {
+    "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud e metas do PLS para IDS ≥ 60% e, depois, ≥ 70%.",
+    "2026.PRO.10.II": "Tempo médio abaixo de 350 dias com folga em 30/6/2027; 250 dias (nota máxima em 2027) até 2028.",
+    "2026.PRO.10.IV|m1": "Meta 1 de 2026: esforço concentrado de julgamento até 19/12/2026.",
+    "2026.PRO.10.XI|b": "Painel mensal do IAD por unidade; meta de mais de 30% e, depois, de 40% das unidades.",
+    "2026.TRA.11.I": "Revisão item a item do Ranking da Transparência, com responsável por item.",
+    "2026.DAT.12.VII|f": "Latência do Codex abaixo de 10 minutos desde 1º/1/2027 e, depois, abaixo de 5 minutos.",
+    "2026.DAT.12.XI": "Publicar no DJEN as intimações dos atos proferidos; medição mensal, alvo acima de 70%."
+  },
+  "delta_causa": {
+    "2026.GOV.09.III": [["regra", -20], ["piora", 10]],
+    "2026.GOV.09.XII": [["regra", -10]],
+    "2026.GOV.09.XX": [["regra", -0.87]],
+    "2026.PRO.10.II": [["regra", 5]],
+    "2026.PRO.10.IV": [["piora", 20]],
+    "2026.DAT.12.V": [["melhora", -50]],
+    "2026.DAT.12.VII": [["melhora", -30], ["piora", 5]],
+    "2026.DAT.12.XI": [["regra", 15], ["melhora", -10]]
+  },
+  "mudancas": [
+    {
+      "req": "2026.DAT.12.XI",
+      "mudou": "DJEN: os 20 pontos passaram a exigir mais de 70% dos atos proferidos (antes, mais de 30%)",
+      "antes": "35,57% → 20 pts",
+      "depois": "60,26% → 15 pts",
+      "efeito": -5
+    }
+  ],
+  "mudancas_intro": "No caso do STM, a única regra nova com efeito negativo foi a do DJEN — e o percentual do tribunal melhorou 24,69 p.p.",
+  "mudancas_nota": "As demais perdas que cresceram em 2026 não decorrem de regra nova: a Meta 1 ficou em 95,18% (20 pontos, depois da nota máxima nas Metas em 2025) e a latência de envio ao Codex passou de 8 min 50 s para 47 min 22 s (5 pontos); no tempo médio dos pendentes, a perda subiu 5 pontos apenas porque o requisito passou a valer 70 pontos, embora o tempo tenha caído 36 dias.",
+  "contexto_nota": "Cada tribunal superior recebeu um selo diferente. O STM obteve o Diamante pelas duas vias (87,34% e 1ª colocação); o STJ (79,49%) ficou 0,51 p.p. abaixo do limiar de 80% e recebeu o Ouro, e o TST (70,75%), a Prata.",
+  "trajetoria": "O STM recebeu selo em cinco das sete edições de 2020 a 2026: Prata em 2020 (57,31%, 2º de 4) e Diamante em 2021 (78,06%, 2º de 3), 2024 (87,98%, 1º de 4), 2025 (81,05%, 1º de 3) e 2026 (87,34%, 1º de 3). Em 2022 (29,91%) e 2023 (54,36%) ficou sem selo e em último no grupo. Desde 2024, a pontuação se mantém acima de 80% e o tribunal lidera os tribunais superiores; o resultado de 2026 é o segundo melhor da série, 0,64 p.p. abaixo do de 2024, e recuperou 6,29 p.p. sobre 2025.",
+  "mensagens": [
+    [
+      "O Diamante veio pelas duas vias, com 83 pontos de folga.",
+      "Com 1.000 de 1.145 pontos (87,34%), o STM superou em 83 pontos o limiar de 80% (917 pontos) e ficou em 1º no grupo, 7,85 p.p. à frente do STJ (79,49%). Ainda se perdem 145 pontos, 60 deles em Produtividade."
+    ],
+    [
+      "O STM ficou acima da média dos pares nos quatro eixos.",
+      "Governança com 86,4% (pares: 69,5%), Transparência com 85,7% (64,3%), Produtividade com 73,9% (57,4%) e Dados e Tecnologia com 94,8% (89,6%). A vantagem é menor em Dados e Tecnologia, onde os 2 pares tiveram nota máxima no DJEN."
+    ],
+    [
+      "Dados e Tecnologia explica a melhora sobre 2025.",
+      "O eixo passou de 80,1% para 94,8%: o iGov-TIC-JUD saiu de 10 para 60 pontos, e a aderência ao Codex chegou à nota máxima nos casos novos e, após recurso deferido, nos baixados (mais 30 pontos). Os pontos não obtidos caíram de 225,87 para 145."
+    ],
+    [
+      "Produtividade concentra 60 dos 145 pontos perdidos.",
+      "Meta 1 (95,18%), IAD das unidades (26,67%, abaixo da primeira faixa) e tempo médio dos pendentes (319,3 dias, contra 300 para a nota máxima) custaram 20 pontos cada. É o único eixo que caiu desde 2025 (79,2% → 73,9%), mas segue acima da média dos pares (57,4%)."
+    ],
+    [
+      "Cinquenta pontos estão a um passo da faixa seguinte.",
+      "IDS a 1,58 p.p. da faixa de 60% (10 pontos), Ranking da Transparência a 3,05 p.p. dos 100% (20) e Meta 1 a 4,82 p.p. do cumprimento integral (20). A Meta 1 de 2026, usada no Prêmio 2027, fecha em 19/12/2026."
+    ],
+    [
+      "Em Dados e Tecnologia, 25 pontos dependem de ajustes técnicos.",
+      "A latência de envio ao Codex passou de 8 min 50 s (2025) para 47 min 22 s e custou 20 pontos; no DJEN, 60,26% dos atos tiveram intimação publicada, contra mais de 70% exigidos (5 pontos)."
+    ]
+  ],
+  "conclusao": [
+    "O STM obteve em 2026 o selo Diamante, com 1.000 de 1.145 pontos (87,34%) e o 1º lugar entre os 3 tribunais superiores. O selo veio pelas duas vias previstas: o limiar de 80% (917 pontos), superado em 83 pontos, e a 1ª colocação com 70% ou mais. É o terceiro Diamante consecutivo e a terceira liderança seguida do grupo; o STJ, 2º colocado, ficou 7,85 p.p. atrás.",
+    "Na comparação com 2025 (81,05%, também Diamante), os pontos não obtidos caíram de 225,87 para 145. A maior contribuição veio de Dados e Tecnologia (de 80,1% para 94,8%): o iGov-TIC-JUD passou de 10 para 60 pontos, e a aderência ao Codex chegou à nota máxima nos casos novos (98,55%) e, após recurso deferido, nos baixados (30 pontos). Também contaram a extinção do requisito de taxa de congestionamento (15 pontos perdidos em 2025), a reorganização da acessibilidade (10) e a nova faixa do IDS (10), esta com o índice em queda (de 62,8% para 58,42%). Em sentido contrário, a Meta 1 ficou em 95,18% (20 pontos), a latência de envio ao Codex subiu de 8 min 50 s para 47 min 22 s (5) e o DJEN ficou abaixo do novo limiar de 70%, embora o percentual tenha subido de 35,57% para 60,26% (5).",
+    "Frente aos pares — STJ (79,49%, Ouro) e TST (70,75%, Prata) —, o STM ficou acima da média nos quatro eixos, com a maior vantagem em Transparência (85,7% contra 64,3%) e Governança (86,4% contra 69,5%). Perdeu mais que o grupo no IAD das unidades (0% do requisito, contra 40% dos pares), no DJEN (75% contra 100%) e no tempo médio dos pendentes (71% contra 86%). No IDS, o resultado igualou a média dos pares (20%), e nenhum deles teve a nota máxima; nas Metas Nacionais, mesmo com a perda da Meta 1, o STM tem 71% do requisito, contra 43%.",
+    "Dos 145 pontos não obtidos, 5 são recuperáveis no curto prazo com ajuste técnico (Prata: latência do Codex de volta abaixo de 10 minutos) e 75 dependem de quase acertos e de correções conhecidas (Ouro: Meta 1, Ranking da Transparência, IDS de 60%, latência abaixo de 5 minutos, DJEN acima de 70% e primeira faixa do IAD). Esses 80 pontos levariam o STM a cerca de 94,3% na base de 2026. Os 65 restantes (Diamante) são estruturais: IDS de 80% ou mais, tempo médio de até 250 dias — nota máxima pela regra de 2027 — e IAD adequado em mais de 80% das unidades.",
+    "Com o Diamante assegurado pelas duas vias, o risco para 2027 está em perder pontos já obtidos. A folga sobre o limiar (83 pontos) é menor que o peso de requisitos como o DataJud (125 pontos), o Codex (135) ou o Ranking da Transparência (100); algumas notas máximas estão perto do piso da faixa (casos novos no Codex com 98,55%, Iper com 91,3%, Meta 9 com 100%); e o tempo médio dos pendentes terá faixas mais rígidas. A 1ª colocação com 70% ou mais também garante o selo, mas depende do resultado dos pares. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito e medições quinzenais das margens e dos itens em risco (seção 9.2)."
+  ],
+  "pacotes": {
+    "Prata": "Um item de governabilidade alta, que depende só de ajuste técnico: devolver a latência de envio ao Codex para menos de 10 minutos, patamar que o STM tinha em 2025 (8 min 50 s), já no período de apuração que começa em 1º/1/2027. São 5 pontos.",
+    "Ouro": "Quase acertos e correções conhecidas: Meta 1 de 2026 (faltaram 4,82 p.p.), Ranking da Transparência a 3,05 p.p. dos 100%, IDS a 1,58 p.p. da faixa de 60%, latência do Codex abaixo de 5 minutos, DJEN acima de 70% e primeira faixa do IAD das unidades. Com o Prata, são 80 pontos, que levariam o STM a cerca de 94,3% na base de 2026.",
+    "Diamante": "Lacunas estruturais: IDS de 80% ou mais, tempo médio dos pendentes de até 250 dias (nota máxima pela regra de 2027) e IAD adequado em mais de 80% das unidades. São 65 pontos; para um tribunal que já tem o Diamante, é o horizonte de 2027–2028 para se aproximar da pontuação máxima."
+  },
+  "horizontes": [
+    [
+      "Até 31/12/2026",
+      [
+        "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+        "Esforço concentrado na Meta 1 de 2026 até 19/12/2026, fim do período de apuração, e confirmação das Metas 2, 4, 5 e 9 — a Meta 9 foi cumprida exatamente em 100% no Prêmio 2026 [PRO.10.IV].",
+        "Identificar a causa do aumento da latência de envio ao Codex, para que o período de apuração de 2027 (a partir de 1º/1/2027) comece abaixo de 10 minutos [DAT.12.VII].",
+        "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, a inconsistência também causa perda integral [GOV.09.III].",
+        "Primeiro report à Administração, com a folga sobre o limiar do Diamante (83 pontos na base de 2026) e os itens em risco."
+      ]
+    ],
+    [
+      "1º trimestre de 2027",
+      [
+        "Mapear os atos proferidos sem intimação publicada no DJEN e ajustar o fluxo de publicação no sistema processual [DAT.12.XI].",
+        "Revisão item a item da lista do Ranking da Transparência, com responsável por item [TRA.11.I].",
+        "Painel mensal do IAD por unidade e do tempo médio dos pendentes, já no período de apuração de 2027 [PRO.10.XI, PRO.10.II].",
+        "Conciliação periódica Codex × DataJud dos casos novos e baixados, com atenção às classes e às múltiplas distribuições apontadas no recurso de 2026 [DAT.12.VII]."
+      ]
+    ],
+    [
+      "Até 30/6/2027 (data-base)",
+      [
+        "Tempo médio dos pendentes abaixo de 350 dias com folga, pela regra de 2027 [PRO.10.II].",
+        "Mais de 30% das unidades com IAD adequado e, depois, mais de 40% [PRO.10.XI].",
+        "Latência do Codex abaixo de 5 minutos e DJEN acima de 70% dos atos proferidos [DAT.12.VII, DAT.12.XI].",
+        "Ranking da Transparência em 100% e proteção das notas máximas com margem estreita: casos novos no Codex (98,55%, piso de 98%) e Iper (91,3%, piso de 90%) [TRA.11.I, DAT.12.VII, GOV.09.XX]."
+      ]
+    ],
+    [
+      "Até 15/9/2027 e ciclo 2028",
+      [
+        "Preservar a nota máxima no iGov-TIC-JUD e no quadro de TIC até a apuração de 15/9/2027 [DAT.12.V].",
+        "Metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 60% e depois 70% [GOV.09.III].",
+        "Tempo médio dos pendentes de até 250 dias, nota máxima pela regra de 2027 [PRO.10.II].",
+        "Simular, a cada nova Portaria, o efeito das mudanças de regra sobre o resultado de 2026, para antecipar riscos às notas máximas."
+      ]
+    ]
+  ]
+}
