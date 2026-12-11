@@ -15,7 +15,7 @@ sub-prêmios, painéis gráficos e página pública opcional.
 ## Perfis e regras
 | Perfil | Pode |
 |---|---|
-| Administrador | Tudo: certames, critérios (tabela fato), sub-prêmios, tribunais, aprovação de gestores |
+| Administrador | Tudo: certames, critérios (tabela fato), sub-prêmios, tribunais, aprovação de gestores. Abre no **Painel do Administrador** (todos os tribunais: adesão, medição, qualidade dos dados, resultados e série histórica — [docs/painel-administrador.md](docs/painel-administrador.md)); o painel de cada tribunal fica na **Visão dos Tribunais** |
 | Gestor do Prêmio (até 2 por tribunal) | Unidades, usuários (1 por unidade), acompanhamento e medições de todos os critérios do seu tribunal, **validação** de cada critério (bloqueia a unidade; pode desfazer), página pública |
 | Usuário de unidade | Vê e edita **somente** os critérios em que sua unidade é a responsável pelo critério; o painel, a lista, os resultados oficiais e o histórico mostram só esses itens. Ser apenas a “unidade da informação” não dá acesso |
 
@@ -73,6 +73,7 @@ com `--conferir` contra a lista de FKs do banco.
 39. `039_subpremio_resultados.sql` – **resultados históricos dos sub-prêmios por tribunal**: `subpremios.sigla` (chave entre edições: IDS, IGOV, POPRUA, CONC, IPER, VERDE, TRANSP; herdada pelo nome nas próximas edições), `subpremio_edicoes` (edição, indicador, unidade, fonte oficial, códigos dos critérios) e `subpremio_resultados` (resultado, classificação, posição, premiação e detalhamento por critério); leitura do admin e do próprio tribunal. O detalhe do item vinculado ao sub-prêmio (e dos critérios próprios dele) mostra o quadro "Resultados anteriores".
 40. `040_subpremio_resultados_dados.sql` – edições 2024 a 2026 de cada sub-prêmio levantadas nas fontes do CNJ em 10/12/2026 (20 edições, 1.008 resultados): IDS, iGovTIC-JUD e Iper com todos os tribunais avaliados (e detalhamento por indicador/pergunta/inciso); Ranking da Transparência, Conciliar é Legal, Juízo Verde e IPopRuaJud só com o que o CNJ publica fora dos painéis (nota máxima, vencedores, destaques; IPopRuaJud 2024 = ensaio preliminar). Gerado por `scripts/gerar-historico-subpremios.py` a partir de `supabase/data/subpremios_historico.json` (que guarda também as lacunas de cada sub-prêmio).
 41. `041_relatorios_premio.sql` – tabela **relatorios_premio** (PDF e HTML do relatório de resultados por certame e tribunal; leitura pelo administrador e pelo próprio tribunal) e bucket privado `relatorios` no Storage, com as mesmas regras de acesso.
+42. `042_painel_admin.sql` – **Painel do Administrador**: `painel_admin(certame)` (só o admin) devolve numa chamada adesão, regra de datas e envios da medição do período, qualidade dos dados, resultados de todos os tribunais (por eixo e por requisito, com ramo e porte), série histórica dos resultados oficiais e a saúde do sistema; `calcular_resultados(certame, somente_publicos)` generaliza o cálculo da página pública (`calcular_resultados_publicos` passa a chamá-lo, mesmo resultado); índice `auditoria (em)`. Detalhes em `docs/painel-administrador.md`.
 
 25. `025_indicadores.sql` – **indicador de cada item**: `criterio_indicadores` (nome, unidade, tipo `faixas` | `sim_nao` | `manual`, sentido, casas decimais, fonte, observação, conferência) e `criterio_faixas` (faixas de pontuação por ramo: mínimo/máximo com inclusão, pontos; pontos vazios = máximo do item). As medições mensais e quinzenais ganham `valor_indicador`, `valor_esperado`, `pontuacao_calculada`, `ajuste_manual` e `justificativa_ajuste`: sem ajuste, o banco calcula a pontuação e a expectativa pela faixa (`pontuar_indicador`); com ajuste, vale a pontuação informada, com justificativa obrigatória. `recalcular_indicador` (admin) refaz as medições depois de mudar faixas; `copiar_certame` leva indicador e faixas para a nova edição.
 26. `026_indicadores_2027.sql` – indicador e faixas dos 148 itens de 2027 (102 por faixas, 44 sim/não, 2 manuais), gerados por `scripts/gerar-indicadores.py 2027` a partir das regras e dos parâmetros por ramo de `supabase/data/premio_2027.json`; registro conferível em `supabase/data/indicadores_2027.json`.
@@ -345,6 +346,10 @@ Quem não tem e-mail aceito entra por convite do gestor do Prêmio (ou do admin,
 ### Implantação da 032
 Publique primeiro o front desta versão (o cálculo aceita a exceção pelo id e, até a migração, pela sigla) e depois aplique
 `032_criterio_tribunais_por_id.sql`. A migração recusa a conversão se houver sigla sem tribunal cadastrado.
+
+### Implantação da 042
+Aplique primeiro `042_painel_admin.sql` (o front atual não é afetado: a página pública dá o mesmo resultado) e depois publique o
+front desta versão. Na ordem inversa, o Painel do Administrador mostra erro até a migração ser aplicada.
 
 > Desde a 029, **função nova não é executável por `anon`/`authenticated`**: toda RPC precisa de `grant execute … to authenticated`
 > explícito (e a função usada em política de RLS também, para o papel que consulta).
