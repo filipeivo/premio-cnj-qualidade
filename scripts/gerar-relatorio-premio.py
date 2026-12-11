@@ -655,35 +655,37 @@ def tag_gov(g):
     return f'<span class="gov g-{g.lower()}">{g}</span>'
 
 
+CAPA_IMG = SAIDA / "capa.jpg"   # arte da capa (Higgsfield, a partir de foto do Complexo TJSC no Flickr oficial)
+CAPA_CREDITO = ("Capa: ilustração em giz de cera gerada com IA (Higgsfield) a partir de foto de Cristiano Estrela/DCOM TJSC "
+                "(Complexo TJSC, 27/10/2026), nas cores da bandeira de Santa Catarina")
+
+
 def capa():
-    hs = [(a, num(SELO[(a, TRIB)]["percentual"])) for a in ANOS]
-    w, hh = 520, 120
-    X = lambda a: 22 + (w - 44) * (a - ANOS[0]) / (ANOS[-1] - ANOS[0])
-    Y = lambda v: 10 + (hh - 30) * (90 - v) / 35
-    d = " ".join(f"{'M' if i == 0 else 'L'}{X(a):.1f},{Y(v):.1f}" for i, (a, v) in enumerate(hs))
-    arte = [f'<path d="{d}" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.5" stroke-linejoin="round"/>']
-    for a, v in hs:
-        arte.append(f'<circle cx="{X(a):.1f}" cy="{Y(v):.1f}" r="4.5" fill="#ffffff"/>')
-        arte.append(f'<text x="{X(a):.1f}" y="{hh - 2}" font-size="10" fill="#cfe0f7" text-anchor="middle">{a}</text>')
-    arte_svg = (f'<svg viewBox="0 0 {w} {hh}" width="{w}" height="{hh}" xmlns="http://www.w3.org/2000/svg" '
-                f'font-family="Inter, sans-serif" aria-hidden="true">{"".join(arte)}</svg>')
+    """capa nas faixas da bandeira de SC: vermelho (título), branco (ilustração), vermelho (números)."""
+    import base64
+    arte = ""
+    if CAPA_IMG.exists():
+        b64 = base64.b64encode(CAPA_IMG.read_bytes()).decode()
+        arte = f' style="background-image:url(data:image/jpeg;base64,{b64})"'
     return f"""
 <section class="capa">
-  <div class="capa-topo">Tribunal de Justiça de Santa Catarina · Relatório à Alta Administração</div>
-  <div class="capa-corpo">
+  <div class="capa-faixa capa-alto">
+    <div class="capa-topo">Tribunal de Justiça de Santa Catarina · Relatório à Alta Administração</div>
     <div class="capa-sobre">Prêmio CNJ de Qualidade</div>
     <div class="capa-titulo" role="heading" aria-level="1">Resultados de 2026 e caminho para os selos em 2027</div>
     <p class="capa-sub">Pontos sensíveis para a não obtenção do selo, sob duas perspectivas — a evolução em relação a 2025
     e a comparação com os tribunais de justiça de médio porte —, com recomendações para os selos Prata, Ouro e Diamante.</p>
+  </div>
+  <div class="capa-faixa capa-arte"{arte} role="img" aria-label="Ilustração em giz de cera do Complexo TJSC"></div>
+  <div class="capa-faixa capa-baixo">
     <div class="capa-numeros">
       <div><span>{fp(num(SELO[(ANO, TRIB)]['percentual']))}</span>pontuação final</div>
       <div><span>{SELO[(ANO, TRIB)]['colocacao']}º de {SELO[(ANO, TRIB)]['concorrentes']}</span>Justiça Estadual · médio porte</div>
       <div><span>sem selo</span>primeira vez desde 2020</div>
     </div>
-    <div class="capa-arte">{arte_svg}<div class="capa-arte-leg">Pontuação final do TJSC, 2020–2026</div></div>
+    <div class="capa-rodape">Dezembro de 2026 · Base: fichas avaliativas oficiais do CNJ (resultado final, após recursos) ·
+    Uso interno<br><span class="capa-credito">{e(CAPA_CREDITO) if arte else ""}</span></div>
   </div>
-  <div class="capa-rodape">Dezembro de 2026 · Base: fichas avaliativas oficiais do CNJ (resultado final, após recursos) ·
-  Uso interno</div>
 </section>"""
 
 
@@ -1309,7 +1311,7 @@ CSS = """
 @page { size: A4; margin: 18mm 17mm 18mm 17mm;
   @bottom-left { content: "Prêmio CNJ de Qualidade 2026 · Resultados do TJSC"; font: 7.5pt Inter, sans-serif; color: #8a8a8a; }
   @bottom-right { content: counter(page); font: 8pt Inter, sans-serif; color: #5c5c5c; } }
-@page capa { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+@page capa { margin: 0; background: #c8102e; @bottom-left { content: none; } @bottom-right { content: none; } }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #191919; font-size: 9.2pt; line-height: 1.46;
@@ -1325,20 +1327,24 @@ h3 { font-size: 10.6pt; font-weight: 650; margin: 0 0 5pt; color: #191919; break
 h4 { font-size: 9.8pt; font-weight: 650; margin: 0 0 3pt; color: #191919; }
 .muted { color: #6b6b6b; }
 code { font-size: .9em; background: #f1f3f6; padding: 0 3px; border-radius: 3px; }
-/* capa */
-.capa { page: capa; height: 297mm; width: 210mm; background: #0e3d7e; color: #fff; display: flex; flex-direction: column;
-  padding: 22mm 20mm 16mm; position: relative; }
-.capa-topo { font-size: 9.5pt; letter-spacing: .04em; color: #cfe0f7; text-transform: uppercase; }
-.capa-corpo { margin-top: 42mm; flex: 1; }
-.capa-sobre { font-size: 13pt; color: #9dc8f7; font-weight: 500; margin-bottom: 6pt; }
-.capa-titulo { font-family: 'Inter Display', Inter, sans-serif; font-weight: 700; font-size: 32pt; color: #fff; margin: 0 0 14pt; line-height: 1.12; }
-.capa-sub { font-size: 11.5pt; color: #e3edfb; max-width: 150mm; text-align: left; line-height: 1.5; }
-.capa-numeros { display: flex; gap: 10mm; margin-top: 16mm; }
-.capa-numeros div { font-size: 9pt; color: #cfe0f7; border-left: 2px solid #6aabf1; padding-left: 4mm; }
+/* capa: faixas da bandeira de Santa Catarina */
+.capa { page: capa; height: 297mm; width: 210mm; display: flex; flex-direction: column; background: #c8102e; color: #fff;
+  overflow: hidden; }
+.capa-faixa { flex: none; }
+.capa-alto { height: 94mm; background: #c8102e; padding: 17mm 20mm 0; }
+.capa-arte { height: 138mm; background: #fff center / auto 94% no-repeat; }
+.capa-baixo { height: 65mm; background: #c8102e; padding: 9mm 20mm 0; display: flex; flex-direction: column;
+  justify-content: space-between; padding-bottom: 9mm; }
+.capa-topo { font-size: 9pt; letter-spacing: .04em; color: #fde3e6; text-transform: uppercase; margin-bottom: 9mm; }
+.capa-sobre { font-size: 12.5pt; color: #ffd6db; font-weight: 500; margin-bottom: 4pt; }
+.capa-titulo { font-family: 'Inter Display', Inter, sans-serif; font-weight: 700; font-size: 29pt; color: #fff; margin: 0 0 9pt;
+  line-height: 1.1; max-width: 168mm; }
+.capa-sub { font-size: 10.4pt; color: #fff3f4; max-width: 160mm; text-align: left; line-height: 1.45; margin: 0; }
+.capa-numeros { display: flex; gap: 10mm; }
+.capa-numeros div { font-size: 9pt; color: #fff3f4; border-left: 2px solid #ffffff; padding-left: 4mm; }
 .capa-numeros span { display: block; font-size: 19pt; color: #fff; font-weight: 700; margin-bottom: 2pt; }
-.capa-arte { margin-top: 20mm; }
-.capa-arte-leg { font-size: 8pt; color: #9dc8f7; margin-top: 2mm; }
-.capa-rodape { font-size: 8.5pt; color: #cfe0f7; border-top: 1px solid #3a6bb0; padding-top: 4mm; }
+.capa-rodape { font-size: 8.3pt; color: #fde3e6; border-top: 1px solid rgba(255,255,255,.5); padding-top: 3.5mm; }
+.capa-credito { font-size: 6.8pt; color: #ffd0d6; }
 /* sumário */
 .sumario h2 { font-size: 21pt; margin: 0 0 12pt; padding-bottom: 6pt; border-bottom: 2px solid #0e3d7e; }
 .toc { list-style: none; padding: 0; margin: 0; }
@@ -1430,11 +1436,11 @@ table.ap-tab { font-size: 7.6pt; }
 }
 @media screen and (max-width: 720px) {
   main { padding: 0 4mm 12mm; }
-  .capa { margin: 0 -4mm 8mm; padding: 14mm 6mm; }
-  .capa-corpo { margin-top: 14mm; }
+  .capa { margin: 0 -4mm 8mm; height: auto; }
+  .capa-alto, .capa-baixo { height: auto; padding: 10mm 6mm; }
+  .capa-arte { height: 300px; }
   .capa-titulo { font-size: 24pt; }
   .capa-numeros { flex-wrap: wrap; gap: 5mm; }
-  .capa-arte svg { max-width: 100%; height: auto; }
   .tiles, .tiles.t3, .duas, .card-corpo, .horizonte { grid-template-columns: minmax(0, 1fr); }
   table { font-size: 7.4pt; }
 }
