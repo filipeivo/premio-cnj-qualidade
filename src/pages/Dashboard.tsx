@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
-import { useApp } from '../lib/app';
+import { useApp, useMedia } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { dataBR, mesLongo, num, pct } from '../lib/format';
 import { percentual, rotuloPontuacao } from '../lib/score';
-import { Btn, Empty, Erro, Loading, NomeCriterio, SeloChip, StatusSituacao, ProgressCell } from '../components/ui';
+import { Btn, CardRecolhivel, Empty, Erro, Loading, NomeCriterio, SeloChip, StatusSituacao, ProgressCell } from '../components/ui';
 import { baixarRelatorio, getRelatorioPremio, type RelatorioPremio } from '../lib/data';
 import { MedidorSelo, Trajetoria, EixosBullet, RadialCriterios, MapaCalor, BarraSituacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
@@ -14,6 +14,7 @@ import { ArteCabecalho } from '../components/ArteCabecalho';
 
 export default function Dashboard() {
   const { tribunal, certame, perfil, isGestor, isAdmin, papelAtivo } = useApp();
+  const celular = useMedia('(max-width: 760px)');   // mapa de calor recolhido no celular (são ~150 linhas)
   const { est, res, mesesCertame, carregando, erro } = usePainel();
   const { route } = useLocation();
 
@@ -71,7 +72,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div class="grid g4">
+      <div class="grid g4 kpis">
         <div class="card kpi">
           <span class="label">{res.final ? 'Pontuação final (oficial)' : 'Pontuação atual'}</span>
           <span class="value">{num(total.atual)}</span>
@@ -178,7 +179,7 @@ export default function Dashboard() {
       <div class="card flush">
         <div class="card-head"><div><h3>{res.final ? 'Maiores perdas de pontos' : 'Pontos de atenção'}</h3><p>{res.final ? 'Itens com nota própria na ficha oficial e mais pontos não obtidos' : 'Em risco ou com expectativa abaixo da meta'}</p></div></div>
         {atencao.length ? (
-          <div class="table-wrap"><table class="t">
+          <div class="table-wrap"><table class="t cartoes">
             <tbody>
               {atencao.map((r) => (
                 <tr class="click" onClick={() => abrir(r.criterio.id)}>
@@ -192,12 +193,17 @@ export default function Dashboard() {
         ) : <Empty icone="checkc">{res.final ? 'Nenhuma perda de pontos em itens com nota própria.' : 'Nenhum critério em risco no momento.'}</Empty>}
       </div>
 
-      {!res.final && (
+      {!res.final && (celular ? (
+        <CardRecolhivel id="painel-mapa-calor" rotulo="evolução mensal por critério" inicial={false}
+          titulo={<h3>Evolução mensal por critério</h3>} sub="Percentual da pontuação máxima registrado em cada competência">
+          <MapaCalor eixos={res.eixos} meses={mesesCertame} onSelect={abrir} />
+        </CardRecolhivel>
+      ) : (
         <div class="card">
           <div class="card-head"><div><h3>Evolução mensal por critério</h3><p>Percentual da pontuação máxima registrado em cada competência</p></div></div>
           <MapaCalor eixos={res.eixos} meses={mesesCertame} onSelect={abrir} />
         </div>
-      )}
+      ))}
 
       {meus.length > 0 && (
         <div class="card flush">
@@ -288,7 +294,7 @@ function Cabecalho({ tribunal, unidade, nome, certame, periodo, extra }: { tribu
 
 export function TabelaResumo({ itens, abrir }: { itens: import('../lib/score').ResultadoCriterio[]; abrir: (id: string) => void }) {
   return (
-    <div class="table-wrap"><table class="t">
+    <div class="table-wrap"><table class="t cartoes">
       <thead><tr><th>Critério</th><th>Situação</th><th>Alcance</th><th class="n">Atual</th><th class="n">Expectativa</th></tr></thead>
       <tbody>
         {itens.map((r) => {
@@ -297,9 +303,9 @@ export function TabelaResumo({ itens, abrir }: { itens: import('../lib/score').R
             <tr class="click" onClick={() => abrir(r.criterio.id)}>
               <td><NomeCriterio c={r.criterio} /><span class="sub">{r.criterio.titulo}</span></td>
               <td><StatusSituacao s={r.situacao} /></td>
-              <td><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} /></td>
-              <td class="n num">{rot.valor}{rot.sub && <span class="sub">{rot.sub}</span>}</td>
-              <td class="n num">{r.oficial?.conjunto ? '—' : num(r.expectativa)}</td>
+              <td class="inteira"><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} /></td>
+              <td class="n num" data-rot="Atual">{rot.valor}{rot.sub && <span class="sub">{rot.sub}</span>}</td>
+              <td class="n num" data-rot="Expectativa">{r.oficial?.conjunto ? '—' : num(r.expectativa)}</td>
             </tr>
           );
         })}

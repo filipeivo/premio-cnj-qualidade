@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
-import { useApp, useAsync } from '../lib/app';
+import { useApp, useAsync, useMedia } from '../lib/app';
 import { sb, msgErro } from '../lib/supabase';
 import { invalidar, getPreenchimento } from '../lib/data';
 import { usePainel } from '../lib/usePainel';
@@ -11,6 +11,8 @@ import { Empty, Erro, Loading, NomeCriterio, ProgressCell, toast } from '../comp
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
 import { ArteCabecalho } from '../components/ArteCabecalho';
+
+const PAGINA = 40;
 
 export default function Criterios() {
   const { perfil, isGestor, certame, tribunal } = useApp();
@@ -25,6 +27,10 @@ export default function Criterios() {
   // responsável escolhido direto na tabela (gestor), antes de o painel ser recarregado
   const [respLocal, setRespLocal] = useState<Record<string, string | null>>({});
   const [salvandoResp, setSalvandoResp] = useState<string | null>(null);
+  // celular: a lista vira cartões e é exibida aos poucos (são ~150 critérios)
+  const celular = useMedia('(max-width: 760px)');
+  const [limite, setLimite] = useState(PAGINA);
+  useEffect(() => setLimite(PAGINA), [aba, busca, eixo, tipo, sit, uni]);
   // usuário ativo de cada unidade, para identificar o responsável na lista
   const usuariosUnidade = useAsync(async () => {
     if (!isGestor || !tribunal) return [] as { nome: string; unidade_id: string | null }[];
@@ -133,13 +139,13 @@ export default function Criterios() {
 
       <div class="card flush">
         {lista.length ? (
-          <div class="table-wrap"><table class="t">
+          <div class="table-wrap"><table class="t cartoes">
             <thead><tr>
               <th>Critério</th><th>{aba === 'sub' ? 'Certame' : 'Eixo'}</th><th>Responsável</th><th>Situação</th><th>Alcance</th>
               <th class="n">Atual</th><th class="n">Expectativa</th><th>Última</th>
             </tr></thead>
             <tbody>
-              {lista.map((r) => {
+              {(celular ? lista.slice(0, limite) : lista).map((r) => {
                 const ei = r.criterio.eixo_id ? eixoIdx.get(r.criterio.eixo_id) ?? -1 : -1;
                 const sp = r.criterio.subpremio_id;
                 // cor da linha: na aba Sub-prêmios segue o sub-prêmio (coluna Certame); na outra, o eixo
@@ -166,7 +172,7 @@ export default function Criterios() {
                       <td class="nowrap"><span class="status"><i style={{ width: 8, height: 8, borderRadius: 2, background: ei >= 0 ? corSerie(ei) : 'var(--neutral)' }} />{ei >= 0 ? est.eixos[ei].nome : '—'}</span></td>
                     )}
                     {isGestor ? (
-                      <td class="nowrap" onClick={(e) => e.stopPropagation()}>
+                      <td class="nowrap" data-rot="Responsável" onClick={(e) => e.stopPropagation()}>
                         <select class={'select sm resp-select' + (respDe(r) ? '' : ' vazio')} value={respDe(r) ?? ''}
                           disabled={salvandoResp === r.criterio.id} aria-busy={salvandoResp === r.criterio.id}
                           aria-label={`Unidade responsável por ${r.criterio.codigo}`}
@@ -177,9 +183,9 @@ export default function Criterios() {
                         </select>
                       </td>
                     ) : (
-                      <td class="nowrap">{respDe(r) ? unidades.get(respDe(r) as string)?.sigla ?? '—' : <span class="faint">definir</span>}</td>
+                      <td class="nowrap" data-rot="Responsável">{respDe(r) ? unidades.get(respDe(r) as string)?.sigla ?? '—' : <span class="faint">definir</span>}</td>
                     )}
-                    <td title={`Situação: ${SITUACAO[r.situacao]}`}>
+                    <td class="inteira" title={`Situação: ${SITUACAO[r.situacao]}`}>
                       <Preenchimento itens={[
                         ['Diagnóstico', !!preenchDe.get(r.criterio.id)?.diagnostico],
                         ['Plano de Ação', !!preenchDe.get(r.criterio.id)?.plano_acao],
@@ -188,15 +194,22 @@ export default function Criterios() {
                         ['Validado', !!validadoDe(r)],
                       ]} />
                     </td>
-                    <td><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} cor={ci >= 0 ? corSerie(ci) : undefined} /></td>
-                    <td class="n num nowrap">{(() => { const rot = rotuloPontuacao(r, num); return <>{rot.valor}{rot.sub && <span class="sub">{rot.sub}</span>}</>; })()}</td>
-                    <td class="n num">{r.oficial ? <span class="badge">final CNJ</span> : num(r.expectativa)}{r.meta != null && <span class="sub">meta {num(r.meta)}</span>}</td>
-                    <td class="nowrap small muted">{r.ultima ? mesCurto(r.ultima, true) : '—'}</td>
+                    <td class="inteira"><ProgressCell valor={r.oficial?.conjunto ? r.oficial.linhaPontuacao : r.atual} max={r.oficial?.conjunto ? r.oficial.linhaMaximo : r.max} cor={ci >= 0 ? corSerie(ci) : undefined} /></td>
+                    <td class="n num nowrap" data-rot="Atual">{(() => { const rot = rotuloPontuacao(r, num); return <>{rot.valor}{rot.sub && <span class="sub">{rot.sub}</span>}</>; })()}</td>
+                    <td class="n num" data-rot="Expectativa">{r.oficial ? <span class="badge">final CNJ</span> : num(r.expectativa)}{r.meta != null && <span class="sub">meta {num(r.meta)}</span>}</td>
+                    <td class="nowrap small muted" data-rot="Última">{r.ultima ? mesCurto(r.ultima, true) : '—'}</td>
                   </tr>
                 );
               })}
             </tbody>
-          </table></div>
+          </table>
+          {celular && lista.length > limite && (
+            <div class="med-mais">
+              <button class="btn" onClick={() => setLimite((l) => l + PAGINA)}>
+                Mostrar mais {Math.min(PAGINA, lista.length - limite)} <span class="muted">· {limite} de {lista.length} exibidos</span>
+              </button>
+            </div>
+          )}</div>
         ) : (
           <Empty icone="lista">
             {soUnidade && !busca && !(aba === 'premio' ? eixo : tipo) && !sit ? 'Nenhum critério atribuído à sua unidade. O gestor do Prêmio define as unidades responsáveis em cada critério.' : 'Nenhum critério encontrado com esses filtros.'}

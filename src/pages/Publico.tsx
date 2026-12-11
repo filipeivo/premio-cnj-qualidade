@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { useAsync } from '../lib/app';
+import { useAsync, useMedia } from '../lib/app';
 import { sb } from '../lib/supabase';
 import { getCertames, getEstrutura, q } from '../lib/data';
 import { dataBR, mesLongo, num, pct } from '../lib/format';
@@ -19,6 +19,7 @@ interface Pub {
 
 export default function Publico() {
   const cs = useAsync(getCertames, []);
+  const celular = useMedia('(max-width: 640px)');
   const [certameId, setCertameId] = useState<string>('');
   useEffect(() => {
     if (cs.data && !certameId) setCertameId((cs.data.find((c) => c.ativo) ?? cs.data[0])?.id ?? '');
@@ -40,12 +41,12 @@ export default function Publico() {
   return (
     <div style={{ minHeight: '100vh' }}>
       <header class="topbar" style={{ position: 'sticky' }}>
-        <a href="/entrar" class="row" style={{ color: 'inherit', textDecoration: 'none' }}><Marca /><b>Prêmio CNJ de Qualidade</b></a>
-        <span class="badge">Resultados públicos</span>
+        <a href="/entrar" class="row" style={{ color: 'inherit', textDecoration: 'none' }} aria-label="Prêmio CNJ de Qualidade: entrar"><Marca /><b class="marca-nome">Prêmio CNJ de Qualidade</b></a>
+        <span class="badge so-largo">Resultados públicos</span>
         <div class="grow" />
         {cs.data && cs.data.length > 1 && (
-          <select class="select sm" style={{ width: 'auto' }} value={certameId} onChange={(e) => setCertameId((e.target as HTMLSelectElement).value)} aria-label="Certame">
-            {cs.data.map((c) => <option value={c.id}>{c.nome}</option>)}
+          <select class="select sm topo-certame" value={certameId} onChange={(e) => setCertameId((e.target as HTMLSelectElement).value)} aria-label="Certame">
+            {cs.data.map((c) => <option value={c.id}>{celular ? c.ano : c.nome}</option>)}
           </select>
         )}
         <TemaToggle />

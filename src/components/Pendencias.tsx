@@ -55,9 +55,10 @@ export function Pendencias({ res }: { res: Resultado }) {
             <li key={g.chave}>
               <span class="badge">{g.itens.length}</span>
               <span><b>{g.titulo}</b> <span class="small muted">· {g.dica}</span><br />
-                <span class="small">
-                  {g.itens.slice(0, MAX).map((r, i) => <>{i > 0 && ', '}<a href={'/criterios/' + r.criterio.id}>{rotuloCriterio(r.criterio)}</a></>)}
-                  {g.itens.length > MAX && <span class="muted"> e mais {g.itens.length - MAX}</span>}
+                {/* no celular cada critério vira uma linha tocável (as vírgulas somem) */}
+                <span class="small pend-links">
+                  {g.itens.slice(0, MAX).map((r, i) => <>{i > 0 && <span class="sep">, </span>}<a href={'/criterios/' + r.criterio.id}>{rotuloCriterio(r.criterio)}</a></>)}
+                  {g.itens.length > MAX && <span class="muted mais"> e mais {g.itens.length - MAX}</span>}
                 </span>
               </span>
             </li>

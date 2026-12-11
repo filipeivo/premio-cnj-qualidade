@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
-import { useApp, getTema, setTema, type Tema, type ModoPerfil } from '../lib/app';
+import { useApp, useMedia, CELULAR, getTema, setTema, type Tema, type ModoPerfil } from '../lib/app';
 import { useCiclos } from '../lib/ciclos';
 import { PAPEL } from '../lib/format';
 import { Icon, Marca } from './icons';
@@ -41,13 +41,15 @@ export function TrocaPerfil({ compacto = false }: { compacto?: boolean }) {
   );
 }
 
-export function TemaToggle() {
+export function TemaToggle({ class: cls = '' }: { class?: string }) {
   const [t, setT] = useState<Tema>(getTema());
+  // várias instâncias (barra superior e menu do celular) ficam em sincronia
+  useEffect(() => { const f = () => setT(getTema()); window.addEventListener('tema', f); return () => window.removeEventListener('tema', f); }, []);
   const prox: Record<Tema, Tema> = { auto: 'light', light: 'dark', dark: 'auto' };
   const rot: Record<Tema, string> = { auto: 'Tema automático', light: 'Tema claro', dark: 'Tema escuro' };
   const ic: Record<Tema, string> = { auto: 'auto', light: 'sol', dark: 'lua' };
   return (
-    <button class="btn ghost icon" title={rot[t] + ' (clique para alternar)'} aria-label={rot[t]}
+    <button class={'btn ghost icon ' + cls} title={rot[t] + ' (clique para alternar)'} aria-label={rot[t]}
       onClick={() => { const n = prox[t]; setTema(n); setT(n); }}>
       <Icon n={ic[t]} />
     </button>
@@ -74,7 +76,7 @@ function NavMedicao() {
 }
 
 const CHAVE_MENU = 'menu-recolhido';
-const GAVETA = '(max-width: 900px)';
+const GAVETA = CELULAR;
 
 export function Shell({ children }: { children: ComponentChildren }) {
   const { perfil, tribunal, tribunais, certames, certame, isAdmin, isGestor, papelAtivo, modoGestor, modoUsuario, alternarPerfil, setCertameId, setTribunalId, sair } = useApp();
@@ -83,6 +85,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
   const [aberto, setAberto] = useState(false);
   const [recolhido, setRecolhido] = useState(() => localStorage.getItem(CHAVE_MENU) === '1');
   const { path } = useLocation();
+  const celular = useMedia(CELULAR);   // barra superior com rótulos curtos
   useEffect(() => setAberto(false), [path]);
   useEffect(() => {
     if (!aberto) return;
@@ -137,7 +140,11 @@ export function Shell({ children }: { children: ComponentChildren }) {
             </div>
           </a>
           <TrocaPerfil />
-          <button class="btn ghost sm" style={{ width: '100%', justifyContent: 'flex-start' }} onClick={sair}><Icon n="sair" />Sair</button>
+          <div class="row">
+            <button class="btn ghost sm grow" style={{ justifyContent: 'flex-start' }} onClick={sair}><Icon n="sair" />Sair</button>
+            {/* no celular o tema fica aqui: a barra superior precisa do espaço */}
+            <TemaToggle class="tema-menu" />
+          </div>
           <div class="small faint" style={{ paddingLeft: 10, fontSize: 11 }}>versão {__VERSAO__}</div>
         </div>
       </aside>
@@ -148,25 +155,28 @@ export function Shell({ children }: { children: ComponentChildren }) {
             aria-label={menuVisivel ? 'Esconder menu lateral' : 'Mostrar menu lateral'} title={menuVisivel ? 'Esconder menu' : 'Mostrar menu'}
             onClick={alternarMenu}><Icon n="menu" /></button>
           {isAdmin ? (
-            <select class="select sm" style={{ width: 'auto', maxWidth: 220 }} aria-label="Tribunal em foco" value={tribunal?.id}
+            <select class="select sm topo-tribunal" aria-label="Tribunal em foco" title={tribunal?.nome} value={tribunal?.id}
               onChange={(e) => setTribunalId((e.target as HTMLSelectElement).value)}>
-              {tribunais.map((t) => <option value={t.id}>{t.sigla} — {t.nome.replace(/^Tribunal de Justiça d[oaes]+ (Estado d[oae]s? )?/, '')}</option>)}
+              {tribunais.map((t) => <option value={t.id}>{celular ? t.sigla : `${t.sigla} — ${t.nome.replace(/^Tribunal de Justiça d[oaes]+ (Estado d[oae]s? )?/, '')}`}</option>)}
             </select>
           ) : (
-            <span class="badge accent" title={tribunal?.nome}>{tribunal?.sigla}</span>
+            <span class="badge accent topo-sigla" title={tribunal?.nome}>{tribunal?.sigla}</span>
           )}
-          <select class="select sm" style={{ width: 'auto' }} aria-label="Certame" value={certame?.id}
+          {/* no celular o certame aparece pelo ano (todos são "Prêmio CNJ de Qualidade AAAA"): a barra cabe na tela */}
+          <select class="select sm topo-certame" aria-label="Certame" title={certame?.nome} value={certame?.id}
             onChange={(e) => setCertameId((e.target as HTMLSelectElement).value)}>
-            {certames.map((c) => <option value={c.id}>{c.nome}{c.ativo ? '' : ' (encerrado)'}</option>)}
+            {certames.map((c) => <option value={c.id}>{celular ? c.ano : `${c.nome}${c.ativo ? '' : ' (encerrado)'}`}</option>)}
           </select>
           <div class="grow" />
           {(modoGestor || modoUsuario) && (
             <button type="button" class="badge modo-gestor" onClick={voltarAdmin}
-              title={`Você está vendo o sistema como ${modoGestor ? 'Gestor do Prêmio' : `Ponto Focal da unidade ${perfil?.unidade?.sigla ?? ''}`}. Clique para voltar ao perfil de administrador.`}>
-              <span class="dot" />{modoGestor ? 'Visão de gestor' : `Visão de Ponto Focal · ${perfil?.unidade?.sigla ?? ''}`}<span class="acao">· voltar a administrador</span>
+              title={`Você está vendo o sistema como ${modoGestor ? 'Gestor do Prêmio' : `Ponto Focal da unidade ${perfil?.unidade?.sigla ?? ''}`}. Clique para voltar ao perfil de administrador.`}
+              aria-label={`Visão de ${modoGestor ? 'gestor' : `Ponto Focal da unidade ${perfil?.unidade?.sigla ?? ''}`}: voltar ao perfil de administrador`}>
+              <span class="dot" /><span class="rot">{modoGestor ? (celular ? 'Gestor' : 'Visão de gestor') : `${celular ? 'Ponto Focal' : 'Visão de Ponto Focal'} · ${perfil?.unidade?.sigla ?? ''}`}</span>
+              {!celular && <span class="acao">· voltar a administrador</span>}
             </button>
           )}
-          <TemaToggle />
+          <TemaToggle class="tema-topo" />
         </header>
         <main class="content" id="conteudo">{children}</main>
       </div>

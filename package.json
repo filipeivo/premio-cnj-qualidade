@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "geo": "node scripts/build-geo.mjs",
     "test": "vitest run",
-    "test:banco": "supabase/tests/rodar.sh"
+    "test:banco": "supabase/tests/rodar.sh",
+    "test:celular": "scripts/ux-celular/rodar.sh"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
+    "playwright": "1.63.0",
     "topojson-client": "^3.1.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",

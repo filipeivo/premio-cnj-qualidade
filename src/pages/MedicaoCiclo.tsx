@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { useRoute } from 'preact-iso';
-import { useApp, useAsync } from '../lib/app';
+import { useApp, useAsync, useMedia } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { fimPrazo, textoPrazo } from '../lib/ciclos';
 import { sb, msgErro } from '../lib/supabase';
@@ -9,13 +9,15 @@ import { dataBR, dataHoraBR, FONTE_CURTA, num, situacaoCiclo, somarDias } from '
 import { normNumero } from '../lib/planilha';
 import { enquadrar, fmtValor, indicadorCalcula, textoProxima } from '../lib/indicador';
 import type { CicloItem, Criterio, MedicaoCicloDados, MedicaoQuinzenal } from '../lib/types';
-import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, toast } from '../components/ui';
+import { Btn, Empty, Erro, Field, Loading, Modal, NomeCriterio, Seg, toast } from '../components/ui';
 import { Sparkline } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
 import { ArteCabecalho } from '../components/ArteCabecalho';
 
 const FEEDBACK_MAX = 1000;
+/** Critérios exibidos por vez: a lista do gestor (todas as unidades) chega a centenas de itens com 3 campos cada. */
+const PAGINA = 30;
 
 /** Valores digitados de um item (texto, como no campo) e o último estado gravado.
  *  p/e = pontos (atual e expectativa); vi/ve = valor do indicador (atual e esperado), quando o item tem faixas:
@@ -46,6 +48,11 @@ export default function MedicaoCiclo() {
   const [enviando, setEnviando] = useState(false);
   const [reabrir, setReabrir] = useState<{ id: string; sigla: string; ate: string | null } | null>(null);
   const [lembrando, setLembrando] = useState(false);
+  // "Pendentes": guarda os pendentes do momento do clique, para o item não sumir enquanto a pessoa ainda o preenche
+  const [soPend, setSoPend] = useState<Set<string> | null>(null);
+  const [limite, setLimite] = useState(PAGINA);
+  const celular = useMedia('(max-width: 760px)');
+  useEffect(() => { setSoPend(null); setLimite(PAGINA); }, [unidadeSel, cicloId]);
   const linhasRef = useRef(linhas);
   linhasRef.current = linhas;
 
@@ -158,9 +165,11 @@ export default function MedicaoCiclo() {
     const faltam = exigidos.filter((it) => { const l = linhasRef.current[it.criterio_id]; return !l || faltaEm(it, l); });
     if (faltam.length) {
       setFaltando(new Set(faltam.map((i) => i.criterio_id)));
+      setSoPend(new Set(faltam.map((i) => i.criterio_id)));
+      setLimite(PAGINA);
       setEnviando(false);
       toast(`Preencha o que falta em ${faltam.length} critério(s) destacado(s): valor atual (ou pontos), expectativa e feedback; nos de coleta automática, só a expectativa e o feedback.`, 'error');
-      document.getElementById('item-' + faltam[0].criterio_id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => document.getElementById('item-' + faltam[0].criterio_id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
       return;
     }
     const { error } = await sb.rpc('enviar_medicao_ciclo', { p_ciclo: ciclo.id, p_tribunal: tribunal.id, p_unidade: filtroUni });
@@ -186,6 +195,25 @@ export default function MedicaoCiclo() {
     return { id: u, sigla: unidades.get(u)?.sigla ?? '—', nome: unidades.get(u)?.nome ?? '', itens: its.length, exigidos: ex.length,
       prontos: ex.filter(completo).length, envio: envioDe(u), reab: dados.reaberturas.find((r) => r.unidade_id === u)?.ate ?? null };
   }).sort((a, b) => a.sigla.localeCompare(b.sigla, 'pt-BR'));
+
+  const pendentes = itens.filter((it) => exigido(it) && !completo(it));
+  const visiveis = soPend ? itens.filter((it) => soPend.has(it.criterio_id)) : itens;
+  const mostrados = visiveis.slice(0, limite);
+  const podeEnviar = !!filtroUni && (abertoUnidade || isGestor) && itens.length > 0;
+  /** Rola até o próximo critério pendente abaixo da posição atual (ou o primeiro, se não houver abaixo). */
+  const proximoPendente = () => {
+    const pend = visiveis.filter((it) => exigido(it) && !completo(it));
+    if (!pend.length) { toast(exigidos.length ? 'Todos os critérios estão preenchidos.' : 'Nenhum critério a preencher.'); return; }
+    // item ainda não exibido (além do limite) conta como "abaixo": a lista é sempre um começo da ordem
+    const prox = pend.find((it) => { const el = document.getElementById('item-' + it.criterio_id); return el ? el.getBoundingClientRect().top > 110 : true; }) ?? pend[0];
+    const i = visiveis.indexOf(prox);
+    if (i >= limite) setLimite(i + 1 + PAGINA - ((i + 1) % PAGINA || PAGINA));
+    setTimeout(() => {
+      const el = document.getElementById('item-' + prox.criterio_id);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el?.querySelector<HTMLElement>('input:not(:disabled), select:not(:disabled), textarea:not(:disabled)')?.focus({ preventScroll: true });
+    }, 50);
+  };
 
   const titSituacao = situacao === 'aberto' ? 'Aberta' : situacao === 'agendado' ? 'Agendada' : 'Encerrada';
   const corSit = situacao === 'aberto' ? 'var(--good)' : 'var(--neutral)';
@@ -226,17 +254,17 @@ export default function MedicaoCiclo() {
               {situacao !== 'agendado' && <Btn class="btn sm" carregando={lembrando} onClick={lembrar}><Icon n="envelope" />Lembrar pendentes</Btn>}
             </div>
           </div>
-          <div class="table-wrap"><table class="t">
+          <div class="table-wrap"><table class="t cartoes">
             <thead><tr><th>Unidade</th><th class="n">Critérios</th><th>Preenchidos</th><th>Envio</th><th /></tr></thead>
             <tbody>{porUnidade.map((u) => (
               <tr key={u.id} class={'click' + (unidadeSel === u.id ? ' sel' : '')} onClick={() => setUnidadeSel(unidadeSel === u.id ? '' : u.id)}>
                 <td><b>{u.sigla}</b><span class="sub">{u.nome}</span></td>
-                <td class="n num">{u.itens}</td>
-                <td class="nowrap"><span class="num">{u.prontos} / {u.exigidos}</span>{u.itens > u.exigidos && <span class="sub faint">{u.itens - u.exigidos} automático(s) ou validado(s)</span>}</td>
-                <td class="nowrap">{u.envio ? <span class="badge validado"><Icon n="check" />{dataHoraBR(u.envio.enviado_em)}</span>
+                <td class="n num" data-rot="Critérios">{u.itens}</td>
+                <td class="nowrap" data-rot="Preenchidos"><span class="num">{u.prontos} / {u.exigidos}</span>{u.itens > u.exigidos && <span class="sub faint">{u.itens - u.exigidos} automático(s) ou validado(s)</span>}</td>
+                <td class="nowrap" data-rot="Envio">{u.envio ? <span class="badge validado"><Icon n="check" />{dataHoraBR(u.envio.enviado_em)}</span>
                   : <span class="muted">{situacao === 'encerrado' && !(u.reab && u.reab >= hoje) ? 'Não enviou' : 'Pendente'}</span>}
                   {u.reab && u.reab >= hoje && <span class="sub">reaberto até {dataBR(u.reab)}</span>}</td>
-                <td class="nowrap" style={{ textAlign: 'right' }}>
+                <td class="nowrap acoes" style={{ textAlign: 'right' }}>
                   {situacao !== 'agendado' && <button class="btn ghost sm" onClick={(e) => { e.stopPropagation(); setReabrir({ id: u.id, sigla: u.sigla, ate: u.reab }); }}>
                     {u.reab && u.reab >= hoje ? 'Alterar reabertura' : 'Reabrir'}</button>}
                 </td>
@@ -253,7 +281,10 @@ export default function MedicaoCiclo() {
             <div class="prog-cell"><div class="bar-track"><div class="bar-fill" style={{ width: `${exigidos.length ? (prontos / exigidos.length) * 100 : 0}%`, background: 'var(--good)' }} /></div>
               <span class="num small muted" style={{ minWidth: 90, textAlign: 'right' }}>{prontos} de {exigidos.length}</span></div>
           </div>
-          <p class="small muted" style={{ maxWidth: 560 }}>Cada campo é salvo ao sair dele. Em cada critério informe o <b>valor atual do indicador</b> e o <b>valor esperado ao final</b> (o sistema calcula os pontos pelas faixas) ou, sem indicador, a <b>pontuação atual</b> e a <b>expectativa</b>; e o <b>feedback</b> do período. Nos critérios com coleta automática, o valor atual vem do sistema: informe a expectativa e o feedback. Depois clique em “Enviar medição”.</p>
+          {(() => { const ajuda = <>Cada campo é salvo ao sair dele. Em cada critério informe o <b>valor atual do indicador</b> e o <b>valor esperado ao final</b> (o sistema calcula os pontos pelas faixas) ou, sem indicador, a <b>pontuação atual</b> e a <b>expectativa</b>; e o <b>feedback</b> do período. Nos critérios com coleta automática, o valor atual vem do sistema: informe a expectativa e o feedback. Depois clique em “Enviar medição”.</>;
+            return celular
+              ? <details class="small muted med-ajuda"><summary>Como preencher</summary><p>{ajuda}</p></details>
+              : <p class="small muted" style={{ maxWidth: 560 }}>{ajuda}</p>; })()}
         </div>
       )}
 
@@ -264,9 +295,15 @@ export default function MedicaoCiclo() {
           <div class="card-head" style={{ padding: '14px 16px 4px' }}>
             <div class="card-titulo"><h3>Critérios{filtroUni && !soUnidade ? ` de ${unidades.get(filtroUni)?.sigla ?? ''}` : ''}</h3>
               <p>{itens.length} critério(s) · histórico das últimas medições à esquerda, registro do período à direita</p></div>
-            {!soUnidade && unidadeSel && <div class="card-acoes"><button class="btn ghost sm" onClick={() => setUnidadeSel('')}>Ver todas as unidades</button></div>}
+            <div class="card-acoes">
+              {exigidos.length > 0 && <Seg label="Critérios exibidos" valor={soPend ? 'pend' : 'todos'}
+                opcoes={[['todos', `Todos (${itens.length})`], ['pend', `Pendentes (${pendentes.length})`]]}
+                onChange={(v) => { setSoPend(v === 'pend' ? new Set(pendentes.map((it) => it.criterio_id)) : null); setLimite(PAGINA); }} />}
+              {!soUnidade && unidadeSel && <button class="btn ghost sm" onClick={() => setUnidadeSel('')}>Ver todas as unidades</button>}
+            </div>
           </div>
-          {itens.map((it) => (
+          {soPend && !visiveis.length && <Empty icone="checkc">Nenhum critério pendente.</Empty>}
+          {mostrados.map((it) => (
             <ItemMedicao key={it.criterio_id} it={it} c={crit.get(it.criterio_id)!} cor={corSerie(eixoIdx.get(crit.get(it.criterio_id)!.eixo_id ?? '') ?? 8)}
               linha={linhas[it.criterio_id]} historico={dados.medicoes.filter((m) => m.criterio_id === it.criterio_id && m.data < ref)}
               unidade={!filtroUni ? unidades.get(it.unidade_id)?.sigla : undefined}
@@ -274,7 +311,26 @@ export default function MedicaoCiclo() {
               onChange={(campo, v) => setLinhas((x) => ({ ...x, [it.criterio_id]: { ...x[it.criterio_id], [campo]: v } }))}
               onBlur={() => salvar(it)} />
           ))}
+          {visiveis.length > limite && (
+            <div class="med-mais">
+              <button class="btn" onClick={() => setLimite((l) => l + PAGINA)}>
+                Mostrar mais {Math.min(PAGINA, visiveis.length - limite)} <span class="muted">· {limite} de {visiveis.length} exibidos</span>
+              </button>
+            </div>
+          )}
         </section>
+      )}
+
+      {/* barra fixa no rodapé: progresso, próximo pendente e envio sem voltar ao topo */}
+      {filtroUni && exigidos.length > 0 && (
+        <div class="med-barra" role="region" aria-label="Progresso da medição">
+          <div class="med-barra-prog">
+            <span class="num"><b>{prontos}</b> de {exigidos.length}</span>
+            <div class="bar-track"><div class="bar-fill" style={{ width: `${(prontos / exigidos.length) * 100}%`, background: 'var(--good)' }} /></div>
+          </div>
+          {prontos < exigidos.length && <button class="btn" onClick={proximoPendente}><Icon n="seta-baixo" />Próximo pendente</button>}
+          {podeEnviar && <Btn class={'btn' + (prontos === exigidos.length ? ' primary' : '')} carregando={enviando} onClick={enviar}><Icon n="envelope" />{envio ? 'Reenviar' : 'Enviar'}</Btn>}
+        </div>
       )}
 
       {reabrir && <FormReabrir ciclo={ciclo.id} tribunal={tribunal.id} unidade={reabrir} hoje={hoje}

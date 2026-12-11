@@ -1,16 +1,53 @@
-# Análise de UI/UX no celular · diagnóstico e propostas
+# Análise de UI/UX no celular · diagnóstico, correções e resultado
 
-Análise: 11/12/2026, sobre o commit `ae7573c`. Nenhuma linha do app foi alterada: as correções da Fase 1 foram
-**testadas injetando o CSS proposto no navegador** e medidas de novo.
+Análise: 11/12/2026, sobre o commit `ae7573c`. As três fases do plano foram implementadas no mesmo dia e verificadas
+por um teste automático no CI (`npm run test:celular`).
 
-## Resumo
+## Situação da implementação
+| Fase | Itens | Situação |
+|---|---|---|
+| 1 · encolhimento | F1.1-F1.6 (barra superior, rótulos curtos, transbordos por tela, campos de 16 px, rede de segurança, teste no CI) | ✅ |
+| 2 · usabilidade | U1 (tabelas → cartões), U3 (ordem do detalhe), U5 (alvos de 44 px), U6 (janela que sobe do rodapé), U7 (ilustração menor), U9 (abas roláveis), U11 (Painel) | ✅ |
+| 3 · Ponto Focal | U2 (medição: "Pendentes", blocos de 30, barra fixa com "Próximo pendente" e "Enviar"), U10 (dica dos gráficos fecha ao tocar fora), U12 (áreas seguras), U8 (letras de 12 px) | ✅ |
+
+### Resultado medido (tela de 390 px; antes → depois)
+| Tela | Largura da página | Alvos de toque < 40 px | Campos que dão zoom no iPhone | Altura da página |
+|---|---|---|---|---|
+| Painel (gestor) | 577 → **390** | 27 de 28 → 4 de 30 | 2 → **0** | 7.591 → 4.568 px |
+| Critérios (gestor) | 577 → **390** | 166 de 167 → 1 de 62 | 153 → **0** | 26.100 → 11.587 px (40 cartões por vez) |
+| Detalhe do critério (gestor) | 577 → **390** | 42 de 44 → 4 de 44 | 2 → **0** | 9.802 → 6.058 px |
+| Medição do período (gestor) | 577 → **390** | 1.052 de 1.314 → 18 de 118 | 1.292 → **0** | **231.246 → 17.338 px** (30 critérios por vez) |
+| Medição do período (Ponto Focal) | 640 → **390** | 146 de 172 → 20 de 109 | 161 → **0** | 29.290 → 16.954 px |
+
+### Como foi verificado
+- **Teste automático** (`scripts/ux-celular/`, também no CI): 90 telas (15 rotas × 3 perfis × 360 e 390 px) sem transbordo,
+  sem campo < 16 px e com a janela de cadastro dentro da tela. **Controle negativo:** com o CSS e a barra antigos, o mesmo teste
+  acusa 182 falhas (página de 619 px, seletor de 311 px, botão de 17 px).
+- **Computador sem mudança:** Painel, Critérios, Usuários, Certames, Tribunais e Resultados públicos a 1280 px comparados pixel a
+  pixel com a versão anterior: nenhuma diferença.
+- **Interações no celular** (Chromium com toque): menu lateral, janela de cadastro, "Próximo pendente" (rola e foca o 1º campo
+  vazio), filtro "Pendentes", "Enviar" com pendências (mostra só os que faltam), "Mostrar mais"; nenhum erro de JavaScript.
+- `npm run build` (tipos) e os 26 testes do Vitest passando.
+
+### O que mudou no comportamento (também no computador)
+- **Medição do período:** a lista mostra 30 critérios por vez ("Mostrar mais") e ganhou o filtro "Todos / Pendentes". Antes, o
+  gestor sem unidade escolhida carregava os 430 critérios de uma vez.
+- O restante só muda até 900 px de largura (celular e tablet).
+
+### O que ficou de fora
+- **Tabelas do administrador** (Tribunais, Critérios do certame, Certames, Sub-prêmios): continuam como tabela com rolagem
+  horizontal dentro do card, sem alargar a página. Ficam para uma próxima rodada, se o administrador usar o celular.
+- **Dicas em `title=`** (24): continuam só no mouse; não foram revisadas uma a uma.
+- **Textos dos gráficos** (11 px): mantidos, para não sobrepor rótulos dos eixos.
+
+## Diagnóstico (resumo)
 - **Causa raiz do "encolhimento":** a barra superior não cabe na tela do celular. A página passa a ter de 577 a 640 px
   de largura e o navegador reduz tudo para caber: o conteúdo fica com **56% a 68% do tamanho** (é o que aparece no print do
   selo "Visão de gestor · voltar a administrador").
 - **Efeito colateral grave:** elementos fixos seguem a largura "inflada". O modal "Nova unidade" fica com 545 px numa tela
   de 390 px, com rótulos e campos cortados; pelo mesmo mecanismo, os avisos do canto da tela saem da área visível.
-- **Correção validada:** com o CSS da Fase 1, as **15 telas × 3 perfis × 2 larguras** (360 e 390 px) ficaram com
-  0 px de transbordo (antes: todas as 90 transbordavam), e 6 telas do computador ficaram idênticas pixel a pixel.
+- **Corrigido:** as **15 telas × 3 perfis × 2 larguras** (360 e 390 px) ficaram com 0 px de transbordo (antes: todas as
+  90 transbordavam), e 6 telas do computador ficaram idênticas pixel a pixel.
 - **Além do transbordo:** tabelas largas, páginas muito longas (a medição do período chega a 231 mil px), alvos de toque
   pequenos, zoom automático do iPhone ao tocar em campos e fontes de 11 px.
 
@@ -25,7 +62,7 @@ Análise: 11/12/2026, sobre o commit `ae7573c`. Nenhuma linha do app foi alterad
 4. Em cada tela e perfil, um script mediu: largura total × largura da tela, o elemento que origina o transbordo
    (ignorando o que está dentro de área com rolagem própria), alvos de toque < 40 px, textos < 12 px, campos < 16 px
    e a altura da página. Capturas de tela conferidas uma a uma.
-5. Correções da Fase 1 injetadas como CSS no mesmo navegador e tudo medido de novo.
+5. Correções implementadas e tudo medido de novo, com o código real (seção Situação da implementação).
 
 ## 1. Causa raiz: a barra superior
 `src/components/Shell.tsx:146-170` · `src/styles/global.css:145-150`
@@ -67,9 +104,11 @@ Consequências medidas:
 | Resultados públicos | barra própria com marca em 3 linhas (80 px de altura), certame e "Entrar" fora da tela | 611 px | marca só com o ícone no celular; certame com rótulo curto |
 | Grades `.g2/.g3/.g4` | coluna única `1fr` aceita filho mais largo | — | `minmax(0, 1fr)` no ≤ 760 px |
 
-![Usuários antes e depois](ux-celular/comparativo-usuarios.jpg)
+![Critérios antes e depois](ux-celular/comparativo-criterios.jpg)
 
 ## 3. Problemas de UX no celular (além do transbordo)
+Tabela do diagnóstico original; o que foi feito em cada item está na seção 4.
+
 Severidade: **Alta** atrapalha a tarefa · **Média** cansa ou confunde · **Baixa** acabamento.
 
 | # | Problema | Evidência | Proposta | Sev. |
@@ -92,91 +131,27 @@ Severidade: **Alta** atrapalha a tarefa · **Média** cansa ou confunde · **Bai
 modais travam a rolagem do fundo e devolvem o foco; medição do período já empilha em coluna única no ≤ 700 px;
 tema claro/escuro e `100dvh`.
 
-## 4. Plano de correção
-### Fase 1 · urgente (resolve o encolhimento) · estimativa: ~1 dia
-| Item | O quê |
-|---|---|
-| F1.1 | Barra superior: itens encolhem, botões de ícone fixos em 44 px (CSS abaixo) |
-| F1.2 | Rótulos curtos no celular: certame "2027", tribunal só a sigla, selo do modo "Gestor" / "Ponto Focal · DGE" (TSX abaixo) |
-| F1.3 | Transbordos por tela da seção 2 (`flex-wrap`, selos do cabeçalho, `minmax(0, 1fr)`, barra da página pública) |
-| F1.4 | Campos com 16 px em telas de toque (U4) |
-| F1.5 | Rede de segurança: `.main { overflow-x: clip }`, para que um transbordo futuro não encolha a página inteira (não cria área de rolagem, então a barra fixa continua funcionando) |
-| F1.6 | Teste automático: Playwright a 360 px nas rotas principais, falha se `scrollWidth > clientWidth` |
+## 4. Onde está cada correção
+| Item | Arquivos | O que foi feito |
+|---|---|---|
+| Barra superior (F1.1, F1.2) | `components/Shell.tsx`, `lib/app.tsx` (`useMedia`), `styles/global.css` | Até 900 px: certame pelo ano, tribunal (admin) pela sigla, selo "Gestor" / "Ponto Focal · DGE", seletores que encolhem, botões de 44 px; o botão de tema vai para o rodapé do menu lateral |
+| Página pública | `pages/Publico.tsx` | Até 640 px: só o ícone da marca, sem o selo "Resultados públicos", certame pelo ano |
+| Transbordos por tela (F1.3) | `global.css` | `minmax(0, 1fr)` nas grades e em `.certame-partes`; botões do cabeçalho e selos longos quebram linha |
+| Zoom do iPhone e toque (F1.4, U5) | `global.css` | `@media (pointer: coarse)`: campos com 16 px; botões, seletores e menu com 44 px |
+| Rede de segurança (F1.5) | `global.css` | `.main { overflow-x: clip }` |
+| Teste (F1.6) | `scripts/ux-celular/`, `.github/workflows/ci.yml`, `package.json` | `npm run test:celular` |
+| Tabelas → cartões (U1) | `global.css` (`.t.cartoes`), Critérios, Painel, Unidades, Usuários, Medição, Detalhe do critério, Histórico do sub-prêmio | Até 760 px cada linha vira um cartão; rótulos por `data-rot`; Critérios mostra 40 por vez |
+| Detalhe do critério (U3) | `pages/CriterioDetalhe.tsx` | Até 760 px: Descrição recolhida e depois de Diagnóstico e Plano de ação |
+| Janelas (U6) | `global.css` | Até 640 px: sobem do rodapé, com cabeçalho e botões fixos e rolagem só no conteúdo |
+| Ilustração, abas, letras (U7, U9, U8) | `global.css` | Ilustração de 76 px até 480 px; `.seg` rolável; selos, seções do menu e legendas com 12 px |
+| Painel (U11) | `pages/Dashboard.tsx`, `global.css` | Indicadores em 2 colunas; "Evolução mensal por critério" recolhida; pendências uma por linha (`components/Pendencias.tsx`) |
+| Medição do período (U2) | `pages/MedicaoCiclo.tsx`, `global.css`, `components/icons.tsx` | Filtro "Todos / Pendentes", 30 por vez, barra fixa (até 900 px) com progresso, "Próximo pendente" e "Enviar"; ajuda recolhida; "Enviar" com pendências mostra só os que faltam |
+| Gráficos (U10) | `components/charts/base.tsx` | A dica fecha ao tocar fora ou ao rolar |
+| Áreas seguras (U12) | `global.css` | `env(safe-area-inset-*)` na barra, menu, avisos, aviso de versão, janelas e barra da medição; avisos no topo no celular |
 
-### Fase 2 · usabilidade · estimativa: ~3-4 dias
-U1 (tabelas → cartões: Critérios, Unidades, Usuários, Medição), U3 (ordem do detalhe), U5 (alvos de 44 px),
-U6 (modal em tela cheia), U7 (ilustração menor), U9 (abas), U11 (Painel em 2 colunas).
+![Medição do período antes e depois](ux-celular/comparativo-medicao.jpg)
 
-### Fase 3 · fluxo do Ponto Focal no celular · estimativa: ~3 dias
-U2 (medição: filtro "só pendentes", itens recolhidos, "próximo pendente", progresso fixo), U10 (toque nos gráficos),
-U12 (áreas seguras), U8 (fontes). Opcional: barra de navegação inferior para o Ponto Focal
-(Painel · Medição · Critérios · Perfil), já que registrar a medição é a tarefa principal no celular.
-
-## 5. Código proposto (Fase 1)
-### CSS (`src/styles/global.css`)
-Testado: 0 px de transbordo nas 90 combinações (15 telas × 3 perfis × 360 e 390 px), com as regras de toque ativas; no computador (1280 px), 6 telas comparadas pixel a pixel (Painel, Critérios, Usuários, Certames, Tribunais, Resultados públicos) sem nenhuma diferença.
-```css
-/* barra superior no celular: tudo cabe; botões de ícone com alvo de toque fixo */
-@media (max-width: 900px) {
-  .topbar { gap: 6px; padding: 8px 10px; padding-top: max(8px, env(safe-area-inset-top)); }
-  .topbar > .btn { flex: none; }
-  .topbar > .btn.icon { width: 44px; height: 44px; }
-  .topbar > .select.sm { flex: 0 1 auto; min-width: 0; max-width: 45vw; text-overflow: ellipsis; }
-  .badge.modo-gestor { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .badge.modo-gestor .acao { display: none; }   /* hoje só some até 640 px */
-}
-/* página pública: só o ícone da marca e sem o selo "Resultados públicos" (o título da página já diz) */
-@media (max-width: 640px) {
-  .topbar .marca-nome, .topbar .so-largo { display: none; }   /* Publico.tsx: <b class="marca-nome">, <span class="badge so-largo"> */
-}
-.main { overflow-x: clip; }                       /* rede de segurança (F1.5) */
-.certame-partes { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 1101px) { .certame-partes { grid-template-columns: minmax(220px, 1fr) minmax(0, 2.2fr); } }
-@media (max-width: 760px) {
-  .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); }
-  .page-head .row { flex-wrap: wrap; }
-  /* selos longos do cabeçalho (ex.: "Sub-prêmio: …") quebram linha em vez de vazar */
-  .page-head .badge { white-space: normal; height: auto; min-height: 22px; padding-block: 2px; }
-}
-/* telas de toque: sem zoom do iPhone ao focar e alvos de 44 px (F1.4 e U5) */
-@media (pointer: coarse) {
-  .input, .select, .textarea { font-size: 16px; }
-  .btn, .select.sm, .input.sm { min-height: 44px; }
-  .btn.icon { width: 44px; }
-  .nav a { padding-block: 11px; }
-}
-```
-Observação: os estilos inline dos seletores no `Shell.tsx` (`width: 'auto', maxWidth: 220`) vencem qualquer CSS. Eles devem
-sair do TSX e ir para uma classe (ex.: `.topo-tribunal`, `.topo-certame`); no teste, o mesmo efeito foi obtido com `!important`.
-
-### TSX (`src/components/Shell.tsx`)
-```tsx
-// lib/app.tsx: hook simples de media query
-export function useMedia(q: string) {
-  const [m, setM] = useState(() => matchMedia(q).matches);
-  useEffect(() => { const mq = matchMedia(q); const f = () => setM(mq.matches); mq.addEventListener('change', f); return () => mq.removeEventListener('change', f); }, [q]);
-  return m;
-}
-
-// Shell.tsx
-const celular = useMedia('(max-width: 900px)');
-// tribunal (admin): no celular, só a sigla
-<option value={t.id}>{celular ? t.sigla : `${t.sigla} — ${nomeCurto(t.nome)}`}</option>
-// certame: no celular, só o ano (todos são "Prêmio CNJ de Qualidade AAAA")
-<option value={c.id}>{celular ? c.ano : c.nome}{c.ativo ? '' : ' (encerrado)'}</option>
-// selo do modo: no celular, rótulo curto; o texto completo fica no title e no aria-label
-{modoGestor ? (celular ? 'Gestor' : 'Visão de gestor') : `${celular ? 'Ponto Focal' : 'Visão de Ponto Focal'} · ${perfil?.unidade?.sigla ?? ''}`}
-```
-Barra esperada a 360 px (estimativa): `☰  TJSC  2027 ▾  ···  ● Gestor  ◐`.
-
-### Página pública (`src/pages/Publico.tsx:42-52`)
-No ≤ 640 px, mostrar só o ícone da marca (sem "Prêmio CNJ de Qualidade" em 3 linhas), esconder o selo "Resultados públicos" (classes `marca-nome` e `so-largo` no CSS acima) e mostrar o certame pelo ano.
-
-## 6. Como repetir a medição
-1. Postgres 15+ com `supabase/tests/supabase_stub.sql` e as migrações, PostgREST apontando para o banco, e
-   `VITE_SUPABASE_URL` para um proxy que encaminha `/rest/v1` ao PostgREST e responde `/auth/v1` com um usuário fixo.
-2. Sessão gravada em `localStorage['sb-localhost-auth-token']` com um JWT assinado pelo segredo do PostgREST.
-3. Para cada rota: `document.documentElement.scrollWidth > clientWidth` acusa transbordo; o elemento de origem é o que passa
-   da tela sem que o pai passe e sem ancestral com rolagem própria.
-
-O item F1.6 transforma esse roteiro num teste do CI.
+## 5. Como repetir a medição
+`npm run test:celular` (detalhes no README, seção Testes). Para ver as telas: `CAPTURAS=/tmp/telas npm run test:celular`.
+O teste usa dados fictícios (`scripts/ux-celular/seed.sql`) num banco local com todas as migrações, o PostgREST e um proxy que
+simula o login do Supabase (`scripts/ux-celular/servidor.mjs`); nada acessa o Supabase de produção.

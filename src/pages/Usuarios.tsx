@@ -68,15 +68,15 @@ export default function Usuarios() {
       {pendentes.length > 0 && (
         <div class="card flush">
           <div class="card-head"><div><h3>Aguardando aprovação ({pendentes.length})</h3><p>{isAdmin ? 'Gestores são aprovados pela administração; Pontos Focais pelo gestor do tribunal.' : 'Aprove e vincule cada servidor a uma unidade.'}</p></div></div>
-          <div class="table-wrap"><table class="t">
+          <div class="table-wrap"><table class="t cartoes">
             <thead><tr><th>Nome</th>{global && <th>Tribunal</th>}<th>Perfil solicitado</th><th>Cadastro</th><th /></tr></thead>
             <tbody>{pendentes.map((p) => (
               <tr key={p.id}>
                 <td><b>{p.nome}</b><span class="sub">{p.email}</span></td>
-                {global && <td>{trib.get(p.tribunal_id ?? '')?.sigla ?? '—'}</td>}
-                <td>{p.papel === 'admin' && p.tribunal_id ? 'Administrador e gestor' : PAPEL[p.papel]}</td>
-                <td class="small muted">{dataBR(p.created_at)}</td>
-                <td class="nowrap" style={{ textAlign: 'right' }}>
+                {global && <td data-rot="Tribunal">{trib.get(p.tribunal_id ?? '')?.sigla ?? '—'}</td>}
+                <td data-rot="Perfil solicitado">{p.papel === 'admin' && p.tribunal_id ? 'Administrador e gestor' : PAPEL[p.papel]}</td>
+                <td class="small muted" data-rot="Cadastro">{dataBR(p.created_at)}</td>
+                <td class="nowrap acoes" style={{ textAlign: 'right' }}>
                   {podeGerir(p) ? <>
                     <button class="btn sm primary" onClick={() => (p.papel === 'usuario' ? setAprovar(p) : rpc('aprovar_usuario', { p_perfil: p.id, p_unidade: null }, 'Cadastro aprovado.'))}><Icon n="check" />Aprovar</button>{' '}
                     <button class="btn sm danger" onClick={() => rpc('alterar_status_usuario', { p_perfil: p.id, p_status: 'inativo' }, 'Cadastro recusado.')}>Recusar</button>
@@ -91,16 +91,16 @@ export default function Usuarios() {
       <div class="card flush">
         <div class="card-head"><h3>Usuários</h3></div>
         {demais.length ? (
-          <div class="table-wrap"><table class="t">
+          <div class="table-wrap"><table class="t cartoes">
             <thead><tr><th>Nome</th>{global && <th>Tribunal</th>}<th>Papel</th><th>Unidade</th><th>Situação</th><th /></tr></thead>
             <tbody>{demais.map((p) => (
               <tr key={p.id}>
                 <td><b>{p.nome}</b>{p.id === eu?.id && <span class="badge" style={{ marginLeft: 6 }}>você</span>}<span class="sub">{p.email}</span></td>
-                {global && <td>{trib.get(p.tribunal_id ?? '')?.sigla ?? '—'}</td>}
-                <td>{p.papel === 'admin' && p.tribunal_id ? 'Administrador e gestor' : PAPEL[p.papel]}</td>
-                <td>{p.unidade_id ? uni.get(p.unidade_id)?.sigla ?? '—' : <span class="faint">—</span>}</td>
-                <td><span class="badge"><span class="dot" style={{ background: p.status === 'ativo' ? 'var(--good)' : 'var(--neutral)' }} />{p.status === 'ativo' ? 'Ativo' : 'Inativo'}</span></td>
-                <td class="nowrap" style={{ textAlign: 'right' }}>
+                {global && <td data-rot="Tribunal">{trib.get(p.tribunal_id ?? '')?.sigla ?? '—'}</td>}
+                <td data-rot="Papel">{p.papel === 'admin' && p.tribunal_id ? 'Administrador e gestor' : PAPEL[p.papel]}</td>
+                <td data-rot="Unidade">{p.unidade_id ? uni.get(p.unidade_id)?.sigla ?? '—' : <span class="faint">—</span>}</td>
+                <td data-rot="Situação"><span class="badge"><span class="dot" style={{ background: p.status === 'ativo' ? 'var(--good)' : 'var(--neutral)' }} />{p.status === 'ativo' ? 'Ativo' : 'Inativo'}</span></td>
+                <td class="nowrap acoes" style={{ textAlign: 'right' }}>
                   {podeGerir(p) && <>
                     <button class="btn ghost sm" onClick={() => setEditar(p)}><Icon n="lapis" />Editar</button>
                     {p.status === 'ativo'
@@ -117,15 +117,15 @@ export default function Usuarios() {
       <div class="card flush">
         <div class="card-head"><div><h3>Convites abertos</h3><p>Só quem abre o link enviado ao e-mail entra; o convite se encerra quando a pessoa o aceita</p></div></div>
         {convites.length ? (
-          <div class="table-wrap"><table class="t">
+          <div class="table-wrap"><table class="t cartoes">
             <thead><tr><th>E-mail</th>{global && <th>Tribunal</th>}<th>Papel</th><th>Unidade</th><th>Liberado em</th><th>Situação</th><th /></tr></thead>
             <tbody>{convites.map((c) => (
               <tr key={c.id}>
-                <td>{c.email}</td>{global && <td>{trib.get(c.tribunal_id)?.sigla}</td>}
-                <td>{PAPEL[c.papel]}</td><td>{c.unidade_id ? uni.get(c.unidade_id)?.sigla ?? '—' : '—'}</td>
-                <td class="small muted">{dataBR(c.created_at)}</td>
-                <td class="small">{aguardandoAceite.has(c.email.toLowerCase()) ? 'E-mail enviado; aguardando aceite' : <span class="faint">E-mail ainda não enviado</span>}</td>
-                <td class="nowrap" style={{ textAlign: 'right' }}>
+                <td>{c.email}</td>{global && <td data-rot="Tribunal">{trib.get(c.tribunal_id)?.sigla}</td>}
+                <td data-rot="Papel">{PAPEL[c.papel]}</td><td data-rot="Unidade">{c.unidade_id ? uni.get(c.unidade_id)?.sigla ?? '—' : '—'}</td>
+                <td class="small muted" data-rot="Liberado em">{dataBR(c.created_at)}</td>
+                <td class="small inteira">{aguardandoAceite.has(c.email.toLowerCase()) ? 'E-mail enviado; aguardando aceite' : <span class="faint">E-mail ainda não enviado</span>}</td>
+                <td class="nowrap acoes" style={{ textAlign: 'right' }}>
                   <button class="btn ghost sm" onClick={() => reenviar(c)}>{aguardandoAceite.has(c.email.toLowerCase()) ? 'Reenviar' : 'Enviar'}</button>
                   <button class="btn ghost sm danger" onClick={async () => {
                     const { error } = await sb.from('convites').delete().eq('id', c.id);

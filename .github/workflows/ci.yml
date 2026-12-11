@@ -1,5 +1,5 @@
-# Testes a cada push e pull request: tipos e build do app, banco (migrações do zero, RLS e regras com saída de referência)
-# e cálculo da pontuação (unidade e equivalência app × banco).
+# Testes a cada push e pull request: tipos e build do app, banco (migrações do zero, RLS e regras com saída de referência),
+# cálculo da pontuação (unidade e equivalência app × banco) e layout no celular (scripts/ux-celular).
 name: CI
 on:
   push:
@@ -33,3 +33,7 @@ jobs:
         run: supabase/tests/rodar.sh
       - name: Cálculo da pontuação (unidade e equivalência app × banco)
         run: npx vitest run
+      - name: Layout no celular (sem transbordo a 360/390 px, sem zoom do iPhone nos campos)
+        run: |
+          npx playwright install --with-deps chromium
+          scripts/ux-celular/rodar.sh

@@ -20,7 +20,7 @@ export function HistoricoSubpremio({ sigla, nome, tribunalId }: { sigla: string;
     <CardRecolhivel id={'hist-sub-' + sigla} rotulo={`resultados anteriores no ${nome}`} flush
       titulo={<h3>Resultados anteriores · {nome}</h3>}
       sub={ultima ? `${ultima.edicao.edicao}: ${valor(ultima.resultado?.resultado, ultima.edicao.unidade)}${ultima.resultado?.classificacao ? ' · ' + ultima.resultado.classificacao : ''}` : 'Sem resultado do tribunal nas edições carregadas'}>
-      <div class="table-wrap"><table class="t">
+      <div class="table-wrap"><table class="t cartoes">
         <thead><tr><th>Edição</th><th class="n">Resultado</th><th>Classificação</th><th class="n">Posição</th><th>Premiação</th><th>Fonte</th></tr></thead>
         <tbody>{linhas.map(({ edicao: e, resultado: r }) => {
           const det = r ? Object.entries(r.detalhes ?? {}) : [];
@@ -28,11 +28,11 @@ export function HistoricoSubpremio({ sigla, nome, tribunalId }: { sigla: string;
             <>
               <tr key={e.id}>
                 <td>{e.edicao}<span class="sub">{e.indicador ?? ''}</span></td>
-                <td class="n num">{r ? <>{valor(r.resultado, e.unidade)}{(r.maximo ?? e.maximo) != null && e.unidade !== '%' && <span class="faint"> / {num(r.maximo ?? e.maximo)}</span>}</> : <span class="faint">sem resultado</span>}</td>
-                <td>{r?.classificacao ?? '—'}</td>
-                <td class="n num">{r?.posicao ? `${r.posicao}º` : '—'}{r?.posicao_escopo && <span class="sub">{r.posicao_escopo}</span>}</td>
-                <td>{r?.premiado ?? '—'}</td>
-                <td class="small">
+                <td class="n num" data-rot="Resultado">{r ? <>{valor(r.resultado, e.unidade)}{(r.maximo ?? e.maximo) != null && e.unidade !== '%' && <span class="faint"> / {num(r.maximo ?? e.maximo)}</span>}</> : <span class="faint">sem resultado</span>}</td>
+                <td data-rot="Classificação">{r?.classificacao ?? '—'}</td>
+                <td class="n num" data-rot="Posição">{r?.posicao ? `${r.posicao}º` : '—'}{r?.posicao_escopo && <span class="sub">{r.posicao_escopo}</span>}</td>
+                <td data-rot="Premiação">{r?.premiado ?? '—'}</td>
+                <td class="small" data-rot="Fonte">
                   {e.fonte ? <a href={e.fonte} target="_blank" rel="noopener">fonte</a> : '—'}{e.publicado_em && <span class="sub">{dataBR(e.publicado_em)}</span>}
                   {det.length > 0 && <div><button class="btn ghost sm" onClick={() => setAberta(aberta === e.id ? null : e.id)}>{aberta === e.id ? 'ocultar detalhes' : `${det.length} detalhes`}</button></div>}
                 </td>

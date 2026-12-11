@@ -20,6 +20,16 @@ export function useWidth<T extends HTMLElement>(inicial = 640): [RefObject<T | n
 export interface TipState { x: number; y: number; conteudo: ComponentChildren }
 export function useTip() {
   const [tip, setTip] = useState<TipState | null>(null);
+  // no toque não há "mouse saiu": a dica fecha ao tocar em outro ponto ou ao rolar a página
+  // (tocar em outro elemento do gráfico abre a dica dele logo em seguida, pelo mousemove de compatibilidade)
+  const aberta = tip != null;
+  useEffect(() => {
+    if (!aberta) return;
+    const fechar = (e: Event) => { if (e.type === 'scroll' || (e as PointerEvent).pointerType !== 'mouse') setTip(null); };
+    document.addEventListener('pointerdown', fechar, true);
+    window.addEventListener('scroll', fechar, { passive: true });
+    return () => { document.removeEventListener('pointerdown', fechar, true); window.removeEventListener('scroll', fechar); };
+  }, [aberta]);
   return { tip, mostrar: (x: number, y: number, conteudo: ComponentChildren) => setTip({ x, y, conteudo }), esconder: () => setTip(null) };
 }
 export function Tip({ tip, largura }: { tip: TipState | null; largura: number }) {

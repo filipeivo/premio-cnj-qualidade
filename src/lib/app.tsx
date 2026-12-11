@@ -166,6 +166,20 @@ export function useEscuro(): boolean {
   return e;
 }
 
+/** true enquanto a media query casar (ex.: CELULAR); acompanha giro da tela e redimensionamento. */
+export const CELULAR = '(max-width: 900px)';
+export function useMedia(q: string): boolean {
+  const [m, setM] = useState(() => window.matchMedia(q).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(q);
+    const f = () => setM(mq.matches);
+    f();
+    mq.addEventListener?.('change', f);
+    return () => mq.removeEventListener?.('change', f);
+  }, [q]);
+  return m;
+}
+
 /** Hook genérico de carregamento assíncrono. */
 export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]): { data: T | null; erro: string | null; carregando: boolean; recarregar: () => void } {
   const [data, setData] = useState<T | null>(null);

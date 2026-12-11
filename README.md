@@ -284,7 +284,13 @@ npm run dev
   o mínimo do Supabase (`supabase/tests/supabase_stub.sql`), aplica todas as migrações, roda `supabase/tests/rls_test.sql` e compara
   a saída com `supabase/tests/rls_test.esperado`; gera também a fixture da equivalência. Mudança de comportamento desejada:
   `ATUALIZAR=1 npm run test:banco` e confira o diff da referência no commit.
-- **CI** (`.github/workflows/ci.yml`): a cada push e pull request roda tipos e build, o teste do banco (Postgres 17) e o Vitest.
+- `npm run test:celular` – **layout no celular** (`scripts/ux-celular/`), com o mesmo Postgres e o Chromium do Playwright
+  (`npx playwright install chromium`): carrega dados de teste (`seed.sql`), sobe o PostgREST (baixado na 1ª vez), um proxy que simula
+  o login do Supabase e o build do app, e abre 15 telas nos perfis admin, gestor e Ponto Focal a 360 e 390 px. Falha se alguma tela
+  ficar mais larga que o celular (o navegador encolheria a página inteira), se algum campo tiver letra menor que 16 px (o iPhone
+  amplia a página ao tocar nele) ou se a janela de cadastro passar da tela. `CAPTURAS=pasta` grava uma captura de cada tela.
+- **CI** (`.github/workflows/ci.yml`): a cada push e pull request roda tipos e build, o teste do banco (Postgres 17), o Vitest e o
+  layout no celular.
 
 ## Medição do período (quinzenal ou mensal)
 1. **Gestor do Prêmio › Medição do período › Configurar medição**: periodicidade (mensal: 1 por mês; quinzenal: 2 por mês), regra da data (dia fixo do mês, ex.: dia 10 ou dias 15 e último; ou dia da semana, ex.: 1ª quarta-feira ou 1ª e 3ª quarta-feira), prazo em dias e a partir de quando valem as medições (a tela mostra a prévia das datas). Os períodos são gerados até o fim do certame; dá para ajustar o prazo de cada um.

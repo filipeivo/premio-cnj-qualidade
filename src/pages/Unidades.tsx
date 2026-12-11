@@ -47,7 +47,7 @@ export default function Unidades() {
       </div>
       <div class="card flush">
         {unidades.length ? (
-          <div class="table-wrap"><table class="t">
+          <div class="table-wrap"><table class="t cartoes">
             <thead><tr><th>Sigla</th><th>Nome</th><th>Responsável</th><th>Ponto Focal</th><th /></tr></thead>
             <tbody>
               {unidades.map((u) => {
@@ -58,13 +58,13 @@ export default function Unidades() {
                 return (
                   <tr key={u.id}>
                     <td><b>{u.sigla}</b></td>
-                    <td>{u.nome}</td>
-                    <td>
+                    <td class="inteira">{u.nome}</td>
+                    <td data-rot="Responsável">
                       {vig ? <>{vig.nome}{vig.email && <span class="sub">{vig.email}</span>}{vig.inicio && <span class="sub faint">desde {dataBR(vig.inicio)}</span>}</>
                         : <span class="faint">—</span>}
                       {proximo && <span class="sub faint">a partir de {dataBR(proximo.inicio)}: {proximo.nome}</span>}
                     </td>
-                    <td>
+                    <td data-rot="Ponto Focal">
                       {usu ? <span>{usu.nome}<span class="sub">{usu.email}</span></span>
                         : conv ? <span class="row" style={{ gap: 6 }}><span class="badge accent">Convite: {conv.email}</span>
                             <button class="btn ghost sm" title="Envia de novo o e-mail com o link de acesso" onClick={async () => {
@@ -73,7 +73,7 @@ export default function Unidades() {
                             }}>Reenviar</button></span>
                         : <button class="btn sm" onClick={() => setConvidar(u)}><Icon n="envelope" />Liberar Ponto Focal</button>}
                     </td>
-                    <td class="nowrap" style={{ textAlign: 'right' }}>
+                    <td class="nowrap acoes" style={{ textAlign: 'right' }}>
                       <button class="btn ghost sm icon" aria-label="Editar" onClick={() => setEdit(u)}><Icon n="lapis" /></button>
                       <button class="btn ghost sm icon danger" aria-label="Excluir" onClick={async () => {
                         if (!confirm(`Excluir a unidade ${u.sigla}? Os critérios atribuídos a ela ficarão sem responsável.`)) return;

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useRoute } from 'preact-iso';
-import { useApp, useAsync } from '../lib/app';
+import { useApp, useAsync, useMedia } from '../lib/app';
 import { usePainel } from '../lib/usePainel';
 import { sb, msgErro } from '../lib/supabase';
 import { q, invalidar, getUnidadesTribunal } from '../lib/data';
@@ -20,6 +20,8 @@ export default function CriterioDetalhe() {
   const { params } = useRoute();
   const id = params.id;
   const { tribunal, perfil, isGestor, certame, papelAtivo } = useApp();
+  // celular: descrição recolhida e depois de diagnóstico/plano (o que a pessoa vem fazer fica no topo)
+  const celular = useMedia('(max-width: 760px)');
   const { est, res, painel, mesesCertame, carregando, erro, recarregar } = usePainel();
 
   const det = useAsync(async () => {
@@ -122,6 +124,21 @@ export default function CriterioDetalhe() {
   const quandoAtual = ultMed ? `última medição · ${mesLongo(ultMed.competencia)}` : r.oficial ? 'resultado oficial' : 'sem medição registrada';
   const btnEditar = podeEditar ? <button class="btn sm" onClick={() => setEditAcomp(true)}><Icon n="lapis" />Editar</button> : null;
   const restrito = !det.carregando && !acomp && !podeEditar;
+  const descricao = (
+    <CardRecolhivel id="descricao" rotulo="descrição" titulo={<h3>Descrição</h3>} inicial={!celular}>
+      <p class="prose">{c.descricao || '—'}</p>
+      <div class="card-head" style={{ marginTop: 16 }}><h3>Regras de medição</h3></div>
+      <p class="prose">{c.regras || '—'}</p>
+      {r.parametros && <><div class="card-head" style={{ marginTop: 16 }}><h3>Parâmetro do ramo</h3></div><p class="prose">{r.parametros}</p></>}
+      {c.comprovacao && <><div class="card-head" style={{ marginTop: 16 }}><h3>Forma de comprovação</h3></div><p class="prose">{c.comprovacao}</p></>}
+      {c.periodo_texto && <><div class="card-head" style={{ marginTop: 16 }}><h3>Período de referência</h3></div><p class="prose">{c.periodo_texto}</p></>}
+      {r.requisito?.teto != null && <p class="small muted">Teto do requisito {r.requisito.referencia}: {num(r.requisito.teto)} pts (soma dos itens limitada).</p>}
+      {r.foraDaBase && <div class="alert info small">Marcado como “não se aplica”: este item está fora da pontuação máxima do tribunal.</div>}
+      {c.nota && <div class="alert info small" style={{ marginTop: 12 }}>{c.nota}</div>}
+      {(sub?.regras || subVinculado?.regras) && <><div class="card-head" style={{ marginTop: 16 }}><h3>Regras do sub-prêmio</h3></div><p class="prose">{sub?.regras || subVinculado?.regras}</p></>}
+      {certame?.url_regulamento && <p style={{ marginTop: 12 }}><a href={certame.url_regulamento} target="_blank" rel="noopener">Regulamento oficial <Icon n="externo" style={{ width: 12, height: 12 }} /></a></p>}
+    </CardRecolhivel>
+  );
 
   return (
     <>
@@ -168,19 +185,7 @@ export default function CriterioDetalhe() {
         </div>
       </div>
 
-      <CardRecolhivel id="descricao" rotulo="descrição" titulo={<h3>Descrição</h3>}>
-        <p class="prose">{c.descricao || '—'}</p>
-        <div class="card-head" style={{ marginTop: 16 }}><h3>Regras de medição</h3></div>
-        <p class="prose">{c.regras || '—'}</p>
-        {r.parametros && <><div class="card-head" style={{ marginTop: 16 }}><h3>Parâmetro do ramo</h3></div><p class="prose">{r.parametros}</p></>}
-        {c.comprovacao && <><div class="card-head" style={{ marginTop: 16 }}><h3>Forma de comprovação</h3></div><p class="prose">{c.comprovacao}</p></>}
-        {c.periodo_texto && <><div class="card-head" style={{ marginTop: 16 }}><h3>Período de referência</h3></div><p class="prose">{c.periodo_texto}</p></>}
-        {r.requisito?.teto != null && <p class="small muted">Teto do requisito {r.requisito.referencia}: {num(r.requisito.teto)} pts (soma dos itens limitada).</p>}
-        {r.foraDaBase && <div class="alert info small">Marcado como “não se aplica”: este item está fora da pontuação máxima do tribunal.</div>}
-        {c.nota && <div class="alert info small" style={{ marginTop: 12 }}>{c.nota}</div>}
-        {(sub?.regras || subVinculado?.regras) && <><div class="card-head" style={{ marginTop: 16 }}><h3>Regras do sub-prêmio</h3></div><p class="prose">{sub?.regras || subVinculado?.regras}</p></>}
-        {certame?.url_regulamento && <p style={{ marginTop: 12 }}><a href={certame.url_regulamento} target="_blank" rel="noopener">Regulamento oficial <Icon n="externo" style={{ width: 12, height: 12 }} /></a></p>}
-      </CardRecolhivel>
+      {!celular && descricao}
 
       {ind && <CartaoIndicador c={c} ind={ind} ramo={tribunal?.ramo} max={r.max}
         ultimo={ultimoValor ? { valor: ultimoValor.valor!, data: ultimoValor.data, quinzenal: ultimoValor.quinzenal, esperado: ultimoValor.esperado } : null} />}
@@ -220,6 +225,8 @@ export default function CriterioDetalhe() {
         </CardRecolhivel>
       </div>
 
+      {celular && descricao}
+
       <CardRecolhivel id="grafico" rotulo="histórico de pontuação" titulo={<h3>Histórico de pontuação</h3>}
         sub={quinz.length ? 'Pontuação de cada medição quinzenal, expectativa de pontuação final e meta' : 'Pontuação de cada medição, expectativa de pontuação final e meta'}>
         <HistoricoPontuacao r={r} meses={mesesCertame} pontos={quinz.length
@@ -236,17 +243,17 @@ export default function CriterioDetalhe() {
         {souResp && !isGestor && <div style={{ padding: '0 16px 12px' }}><div class="alert info small">A unidade registra a pontuação, a expectativa e o feedback na <a href="/medicao">Medição do período</a>, quando o período estiver aberto (você recebe um e-mail).</div></div>}
         {fonte !== 'manual' && <div style={{ padding: '0 16px 12px' }}><div class="alert info small">Pontuação coletada automaticamente ({FONTE_CURTA[fonte]}){isGestor ? ' — o gestor pode corrigir manualmente.' : ': a unidade registra a expectativa e o feedback.'}</div></div>}
         {det.carregando ? <Loading /> : linhasMed.length ? (
-          <div class="table-wrap"><table class="t medicoes">
+          <div class="table-wrap"><table class="t medicoes cartoes">
             <thead><tr><th>Data</th>{ind && <th class="n">Indicador</th>}<th class="n">Pontuação</th><th class="n">Expectativa final</th><th>Feedback</th>{podeEditar && <th />}</tr></thead>
             <tbody>
               {linhasMed.map((l) => (
                 <tr key={l.chave}>
                   <td class="nowrap"><b>{l.quinzenal ? dataBR(l.data) : mesLongo(l.data)}</b>{!l.quinzenal && <span class="sub faint">mensal</span>}</td>
-                  {ind && <td class="n num nowrap">{fmtValor(l.valor, ind)}{l.esperado != null && <span class="sub faint">esperado: {fmtValor(l.esperado, ind)}</span>}</td>}
-                  <td class="n num">{num(l.pontuacao)}{l.ajuste && <span class="sub" title={l.justificativa ?? ''}>ajuste manual{l.calculada != null ? ` · faixa: ${num(l.calculada)}` : ''}</span>}</td>
-                  <td class="n num">{num(l.expectativa)}</td>
-                  <td class="feedback">{l.feedback || <span class="faint">—</span>}</td>
-                  {podeEditar && <td class="nowrap">
+                  {ind && <td class="n num nowrap" data-rot="Indicador">{fmtValor(l.valor, ind)}{l.esperado != null && <span class="sub faint">esperado: {fmtValor(l.esperado, ind)}</span>}</td>}
+                  <td class="n num" data-rot="Pontuação">{num(l.pontuacao)}{l.ajuste && <span class="sub" title={l.justificativa ?? ''}>ajuste manual{l.calculada != null ? ` · faixa: ${num(l.calculada)}` : ''}</span>}</td>
+                  <td class="n num" data-rot="Expectativa final">{num(l.expectativa)}</td>
+                  <td class="feedback inteira">{l.feedback || <span class="faint">—</span>}</td>
+                  {podeEditar && <td class="nowrap acoes">
                     {l.med && podeManual && <button class="btn ghost sm icon" aria-label="Editar" onClick={() => setEditMed(l.med!)}><Icon n="lapis" /></button>}
                     {l.med && isGestor && <button class="btn ghost sm icon danger" aria-label="Excluir" onClick={async () => {
                       if (!confirm(`Excluir a medição de ${mesLongo(l.med!.competencia)}?`)) return;
@@ -263,13 +270,13 @@ export default function CriterioDetalhe() {
 
       {indicadoresSub && indicadoresSub.criterios.length > 0 && (
         <CardRecolhivel id="subpremio" rotulo={`indicadores do ${indicadoresSub.nome}`} flush titulo={<h3>Indicadores do {indicadoresSub.nome}</h3>} sub="Critérios próprios do sub-prêmio que compõem este item">
-          <div class="table-wrap"><table class="t">
+          <div class="table-wrap"><table class="t cartoes">
             <thead><tr><th>Indicador</th><th>Alcance</th><th class="n">Atual</th><th class="n">Expectativa</th></tr></thead>
             <tbody>{indicadoresSub.criterios.map((s) => (
               <tr class="click" onClick={() => { location.href = '/criterios/' + s.criterio.id; }}>
                 <td><NomeCriterio c={s.criterio} /><span class="sub">{s.criterio.titulo}</span></td>
-                <td><ProgressCell valor={s.atual} max={s.max} /></td>
-                <td class="n num">{num(s.atual)} / {num(s.max)}</td><td class="n num">{num(s.expectativa)}</td>
+                <td class="inteira"><ProgressCell valor={s.atual} max={s.max} /></td>
+                <td class="n num" data-rot="Atual">{num(s.atual)} / {num(s.max)}</td><td class="n num" data-rot="Expectativa">{num(s.expectativa)}</td>
               </tr>))}</tbody>
           </table></div>
         </CardRecolhivel>
