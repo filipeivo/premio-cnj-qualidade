@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Diagrama ER do banco (Graphviz): docs/esquema-banco.dot, .png e .svg.
 
-Estado retratado: depois da migração 032. A lista de tabelas e relacionamentos é mantida à mão (colunas principais, sem as de
+Estado retratado: depois da migração 043. A lista de tabelas e relacionamentos é mantida à mão (colunas principais, sem as de
 auditoria); ao criar tabela ou chave estrangeira, acrescente aqui. Conferência: com --conferir <arquivo> (saída de
 `select conrelid::regclass, string_agg(coluna), confrelid::regclass` das FKs), o script lista as FKs do banco que faltam no desenho.
 Uso: python3 scripts/gerar-diagrama-er.py   (precisa do Graphviz para gerar .png/.svg)
@@ -15,7 +15,7 @@ SAIDA = Path(__file__).resolve().parent.parent / 'docs'
 FONTE = 'DejaVu Sans'
 
 # cor do cabeçalho de cada grupo
-REGRAS, PESSOAS, ACOMP, OFIC, CICLO, AUDIT, EXT = '#1a56b8', '#1e7b3a', '#a86400', '#a0306e', '#3949ab', '#455a64', '#616161'
+REGRAS, PESSOAS, ACOMP, OFIC, CICLO, AUDIT, EXT, JN = '#1a56b8', '#1e7b3a', '#a86400', '#a0306e', '#3949ab', '#455a64', '#616161', '#00796b'
 GRUPOS = [
     (REGRAS, 'Regras do certame · leitura pública, escrita do administrador'),
     (PESSOAS, 'Pessoas e unidades do tribunal'),
@@ -23,6 +23,7 @@ GRUPOS = [
     (OFIC, 'Resultado oficial, porte, selos e página pública'),
     (CICLO, 'Medição do período e e-mails'),
     (AUDIT, 'Auditoria'),
+    (JN, 'Justiça em Números (CNJ): retrato datado · leitura por tribunal'),
     (EXT, 'Supabase Auth'),
 ]
 
@@ -37,7 +38,12 @@ T = {
     'selos': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('nome', 'text', ''), ('percentual_minimo', 'numeric · limiar geral', ''), ('ordem', 'int', '')]),
     'selo_faixas': (REGRAS, [('id', 'uuid', 'pk'), ('selo_id', 'uuid', 'fk'), ('ramo', 'text', 'fk'), ('porte', 'text', ''),
                              ('acima_de / piso', 'numeric', ''), ('colocacao', 'int', ''), ('escopo', 'text', '')]),
-    'subpremios': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('criterio_id', 'uuid', 'fk'), ('nome', 'text', '')]),
+    'subpremios': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('criterio_id', 'uuid', 'fk'), ('requisito_id', 'uuid', 'fk'),
+                            ('nome', 'text', ''), ('sigla', 'text · chave entre edições', '')]),
+    'subpremio_edicoes': (OFIC, [('id', 'uuid', 'pk'), ('(sigla, ano)', 'text / int', 'uk'), ('edicao / indicador', 'text', ''), ('fonte / publicado_em', 'text / date', '')]),
+    'subpremio_resultados': (OFIC, [('edicao_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('resultado / classificacao', 'numeric / text', ''),
+                                    ('posicao / premiado', 'int / text', ''), ('detalhes', 'jsonb', '')]),
+    'relatorios_premio': (OFIC, [('certame_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('arquivo_pdf / _html', 'text · Storage', ''), ('gerado_em', 'timestamptz', '')]),
     'requisitos': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('eixo_id', 'uuid', 'fk'), ('codigo', 'text', 'uk'),
                             ('teto', 'numeric', ''), ('requisito_anterior_id', 'uuid', 'fk'), ('serie', 'text', '')]),
     'criterios': (REGRAS, [('id', 'uuid', 'pk'), ('certame_id', 'uuid', 'fk'), ('requisito_id', 'uuid', 'fk'), ('eixo_id', 'uuid · do requisito', 'der'),
@@ -87,6 +93,16 @@ T = {
     'ciclo_reaberturas': (CICLO, [('ciclo_id', 'uuid', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('unidade_id', 'uuid', 'pkfk'), ('ate', 'date', '')]),
     'emails_fila': (CICLO, [('id', 'uuid', 'pk'), ('chave', 'text', 'uk'), ('tipo', 'text', ''), ('para / nome', 'text', ''),
                             ('ciclo_id', 'uuid', 'fk'), ('tribunal_id', 'uuid', 'fk'), ('enviado_em / tentativas', 'ts / int · 180 dias', '')]),
+    'integracoes_tribunal': (CICLO, [('id', 'uuid', 'pk'), ('tribunal_id', 'uuid', 'fk'), ('url / formato', 'text', ''), ('mapeamento', 'jsonb', ''),
+                                     ('coleta_ativa', 'bool', ''), ('envio_token_hash', 'text', 'uk')]),
+    'integracao_segredos': (CICLO, [('integracao_id', 'uuid · 1:1', 'pkfk'), ('valor', 'text · nunca vai ao navegador', '')]),
+    'integracao_execucoes': (CICLO, [('id', 'uuid', 'pk'), ('integracao_id', 'uuid', 'fk'), ('tribunal_id', 'uuid', 'fk'), ('origem / status', 'text', ''),
+                                     ('lidas / gravadas / rejeitadas', 'int', '')]),
+    'jn_bases': (JN, [('id', 'text', 'pk'), ('fonte', 'text', ''), ('data_base', 'date', ''), ('arquivo / sha256', 'text', '')]),
+    'jn_indicadores': (JN, [('codigo', 'text', 'pk'), ('grupo / nome', 'text', ''), ('variavel', 'text · do JN ou fórmula', ''), ('unidade / casas', 'text / smallint', ''),
+                            ('mede_igual / compara_faixas', 'bool', ''), ('ressalva', 'text', '')]),
+    'criterio_jn': (JN, [('serie', 'text · = criterios.serie', 'pk'), ('indicador', 'text', 'pkfk'), ('faixas_em', 'text[] · itens da série', ''), ('ordem', 'int', '')]),
+    'jn_series': (JN, [('base_id', 'text', 'pkfk'), ('indicador', 'text', 'pkfk'), ('tribunal_id', 'uuid', 'pkfk'), ('ano', 'smallint · ano-base', 'pk'), ('valor', 'numeric', '')]),
     'config_sistema': (CICLO, [('chave', 'text', 'pk'), ('valor', 'text', '')]),
 
     'auditoria': (AUDIT, [('id', 'bigint', 'pk'), ('em', 'timestamptz', ''), ('usuario_id', 'uuid', ''), ('tabela / operacao', 'text', ''),
@@ -136,6 +152,13 @@ E = [
     ('ciclo_envios', 'ciclo_id', 'ciclos_medicao', 'n1', 'c'), ('ciclo_envios', 'tribunal_id', 'tribunais', 'n1', 'r'), ('ciclo_envios', 'unidade_id', 'unidades', 'comp', 'c'),
     ('ciclo_reaberturas', 'ciclo_id', 'ciclos_medicao', 'n1', 'c'), ('ciclo_reaberturas', 'tribunal_id', 'tribunais', 'n1', 'r'), ('ciclo_reaberturas', 'unidade_id', 'unidades', 'comp', 'c'),
     ('emails_fila', 'ciclo_id', 'ciclos_medicao', 'n1', 'c'), ('emails_fila', 'tribunal_id', 'tribunais', 'n1', 'c'),
+    ('subpremios', 'requisito_id', 'requisitos', 'n1', 'n'),
+    ('subpremio_resultados', 'edicao_id', 'subpremio_edicoes', 'n1', 'c'), ('subpremio_resultados', 'tribunal_id', 'tribunais', 'n1', 'c'),
+    ('relatorios_premio', 'certame_id', 'certames', 'n1', 'c'), ('relatorios_premio', 'tribunal_id', 'tribunais', 'n1', 'c'),
+    ('integracoes_tribunal', 'tribunal_id', 'tribunais', '11', 'c'), ('integracao_segredos', 'integracao_id', 'integracoes_tribunal', '11', 'c'),
+    ('integracao_execucoes', 'integracao_id', 'integracoes_tribunal', 'n1', 'c'), ('integracao_execucoes', 'tribunal_id', 'tribunais', 'n1', 'c'),
+    ('criterio_jn', 'indicador', 'jn_indicadores', 'n1', 'c'),
+    ('jn_series', 'base_id', 'jn_bases', 'n1', 'c'), ('jn_series', 'indicador', 'jn_indicadores', 'n1', 'c'), ('jn_series', 'tribunal_id', 'tribunais', 'n1', 'c'),
 ]
 
 MARCA = {'pk': ('PK', '#b8860b'), 'fk': ('FK', '#5b6270'), 'pkfk': ('PK FK', '#b8860b'), 'uk': ('UK', '#2e7d32'),
@@ -175,7 +198,7 @@ def dot():
             + '</FONT></TD></TR>')
     out = ['digraph ER {',
            f'  graph [rankdir=LR, fontname="{FONTE}", fontsize=22, labelloc=t, nodesep=0.35, ranksep=1.1, pad=0.4, splines=true, newrank=true,',
-           '         label=<<B>Prêmio CNJ de Qualidade · esquema do banco (Supabase/Postgres) após a migração 032</B><BR/>'
+           '         label=<<B>Prêmio CNJ de Qualidade · esquema do banco (Supabase/Postgres) após a migração 043</B><BR/>'
            f'<FONT POINT-SIZE="13" COLOR="#5b6270">{len(T) - 1} tabelas (+ auth.users) · {sum(1 for e in E if e[3] != "trig")} relacionamentos · '
            'PK = chave primária · FK = chave estrangeira · UK = chave única · colunas de controle (created_at, updated_by…) omitidas</FONT>>];',
            f'  node [shape=plaintext, fontname="{FONTE}"];',

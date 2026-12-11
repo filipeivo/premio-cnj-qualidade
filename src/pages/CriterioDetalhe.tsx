@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useRoute } from 'preact-iso';
 import { useApp, useAsync } from '../lib/app';
@@ -15,6 +16,7 @@ import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
 import { ArteCabecalho } from '../components/ArteCabecalho';
 import { HistoricoSubpremio } from '../components/HistoricoSubpremio';
+import { ReferenciasJN } from '../components/ReferenciasJN';
 
 export default function CriterioDetalhe() {
   const { params } = useRoute();
@@ -185,6 +187,8 @@ export default function CriterioDetalhe() {
       {ind && <CartaoIndicador c={c} ind={ind} ramo={tribunal?.ramo} max={r.max}
         ultimo={ultimoValor ? { valor: ultimoValor.valor!, data: ultimoValor.data, quinzenal: ultimoValor.quinzenal, esperado: ultimoValor.esperado } : null} />}
 
+      {tribunal && <ReferenciasJN c={c} tribunal={tribunal} max={r.max} />}
+
       {r.oficial && <CartaoOficial r={r} />}
 
       <div class="grid g2 topo">
@@ -309,6 +313,7 @@ export default function CriterioDetalhe() {
 
       {editAcomp && tribunal && (
         <FormAcompanhamento tribunalId={tribunal.id} criterioId={c.id} max={r.max} acomp={acomp} unidades={painel.unidades} todasUnidades={todasUnidades} gestor={isGestor}
+          referencia={<ReferenciasJN c={c} tribunal={tribunal} max={r.max} compacto />}
           onClose={() => setEditAcomp(false)} onSaved={() => { setEditAcomp(false); aposSalvar(); }} />
       )}
       {editMed && tribunal && (
@@ -405,8 +410,8 @@ function proximaCompetencia(meds: Medicao[], meses: string[]): string {
 
 type UnidadeResumo = { id: string; sigla: string; nome: string };
 
-function FormAcompanhamento({ tribunalId, criterioId, max, acomp, unidades, todasUnidades, gestor, onClose, onSaved }: {
-  tribunalId: string; criterioId: string; max: number; acomp: Acompanhamento | null;
+function FormAcompanhamento({ tribunalId, criterioId, max, acomp, unidades, todasUnidades, gestor, referencia, onClose, onSaved }: {
+  tribunalId: string; criterioId: string; max: number; acomp: Acompanhamento | null; referencia?: ComponentChildren;
   unidades: UnidadeResumo[]; todasUnidades: UnidadeResumo[]; gestor: boolean; onClose: () => void; onSaved: () => void;
 }) {
   const inicialStake = acomp?.stakeholders ?? [];
@@ -518,6 +523,7 @@ function FormAcompanhamento({ tribunalId, criterioId, max, acomp, unidades, toda
             </button>
           </div>
         </div>
+        {referencia /* série do JN como referência ao escrever o diagnóstico e o plano */}
         <Field label="Diagnóstico inicial"><textarea class="textarea" rows={4} value={f.diagnostico} onInput={set('diagnostico')} /></Field>
         <Field label="Plano de ação para atingimento da meta"><textarea class="textarea" rows={5} value={f.plano_acao} onInput={set('plano_acao')} /></Field>
       </form>

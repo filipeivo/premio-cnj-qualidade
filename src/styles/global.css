@@ -330,6 +330,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .alert.error { border-color: color-mix(in srgb, var(--danger) 40%, transparent); background: var(--danger-soft); color: var(--danger); }
 .alert.ok { border-color: color-mix(in srgb, var(--good) 40%, transparent); background: color-mix(in srgb, var(--good) 8%, transparent); color: var(--success-text); }
 .alert.info { border-color: transparent; background: var(--accent-soft); color: var(--text); }
+.alert.aviso { border-color: color-mix(in srgb, var(--warning) 40%, transparent); background: color-mix(in srgb, var(--warning) 10%, transparent); color: var(--text); }
 
 .empty { padding: 32px 16px; text-align: center; color: var(--text-2); }
 .empty svg { width: 28px; height: 28px; opacity: 0.5; margin-bottom: 8px; }

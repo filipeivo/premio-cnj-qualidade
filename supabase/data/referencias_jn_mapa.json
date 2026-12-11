@@ -1,0 +1,353 @@
+{
+  "descricao": "Indicadores do Justiça em Números (CNJ) usados como referência nos itens do Prêmio. Cada grupo liga um ou mais itens (pelo código em qualquer edição; o gerador resolve a série) a indicadores do JN. Fonte do mapa: Claude Doc 'Prêmio CNJ e certames correlatos × Justiça em Dados' (11/12/2026) e scripts/referencias-jn.mjs do sandbox do TJSC. faixas_do_item: quando vários itens dividem a série (conciliação até 2024), as faixas só são desenhadas no indicador do próprio item (o gerador lista os códigos do item em cada edição até onde ele é distinto).",
+  "base": {
+    "id": "JN-2026-06-23",
+    "fonte": "Justiça em Números (CNJ)",
+    "data_base": "2026-06-23",
+    "arquivo": "JN_23-Jun-2026.csv",
+    "url": "https://justicaemdados.org",
+    "observacao": "CSV do painel do Justiça em Números, a mesma base do justicaemdados.org. Ano = ano-base do relatório."
+  },
+  "grupos": [
+    {
+      "nome": "IPC-Jus",
+      "itens": [
+        "2027.PRO.10.I"
+      ],
+      "ressalva": "Mesmo indicador do critério: o prêmio usa o IPC-Jus do Justiça em Números do ano anterior (em 2027, ano-base 2026). O índice é relativo (DEA dentro do ramo): o tribunal pode cair de faixa sem piorar, se outro melhorar.",
+      "indicadores": [
+        {
+          "codigo": "eff",
+          "variavel": "eff",
+          "nome": "IPC-Jus do tribunal",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "maior_melhor",
+          "mede_igual": true,
+          "compara_faixas": true
+        },
+        {
+          "codigo": "eff1",
+          "variavel": "eff1",
+          "nome": "IPC-Jus do 1º grau",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "maior_melhor",
+          "compara_faixas": true
+        },
+        {
+          "codigo": "eff2",
+          "variavel": "eff2",
+          "nome": "IPC-Jus do 2º grau",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "maior_melhor",
+          "compara_faixas": true
+        }
+      ]
+    },
+    {
+      "nome": "Tempo médio do pendente",
+      "itens": [
+        "2027.PRO.10.II"
+      ],
+      "ressalva": "Tendência, não pontuação. O JN mede o tempo do pendente bruto (inclui suspensos, sobrestados e execução); o critério mede o pendente líquido no DataJud, só processos de conhecimento, descontando as suspensões. O número do JN tende a ser bem maior.",
+      "indicadores": [
+        {
+          "codigo": "tpcpm",
+          "variavel": "tpcpm",
+          "nome": "Tempo médio do pendente (total)",
+          "unidade": "dias",
+          "escala": 1,
+          "casas": 0,
+          "sentido": "menor_melhor",
+          "compara_faixas": true
+        },
+        {
+          "codigo": "tpcpc1m",
+          "variavel": "tpcpc1m",
+          "nome": "Tempo médio do pendente – conhecimento, 1º grau",
+          "unidade": "dias",
+          "escala": 1,
+          "casas": 0,
+          "sentido": "menor_melhor",
+          "compara_faixas": true
+        },
+        {
+          "codigo": "tpcpcjem",
+          "variavel": "tpcpcjem",
+          "nome": "Tempo médio do pendente – conhecimento, juizados",
+          "unidade": "dias",
+          "escala": 1,
+          "casas": 0,
+          "sentido": "menor_melhor",
+          "compara_faixas": true
+        },
+        {
+          "codigo": "tpcp2m",
+          "variavel": "tpcp2m",
+          "nome": "Tempo médio do pendente – 2º grau",
+          "unidade": "dias",
+          "escala": 1,
+          "casas": 0,
+          "sentido": "menor_melhor",
+          "compara_faixas": true
+        }
+      ]
+    },
+    {
+      "nome": "Conciliação (conhecimento e 2º grau)",
+      "itens": [
+        "2027.PRO.10.III.a",
+        "2027.PRO.10.III.b",
+        "2027.PRO.10.III.c"
+      ],
+      "ressalva": "Tendência, não pontuação. O JN divide os acordos homologados por todas as sentenças; o critério divide só pelas sentenças com resolução de mérito (e conta reclamações pré-processuais), o que eleva o índice. Até 2024 os três índices eram um só item, por isso aparecem juntos.",
+      "indicadores": [
+        {
+          "codigo": "icc1",
+          "variavel": "icc1",
+          "nome": "Conciliação – conhecimento, 1º grau (ICC1º)",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "maior_melhor",
+          "compara_faixas": true,
+          "faixas_do_item": "2027.PRO.10.III.a"
+        },
+        {
+          "codigo": "icje",
+          "variavel": "icje",
+          "nome": "Conciliação – conhecimento, juizados (ICJE)",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "maior_melhor",
+          "compara_faixas": true,
+          "faixas_do_item": "2027.PRO.10.III.b"
+        },
+        {
+          "codigo": "ic2",
+          "variavel": "ic2",
+          "nome": "Conciliação – 2º grau (IC2º)",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 2,
+          "sentido": "maior_melhor",
+          "compara_faixas": true,
+          "faixas_do_item": "2027.PRO.10.III.c"
+        },
+        {
+          "codigo": "ic1",
+          "variavel": "ic1",
+          "nome": "Conciliação – 1º grau, todas as fases (IC1º)",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "maior_melhor",
+          "compara_faixas": false
+        }
+      ]
+    },
+    {
+      "nome": "Conciliação na execução",
+      "itens": [
+        "2027.PRO.10.III.d",
+        "2027.PRO.10.III.e"
+      ],
+      "ressalva": "Tendência, não pontuação. O JN dá um só índice para toda a fase de execução do 1º grau, sobre todas as sentenças; o critério separa execução de título extrajudicial e cumprimento de sentença e divide pelas sentenças de mérito.",
+      "indicadores": [
+        {
+          "codigo": "icex1",
+          "variavel": "icex1",
+          "nome": "Conciliação – execução, 1º grau (ICEx1º)",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "maior_melhor",
+          "compara_faixas": true
+        }
+      ]
+    },
+    {
+      "nome": "Meta 3 – conciliação",
+      "itens": [
+        "2027.PRO.10.IV.m3"
+      ],
+      "ressalva": "Tendência, não pontuação. A Meta 3 usa o Índice de Conciliação do JN, mas pontua o cumprimento da meta (variação sobre o ano anterior ou piso), e o ano da meta não é o mesmo do JN publicado.",
+      "indicadores": [
+        {
+          "codigo": "ic",
+          "variavel": "ic",
+          "nome": "Índice de Conciliação (IC)",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "maior_melhor",
+          "compara_faixas": false
+        }
+      ]
+    },
+    {
+      "nome": "Meta 5 – congestionamento",
+      "itens": [
+        "2027.PRO.10.IV.m5"
+      ],
+      "ressalva": "Tendência, não pontuação. A Meta 5 pontua o cumprimento da meta (redução sobre o ano anterior ou teto), sobre o conhecimento do 1º grau e dos juizados juntos; o JN dá as duas taxas separadas.",
+      "indicadores": [
+        {
+          "codigo": "tclc1",
+          "variavel": "tclc1",
+          "nome": "Taxa de congestionamento líquida – conhecimento, 1º grau",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "menor_melhor",
+          "compara_faixas": false
+        },
+        {
+          "codigo": "tclcje",
+          "variavel": "tclcje",
+          "nome": "Taxa de congestionamento líquida – conhecimento, juizados",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "menor_melhor",
+          "compara_faixas": false
+        }
+      ]
+    },
+    {
+      "nome": "IAD – 1º grau",
+      "itens": [
+        "2027.PRO.10.XI.a"
+      ],
+      "ressalva": "Tendência, não pontuação. O JN dá o IAD do tribunal inteiro (baixados ÷ casos novos); o critério mede o percentual de unidades judiciárias com IAD adequado. As faixas do critério não se aplicam a este número.",
+      "indicadores": [
+        {
+          "codigo": "iad1",
+          "variavel": "iad1",
+          "nome": "IAD do 1º grau (baixados ÷ casos novos)",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "maior_melhor",
+          "compara_faixas": false
+        }
+      ]
+    },
+    {
+      "nome": "IAD – 2º grau",
+      "itens": [
+        "2027.PRO.10.XI.b"
+      ],
+      "ressalva": "Tendência, não pontuação. O JN dá o IAD do tribunal inteiro (baixados ÷ casos novos); o critério mede o percentual de unidades judiciárias com IAD adequado. As faixas do critério não se aplicam a este número.",
+      "indicadores": [
+        {
+          "codigo": "iad2",
+          "variavel": "iad2",
+          "nome": "IAD do 2º grau (baixados ÷ casos novos)",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "maior_melhor",
+          "compara_faixas": false
+        }
+      ]
+    },
+    {
+      "nome": "Processo eletrônico",
+      "itens": [
+        "2027.DAT.12.IV"
+      ],
+      "ressalva": "Tendência, não pontuação. O JN mede o percentual de casos novos eletrônicos no ano; o critério mede o percentual de processos pendentes eletrônicos no DataJud.",
+      "indicadores": [
+        {
+          "codigo": "procel",
+          "variavel": "procel",
+          "nome": "Casos novos eletrônicos (ProcEl)",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "sentido": "maior_melhor",
+          "compara_faixas": true
+        }
+      ]
+    },
+    {
+      "nome": "Resolução CNJ 219 – distribuição entre os graus",
+      "itens": [
+        "2027.GOV.09.I.a"
+      ],
+      "ressalva": "Tendência, não pontuação. O critério compara o % de servidores do 1º grau (MPM, em 30/6) com o % de casos novos do 1º grau na menor média de três triênios do DataJud, com tolerância de 1 ponto; aqui os dois percentuais são do JN do próprio ano (servidores da área judiciária e casos novos de 1º grau, juizados e turmas recursais).",
+      "indicadores": [
+        {
+          "codigo": "res219_serv1",
+          "variavel": "sajudp1jetr_219 / (sajudp1jetr_219 + sajudp2_219)",
+          "formula": [
+            "sajudp1jetr_219",
+            "sajudp2_219"
+          ],
+          "nome": "Servidores da área judiciária no 1º grau (com juizados e turmas)",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "compara_faixas": false
+        },
+        {
+          "codigo": "res219_cn1",
+          "variavel": "(cn1 + cnje + cntr) / (cn1 + cnje + cntr + cn2)",
+          "formula": [
+            "cn1",
+            "cnje",
+            "cntr",
+            "cn2"
+          ],
+          "nome": "Casos novos no 1º grau (com juizados e turmas)",
+          "unidade": "%",
+          "escala": 100,
+          "casas": 1,
+          "compara_faixas": false
+        },
+        {
+          "codigo": "res219_dif",
+          "variavel": "servidores 1º grau − casos novos 1º grau (pontos percentuais)",
+          "formula": [
+            "sajudp1jetr_219",
+            "sajudp2_219",
+            "cn1",
+            "cnje",
+            "cntr",
+            "cn2"
+          ],
+          "nome": "Diferença servidores − casos novos no 1º grau",
+          "unidade": "p.p.",
+          "escala": 100,
+          "casas": 1,
+          "compara_faixas": false
+        }
+      ]
+    }
+  ],
+  "aceitacao": {
+    "TJSC": {
+      "eff": {
+        "2025": 85.5,
+        "2024": 79.2,
+        "2023": 72.8,
+        "2022": 100,
+        "2021": 100,
+        "2020": 100
+      },
+      "eff1": {
+        "2025": 81.6
+      },
+      "eff2": {
+        "2025": 78.8
+      }
+    }
+  }
+}
