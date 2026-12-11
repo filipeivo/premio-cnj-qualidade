@@ -23,6 +23,7 @@ const Usuarios = lazy(() => import('./pages/Usuarios'));
 const TribunalConfig = lazy(() => import('./pages/TribunalConfig'));
 const Perfil = lazy(() => import('./pages/Perfil'));
 const Medicao = lazy(() => import('./pages/Medicao'));
+const Gestao = lazy(() => import('./pages/Gestao'));
 const MedicaoCiclo = lazy(() => import('./pages/MedicaoCiclo'));
 const PainelAdmin = lazy(() => import('./pages/PainelAdmin'));
 const AdminCertames = lazy(() => import('./pages/admin/Certames'));
@@ -68,7 +69,7 @@ function TelaStatus({ titulo, texto }: { titulo: string; texto: string }) {
 }
 
 function Rotas() {
-  const { pronto, session, perfil, isAdmin, papelAtivo, aal } = useApp();
+  const { pronto, session, perfil, isAdmin, isGestor, papelAtivo, aal } = useApp();
   const { path } = useLocation();
 
   if (!configurado) return <TelaStatus titulo="Configuração pendente" texto="Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY para conectar a plataforma ao banco de dados." />;
@@ -108,6 +109,8 @@ function Rotas() {
     <Route path="/tribunal" component={TribunalConfig} />,
     <Route path="/perfil" component={Perfil} />,
   ];
+  // Gestão do Prêmio: só o gestor do Prêmio (e o administrador); o Ponto Focal não tem a rota
+  if (isGestor) rotas.push(<Route path="/gestao" component={Gestao} />);
   if (isAdmin) {
     rotas.push(
       <Route path="/admin/certames" component={AdminCertames} />,

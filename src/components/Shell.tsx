@@ -111,6 +111,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
             {/* tudo o que é de um tribunal: o tribunal em foco é escolhido na barra superior */}
             <div class="nav-sec">Visão dos Tribunais</div>
             <NavLink href="/visao-tribunais" icone="predio">Painel do tribunal</NavLink>
+            <NavLink href="/gestao" icone="medalha">Gestão do Prêmio</NavLink>
             <NavMedicao />
             <NavLink href="/criterios" icone="lista">Critérios</NavLink>
             <NavLink href="/unidades" icone="camadas">Unidades</NavLink>
@@ -122,6 +123,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
             <NavLink href="/criterios" icone="lista">{isGestor ? 'Critérios' : 'Meus critérios'}</NavLink>
             {isGestor && <>
               <div class="nav-sec">Gestão do tribunal</div>
+              <NavLink href="/gestao" icone="medalha">Gestão do Prêmio</NavLink>
               <NavLink href="/unidades" icone="predio">Unidades</NavLink>
               <NavLink href="/usuarios" icone="usuarios">Usuários</NavLink>
               <NavLink href="/tribunal" icone="engrenagem">Página pública</NavLink>
