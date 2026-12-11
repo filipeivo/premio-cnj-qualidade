@@ -230,9 +230,11 @@ python3 scripts/extrair-tabela-mestre.py PLANILHA_MESTRE.xlsx --tribunal TJSC   
 No painel, o card **Relatório do Prêmio** (gestores e administradores) baixa o PDF do tribunal quando ele existe na tabela
 `relatorios_premio` (migração `039_relatorios_premio.sql`, com o bucket privado `relatorios`). A publicação é feita por
 ```bash
-SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... python3 scripts/publicar-relatorios.py
+SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<chave secreta> python3 scripts/publicar-relatorios.py 2026
 ```
-que envia os PDFs gerados ao bucket e registra cada relatório.
+que envia os PDFs gerados ao bucket e registra cada relatório (aceita a chave `service_role` ou a secreta `sb_secret_`;
+no Windows, defina as variáveis com `$env:` no PowerShell, conforme o cabeçalho do script). Rodar de novo substitui os
+arquivos; com siglas no fim (`2026 TJSC TJSP`), publica só esses tribunais.
 
 ## Acompanhamento importado da planilha do tribunal
 A PLANILHA_MESTRE do tribunal (abas MATRIZ, DIAGNÓSTICOS e MEDICOES) é carregada com
