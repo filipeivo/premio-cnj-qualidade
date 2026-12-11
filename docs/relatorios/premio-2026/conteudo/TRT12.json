@@ -1,0 +1,190 @@
+{
+ "tribunal": "TRT12",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "a",
+   "rotulo": "Servidores(as) lotados(as) no 1º grau",
+   "perda": 20,
+   "apurado": "78,01%",
+   "exigido": "≥ 79,82%",
+   "margem": "1,81 p.p.",
+   "quase": true,
+   "causa": "est",
+   "gov": "Média",
+   "pac": {"Ouro": 20}
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "73,09%",
+   "exigido": "≥ 79,82%",
+   "margem": "6,73 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {"Diamante": 20}
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 20,
+   "apurado": "72,7% (ano-base 2025)",
+   "exigido": "≥ 75% (+10) · ≥ 80% (50 pts)",
+   "margem": "2,3 p.p.",
+   "quase": true,
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {"Ouro": 10, "Diamante": 10}
+  },
+  {
+   "req": "2026.PRO.10.I",
+   "item": null,
+   "rotulo": "IPC-Jus",
+   "perda": 40,
+   "apurado": "87,96%",
+   "exigido": "≥ 90% (+20) · 100% (90 pts)",
+   "margem": "2,04 p.p.",
+   "quase": true,
+   "causa": "des",
+   "gov": "Média",
+   "pac": {"Ouro": 20, "Diamante": 20}
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "f",
+   "rotulo": "Conciliação na execução e no cumprimento de sentença",
+   "perda": 10,
+   "apurado": "10,1%",
+   "exigido": "≥ 11,0%",
+   "margem": "0,9 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {"Ouro": 10}
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 20,
+   "apurado": "33,77% (26 de 77 unidades)",
+   "exigido": "> 40% (+5) · > 50% (+10) · > 80% (30 pts)",
+   "margem": "6,24 p.p. (5 unidades)",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {"Ouro": 10, "Diamante": 10}
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades de 2º grau com IAD adequado",
+   "perda": 12,
+   "apurado": "42,11%",
+   "exigido": "> 50% (+4) · > 80% (20 pts)",
+   "margem": "7,9 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {"Ouro": 4, "Diamante": 8}
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "Três dos cinco itens foram atendidos com folga: apoio indireto (22,51% dos servidores(as) e 20,39% dos valores de FC/CJ, teto de 30%) e orçamento não vinculado (88% no 1º grau). Os dois itens perdidos comparam a lotação com o percentual de casos novos do 1º grau, que subiu de 76,83% (2025) para 79,82%: os servidores(as) do 1º grau ficaram estáveis (78% e 78,01%), mas o item, atendido em 2025, deixou de pontuar por 1,81 p.p.; os valores de FC/CJ (73,09%) ficaram 6,73 p.p. abaixo. Em 2025 a pontuação foi a mesma (45/85), com a perda nas funções comissionadas (72,08%) e nos cargos em comissão (73,82%), então avaliados em itens separados. O TRT12 tem 53% do requisito, contra 61% da média dos pares; nenhum obteve a nota máxima.",
+   "acao": "Item a: plano de lotação que leve a participação dos servidores(as) do 1º grau acima do percentual de casos novos na data-base de 30/6/2027; em 2027 a média trienal passa a considerar 2022–2024, 2023–2025 ou 2024–2026, e o novo percentual deve ser simulado já no 1º trimestre. Item b: projeto plurianual de redistribuição dos valores de funções comissionadas e cargos em comissão para o 1º grau (Res. CNJ 219/2016), com metas anuais."
+  },
+  "2026.GOV.09.III": {
+   "diag": "IDS de 72,7% no ano-base 2025, o mesmo do ano-base 2024: 30 pontos pela faixa de 70% a 74,99%, como em 2025. A faixa seguinte (75%) vale 40 pontos e ficou a 2,3 p.p.; a nota máxima exige 80%. O TRT12 tem 60% do requisito, contra 46% da média dos pares; nenhum obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026: garantir o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também passa a causar perda integral. Para 2028, metas do Plano de Logística Sustentável para levar o IDS a 75% ou mais, com alvo de 80%."
+  },
+  "2026.PRO.10.I": {
+   "diag": "IPC-Jus de 87,96% (87,88% em 2025): 50 pontos pela faixa de 80% a 89,99%, pelo segundo ano seguido. A faixa seguinte (90%) vale 70 pontos e ficou a 2,04 p.p.; a nota máxima exige 100%. O TRT12 tem 56% do requisito, contra 48% da média dos pares; só 1 dos 7 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Justiça em Números de ano-base 2026, que se encerra em 31/12/2026: o resultado está praticamente definido. Para 2028, decompor o índice por grau e unidade e atuar nas unidades de menor produtividade relativa, com alvo de 90%."
+  },
+  "2026.PRO.10.III": {
+   "diag": "Dois dos três indicadores aplicáveis foram atendidos: 1º grau (45,5%, mínimo de 38%) e 2º grau (3,2%, mínimo de 2,5%). A perda está na execução e no cumprimento de sentença: 10,1%, 0,9 p.p. abaixo do mínimo de 11%. Em 2025 o índice era de 7,7% contra um mínimo de 13%, com recurso indeferido: o índice subiu 2,4 p.p. e o mínimo caiu, mas a distância não foi fechada. O TRT12 tem 67% do requisito, contra 29% da média dos pares; nenhum obteve a nota máxima.",
+   "acao": "Metas de acordos na fase de execução por unidade, com esforços concentrados de conciliação e acompanhamento mensal pelo DataJud; o mínimo de 2027 segue em 11% (período de 1º/7/2026 a 30/6/2027). Em 2027 sobem os mínimos do 1º grau (45%, item que passa a valer 15 pontos) e do 2º grau (3,0%), dos quais o TRT12 ficou a 0,5 p.p. e 0,2 p.p. em 2026."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 1º grau, 26 das 77 unidades (33,77%) tiveram IAD adequado, contra 50% em 2025: 10 de 30 pontos. Em recurso, o tribunal sustentou que os processos remetidos ao CEJUSC (movimento 12614) sem movimento posterior elevam o denominador do IAD das varas e pediu 20 pontos; o CNJ indeferiu, porque o processo permanece na origem enquanto o CEJUSC não registra o recebimento (movimento 12621) — efeito da forma de registro dos movimentos pelo próprio tribunal. No 2º grau, 42,11% das unidades (63,16% em 2025): 8 de 20 pontos. As quedas ocorreram mesmo com o critério ampliado em 2026, que passou a aceitar IAD de 90% com taxa de congestionamento líquida abaixo de 25%. O TRT12 tem 36% do requisito, contra 49% da média dos pares; nenhum obteve a nota máxima.",
+   "acao": "Registrar o recebimento no CEJUSC (movimento 12621) logo após cada remessa e conferir mensalmente, por vara, os processos remetidos sem esse registro. Painel mensal do IAD por unidade de 1º e 2º grau, com apoio às que estão entre 90% e 100%; em 2027 o IAD passa a contar também os processos com movimentos 15730 ou 14702 (período de 1º/7/2026 a 30/6/2027)."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.II": "Risco em 2027: na Justiça do Trabalho, a faixa de 70 pontos passa a exigir até 140 dias (em 2026, até 180). O TRT12 teve 149,5 dias; sem redução até 30/6/2027, o requisito cai para 50 pontos.",
+  "2026.PRO.10.IV": "Seis Metas cumpridas, mas as Metas 1, 3, 9 e 10 ficaram exatamente em 100%. O Prêmio 2027 usa as Metas de 2026, aferidas até 31/12/2026; as Metas 1, 3 e 9 valem 50 dos 80 pontos do requisito.",
+  "2026.PRO.10.X": "Quatro IRDRs julgados, um além dos três necessários para os 15 pontos; só 3 dos 7 pares obtiveram a nota máxima. Em 2027 contam os julgados de 1º/8/2026 a 30/6/2027.",
+  "2026.GOV.09.V": "Pontuação sem margem: 8 de 129 magistrados(as) capacitados(as) (6,2%); com um a menos, o percentual ficaria abaixo dos 6% exigidos. Em 2027 a base passa a incluir todos os graus.",
+  "2026.GOV.09.X": "Item de promoções por merecimento desconsiderado da base após recurso deferido (sem inscrições no período e 28,57% de desembargadoras de carreira, abaixo de 40%); em 2025, na mesma situação, o item valeu 0 de 10. Em 2027 o requisito vale 30 pontos.",
+  "2026.GOV.09.XII": "Margem de um(a) magistrado(a): 11 de 129 capacitados(as) (8,5%), para o mínimo de 7% (10). Em 2027 o período de capacitação vai de 1º/8/2026 a 30/6/2027.",
+  "2026.GOV.09.XX": "Iper de 93,1% após recurso deferido (86,2% e 15 pontos no resultado preliminar), que reconheceu eventos institucionais no inciso VI do art. 2º; em 2025, 79% e 15,86 pontos. O inciso I não pontuou: nenhum(a) dos(as) 17 desembargadores(as) é negro(a).",
+  "2026.TRA.11.I": "100% no Ranking da Transparência, como em 2025; só 3 dos 7 pares obtiveram a nota máxima (média de 43% do requisito). Qualquer item não atendido derruba o requisito para 80 pontos.",
+  "2026.DAT.12.V": "iGov-TIC-JUD de 96,58 (excelência; 87,58 em 2025) e 65 servidores(as) efetivos(as) de TIC para um referencial de 86 (75,58%). O referencial caiu de 110 para 86 com a redução dos usuários externos informados; com menos de 61 servidores(as), ou com referencial maior, o item b (30 pontos) pode zerar na apuração de 15/9/2027.",
+  "2026.DAT.12.VI": "Em 2026 o item de remessas digitais da PDPJ-Br não foi avaliado na Justiça do Trabalho; em 2027 ele vale 15 pontos (remessa por declínio de competência), com situação apurada em 30/6/2027."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|a": "Plano de lotação: servidores(as) do 1º grau acima do percentual de casos novos em 30/6/2027.",
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição de FC/CJ para o 1º grau, com metas anuais.",
+  "2026.GOV.09.III": "Envio consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 75%.",
+  "2026.PRO.10.I": "Ano-base 2026 encerrado; para 2028, atuar nas unidades de menor produtividade relativa.",
+  "2026.PRO.10.III|f": "Metas de acordos na execução por unidade, com acompanhamento mensal (mínimo de 11%).",
+  "2026.PRO.10.XI|a": "Registrar o recebimento no CEJUSC (mov. 12621) e acompanhar mensalmente o IAD das varas.",
+  "2026.PRO.10.XI|b": "Painel mensal do IAD dos órgãos de 2º grau, para voltar ao patamar de 2025 (63,16%)."
+ },
+ "delta_causa": {
+  "2026.GOV.09.X": [["melhora", -10]],
+  "2026.GOV.09.XX": [["melhora", -4.14]],
+  "2026.PRO.10.XI": [["piora", 14]],
+  "2026.DAT.12.V": [["melhora", -10]]
+ },
+ "mudancas": [],
+ "mudancas_nota": "As perdas de 2026 não decorrem de regra nova: as unidades com IAD adequado caíram (de 50% para 33,77% no 1º grau e de 63,16% para 42,11% no 2º grau) mesmo com o critério ampliado, e o item de servidores(as) da priorização do 1º grau deixou de pontuar porque o percentual de casos novos de referência subiu de 76,83% para 79,82%, com a lotação estável — perda compensada pela junção, num só item, das funções comissionadas e dos cargos em comissão.",
+ "trajetoria": "O TRT12 obteve selo em todas as edições desde 2020: Diamante em 2020 (88,74%, 1º entre os 24 tribunais regionais do trabalho) e 2021 (83,78%, 3º) e Ouro de 2022 a 2025. Depois da queda de 2022 (79,76%, 7º lugar), a pontuação voltou a subir — 87,42% em 2023, 86,77% em 2024 e 89,80% em 2025 —, mas a posição oscilou: 8º de 24 em 2023 e 3º entre os 8 de médio porte em 2024 e 2025, quando a comparação passou a ser feita por porte. Em 2026, com 90,96%, o melhor resultado da série, o tribunal recuperou o Diamante e o 1º lugar, que não ocupava desde 2020.",
+ "mensagens": [
+  ["O Diamante veio com 14 pontos de folga e o 1º lugar no grupo.", "Com 1.428 de 1.570 pontos (90,96%), o TRT12 superou em 14 pontos o limiar de 90% (1.414 pontos) e ficou 1,21 p.p. à frente do TRT18 (89,75%), Diamante pela 2ª colocação. Ainda deixou de obter 142 pontos, em cinco requisitos de Governança e Produtividade."],
+  ["O Diamante voltou depois de quatro edições com Ouro.", "Em 2025, com 89,80%, o TRT12 ficou em 3º, a 0,20 p.p. dos 90%. Em 2026 os pontos não obtidos caíram de 167,14 para 142, e Transparência e Dados e Tecnologia chegaram a 100%."],
+  ["As perdas estão em requisitos difíceis para todo o grupo.", "Produtividade responde por 82 dos 142 pontos (IPC-Jus, IAD das unidades e conciliação na execução) e Governança por 60 (priorização do 1º grau e IDS). Em quatro desses cinco requisitos, nenhum par obteve a nota máxima."],
+  ["Três perdas estão perto da faixa seguinte.", "IPC-Jus a 2,04 p.p. de 90% (20 pontos), servidores(as) do 1º grau a 1,81 p.p. do percentual de casos novos (20 pontos) e IDS a 2,3 p.p. de 75% (10 pontos). A conciliação na execução ficou a 0,9 p.p. do mínimo de 11% (10 pontos)."],
+  ["O IAD das unidades foi o único requisito que piorou.", "As unidades com IAD adequado caíram de 50% para 33,77% no 1º grau e de 63,16% para 42,11% no 2º grau, mesmo com critério mais amplo: 14 pontos a mais de perda. O recurso sobre as remessas ao CEJUSC foi indeferido, por se tratar da forma de registro do próprio tribunal."],
+  ["As regras de 2027 ameaçam pontos obtidos sem margem.", "O tempo médio dos pendentes (149,5 dias) passa do novo limite de 140 dias da faixa de 70 pontos — 20 pontos em risco, mais que a folga de 14 sobre o limiar —, e a conciliação no 1º e no 2º grau ficou a 0,5 p.p. e 0,2 p.p. dos mínimos de 2027. As Metas 1, 3 e 9, que valem 50 pontos em 2027, foram cumpridas exatamente em 100% no Prêmio 2026."]
+ ],
+ "conclusao": [
+  "O TRT12 obteve em 2026 o selo Diamante, com 1.428 de 1.570 pontos (90,96%), o melhor resultado da série, e o 1º lugar entre os 8 tribunais regionais do trabalho de médio porte. O selo veio pelos dois caminhos previstos — o limiar de 90%, superado em 14 pontos, e a colocação até o 2º lugar — e interrompe uma sequência de quatro edições com Ouro (2022 a 2025).",
+  "Na comparação com 2025 (89,80%, 3º lugar, Ouro), os pontos não obtidos caíram de 167,14 para 142, com o máximo do Prêmio passando de 1.639 para 1.570. Contribuíram a nota máxima no índice de governança de TIC (10 pontos), a participação institucional feminina (10 pontos, com o item de promoções por merecimento desconsiderado da base após recurso), o Iper (4,14 pontos, também após recurso deferido) e a extinção do requisito de redução da taxa de congestionamento, em que o tribunal perdera 15 pontos. Em sentido contrário pesou a queda das unidades com IAD adequado (14 pontos). IPC-Jus, IDS, conciliação e priorização do 1º grau repetiram a pontuação de 2025.",
+  "Frente aos pares, o TRT12 ficou acima da média nos quatro eixos: Governança (86,67% contra 73,9%), Produtividade (80,24% contra 74,1%), Transparência (100% contra 57,1%) e Dados e Tecnologia (100% contra 93,6%). A média do grupo foi de 79,49%, 11,47 p.p. abaixo do TRT12. Nos requisitos com perda, o tribunal ficou abaixo da média dos pares em dois — priorização do 1º grau (53% contra 61%) e IAD das unidades (36% contra 49%) — e acima nos outros três; em quatro dos cinco, nenhum par obteve a nota máxima.",
+  "Dos 142 pontos não obtidos, nenhum decorre de falha de comprovação ou de capacitação: o pacote Prata não tem pontos a recuperar. Outros 74 pontos (Ouro) dependem de quase acertos e da correção do registro das remessas ao CEJUSC — IPC-Jus a 2,04 p.p. de 90%, servidores(as) do 1º grau a 1,81 p.p. do exigido, IDS a 2,3 p.p. de 75%, conciliação na execução a 0,9 p.p. do mínimo e unidades com IAD adequado nos patamares de 2025 — e levariam o TRT12 a cerca de 95,7%. Os 68 restantes (Diamante) são estruturais: valores de FC/CJ no 1º grau, IPC-Jus de 100%, IDS de 80% e IAD adequado em mais de 80% das unidades. Ao mesmo tempo, a folga de 14 pontos é estreita diante das regras de 2027: o novo limite de 140 dias para o tempo médio dos pendentes (149,5 dias em 2026) pode custar 20 pontos, e a conciliação no 1º e no 2º grau ficou próxima dos novos mínimos.",
+  "Manter o Diamante depende de acompanhamento contínuo ao longo do ciclo, e não apenas no fim, quando a ficha do CNJ já não admite correção. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito e medições quinzenais das margens e dos itens em risco (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "O TRT12 não teve perdas por falha de comprovação ou de capacitação em 2026: o pacote não tem pontos a recuperar. Funciona como horizonte de proteção: garantir as evidências e os envios dos requisitos com nota máxima, em especial o Balanço da Sustentabilidade pelo PLS-Jud, cuja inconsistência passa a causar perda integral em 2027, e as Metas Nacionais de 2026, aferidas até 31/12/2026.",
+  "Ouro": "Quase acertos e retorno a níveis já alcançados: IPC-Jus de 90% (87,96% em 2026), servidores(as) do 1º grau acima do percentual de casos novos, IDS de 75%, conciliação na execução acima de 11% e unidades com IAD adequado nos patamares de 2025, com a correção do registro das remessas ao CEJUSC. São 74 pontos, que levariam o TRT12 a cerca de 95,7% na base de 2026.",
+  "Diamante": "Lacunas estruturais: valores de FC/CJ do 1º grau (73,09% contra 79,82%), IPC-Jus de 100%, IDS de 80% e IAD adequado em mais de 80% das unidades de 1º e 2º grau. São 68 pontos; para um tribunal que lidera o grupo, é o horizonte de 2027–2028 para se aproximar da pontuação máxima."
+ },
+ "horizontes": [
+  ["Até 31/12/2026", [
+   "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+   "Assegurar as Metas Nacionais de 2026 até o fechamento do ano, com atenção às Metas 1, 3 e 9, cumpridas exatamente em 100% no Prêmio 2026 [PRO.10.IV].",
+   "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, a inconsistência também causa perda integral [GOV.09.III].",
+   "Primeiro report à Administração, com os itens sem margem e os riscos das regras de 2027: tempo médio dos pendentes [PRO.10.II], conciliação [PRO.10.III], capacitação de magistrados(as) [GOV.09.V, GOV.09.XII] e quadro de TIC [DAT.12.V]."
+  ]],
+  ["1º trimestre de 2027", [
+   "Padronizar o registro do recebimento das remessas no CEJUSC (movimento 12621) e montar o painel mensal do IAD por unidade de 1º e 2º grau, já com os movimentos 15730 e 14702 que passam a contar em 2027 [PRO.10.XI].",
+   "Plano de redução do tempo médio dos pendentes líquidos para até 140 dias, com foco nas unidades de maior tempo médio [PRO.10.II].",
+   "Simular a conciliação pelos mínimos de 2027 (45% no 1º grau, 3,0% no 2º grau e 11% na execução) e fixar metas de acordos por unidade [PRO.10.III].",
+   "Simular a priorização do 1º grau com a média trienal de 2027 e definir o plano de lotação de servidores(as) [GOV.09.I]."
+  ]],
+  ["Até 30/6/2027 (data-base)", [
+   "Servidores(as) do 1º grau acima do percentual de casos novos na data-base [GOV.09.I].",
+   "Tempo médio dos pendentes líquidos em até 140 dias [PRO.10.II] e conciliação acima dos mínimos de 2027, com o 1º grau valendo 15 pontos [PRO.10.III].",
+   "Unidades com IAD adequado acima de 50% no 1º e no 2º grau [PRO.10.XI].",
+   "Concluir a integração às remessas digitais da PDPJ-Br (declínio de competência), item de 15 pontos que passa a ser avaliado na Justiça do Trabalho [DAT.12.VI], e manter com margem as capacitações em assédio e acessibilidade [GOV.09.V, GOV.09.XII]."
+  ]],
+  ["Até 15/9/2027 e ciclo 2028", [
+   "Manter o quadro permanente de TIC em ao menos 70% do referencial mínimo (61 servidores(as) efetivos(as) para o referencial de 86 de 2026) até a apuração de 15/9/2027 [DAT.12.V].",
+   "Plano plurianual de redistribuição dos valores de FC/CJ para o 1º grau [GOV.09.I] e metas do Plano de Logística Sustentável para IDS de 75% ou mais [GOV.09.III].",
+   "Ações de produtividade nas unidades de menor desempenho relativo, com alvo de IPC-Jus de 90% no Justiça em Números de ano-base 2027 [PRO.10.I]."
+  ]]
+ ]
+}
