@@ -1,0 +1,312 @@
+{
+ "tribunal": "TRE-SE",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 10,
+   "apurado": "78,04%",
+   "exigido": "≥ 80% (50 pts)",
+   "margem": "1,96 p.p.",
+   "quase": true,
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 10,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.GOV.09.V",
+   "item": "a",
+   "rotulo": "Campanha de orientação sobre assédio e discriminação",
+   "perda": 10,
+   "apurado": "plano de comunicação não anexado; links das notícias genéricos",
+   "exigido": "plano de comunicação e links específicos das notícias da campanha",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10,
+    "Ouro": 0,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.GOV.09.V",
+   "item": "b",
+   "rotulo": "Semana de combate ao assédio",
+   "perda": 10,
+   "apurado": "palestra e divulgação a toda a força de trabalho sem comprovação; links genéricos",
+   "exigido": "comprovar a palestra e sua divulgação a toda a força de trabalho",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10,
+    "Ouro": 0,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "3 contratos com 25 ou mais postos sem a cláusula no corpo (termos de referência fora do link)",
+   "exigido": "cláusula de reserva verificável em 100% dos contratos com 25 postos ou mais",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20,
+    "Ouro": 0,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "61,9% (após recurso)",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "8,1 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 5,
+    "Ouro": 0,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 10,
+   "apurado": "89,3% (após recurso)",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "0,7 p.p.",
+   "quase": true,
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10,
+    "Ouro": 0,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 20,
+   "apurado": "98,88%",
+   "exigido": "100%",
+   "margem": "1,12 p.p.",
+   "quase": true,
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 20,
+    "Diamante": 0
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS do ano de 2025 foi de 78,04% e rendeu 40 pontos, pela faixa de 75% a 79,99%; a nota máxima (50 pontos) exige 80% ou mais e ficou a 1,96 p.p. O resultado repete o do Prêmio 2025, quando o IDS de 2024 (77,8%) também rendeu 40 pontos. A dificuldade é comum ao grupo: a média dos pares no requisito é de 44%, e só 1 dos 11 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano-base 2026, que se encerra em dezembro: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência ou a falta de envio de informação exigida implica perda integral, e retificações após a data de referência do Balanço não são aceitas. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 80% ou mais."
+  },
+  "2026.GOV.09.V": {
+   "diag": "Requisito com nota máxima em 2025 (40/40) e com 20/40 em 2026. As capacitações foram atendidas: 28 de 118 chefias (23,73%) e 3 de 40 magistrados(as) (7,5%), contra o mínimo de 6%. A campanha (item a) e a Semana de combate ao assédio (item b) foram zeradas por comprovação: o relatório remetia a plano de comunicação não anexado, os campos de links das notícias ficaram genéricos e faltaram elementos para verificar a palestra do seminário 'Assédio e Discriminação na Atualidade' e sua divulgação a toda a equipe. O recurso, que juntou os anexos, foi indeferido (art. 16, § 5º); 7 dos 11 pares obtiveram a nota máxima.",
+   "acao": "No ciclo 2027, anexar ao envio o plano de comunicação e os links específicos das notícias da campanha (1º/8/2026 a 30/6/2027) e comprovar a palestra da Semana de combate ao assédio (maio de 2027) e sua divulgação a toda a força de trabalho, com conferência dos anexos antes do envio. Manter folga no item d: com 3 de 40 magistrados(as), um(a) a menos zeraria o item, e em 2027 a base passa a ser o quadro ativo em 30/6/2027, em todos os graus."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "Em 2025 o requisito não se aplicou ao tribunal (só houve edital com menos de 25 vagas). Em 2026, com a base estendida a todos os contratos vigentes, o TRE-SE informou 3 contratos com 25 ou mais postos — 41/2022 (limpeza e conservação), 2/2024 (apoio administrativo, 95 postos) e 2/2026 (vigilância, 27 postos) —, e nenhum traz a cláusula de reserva no corpo do instrumento: os três remetem a termos de referência e especificações que não estavam disponíveis no link informado. Na relação dos contratos com menos de 25 vagas, o link do Contrato 01/2022 levava ao 28/2023. O recurso, que juntou editais, o Sexto Termo Aditivo ao Contrato 41/2022 e a Informação nº 4574/2026 – ASTEC, foi indeferido (art. 16, § 5º). Só 2 dos 8 pares avaliados obtiveram a nota máxima (média de 25%).",
+   "acao": "Aditivar os contratos 41/2022, 2/2024 e 2/2026 para que a cláusula de reserva conste do corpo do instrumento, publicar no link informado os termos de referência e os aditivos e corrigir o link do Contrato 01/2022, com a base de contratos vigentes em 30/6/2027. Conferir, antes do envio, a correspondência entre a relação informada e os arquivos de cada link."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 61,9% após recurso e reprocessamento (60,9% no preliminar), na faixa de 50% a 69,9% (10 pontos); em 2025 foi de 86,96% (17,39 pontos, pela regra proporcional). A maior perda foi de comprovação: na capacitação (art. 2º, X), o relatório citava o curso 'Equidade e Letramento Racial' (20 h, 9 magistrados(as) e 138 servidores(as)), mas sem a lista nominal e o conteúdo programático e com links inacessíveis; o reenvio às 0h09 de 11/7/2026 ficou fora do prazo. Também pesaram o link inacessível da campanha (art. 2º, VIII), um só evento de sensibilização comprovado (art. 2º, VII) e a representatividade em chefias (55,08% de servidores(as) negros(as), contra o parâmetro de 55,5%, art. 2º, IV, a). O recurso elevou o inciso IX de 5 para 10 pontos, sem mudar a faixa; 6 dos 11 pares obtiveram a nota máxima.",
+   "acao": "Enviar no formulário eletrônico, dentro do prazo e em arquivo compactado quando houver mais de um documento, a lista nominal dos(as) capacitados(as), o objetivo e o conteúdo programático de cada curso, com links abertos e sem pastas em nuvem. Realizar e comprovar ao menos dois eventos de sensibilização sobre questões raciais. Na base de 2026, a faixa de 70% exigiria cerca de 9 pontos a mais no Iper (65 de 105)."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. O IPopRuaJud passou de 67,9% para 89,3% após recurso — a 0,7 p.p. da faixa de 90%, que vale 20 pontos —, porque a Comissão aferiu as dimensões multinível e multissetorial do comitê em caráter excepcional para o Prêmio 2026. O fluxo permanente (art. 7º, III) ficou sem pontuação: a Portaria Normativa Conjunta nº 35/2026 e seu Anexo II tratam de forma genérica a participação obrigatória dos órgãos, o ingresso em juízo sem documentos, a celeridade e a prioridade em provas e audiências (alíneas c, d, f e g), e o tribunal atendeu 4 das 8 alíneas. Seis dos 11 pares obtiveram a nota máxima.",
+   "acao": "Revisar o ato do fluxo permanente para nomear os órgãos participantes (Defensoria Pública, Ministério Público, OAB e rede de proteção social) e as medidas concretas das alíneas c, d, f e g, no período de 1º/6/2026 a 30/6/2027. Recompor o comitê com ao menos um(a) juiz(a) de 1º grau e servidores(as) de dois setores, pois o critério excepcional de 2026 pode não se repetir."
+  },
+  "2026.TRA.11.I": {
+   "diag": "O resultado no Ranking da Transparência de 2026 foi de 98,88%, na faixa de 95% a 99,99% (80 pontos); só o atendimento integral (100%) vale 100. Em 2025 o TRE-SE obteve 100% e a nota máxima. A ficha não detalha os itens não atendidos; só 4 dos 11 pares chegaram à nota máxima (média de 73%).",
+   "acao": "Revisão item a item da lista do Ranking da Transparência antes da publicação de 2027 (até agosto), com responsável por item, a partir dos itens não atendidos em 2026."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.II": "Nota máxima, contra 20/50 em 2025 (tempo médio de 203,8 dias, na faixa de 201 a 250 dias); 7 dos 11 pares a obtiveram.",
+  "2026.PRO.10.V": "Nota máxima, contra 25/50 em 2025 (3,59% de processos antigos entre os pendentes líquidos).",
+  "2026.PRO.10.IV": "Metas Nacionais integralmente cumpridas; em 2025 a Meta 4 (92,18%) custou 10 pontos. O Prêmio 2027 usa as Metas de 2026, aferidas até 31/12/2026.",
+  "2026.PRO.10.XI": "Nota máxima, contra 40/50 em 2025 (55,32% das unidades de 1º grau com IAD acima de 100%). Em 2027 a fórmula do IAD passa a incluir os processos com movimentos 15730 ou 14702.",
+  "2026.GOV.09.X": "Participação institucional feminina com nota máxima, obtida por só 4 dos 11 pares (média de 64%).",
+  "2026.DAT.12.VII": "Codex com nota máxima, como em 2025; 5 dos 11 pares a obtiveram.",
+  "2026.DAT.12.VIII": "Em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Em 2027 o requisito passa de 20 para 55 pontos, com peças expedidas de 1º/10/2026 a 30/6/2027: é o maior acréscimo de peso entre os requisitos do tribunal."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio íntegro ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 80% em 2028.",
+  "2026.GOV.09.V|a": "Anexar o plano de comunicação e os links específicos das notícias da campanha.",
+  "2026.GOV.09.V|b": "Comprovar a palestra da Semana (maio de 2027) e a divulgação a toda a força de trabalho.",
+  "2026.GOV.09.XVI": "Aditivar os contratos 41/2022, 2/2024 e 2/2026 e publicar termos de referência e aditivos no link.",
+  "2026.GOV.09.XX": "Comprovar a capacitação no prazo (lista nominal e conteúdo), links abertos e dois eventos.",
+  "2026.GOV.09.XXIII": "Detalhar no ato do fluxo os órgãos e as medidas das alíneas c, d, f e g; recompor o comitê.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item."
+ },
+ "delta_causa": {
+  "2026.GOV.09.V": [
+   [
+    "doc",
+    20
+   ]
+  ],
+  "2026.GOV.09.XVI": [
+   [
+    "regra",
+    20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    2.39
+   ],
+   [
+    "piora",
+    5
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.PRO.10.II": [
+   [
+    "melhora",
+    -30
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.PRO.10.V": [
+   [
+    "melhora",
+    -25
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -10
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XVI",
+   "mudou": "Reserva de vagas: a base passou dos editais publicados no período para todos os contratos vigentes, inclusive os anteriores à Res. CNJ 497/2023 (aditamento)",
+   "antes": "0/0 (só editais com menos de 25 vagas)",
+   "depois": "3 contratos com 25 ou mais postos, cláusula não verificada → 0/20",
+   "efeito": -20
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: a pontuação proporcional (Iper × 20) deu lugar a faixas (70% a 89,9% = 15 pts; 50% a 69,9% = 10 pts)",
+   "antes": "86,96% → 17,39 pts",
+   "depois": "61,9% → 10 pts (86,96% valeria 15)",
+   "efeito": -2.39
+  }
+ ],
+ "mudancas_nota": "As demais perdas novas de 2026 não decorrem de regra nova: a campanha e a Semana de combate ao assédio, com nota máxima em 2025, perderam 20 pontos por comprovação; o Ranking da Transparência passou de 100% para 98,88% (20 pontos); a queda do Iper de 86,96% para 61,9% custou outros 5; e o IPopRuaJud, requisito novo, ficou a 0,7 p.p. da nota máxima (10).",
+ "trajetoria": "O TRE-SE obteve selo em seis das sete edições de 2020 a 2026: Ouro em 2020 (75,64%) e em 2021 (84,65%), Prata em 2022 (76,65%), nenhum em 2023 (86,34%, 21º de 27 tribunais eleitorais), Diamante em 2024 (96,24%, 2º de 11 TREs de pequeno porte) e Ouro em 2025 (93,09%) e em 2026 (92,56%), ambos em 5º de 12. Desde que os tribunais eleitorais passaram a concorrer por porte, em 2024, a pontuação se mantém acima de 90%. Depois do Diamante de 2024, porém, o tribunal recuou para o 5º lugar e ali permaneceu, enquanto em 2026 os dois primeiros colocados do grupo passaram de 99% e receberam o Diamante.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 30 pontos — menos do que custaram as falhas de comprovação.",
+   "Com 1.120 de 1.210 pontos (92,56%), o TRE-SE ficou em 5º entre os 12 TREs de pequeno porte, com o Ouro. O Diamante exigia 1.150 pontos (acima de 95%); a campanha e a Semana contra o assédio e a reserva de vagas nos contratos, perdidas por comprovação, custaram 40."
+  ],
+  [
+   "O Ouro está assegurado por duas vias, com folga curta na colocação.",
+   "O tribunal ficou 30 pontos acima do limiar de 90% (1.090) e em 5º lugar, a última colocação que também dá o Ouro; o 6º colocado, TRE-AP, fez 90,91%."
+  ],
+  [
+   "Três quase acertos valem 40 pontos.",
+   "O IPopRuaJud ficou a 0,7 p.p. da faixa de 90% (10 pontos), o Ranking da Transparência a 1,12 p.p. dos 100% (20) e o IDS a 1,96 p.p. da faixa de 80% (10)."
+  ],
+  [
+   "A Produtividade recuperou 75 pontos e chegou à nota máxima.",
+   "O eixo passou de 73,2% em 2025 para 100% em 2026 (média dos pares: 88,0%), com tempo médio dos pendentes, processos antigos, Metas Nacionais e IAD na nota máxima. Dados e Tecnologia manteve 100%."
+  ],
+  [
+   "As perdas migraram para Governança e Transparência.",
+   "A Governança caiu de 96,8% para 79,1% e a Transparência de 100% para 85,7%: os 90 pontos não obtidos estão nesses dois eixos, que ainda assim ficaram acima das médias dos pares (76,0% e 77,9%)."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-SE obteve em 2026 o selo Ouro, com 1.120 de 1.210 pontos (92,56%), em 5º lugar entre os 12 tribunais regionais eleitorais de pequeno porte. O selo está assegurado por duas vias: 30 pontos acima do limiar de 90% (1.090) e a 5ª colocação, a última que também dá o Ouro. O Diamante exigia passar de 95% (1.150 pontos): faltaram 30. Os dois primeiros colocados, TRE-RR (100%) e TRE-RO (99,17%), receberam o Diamante.",
+  "Na comparação com 2025 (93,09%, Ouro, 5º de 12), o percentual caiu 0,53 p.p. e os pontos não obtidos passaram de 87,61 para 90, mas a composição mudou por completo. A Produtividade chegou à nota máxima e recuperou 75 pontos: tempo médio dos pendentes (30), processos antigos (25), Metas Nacionais (10) e IAD do 1º grau (10). Em sentido contrário, Governança e Transparência perderam 77,39 pontos a mais: comprovação na política de assédio (20), reserva de vagas nos contratos, que passou a alcançar todos os contratos vigentes (20), Ranking da Transparência (20), Iper (7,39) e o IPopRuaJud, requisito novo (10).",
+  "Na comparação com os pares, o TRE-SE está acima da média do grupo nos quatro eixos: Produtividade e Dados e Tecnologia com 100% (médias de 88,0% e 93,7%), Transparência com 85,7% (77,9%) e Governança com 79,1% (76,0%). As perdas têm natureza distinta: na política de assédio, 7 dos 11 pares obtiveram a nota máxima, enquanto no IDS (1 de 11), na reserva de vagas (2 de 8) e no Ranking da Transparência (4 de 11) a dificuldade é mais comum.",
+  "Dos 90 pontos não obtidos, 55 são recuperáveis no curto prazo com a forma correta da evidência e ajustes de governabilidade alta (pacote Prata) e bastariam, sozinhos, para o Diamante na base de 2026 (1.175 pontos, 97,11%). Outros 30 são quase acertos — Ranking da Transparência a 1,12 p.p. de 100% e IDS a 1,96 p.p. de 80% (pacote Ouro) — e levariam o tribunal a 1.205 pontos (99,59%). Os 5 restantes (pacote Diamante) são a faixa superior do Iper, que depende de mais de um ciclo.",
+  "Recomenda-se instituir, ainda em dezembro de 2026, a gestão centralizada do Prêmio, com responsável por requisito, checklist de comprovação com a exigência literal da Portaria, revisão por pessoa diferente de quem preparou a evidência e medições quinzenais dos indicadores críticos — Ranking da Transparência, IPopRuaJud, envio ao PLS-Jud, Iper e os requisitos de Produtividade hoje na nota máxima —, lidas sempre contra o limiar de cada faixa (seção 9.2). Com o Diamante a 30 pontos, evidências bem constituídas separam o tribunal do selo superior."
+ ],
+ "pacotes": {
+  "Prata": "Itens de comprovação e de ajuste normativo, de governabilidade alta: a campanha e a Semana de combate ao assédio documentadas (20 pontos), a cláusula de reserva de vagas verificável nos contratos (20), o fluxo do IPopRuaJud detalhado por alínea (10) e a comprovação da capacitação e dos eventos do Iper para a faixa de 70% (5). Sozinho, o pacote levaria o TRE-SE a 1.175 pontos (97,11%) na base de 2026, acima do limiar do Diamante.",
+  "Ouro": "Dois quase acertos: o Ranking da Transparência, a 1,12 p.p. do atendimento integral (20 pontos), e o IDS, a 1,96 p.p. da faixa de 80% (10). Com o Prata, o tribunal chegaria a 1.205 pontos (99,59%) na base de 2026.",
+  "Diamante": "A faixa de 90% do Iper (5 pontos), que exige pontuar em quase todos os incisos, inclusive a representatividade de servidores(as) negros(as) em chefias. É o horizonte de 2027–2028 para a nota máxima."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação e medição quinzenal na plataforma, lida sempre contra o limiar de cada faixa (seção 9.2).",
+    "Conferir o envio completo e consistente dos dados do ano-base 2026 pelo PLS-Jud: faltaram 1,96 p.p. para a faixa de 80%, e em 2027 inconsistência ou falta de envio implica perda integral [GOV.09.III].",
+    "Acompanhar até 31/12/2026 as Metas Nacionais 1, 2, 4 e 9 de 2026, usadas no Prêmio 2027; em 2025 a Meta 4 (92,18%) custou 10 pontos [PRO.10.IV].",
+    "Levantar os contratos vigentes com 25 ou mais postos e iniciar os aditivos que trazem a cláusula de reserva ao corpo do instrumento [GOV.09.XVI].",
+    "Primeiro report à Administração, com a pontuação esperada para 2027, a folga de 30 pontos sobre o Ouro e a distância de 30 pontos para o Diamante."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Revisar o ato do fluxo permanente da política para pessoas em situação de rua, com os órgãos participantes e as medidas concretas das alíneas c, d, f e g, e recompor o comitê com juiz(a) de 1º grau e servidores(as) de dois setores [GOV.09.XXIII].",
+    "Montar o dossiê da campanha contra o assédio (plano de comunicação e notícias com links específicos) e planejar a Semana de maio de 2027 com registro da palestra e da divulgação a toda a força de trabalho [GOV.09.V].",
+    "Planejar as ações do Iper 2027: capacitação em letramento racial com lista nominal e conteúdo programático, ao menos dois eventos de sensibilização e campanha com links acessíveis [GOV.09.XX].",
+    "Revisar com as áreas responsáveis a lista de itens do Ranking da Transparência, a partir dos não atendidos em 2026 [TRA.11.I].",
+    "Planejar as entregas dos requisitos que ganham peso em 2027: Pena Justa no BNMP (de 20 para 55 pontos), Pontos de Inclusão Digital (de 30 para 40) e DJEN (20 pontos) [DAT.12.IX, DAT.12.VIII, DAT.12.XI]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Concluir os aditivos e publicar, no link informado, contratos, termos de referência e aditivos de cada contrato contado; corrigir o link do Contrato 01/2022 [GOV.09.XVI].",
+    "Manter folga na capacitação de chefias e de magistrados(as) em assédio, com base no quadro ativo em 30/6/2027, em todos os graus [GOV.09.V].",
+    "Manter Produtividade e Dados e Tecnologia na nota máxima, com medição quinzenal do tempo médio, dos processos antigos e do IAD [PRO.10.II, PRO.10.V, PRO.10.XI].",
+    "Conferir cada evidência por pessoa diferente de quem a preparou antes do envio, inclusive os anexos referidos nos relatórios e a abertura de cada link [GOV.09.V, GOV.09.XVI, GOV.09.XX]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Acompanhar a avaliação do Ranking da Transparência de 2027, publicado até agosto, para confirmar o atendimento integral [TRA.11.I].",
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 80% ou mais [GOV.09.III].",
+    "Consolidar as ações de equidade racial, inclusive a representatividade em chefias, para a faixa de 90% do Iper no ciclo 2028 [GOV.09.XX].",
+    "Consolidar o checklist de comprovação por requisito, com a exigência literal da Portaria e revisão independente, para o ciclo 2028."
+   ]
+  ]
+ ]
+}
