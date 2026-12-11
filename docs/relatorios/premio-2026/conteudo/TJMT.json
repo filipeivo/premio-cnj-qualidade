@@ -1,0 +1,494 @@
+{
+ "tribunal": "TJMT",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.I",
+   "item": "a",
+   "rotulo": "Servidores(as) lotados(as) no 1º grau",
+   "perda": 20,
+   "apurado": "84,63%",
+   "exigido": "≥ 85,57%",
+   "margem": "0,94 p.p.",
+   "quase": true,
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 20,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "b",
+   "rotulo": "Valores de FC/CJ no 1º grau",
+   "perda": 20,
+   "apurado": "59,05%",
+   "exigido": "≥ 85,57%",
+   "margem": "26,52 p.p.",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.I",
+   "item": "e",
+   "rotulo": "Orçamento não vinculado no 1º grau",
+   "perda": 15,
+   "apurado": "61%",
+   "exigido": "≥ 85,57%",
+   "margem": "24,57 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 15
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 20,
+   "apurado": "72%",
+   "exigido": "≥ 75% (+10) · ≥ 80% (50 pts)",
+   "margem": "3 p.p.",
+   "quase": true,
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 10,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 5,
+   "apurado": "82,8%",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "7,2 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXI",
+   "item": "b2",
+   "rotulo": "Destituições do poder familiar em até 120 dias",
+   "perda": 10,
+   "apurado": "52% (26 de 50)",
+   "exigido": "≥ 80% (40 de 50)",
+   "margem": "14 processos",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIV",
+   "item": "b",
+   "rotulo": "Cursos sobre a CADH e a jurisprudência da Corte IDH",
+   "perda": 20,
+   "apurado": "cargos dos(as) certificados(as) não identificados",
+   "exigido": "capacitação de 12 h-aula comprovada, com o cargo de cada certificado(a)",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20,
+    "Ouro": 0,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.PRO.10.I",
+   "item": null,
+   "rotulo": "IPC-Jus",
+   "perda": 20,
+   "apurado": "97,72%",
+   "exigido": "100% (90 pts)",
+   "margem": "2,28 p.p.",
+   "quase": true,
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 20,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "b",
+   "rotulo": "Conciliação nos juizados especiais",
+   "perda": 10,
+   "apurado": "11,8%",
+   "exigido": "≥ 18%",
+   "margem": "6,2 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 10
+   },
+   "p2027": 15
+  },
+  {
+   "req": "2026.PRO.10.III",
+   "item": "c",
+   "rotulo": "Conciliação no 2º grau",
+   "perda": 10,
+   "apurado": "0,3%",
+   "exigido": "≥ 1,1%",
+   "margem": "0,8 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.VII",
+   "item": "b2",
+   "rotulo": "Conciliação em saúde suplementar",
+   "perda": 10,
+   "apurado": "3,25%",
+   "exigido": "> 5,0%",
+   "margem": "1,75 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "a",
+   "rotulo": "Unidades de 1º grau com IAD adequado",
+   "perda": 15,
+   "apurado": "45,66%",
+   "exigido": "> 50% (+5) · > 80% (30 pts)",
+   "margem": "4,35 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 5,
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 20,
+   "apurado": "98,51%",
+   "exigido": "100%",
+   "margem": "1,49 p.p.",
+   "quase": true,
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 20,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.DAT.12.I",
+   "item": "c4",
+   "rotulo": "Complemento nas medidas protetivas de urgência",
+   "perda": 10,
+   "apurado": "94%",
+   "exigido": "> 95%",
+   "margem": "1 p.p.",
+   "quase": true,
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 10,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "b",
+   "rotulo": "Quadro permanente de TIC",
+   "perda": 30,
+   "apurado": "10,73% (19 de 177)",
+   "exigido": "≥ 70% (≥ 124)",
+   "margem": "105 servidores(as)",
+   "causa": "est",
+   "gov": "Baixa",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 0,
+    "Diamante": 30
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.I": {
+   "diag": "Os limites de apoio indireto foram atendidos com folga (22,26% dos servidores(as) e 23,73% dos valores de FC/CJ, contra o teto de 30%). A perda está na distribuição entre os graus, frente à referência de 85,57% de casos novos no 1º grau: servidores(as) com 84,63% (0,94 p.p. abaixo), valores de FC/CJ com 59,05% e orçamento não vinculado com 61%. A alta sobre 2025 (10/85) veio sobretudo da reorganização dos itens: funções comissionadas e cargos em comissão, avaliados em separado em 2025 (76,35% e 55,33%), passaram a um indicador conjunto, e o percentual de servidores(as) no 1º grau quase não variou (84,29% em 2025). A média dos pares no requisito é de 66%, e nenhum obteve a nota máxima.",
+   "acao": "Item a: plano de lotação que leve o 1º grau a pelo menos 85,57% dos servidores(as) até a data-base de 30/6/2027, com margem, pois a referência de 2027 usará a menor média trienal entre 2022 e 2026. Itens b e e: redistribuição progressiva de FC/CJ e do orçamento não vinculado para o 1º grau (Res. CNJ 219/2016), com metas anuais."
+  },
+  "2026.GOV.09.III": {
+   "diag": "O IDS de 2025 foi de 72% e rendeu 30 pontos, contra 68,5% e 20 pontos no Prêmio 2025. A faixa seguinte (75%) está a 3 p.p., e a nota máxima exige 80%; ao mesmo tempo, o índice está só 2 p.p. acima do piso da faixa atual (70%). A dificuldade é comum ao grupo: a média dos pares no requisito é de 42%, e nenhum dos 8 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usará o IDS de 2026: a prioridade imediata é o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também implica perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 75% e, depois, de 80%."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 82,8% (83% em 2025), na faixa de 70% a 89,9%, que vale 15 pontos; a nota máxima exige 90%. Não pontuaram a representatividade de juízes(as) negros(as) (12,8%, contra o parâmetro de inclusão de 20,2%) e a de servidores(as) negros(as) em cargos e funções comissionadas que não são de chefia. A queda de 16,55 para 15 pontos decorre da mudança da regra, que trocou a pontuação proporcional ao índice por faixas. A média dos pares é de 53%, e nenhum obteve a nota máxima.",
+   "acao": "Incluir na política de equidade racial metas de designação de servidores(as) negros(as) para cargos e funções comissionadas sem chefia (art. 2º, IV, b). A representatividade na magistratura (art. 2º, II) depende de concursos e é horizonte de longo prazo."
+  },
+  "2026.GOV.09.XXI": {
+   "diag": "Cinco dos seis itens atendidos. A perda está na celeridade das destituições do poder familiar: na posição de 31/7, 26 de 50 processos (52%) tramitavam havia até 120 dias, contra 80% exigidos. Houve melhora frente a 2025 (30,9%, 25 de 81), mas o item segue sem pontuar. Quatro dos 8 pares obtiveram a nota máxima.",
+   "acao": "Lista nominal dos processos de destituição do SNA, com acompanhamento mensal e prioridade aos que se aproximam de 120 dias: com o acervo de 2026, seriam necessários 40 de 50 no prazo. Em 2027, o cadastro étnico-racial no SNA passa a exigir 98% para a pontuação integral do item c, e os itens d1 e d2 dobram de valor."
+  },
+  "2026.GOV.09.XXIV": {
+   "diag": "Requisito novo em 2026. Os links para a Corte IDH e a Comissão IDH no portal (item a) foram aceitos. No item b, os cursos sobre a Convenção Americana e a jurisprudência da Corte IDH não pontuaram porque não foram identificados os cargos dos magistrados(as) e servidores(as) certificados(as). Os 8 pares obtiveram a nota máxima: o TJMT foi o único do grupo a perder pontos no requisito.",
+   "acao": "Na comprovação de 2027, enviar a relação dos certificados(as) com o cargo de cada participante e conferir a carga mínima de 12 horas-aula. Em 2027, o conteúdo também precisa fazer referência à Recomendação CNJ 168/2026, além da CADH e da jurisprudência da Corte IDH."
+  },
+  "2026.PRO.10.I": {
+   "diag": "O IPC-Jus subiu de 81,7% (2025) para 97,72% e rendeu 70 pontos (50 em 2025). A nota máxima (90 pontos) exige 100%, a 2,28 p.p. O TJMT está bem acima da média dos pares no requisito (40%); só 2 dos 8 obtiveram a nota máxima.",
+   "acao": "Decompor o IPC-Jus por grau e unidade e atuar nas unidades de menor produtividade relativa, para chegar a 100%. A faixa atual deve ser protegida: abaixo de 90%, o requisito perde 20 pontos."
+  },
+  "2026.PRO.10.III": {
+   "diag": "Quatro dos seis indicadores de conciliação atingiram o mínimo do segmento. Ficaram abaixo os juizados especiais (11,8%, contra 18%) e o 2º grau (0,3%, contra 1,1%), os mesmos de 2025 (12,4% e 0,3%), com resultado praticamente estável. A média dos pares é de 62%; 2 dos 8 obtiveram a nota máxima.",
+   "acao": "Em 2027 o indicador dos juizados passa a valer 15 pontos. Prioridade: metas de acordos nos juizados especiais e programa de conciliação no 2º grau, com medição mensal pelo DataJud."
+  },
+  "2026.PRO.10.VII": {
+   "diag": "Tempo médio das ações de saúde (20 pontos) e conciliação em saúde pública (10) atendidos. No índice novo de conciliação na saúde suplementar, o TJMT ficou em 3,25%, abaixo do mínimo de 5%. Em 2025 o requisito valia 20 pontos, só com o tempo médio, e teve a nota máxima. A média dos pares é de 59%; 2 dos 8 obtiveram a nota máxima.",
+   "acao": "Programa de conciliação com as operadoras de planos de saúde nas ações de saúde suplementar, com medição mensal do índice (alvo acima de 5%)."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "No 2º grau, nota máxima (20 pontos, ante 15 em 2025). No 1º grau, o percentual de unidades com IAD adequado caiu de 78,8% (2025) para 45,66%, e a pontuação, de 25 para 15, apesar de o critério de 2026 aceitar também IAD ≥ 90% com taxa de congestionamento líquida < 25%. A faixa seguinte (50,01%) está a 4,35 p.p. Nenhum dos 8 pares obteve a nota máxima (média de 56%).",
+   "acao": "Painel mensal do IAD por unidade de 1º grau, com prioridade às que estão entre 90% e 100%; voltar ao patamar de 2025 (78,8%) vale 10 pontos. Em 2027, os processos com movimentos 15730 ou 14702 passam a contar no IAD: conferir o registro desses movimentos."
+  },
+  "2026.TRA.11.I": {
+   "diag": "Ranking da Transparência de 98,51%: a faixa de 95% a 99,99% vale 80 pontos, e só o atendimento integral (100%) vale 100. Em 2025 o TJMT teve a nota máxima. Cinco dos 8 pares chegaram a 100%.",
+   "acao": "Revisão item a item da lista do Ranking antes da avaliação de 2027, com responsável por item; os itens não atendidos em 2026 são a primeira prioridade."
+  },
+  "2026.DAT.12.I": {
+   "diag": "Dezessete dos 18 itens atendidos. A perda está no complemento tabelado dos movimentos de medidas protetivas de urgência lançados desde 2020: 94%, contra o mínimo de mais de 95%. Em 2025 o requisito teve a nota máxima (174/174). Quatro dos 8 pares obtiveram a nota máxima.",
+   "acao": "Saneamento do estoque de movimentos de medidas protetivas desde 2020 com complemento ausente ou inválido e validação obrigatória do complemento no lançamento, com relatório mensal por unidade."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O índice de governança de TIC subiu de 93,75 para 94,81 e manteve a faixa de excelência (30 pontos). A perda está no quadro permanente: o tribunal informou 19 servidores(as) efetivos(as) da especialidade de TIC lotados(as) nas áreas de TIC, para um mínimo de 177 pelo referencial da ENTIC-JUD (10,73%, contra 70% exigidos). Em 2025 o dado não foi informado (item 17.1), e o item também não pontuou. Sete dos 8 pares obtiveram 60/60.",
+   "acao": "Conferir o dado informado no item 17.1 do iGov-TIC-JUD (efetivos(as) da especialidade de TIC lotados(as) nas áreas de TIC). Para pontuar, o quadro precisa chegar a 124 servidores(as) efetivos(as) (70% de 177): plano plurianual de provimento, por concurso ou relotação de servidores(as) da especialidade."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.XV": "Nota máxima em atos infracionais, que nenhum dos 8 pares alcançou (média de 25%); em 2025, 10/20 após recurso.",
+  "2026.PRO.10.IV": "As dez Metas Nacionais cumpridas (105/120 em 2025, com a Meta 9 em 0%); 4 dos 8 pares tiveram a nota máxima.",
+  "2026.GOV.09.X": "Nota máxima em 2026 (25/45 em 2025, sem pontuar na alta administração nem na Corte Eleitoral); só 3 dos 8 pares chegaram ao máximo.",
+  "2026.DAT.12.IX": "Identificação civil e dados sociais no BNMP com nota máxima; só 1 dos 8 pares chegou ao máximo (média de 61%).",
+  "2026.DAT.12.III": "Saneamento do DataJud por unidade com nota máxima; só 1 dos 8 pares chegou ao máximo (média de 75%).",
+  "2026.DAT.12.VII": "Plataforma Codex com nota máxima (135/135), alcançada por 3 dos 8 pares."
+ },
+ "acao_item": {
+  "2026.GOV.09.I|a": "Lotar no 1º grau ao menos 85,57% dos servidores(as) até 30/6/2027, com margem.",
+  "2026.GOV.09.I|b": "Plano plurianual de redistribuição de FC/CJ para o 1º grau, com metas anuais.",
+  "2026.GOV.09.I|e": "Elevar a parcela do orçamento não vinculado destinada ao 1º grau, com metas anuais.",
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 75%.",
+  "2026.GOV.09.XX": "Metas de designação de servidores(as) negros(as) para cargos e funções comissionadas.",
+  "2026.GOV.09.XXI|b2": "Lista nominal das destituições do SNA; priorizar as próximas de 120 dias.",
+  "2026.GOV.09.XXIV|b": "Certificados com o cargo de cada participante e 12 h-aula; citar a Rec. CNJ 168/2026.",
+  "2026.PRO.10.I": "Atuar nas unidades de menor produtividade relativa para chegar a 100%.",
+  "2026.PRO.10.III|b": "Metas de acordos nos juizados especiais (≥ 18%); 15 pontos em 2027.",
+  "2026.PRO.10.III|c": "Programa de conciliação no 2º grau (≥ 1,1%).",
+  "2026.PRO.10.VII|b2": "Programa de conciliação com operadoras de planos de saúde (> 5%).",
+  "2026.PRO.10.XI|a": "Painel mensal do IAD por unidade de 1º grau; foco nas que estão entre 90% e 100%.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item.",
+  "2026.DAT.12.I|c4": "Complemento obrigatório nas medidas protetivas e saneamento do estoque desde 2020.",
+  "2026.DAT.12.V|b": "Conferir o item 17.1 do iGov e planejar o quadro de 124 efetivos(as) de TIC."
+ },
+ "delta_causa": {
+  "2026.GOV.09.I": [
+   [
+    "regra",
+    -20
+   ]
+  ],
+  "2026.GOV.09.III": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    1.55
+   ]
+  ],
+  "2026.PRO.10.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "melhora",
+    -15
+   ]
+  ],
+  "2026.PRO.10.VII": [
+   [
+    "novo",
+    10
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "piora",
+    10
+   ],
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.PRO.10.XV": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "piora",
+    20
+   ]
+  ],
+  "2026.DAT.12.I": [
+   [
+    "piora",
+    10
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.PRO.10.VII",
+   "mudou": "Saúde: entram os índices de conciliação em saúde pública e suplementar (10 pts cada)",
+   "antes": "20/20 (só o tempo médio)",
+   "depois": "30/40 (saúde suplementar com 3,25%)",
+   "efeito": -10
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: a pontuação proporcional ao índice deu lugar a faixas (70% a 89,9% = 15 pts)",
+   "antes": "83% → 16,55 pts",
+   "depois": "82,8% → 15 pts",
+   "efeito": -1.55
+  }
+ ],
+ "mudancas_nota": "As demais perdas novas de 2026 não decorrem de regra nova: o Ranking da Transparência, com nota máxima em 2025, ficou em 98,51% (20 pontos), as medidas protetivas no DataJud ficaram em 94% (10), o IAD do 1º grau caiu de 78,8% para 45,66% das unidades apesar do critério mais amplo (10) e, no SIDH, requisito novo com nota máxima nos 8 pares, a perda de 20 pontos foi de comprovação.",
+ "trajetoria": "O TJMT obteve selo em todas as edições de 2020 a 2026: Ouro de 2020 a 2024 e Diamante em 2025 e 2026. A pontuação subiu de 65,22% para 90,21%, com um único recuo, em 2023 (78,66%, ante 79,21% em 2022). Entre os 27 tribunais de justiça (2020–2023), ficou entre o 4º e o 8º lugar; no grupo de médio porte, adotado a partir de 2024, foi 4º, 2º e 3º de 9. Em 2026, com a maior pontuação da série, perdeu uma posição, porque TJGO e TJMA também passaram de 90%.",
+ "mensagens": [
+  [
+   "O Diamante veio com 124 pontos de folga; o 2º lugar ficou a 5.",
+   "Com 2.165 de 2.400 pontos (90,21%), o TJMT superou em 124 pontos o limiar de 85% (2.041) e ficou em 3º no grupo, 5 pontos atrás do TJMA (90,40%) e 1,04 p.p. atrás do TJGO (91,25%). Ainda se perdem 235 pontos, 110 deles em Governança."
+  ],
+  [
+   "A alta de 2025 para 2026 veio da Governança e da Produtividade.",
+   "A Governança passou de 79,7% para 86,7% e a Produtividade, de 86,8% para 91,6%, com Metas Nacionais (de 105/120 para 130/130), IPC-Jus (+20), participação feminina (+20), atos infracionais (+10) e IDS (+10). Transparência (100% → 85,7%) e Dados e Tecnologia (95,1% → 93,9%) recuaram."
+  ],
+  [
+   "Vinte pontos perdidos por comprovação teriam dado o 2º lugar.",
+   "No SIDH, requisito novo em que os 8 pares tiveram a nota máxima, os cursos sobre a Convenção Americana não pontuaram porque os cargos dos(as) certificados(as) não foram identificados. Com esses 20 pontos, o TJMT teria 91,04%, à frente do TJMA."
+  ],
+  [
+   "Cinco itens, com 80 pontos, ficaram a um passo da faixa seguinte.",
+   "Servidores(as) no 1º grau a 0,94 p.p. do mínimo, medidas protetivas no DataJud a 1 p.p., Ranking da Transparência a 1,49 p.p. de 100%, IPC-Jus a 2,28 p.p. de 100% e IDS a 3 p.p. da faixa de 75%."
+  ],
+  [
+   "O TJMT supera os pares em Produtividade e em Dados e Tecnologia.",
+   "Produtividade com 91,6% (pares: 71,7%) e Dados e Tecnologia com 93,9% (89,7%); em Governança (86,7% contra 87,1%) e Transparência (85,7% contra 92,9%) ficou abaixo. A maior distância está no quadro permanente de TIC: 7 dos 8 pares tiveram 60/60, e o TJMT tem 19 efetivos(as) para um mínimo de 177."
+  ],
+  [
+   "Três critérios que eram fortes em 2025 recuaram em 2026.",
+   "O Ranking da Transparência caiu de 100% para 98,51% (20 pontos), as medidas protetivas no DataJud ficaram em 94%, abaixo do mínimo de 95% (10), e as unidades de 1º grau com IAD adequado caíram de 78,8% para 45,66% (10)."
+  ]
+ ],
+ "conclusao": [
+  "O TJMT manteve em 2026 o selo Diamante, com 2.165 de 2.400 pontos (90,21%), a maior pontuação de sua série histórica, e ficou em 3º entre os 9 tribunais de justiça de médio porte. A folga sobre o limiar de 85% é de 124 pontos; para a 2ª colocação, faltaram 5 pontos (TJMA, 90,40%) e, para a 1ª, 1,04 p.p. (TJGO, 91,25%).",
+  "Na comparação com 2025 (87,37%), os pontos não obtidos caíram de 293,45 para 235. Os ganhos vieram das Metas Nacionais (de 105/120 para 130/130), do IPC-Jus (de 81,7% para 97,72%, +20 pontos), da participação feminina (+20), dos atos infracionais (+10) e do IDS (+10); a priorização do 1º grau subiu 20 pontos com a reorganização dos itens. Em sentido contrário, o Ranking da Transparência saiu da nota máxima (−20), o requisito novo do SIDH ficou com 10 de 30 pontos, a conciliação na saúde suplementar, item novo, não pontuou (−10), o IAD do 1º grau caiu de 78,8% para 45,66% das unidades (−10) e as medidas protetivas no DataJud ficaram abaixo de 95% (−10).",
+  "Frente aos pares, o TJMT ficou bem acima da média em Produtividade (91,6% contra 71,7%) e acima em Dados e Tecnologia (93,9% contra 89,7%), mas abaixo em Transparência (85,7% contra 92,9%) e, por pouco, em Governança (86,7% contra 87,1%). As maiores distâncias estão em requisitos em que quase todo o grupo tem a nota máxima: o SIDH (8 dos 8 pares), o quadro permanente de TIC (7 de 8) e o Ranking da Transparência (5 de 8). Em sentido oposto, o TJMT obteve a nota máxima em atos infracionais, que nenhum par alcançou.",
+  "Dos 235 pontos não obtidos, 20 são recuperáveis no curto prazo com comprovação (Prata) e 85 dependem de quase acertos e de correções de dados conhecidas (Ouro). Esses 105 pontos, somados ao resultado de 2026, levariam o TJMT a 2.270 pontos (94,58%), acima do 1º colocado de 2026 (TJGO, 91,25%). Os 130 restantes são estruturais (quadro de TIC, distribuição de FC/CJ e do orçamento, conciliação, destituições, IDS e Iper) e definem o horizonte de 2027–2028.",
+  "Manter o Diamante e disputar a liderança do grupo depende de acompanhamento contínuo ao longo do ciclo, e não apenas no fim, quando a ficha do CNJ já não admite correção: a perda formal do SIDH e os itens perdidos por menos de 1,5 p.p. são exatamente os que uma medição quinzenal detecta a tempo. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito e medições quinzenais das margens e dos itens em risco (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Um único item, de governabilidade alta e natureza formal: comprovar, com o cargo de cada participante, a capacitação de 12 horas-aula sobre a Convenção Americana e a jurisprudência da Corte IDH (SIDH). São 20 pontos, que em 2026 teriam levado o TJMT a 91,04%, à frente do 2º colocado.",
+  "Ouro": "Quase acertos e correções de dados conhecidas: servidores(as) no 1º grau (0,94 p.p.), complemento das medidas protetivas no DataJud (1 p.p.), Ranking da Transparência (1,49 p.p.), IPC-Jus (2,28 p.p. de 100%), IDS (3 p.p. da faixa de 75%) e IAD do 1º grau (4,35 p.p. da faixa seguinte). Com o Prata, são 105 pontos, que levariam o TJMT a 94,58% na base de 2026.",
+  "Diamante": "Lacunas estruturais e ganhos consistentes de desempenho: quadro permanente de TIC, distribuição de FC/CJ e do orçamento entre os graus, conciliação nos juizados, no 2º grau e na saúde suplementar, destituições do poder familiar, IAD do 1º grau acima de 65%, IDS de 80% e Iper de 90%. Para um tribunal que já tem o Diamante, é o horizonte de 2027–2028 para disputar a liderança do grupo."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: pontos focais por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Fechar 2026 com as dez Metas Nacionais cumpridas, para manter os 130 pontos [PRO.10.IV]; cada meta é tudo ou nada.",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade pelo PLS-Jud [GOV.09.III]; o IDS de 72% está a 2 p.p. do piso da faixa atual.",
+    "Conferir com a área de TIC o dado informado no item 17.1 do iGov-TIC-JUD (efetivos(as) de TIC lotados(as) nas áreas de TIC) [DAT.12.V].",
+    "Primeiro report à Administração com os itens em risco e a distância para a 1ª colocação."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Organizar a comprovação da capacitação em direitos humanos: cargo de cada certificado(a), 12 horas-aula e referência à CADH, à jurisprudência da Corte IDH e à Rec. CNJ 168/2026 [GOV.09.XXIV].",
+    "Sanear os movimentos de medidas protetivas sem complemento válido desde 2020 e tornar o complemento obrigatório no lançamento [DAT.12.I].",
+    "Revisar item a item a lista do Ranking da Transparência, com responsável por item [TRA.11.I].",
+    "Lista nominal das destituições do poder familiar no SNA, com acompanhamento mensal [GOV.09.XXI]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Plano de lotação para o 1º grau (≥ 85,57% dos servidores(as), com margem) [GOV.09.I].",
+    "Elevar acima de 50% as unidades de 1º grau com IAD adequado, com painel mensal por unidade [PRO.10.XI].",
+    "Conciliação nos juizados especiais rumo a 18%, indicador que passa a valer 15 pontos, e no 2º grau rumo a 1,1% [PRO.10.III].",
+    "Programa de conciliação com as operadoras de planos de saúde [PRO.10.VII]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Plano plurianual de provimento do quadro permanente de TIC até 124 servidores(as) efetivos(as), 70% do referencial [DAT.12.V].",
+    "Redistribuição progressiva de FC/CJ e do orçamento não vinculado para o 1º grau [GOV.09.I].",
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS (75% e depois 80%) [GOV.09.III] e ações de equidade racial rumo ao Iper de 90% [GOV.09.XX].",
+    "Decompor o IPC-Jus por unidade e atuar nas de menor produtividade relativa, para chegar a 100% [PRO.10.I]."
+   ]
+  ]
+ ]
+}
