@@ -52,16 +52,16 @@ def main() -> None:
               from requisitos r join certames c on c.id = r.certame_id left join eixos e on e.id = r.eixo_id
              where c.ano between {a0} and {a1 + 1}
              order by c.ano, r.ordem""",
-        # linhas das fichas de todos os Tribunais de Justiça (comentário completo só do TJSC e da última edição)
-        "resultados_estadual": f"""
+        # linhas das fichas de todos os tribunais (comentário completo das duas últimas edições)
+        "resultados": f"""
             select c.ano, t.sigla, r.codigo req, ro.inciso, ro.alinea, ro.tipo, ro.ordem,
                    ro.pontuacao_maxima mx, ro.pontuacao pt, ro.descricao d,
-                   case when t.sigla = 'TJSC' or c.ano = {a1} then ro.comentario end com
+                   case when c.ano >= {a1 - 1} then ro.comentario end com, t.ramo
               from resultados_oficiais ro
               join certames c on c.id = ro.certame_id
               join tribunais t on t.id = ro.tribunal_id
               left join requisitos r on r.id = ro.requisito_id
-             where t.ramo = 'estadual' and c.ano between {a0} and {a1}
+             where c.ano between {a0} and {a1}
              order by c.ano, t.sigla, ro.ordem""",
         # desdobramento das linhas do TJSC por item
         "itens_tjsc": f"""
@@ -78,43 +78,43 @@ def main() -> None:
              order by c.ano, ro.ordem, cr.ordem""",
         # selo concedido, colocação e porte de cada Tribunal de Justiça
         "selos": f"""
-            select c.ano, t.sigla, tp.porte, s.nome selo, sc.percentual, sc.colocacao, sc.concorrentes,
+            select c.ano, t.sigla, t.nome, t.ramo, tp.porte, s.nome selo, sc.percentual, sc.colocacao, sc.concorrentes,
                    sc.categoria, sc.regra
               from selos_concedidos sc
               join certames c on c.id = sc.certame_id
               join tribunais t on t.id = sc.tribunal_id
               left join selos s on s.id = sc.selo_id
               left join tribunal_portes tp on tp.certame_id = sc.certame_id and tp.tribunal_id = sc.tribunal_id
-             where t.ramo = 'estadual' and c.ano between {a0} and {a1}
-             order by c.ano, tp.porte, sc.colocacao""",
+             where c.ano between {a0} and {a1}
+             order by c.ano, t.ramo, tp.porte, sc.colocacao""",
         # faixas dos selos (Justiça Estadual)
         "selo_faixas": f"""
-            select c.ano, s.nome selo, s.ordem, sf.porte, sf.acima_de, sf.colocacao, sf.piso, sf.dispositivo, sf.escopo
+            select c.ano, sf.ramo, s.nome selo, s.ordem, sf.porte, sf.acima_de, sf.colocacao, sf.piso, sf.dispositivo, sf.escopo
               from selo_faixas sf join selos s on s.id = sf.selo_id join certames c on c.id = s.certame_id
-             where c.ano between {a0} and {a1 + 1} and sf.ramo = 'estadual'
-             order by c.ano, sf.porte, s.ordem""",
+             where c.ano between {a0} and {a1 + 1}
+             order by c.ano, sf.ramo, sf.porte, s.ordem""",
         # acompanhamento interno registrado na plataforma (diagnóstico, plano de ação e medições) por edição
         "acompanhamento": f"""
             with a as (
-              select c.ano, count(*) itens, count(a.diagnostico) diagnosticos, count(a.plano_acao) planos,
+              select c.ano, t.sigla, count(*) itens, count(a.diagnostico) diagnosticos, count(a.plano_acao) planos,
                      count(distinct a.unidade_criterio_id) unidades
                 from acompanhamentos a join criterios cr on cr.id = a.criterio_id
                 join certames c on c.id = cr.certame_id join tribunais t on t.id = a.tribunal_id
-               where t.sigla = 'TJSC' group by c.ano),
+               group by c.ano, t.sigla),
             m as (
-              select c.ano, count(*) medicoes, count(distinct m.criterio_id) itens_medidos,
+              select c.ano, t.sigla, count(*) medicoes, count(distinct m.criterio_id) itens_medidos,
                      min(m.competencia) inicio, max(m.competencia) fim
                 from medicoes m join criterios cr on cr.id = m.criterio_id
                 join certames c on c.id = cr.certame_id join tribunais t on t.id = m.tribunal_id
-               where t.sigla = 'TJSC' group by c.ano)
+               group by c.ano, t.sigla)
             select a.*, coalesce(m.medicoes, 0) medicoes, coalesce(m.itens_medidos, 0) itens_medidos, m.inicio, m.fim
-              from a left join m using (ano)
-             where a.ano between {a0} and {a1 + 1} order by a.ano""",
+              from a left join m using (ano, sigla)
+             where a.ano between {a0} and {a1 + 1} order by a.ano, a.sigla""",
         # totais por eixo
         "totais_eixo": f"""
             select ano, sigla, eixo, eixo_ordem, pontuacao_maxima mx, pontuacao pt, percentual
               from vw_resultados_oficiais_totais
-             where ramo = 'estadual' and ano between {a0} and {a1}
+             where ano between {a0} and {a1}
              order by ano, sigla, eixo_ordem""",
     }
     SAIDA.mkdir(parents=True, exist_ok=True)
