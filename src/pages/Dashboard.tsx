@@ -263,7 +263,7 @@ function RelatorioCard({ certameId, ano, tribunalId, sigla }: { certameId: strin
             ? `PDF${rel.paginas ? ` de ${rel.paginas} páginas` : ''} · gerado em ${dataBR(rel.gerado_em.slice(0, 10))}`
             : 'Disponível ao final do certame, após as fichas avaliativas do CNJ.'}
         </span>
-        <Btn class="btn primary" type="button" carregando={baixando} disabled={rel === undefined} onClick={gerar}>Gerar relatório</Btn>
+        <Btn class="btn primary" type="button" carregando={baixando} disabled={rel === undefined} onClick={gerar}>Baixar relatório</Btn>
       </div>
       {msg && <div class="alert info small" style={{ marginTop: 10 }} role="status">{msg}</div>}
     </div>
