@@ -1,0 +1,210 @@
+{
+ "tribunal": "TRE-MT",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.II",
+   "item": "b",
+   "rotulo": "Reuniões com magistrados(as) e servidores(as) sobre as Metas Nacionais",
+   "perda": 30,
+   "apurado": "reunião de 15/6/2026 sem ata ou relatório (só notícia no portal)",
+   "exigido": "ata ou relatório com as manifestações e as deliberações",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "69,94%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "0,06 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em cargos de chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "39,52% das servidoras (49 de 124)",
+   "exigido": "≥ 46,15% (≈ 58 de 124) ou paridade (69)",
+   "margem": "≈ 9 servidoras em chefia",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 10,
+   "apurado": "88,03 (aprimorado)",
+   "exigido": "≥ 90 (excelência)",
+   "margem": "1,97",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.II": {
+   "diag": "Requisito com nota máxima em 2025 (60/60) e com 30/60 em 2026. A consulta e a audiência públicas (item a) foram reconhecidas; o item b ficou zerado porque a reunião ampliada para proposição das Metas Nacionais, de 15/6/2026, não teve ata nem relatório. O comentário registra a participação de 301 de 539 servidores(as) (55,84%) e de 38 de 75 magistrados(as) (50,67%), mas a notícia publicada no portal não registra as manifestações nem as deliberações. O recurso — inclusive o pedido subsidiário de perda de apenas 5% — foi indeferido. Dez dos 11 pares obtiveram a nota máxima.",
+   "acao": "Registrar em ata ou relatório cada atividade de gestão participativa do ciclo 2027, com as manifestações dos participantes e as deliberações resultantes: notícia institucional não supre a ata. Em 2027, a base do item b passa a ser o quadro ativo em 30/6/2027 (MPM até 31/7/2027)."
+  },
+  "2026.GOV.09.III": {
+   "diag": "O IDS do ano de 2025 foi de 69,94% e rendeu 20 pontos, pela faixa de 60% a 69,99%; a faixa seguinte (70%, 30 pontos) ficou a 0,06 p.p., e a nota máxima exige 80% ou mais. No Prêmio 2025, o IDS de 2024 (64,9%) não havia pontuado. A dificuldade é comum ao grupo: a média dos pares no requisito é de 47%, e só 1 dos 11 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano-base 2026, que se encerra em dezembro: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência ou a falta de envio de informação exigida implica perda integral, e retificações após a data de referência do Balanço não são aceitas. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, com alvo de 75% ou mais."
+  },
+  "2026.GOV.09.X": {
+   "diag": "O item c (magistradas na alta administração) foi atendido; em 2025 o requisito havia sido zerado (0/20). O item e (servidoras em chefia ou assessoramento) pontuou no resultado preliminar, mas foi zerado no reprocessamento de ofício feito para todos os TREs (art. 16, § 6º): retirados(as) do total geral os(as) 240 requisitados(as) do 1º grau, a proporção geral de chefias passou a 46,15% (138 de 299), acima da proporção de servidoras em chefia (39,52%, 49 de 124). A paridade (e.1) também não foi atendida: 49 servidoras para um mínimo de 69. O item já não havia sido atendido em 2025; 5 dos 11 pares obtiveram a nota máxima.",
+   "acao": "Considerar, nas próximas designações para chefia e assessoramento, a proporção de servidoras: na base de 2026, seriam necessárias ao menos 58 servidoras em chefia (9 a mais, em substituição) para atender o critério e.2. Simular o critério a cada quinzena com a base corrigida, sem os(as) requisitados(as) do 1º grau."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O iGov-TIC-JUD subiu de 78,83 (2025) para 88,03 (2026), ainda na faixa 'aprimorado' (20 pontos); a excelência (90 ou mais, 30 pontos) ficou a 1,97. O item b foi atendido com margem estreita: 22 servidores(as) efetivos(as) de TIC para um referencial mínimo de 30 (73,33%, contra 70%). Mantido o referencial, a saída de dois servidores(as) sem reposição custaria 30 pontos. Sete dos 11 pares obtiveram 60/60.",
+   "acao": "Plano de ação do iGov-TIC-JUD dirigido às práticas de menor pontuação, para alcançar 90 ou mais no levantamento de 2027. Manter ao menos 21 servidores(as) efetivos(as) de TIC, com reposição imediata de vacâncias, e acompanhar o referencial, que depende do número de usuários internos e externos."
+  }
+ },
+ "req_max": {
+  "2026.TRA.11.I": "Ranking da Transparência de 100%, contra 97,9% em 2025 (80 pontos); só 3 dos 11 pares chegaram à nota máxima (média de 71%).",
+  "2026.PRO.10.XI": "Nota máxima, contra 40/50 em 2025 (63,16% das unidades de 1º grau com IAD adequado). Em 2027 a fórmula do IAD passa a incluir os processos com movimentos 15730 ou 14702.",
+  "2026.GOV.09.XX": "Iper com nota máxima (17,39/20 em 2025, com 87%); só 5 dos 11 pares a obtiveram (média de 58%).",
+  "2026.GOV.09.XVI": "Nota máxima, obtida por apenas 1 dos 8 pares avaliados (média de 12%).",
+  "2026.GOV.09.XXIII": "Requisito novo em 2026, com nota máxima; 5 dos 11 pares a obtiveram (média de 57%).",
+  "2026.DAT.12.VII": "Codex com nota máxima, como em 2025; 5 dos 11 pares a obtiveram.",
+  "2026.DAT.12.VIII": "Em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Em 2027 o requisito passa de 20 para 55 pontos: é o maior acréscimo de peso entre os requisitos do tribunal."
+ },
+ "acao_item": {
+  "2026.GOV.09.II|b": "Ata ou relatório de cada reunião sobre as Metas, com manifestações e deliberações.",
+  "2026.GOV.09.III": "Envio íntegro ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 75% em 2028.",
+  "2026.GOV.09.X|e": "Ao menos 58 servidoras em chefia ou assessoramento (9 a mais, na base de 2026).",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90)."
+ },
+ "delta_causa": {
+  "2026.GOV.09.II": [
+   [
+    "doc",
+    30
+   ]
+  ],
+  "2026.GOV.09.III": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "melhora",
+    -2.61
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ]
+ },
+ "mudancas": [],
+ "mudancas_nota": "Nenhuma mudança de regra pesou contra o TRE-MT em 2026: a única perda nova frente a 2025 é de comprovação (gestão participativa, 30 pontos), e o item de servidoras em chefia, zerado no reprocessamento de ofício da base de cálculo, já não havia sido atendido em 2025.",
+ "trajetoria": "O TRE-MT obteve selo em seis das sete edições de 2020 a 2026: Ouro em 2020 (75,43%), nenhum em 2021 (79,91%, 19º de 27), Diamante em 2022 (88,00%, 2º de 27 tribunais eleitorais), Ouro em 2023 (92,88%), Diamante em 2024 (96,01%, 3º de 11 TREs de pequeno porte), Ouro em 2025 (91,11%, 4º de 10 no médio porte) e Ouro em 2026 (93,39%, 4º de 12). A pontuação subiu de forma consistente até 2024 e se mantém acima de 90% desde 2023. Em 2026 o tribunal recuperou parte da queda de 2025, mas repetiu o 4º lugar no grupo, atrás de dois pares que passaram de 99% e receberam o Diamante.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 20 pontos — menos do que custou uma ata.",
+   "Com 1.130 de 1.210 pontos (93,39%), o TRE-MT ficou em 4º entre os 12 TREs de pequeno porte, com o Ouro. O Diamante exigia 1.150 pontos (acima de 95%); só a reunião sobre as Metas Nacionais sem ata ou relatório custou 30."
+  ],
+  [
+   "O Ouro está assegurado por duas vias.",
+   "O tribunal ficou 40 pontos acima do limiar de 90% (1.090) e em 4º lugar, dentro das cinco colocações que também dão o Ouro."
+  ],
+  [
+   "Dois quase acertos valem, juntos, a distância para o Diamante.",
+   "O IDS de 69,94% ficou a 0,06 p.p. da faixa de 70%, e o iGov-TIC-JUD de 88,03, a 1,97 da faixa de excelência: 10 pontos cada."
+  ],
+  [
+   "Produtividade e Transparência chegaram à nota máxima.",
+   "Os dois eixos fecharam em 100%, contra médias dos pares de 88,0% e 76,6%. Em 2025, o IAD do 1º grau (63,16% das unidades) e o Ranking da Transparência (97,9%) haviam custado 30 pontos."
+  ],
+  [
+   "A Governança concentra 70 dos 80 pontos não obtidos.",
+   "Gestão participativa (30), IDS (30) e servidoras em chefia (10) deixam a Governança em 79,1%, pouco acima da média dos pares (76,0%). Em Dados e Tecnologia, a única perda são os 10 pontos do iGov-TIC-JUD."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-MT obteve em 2026 o selo Ouro, com 1.130 de 1.210 pontos (93,39%), em 4º lugar entre os 12 tribunais regionais eleitorais de pequeno porte. O selo está assegurado por duas vias: 40 pontos acima do limiar de 90% (1.090) e dentro das cinco colocações que também dão o Ouro. O Diamante exigia passar de 95% (1.150 pontos): faltaram 20. Os dois primeiros colocados, TRE-RR (100%) e TRE-RO (99,17%), receberam o Diamante.",
+  "Na comparação com 2025 (91,11%, Ouro, 4º de 10 na categoria de médio porte), o resultado subiu 2,28 p.p., e os pontos não obtidos caíram de 112,61 para 80. Produtividade e Transparência chegaram a 100%, com a recuperação do IAD do 1º grau e do Ranking da Transparência, que haviam custado 30 pontos; o IDS voltou a pontuar (20 de 50), o item de magistradas na alta administração foi atendido e o Iper chegou à nota máxima. Em sentido contrário, a gestão participativa, com nota máxima em 2025, perdeu 30 pontos por falta de ata ou relatório de uma reunião.",
+  "Na comparação com os pares, o TRE-MT está acima da média do grupo nos quatro eixos: Produtividade (100% contra 88,0%), Transparência (100% contra 76,6%), Dados e Tecnologia (97,8% contra 93,9%) e Governança (79,1% contra 76,0%). As perdas são de natureza distinta: na gestão participativa, 10 dos 11 pares obtiveram a nota máxima; no IDS e no item de servidoras em chefia, a dificuldade é mais comum — só 1 e 5 dos 11 pares, respectivamente, tiveram a nota máxima nesses requisitos.",
+  "Dos 80 pontos não obtidos, 30 são recuperáveis no curto prazo com a forma correta da evidência (pacote Prata) e bastariam, sozinhos, para o Diamante na base de 2026 (1.160 pontos, 95,87%). Outros 20 são quase acertos — IDS a 0,06 p.p. da faixa de 70% e iGov-TIC-JUD a 1,97 da excelência (pacote Ouro) — e levariam o tribunal a 1.180 pontos (97,52%). Os 30 restantes (pacote Diamante) são as faixas superiores do IDS e a proporção de servidoras em chefia, que dependem de mais de um ciclo.",
+  "Recomenda-se instituir, ainda em dezembro de 2026, a gestão centralizada do Prêmio, com responsável por requisito, checklist de comprovação com a exigência literal do Anexo I, revisão por pessoa diferente de quem preparou a evidência e medições quinzenais dos indicadores críticos — envio ao PLS-Jud, iGov-TIC-JUD, quadro efetivo de TIC, servidoras em chefia e os requisitos hoje na nota máxima —, lidas sempre contra o limiar de cada faixa (seção 9.2). Com o Diamante a 20 pontos, uma evidência bem constituída separa o tribunal do selo superior."
+ ],
+ "pacotes": {
+  "Prata": "Um item de comprovação, de governabilidade alta: ata ou relatório de cada reunião de gestão participativa sobre as Metas Nacionais, com as manifestações e as deliberações registradas (30 pontos). Sozinho, o pacote levaria o TRE-MT a 1.160 pontos (95,87%) na base de 2026, acima do limiar do Diamante.",
+  "Ouro": "Dois quase acertos: o IDS, a 0,06 p.p. da faixa de 70% (10 pontos), e o iGov-TIC-JUD, a 1,97 da faixa de excelência (10). Com o Prata, o tribunal chegaria a 1.180 pontos (97,52%) na base de 2026, 30 acima do limiar do Diamante.",
+  "Diamante": "As faixas de 75% e de 80% do IDS (20 pontos), que dependem das metas do Plano de Logística Sustentável e de ciclos completos de apuração, e a proporção de servidoras em chefia ou assessoramento (10), que exige cerca de 9 designações. É o horizonte de 2027–2028 para a nota máxima."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação e medição quinzenal na plataforma, lida sempre contra o limiar de cada faixa (seção 9.2).",
+    "Conferir o envio completo e consistente dos dados do ano-base 2026 pelo PLS-Jud: faltaram 0,06 p.p. para a faixa de 70%, e em 2027 inconsistência ou falta de envio implica perda integral [GOV.09.III].",
+    "Primeiro report à Administração, com a pontuação esperada para 2027, a folga sobre o Ouro e a distância de 20 pontos para o Diamante."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Definir o roteiro das atividades de gestão participativa sobre as Metas Nacionais, com ata ou relatório que registre as manifestações e as deliberações de cada uma [GOV.09.II].",
+    "Levantar as práticas do iGov-TIC-JUD com menor pontuação e montar o plano para a faixa de excelência [DAT.12.V].",
+    "Mapear por sexo os cargos de chefia e assessoramento e simular o critério e.2 com a base corrigida, sem os(as) requisitados(as) do 1º grau [GOV.09.X].",
+    "Planejar as entregas dos requisitos que ganham peso em 2027: Pena Justa no BNMP (de 20 para 55 pontos), Pontos de Inclusão Digital (de 30 para 40) e DJEN (20 pontos) [DAT.12.IX, DAT.12.VIII, DAT.12.XI]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Realizar as reuniões com magistrados(as) e servidores(as) sobre as Metas Nacionais com ata ou relatório, mantendo a participação de 2026 (mais da metade de cada público); a base passa a ser o quadro ativo em 30/6/2027 [GOV.09.II].",
+    "Conferir a evidência de cada atividade por pessoa diferente de quem a preparou, antes do envio [GOV.09.II].",
+    "Considerar a proporção de servidoras nas designações para chefia e assessoramento, com alvo de ao menos 58 na base de 2026 [GOV.09.X].",
+    "Manter Produtividade e Transparência na nota máxima, com medição quinzenal do IAD, do tempo médio, dos processos antigos e do Ranking da Transparência [PRO.10.XI, PRO.10.II, PRO.10.V, TRA.11.I]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Responder ao iGov-TIC-JUD 2027 com as práticas do plano de ação, para chegar a 90 ou mais, e manter o quadro efetivo de TIC em ao menos 70% do referencial [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável dirigidas ao IDS, com alvo de 75% ou mais [GOV.09.III].",
+    "Consolidar o checklist de comprovação por requisito, com a exigência literal do Anexo I e revisão independente, para o ciclo 2028 [GOV.09.II]."
+   ]
+  ]
+ ]
+}
