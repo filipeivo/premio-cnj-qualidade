@@ -484,3 +484,55 @@ ERROR:  permission denied for function painel_admin
  2        | 1             | 3        | 3     | 3
 (1 row)
 
+=== 043 · REFERÊNCIAS DO JUSTIÇA EM NÚMEROS (leitura por tribunal)
+--- gestor SC: IPC-Jus do item 2027.PRO.10.I do TJSC (esperado: eff 85,5 / 79,2 / 72,8 / 100; eff1 81,6; eff2 78,8; só eff mede igual)
+ indicador | mede_igual |                            valores                             
+-----------+------------+----------------------------------------------------------------
+ eff       | t          | 2025=85.5 2024=79.2 2023=72.8 2022=100.0 2021=100.0 2020=100.0
+ eff1      | f          | 2025=81.6 2024=79.9 2023=70.6 2022=94.4 2021=100.0 2020=99.9
+ eff2      | f          | 2025=78.8 2024=100.0 2023=100.0 2022=100.0 2021=88.7 2020=98.0
+(3 rows)
+
+--- a mesma série vale nas edições anteriores (esperado: 2019, 2023 e 2026 com 3 indicadores; base de DD/MM/AAAA)
+    codigo     | indicadores |    base    
+---------------+-------------+------------
+ 2019.PRO.07.I |           3 | 2026-06-23
+ 2023.PRO.06.I |           3 | 2026-06-23
+ 2026.PRO.10.I |           3 | 2026-06-23
+(3 rows)
+
+--- gestor SC pede a série do TJSP: recebe os indicadores sem valores (esperado: 0 valores)
+ valores 
+---------
+       0
+(1 row)
+
+--- gestor SC lê a tabela direto: só o próprio tribunal (esperado: 1 tribunal, TJSC)
+ tribunais | sigla 
+-----------+-------
+         1 | TJSC
+(1 row)
+
+--- gestor SC grava valor na série (deve falhar: só o administrador)
+ERROR:  new row violates row-level security policy for table "jn_series"
+--- usuário de unidade do TJSC: lê a série do próprio tribunal (esperado: t)
+ le_proprio | so_tjsc 
+------------+---------
+ t          | t
+(1 row)
+
+--- gestor SP: não vê o TJSC (esperado: 0)
+ linhas_tjsc 
+-------------
+           0
+(1 row)
+
+--- anônimo lê a série ou chama a função (devem falhar: sem permissão)
+ERROR:  permission denied for table jn_series
+ERROR:  permission denied for function referencias_jn
+--- admin: todos os tribunais do repo têm série (esperado: t)
+ todos 
+-------
+ t
+(1 row)
+

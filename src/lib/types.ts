@@ -216,3 +216,14 @@ export interface HistoricoLinha {
   oficial?: boolean; comentario?: string | null;
 }
 export interface Historico { itens: HistoricoLinha[]; requisitos: HistoricoLinha[] }
+
+/** Referência do Justiça em Números (CNJ) para um item (043): série do tribunal por ano-base, num retrato datado. */
+export interface ReferenciaJNIndicador {
+  codigo: string; grupo: string; nome: string; variavel: string; unidade: string; casas: number;
+  sentido: 'maior_melhor' | 'menor_melhor' | null; mede_igual: boolean; compara_faixas: boolean; ressalva: string | null;
+  valores: { ano: number; valor: number }[];
+}
+export interface ReferenciasJN {
+  base: { id: string; fonte: string; data_base: string; url: string | null } | null;
+  indicadores: ReferenciaJNIndicador[];
+}

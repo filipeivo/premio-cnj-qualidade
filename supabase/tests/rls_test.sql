@@ -389,3 +389,39 @@ select t -> 'pessoas' ->> 'gestores' as gestores, t -> 'pessoas' ->> 'usuarios' 
        t -> 'unidades' ->> 'total' as unidades, t -> 'itens' ->> 'total' as itens, t -> 'itens' ->> 'com_unidade' as com_unidade
   from jsonb_array_elements(painel_admin('11111111-1111-1111-1111-111111111111') -> 'tribunais') t where t ->> 'sigla' = 'TJSC';
 reset role;
+
+\echo '=== 043 · REFERÊNCIAS DO JUSTIÇA EM NÚMEROS (leitura por tribunal)'
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+\echo '--- gestor SC: IPC-Jus do item 2027.PRO.10.I do TJSC (esperado: eff 85,5 / 79,2 / 72,8 / 100; eff1 81,6; eff2 78,8; só eff mede igual)'
+select i ->> 'codigo' as indicador, (i ->> 'mede_igual')::boolean as mede_igual,
+       (select string_agg(v ->> 'ano' || '=' || round((v ->> 'valor')::numeric, 1), ' ' order by (v ->> 'ano')::int desc)
+          from jsonb_array_elements(i -> 'valores') v where (v ->> 'ano')::int >= 2020) as valores
+  from jsonb_array_elements(referencias_jn((select id from criterios where codigo = '2027.PRO.10.I'), (select id from tribunais where sigla = 'TJSC')) -> 'indicadores') i;
+\echo '--- a mesma série vale nas edições anteriores (esperado: 2019, 2023 e 2026 com 3 indicadores; base de 23/06/2026)'
+select k.codigo, jsonb_array_length(x -> 'indicadores') as indicadores, x -> 'base' ->> 'data_base' as base
+  from criterios k, referencias_jn(k.id, (select id from tribunais where sigla = 'TJSC')) x
+ where k.codigo in ('2019.PRO.07.I', '2023.PRO.06.I', '2026.PRO.10.I') order by k.codigo;
+\echo '--- gestor SC pede a série do TJSP: recebe os indicadores sem valores (esperado: 0 valores)'
+select coalesce(sum(jsonb_array_length(i -> 'valores')), 0) as valores
+  from jsonb_array_elements(referencias_jn((select id from criterios where codigo = '2027.PRO.10.I'), (select id from tribunais where sigla = 'TJSP')) -> 'indicadores') i;
+\echo '--- gestor SC lê a tabela direto: só o próprio tribunal (esperado: 1 tribunal, TJSC)'
+select count(distinct tribunal_id) as tribunais, min(t.sigla) as sigla from jn_series s join tribunais t on t.id = s.tribunal_id;
+\echo '--- gestor SC grava valor na série (deve falhar: só o administrador)'
+insert into jn_series (base_id, indicador, tribunal_id, ano, valor) values ('JN-2026-06-23', 'eff', (select id from tribunais where sigla = 'TJSC'), 2030, 1);
+reset role;
+set role authenticated; set request.jwt.claim.sub = 'cccccccc-0000-0000-0000-000000000001';
+\echo '--- usuário de unidade do TJSC: lê a série do próprio tribunal (esperado: t)'
+select count(*) > 0 as le_proprio, count(*) filter (where t.sigla <> 'TJSC') = 0 as so_tjsc from jn_series s join tribunais t on t.id = s.tribunal_id;
+reset role;
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000002';
+\echo '--- gestor SP: não vê o TJSC (esperado: 0)'
+select count(*) as linhas_tjsc from jn_series where tribunal_id = (select id from tribunais where sigla = 'TJSC');
+reset role; set role anon; reset request.jwt.claim.sub;
+\echo '--- anônimo lê a série ou chama a função (devem falhar: sem permissão)'
+select count(*) from jn_series;
+select referencias_jn((select id from criterios limit 1), (select id from tribunais limit 1));
+reset role;
+set role authenticated; set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000000000001';
+\echo '--- admin: todos os tribunais do repo têm série (esperado: t)'
+select count(distinct tribunal_id) = (select count(*) from tribunais) as todos from jn_series;
+reset role;

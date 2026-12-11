@@ -1,5 +1,5 @@
 import { sb } from './supabase';
-import type { Certame, CicloResumo, Criterio, Eixo, Estrutura, MedicaoConfig, Painel, Ramo, Requisito, Selo, SeloConcedido, SeloFaixa, SubPremio, SubpremioEdicao, SubpremioResultado, Tribunal, TribunalPorte, Unidade } from './types';
+import type { Certame, CicloResumo, Criterio, Eixo, Estrutura, MedicaoConfig, Painel, Ramo, ReferenciasJN, Requisito, Selo, SeloConcedido, SeloFaixa, SubPremio, SubpremioEdicao, SubpremioResultado, Tribunal, TribunalPorte, Unidade } from './types';
 
 const cache = new Map<string, Promise<unknown>>();
 function memo<T>(k: string, f: () => Promise<T>): Promise<T> {
@@ -71,6 +71,11 @@ export const getHistoricoSubpremio = (sigla: string, tribunalId: string) =>
     const por = new Map(rs.map((r) => [r.edicao_id, r]));
     return eds.map((e) => ({ edicao: e, resultado: por.get(e.id) ?? null }));
   });
+
+/** Série do indicador do Justiça em Números ligada ao item (043), para o tribunal; null = item sem referência no JN. */
+export const getReferenciasJN = (criterioId: string, tribunalId: string) =>
+  memo(`ref-jn:${criterioId}:${tribunalId}`, () =>
+    q<ReferenciasJN | null>(sb.rpc('referencias_jn', { p_criterio: criterioId, p_tribunal: tribunalId })));
 
 /** Quantos tribunais têm resultado em cada edição publicada dos sub-prêmios (tela do admin). */
 export const getEdicoesSubpremios = () =>

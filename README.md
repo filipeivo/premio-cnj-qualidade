@@ -74,6 +74,8 @@ com `--conferir` contra a lista de FKs do banco.
 40. `040_subpremio_resultados_dados.sql` – edições 2024 a 2026 de cada sub-prêmio levantadas nas fontes do CNJ em 10/12/2026 (20 edições, 1.008 resultados): IDS, iGovTIC-JUD e Iper com todos os tribunais avaliados (e detalhamento por indicador/pergunta/inciso); Ranking da Transparência, Conciliar é Legal, Juízo Verde e IPopRuaJud só com o que o CNJ publica fora dos painéis (nota máxima, vencedores, destaques; IPopRuaJud 2024 = ensaio preliminar). Gerado por `scripts/gerar-historico-subpremios.py` a partir de `supabase/data/subpremios_historico.json` (que guarda também as lacunas de cada sub-prêmio).
 41. `041_relatorios_premio.sql` – tabela **relatorios_premio** (PDF e HTML do relatório de resultados por certame e tribunal; leitura pelo administrador e pelo próprio tribunal) e bucket privado `relatorios` no Storage, com as mesmas regras de acesso.
 42. `042_painel_admin.sql` – **Painel do Administrador**: `painel_admin(certame)` (só o admin) devolve numa chamada adesão, regra de datas e envios da medição do período, qualidade dos dados, resultados de todos os tribunais (por eixo e por requisito, com ramo e porte), série histórica dos resultados oficiais e a saúde do sistema; `calcular_resultados(certame, somente_publicos)` generaliza o cálculo da página pública (`calcular_resultados_publicos` passa a chamá-lo, mesmo resultado); índice `auditoria (em)`. Detalhes em `docs/painel-administrador.md`.
+43. `043_referencias_jn.sql` – **referência do Justiça em Números (CNJ) por item**: `jn_bases` (retrato datado: fonte, data da base, arquivo e sha256), `jn_indicadores` (variável do JN ou fórmula da Res. 219, unidade, sentido, ressalva, `mede_igual` e `compara_faixas`), `criterio_jn` (liga a **série** do item, `criterios.serie`, ao indicador: vale em todas as edições; `faixas_em` diz em que item as faixas se comparam quando vários itens dividem a série) e `jn_series` (valor por tribunal e ano-base). RPC `referencias_jn(criterio, tribunal)` (security invoker). Leitura da série: admin e membros do próprio tribunal; catálogos: qualquer usuário autenticado; anônimo não lê. Ver [Referência do Justiça em Números](#referência-do-justiça-em-números).
+44. `044_referencias_jn_dados.sql` – retrato do JN de 23/06/2026 (`JN_23-Jun-2026.csv`, a mesma base do justicaemdados.org): 21 indicadores, 91 tribunais, anos-base 2009–2025, 17.391 valores. Gerado por `scripts/gerar-referencias-jn.py <JN_*.csv>` a partir de `supabase/data/referencias_jn_mapa.json`; registro conferível em `supabase/data/referencias_jn.json`.
 
 25. `025_indicadores.sql` – **indicador de cada item**: `criterio_indicadores` (nome, unidade, tipo `faixas` | `sim_nao` | `manual`, sentido, casas decimais, fonte, observação, conferência) e `criterio_faixas` (faixas de pontuação por ramo: mínimo/máximo com inclusão, pontos; pontos vazios = máximo do item). As medições mensais e quinzenais ganham `valor_indicador`, `valor_esperado`, `pontuacao_calculada`, `ajuste_manual` e `justificativa_ajuste`: sem ajuste, o banco calcula a pontuação e a expectativa pela faixa (`pontuar_indicador`); com ajuste, vale a pontuação informada, com justificativa obrigatória. `recalcular_indicador` (admin) refaz as medições depois de mudar faixas; `copiar_certame` leva indicador e faixas para a nova edição.
 26. `026_indicadores_2027.sql` – indicador e faixas dos 148 itens de 2027 (102 por faixas, 44 sim/não, 2 manuais), gerados por `scripts/gerar-indicadores.py 2027` a partir das regras e dos parâmetros por ramo de `supabase/data/premio_2027.json`; registro conferível em `supabase/data/indicadores_2027.json`.
@@ -376,6 +378,30 @@ Em **Medição do período › Integração com o tribunal** (gestor):
 
 Regras: só critérios com a fonte *Sistema do tribunal*; cada linha vai para o período em que a data cai (depois do período anterior, até a data de referência; vale a mais recente); critério validado pelo gestor não é alterado; expectativa e feedback da unidade prevalecem. Cada leitura fica no histórico com as linhas gravadas, ignoradas e rejeitadas (e o motivo).
 Implantação: publicar a função `integracao-tribunal` (`index.ts` + `parse.ts`) sem verificação de JWT (ela confere o token do tribunal, o login do gestor ou o segredo da rotina) e gravar `config_sistema.integracao_url`.
+
+## Referência do Justiça em Números
+A página do critério (e o formulário do diagnóstico e do plano de ação) mostra, quando o item tem indicador correspondente no
+Justiça em Números, a **série histórica do tribunal** por ano-base: um gráfico pequeno por indicador, todos com o mesmo eixo de
+anos e o ano sob o ponteiro sincronizado, a tabela por ano, a fonte, a data da base e o link para `<uf>.justicaemdados.org`.
+Quando o indicador é comparável com as faixas do item no ramo do tribunal, as faixas aparecem como linhas de referência, com a
+faixa em que o valor cairia.
+
+- **Só o IPC-Jus mede igual ao critério** (art. 10, I). Nos demais o JN mede outra coisa, e o número é **tendência, não
+  pontuação**: tempo do pendente bruto × pendente líquido do DataJud; acordos sobre todas as sentenças × sobre as de mérito;
+  IAD do tribunal × % de unidades com IAD adequado; processo eletrônico em casos novos × em pendentes; Res. 219 pelo JN do ano ×
+  MPM e triênios do DataJud. A ressalva aparece em cada card.
+- **Ligação pela série** (`criterios.serie`): o mapa lista os itens de 2027; o gerador resolve a série pela cadeia
+  `codigo_anterior`, e a ligação passa a valer nas edições anteriores e nas próximas criadas por `copiar_certame`.
+- **Dado embarcado**, sem chamada ao vivo nem dependência do banco do Justiça em Dados.
+- **Nova base do JN:** acrescente o ano novo ao CSV, ajuste `base` em `supabase/data/referencias_jn_mapa.json` (id, data,
+  arquivo) e rode `python3 scripts/gerar-referencias-jn.py <caminho>/JN_<data>.csv supabase/migrations/<NNN>_referencias_jn_<data>.sql`
+  (número novo: não reescreva a 044 já aplicada). O script confere o teste de aceitação do mapa (IPC-Jus do TJSC; atualize os
+  valores esperados se o CNJ revisar a série) e a tela passa a usar a base mais recente. Para ligar outro item, acrescente um
+  grupo ao mapa e regere.
+
+### Implantação da 043 e da 044
+Aplique `043_referencias_jn.sql` e `044_referencias_jn_dados.sql` (nesta ordem) e publique o front. Sem as migrações, o card
+simplesmente não aparece (a chamada falha em silêncio), então a ordem não quebra nada.
 
 ## Indicador e pontuação automática
 Cada item tem um **indicador** (o que se mede e em que unidade) e **faixas de pontuação** por ramo, cadastrados em
