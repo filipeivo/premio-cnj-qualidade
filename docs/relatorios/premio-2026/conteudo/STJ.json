@@ -1,0 +1,403 @@
+{
+ "tribunal": "STJ",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 40,
+   "apurado": "59,18%",
+   "exigido": "≥ 60% (+10) · ≥ 80% (50 pts)",
+   "margem": "0,82 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 10,
+    "Diamante": 30
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "c",
+   "rotulo": "Magistradas na alta administração",
+   "perda": 10,
+   "apurado": "3 de 11",
+   "exigido": "≥ 5 de 11",
+   "margem": "2 designações",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 10,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.GOV.09.XII",
+   "item": "c",
+   "rotulo": "Magistrados(as) capacitados(as) em acessibilidade",
+   "perda": 10,
+   "apurado": "0% (0 de 90)",
+   "exigido": "≥ 7,0% (≈ 7 de 90)",
+   "margem": "7 magistrados(as)",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10,
+    "Ouro": 0,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "88,24% (15 de 17 contratos)",
+   "exigido": "100% dos contratos vigentes",
+   "margem": "2 contratos",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20,
+    "Ouro": 0,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "69,6%",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "0,4 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 5,
+    "Ouro": 0,
+    "Diamante": 5
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m2",
+   "rotulo": "Meta Nacional 2 – processos mais antigos",
+   "perda": 20,
+   "apurado": "99,38%",
+   "exigido": "≥ 100%",
+   "margem": "0,62 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 20,
+    "Diamante": 0
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m8",
+   "rotulo": "Meta Nacional 8 – feminicídio e violência doméstica",
+   "perda": 10,
+   "apurado": "99,65%",
+   "exigido": "≥ 100%",
+   "margem": "0,35 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 10,
+    "Diamante": 0
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades com IAD adequado",
+   "perda": 12,
+   "apurado": "48,65% (18 de 37 unidades)",
+   "exigido": "> 50% (+4) · > 65% (+7) · > 80% (20 pts)",
+   "margem": "1 unidade",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 4,
+    "Diamante": 8
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 100,
+   "apurado": "90,58%",
+   "exigido": "≥ 95% (80 pts) · 100% (100 pts)",
+   "margem": "4,42 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 80,
+    "Ouro": 20,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "item": "c1",
+   "rotulo": "Unidades com documento válido no polo ativo",
+   "perda": 5,
+   "apurado": "69% das unidades",
+   "exigido": "≥ 95% das unidades",
+   "margem": "26 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 5,
+    "Diamante": 0
+   }
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "item": "c2",
+   "rotulo": "Unidades com documento válido no polo passivo",
+   "perda": 5,
+   "apurado": "76% das unidades",
+   "exigido": "≥ 95% das unidades",
+   "margem": "19 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Prata": 0,
+    "Ouro": 5,
+    "Diamante": 0
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS do ano de 2025 foi de 59,18% e rendeu 10 pontos, pela faixa de 50% a 59,99%; a faixa seguinte (60%, 20 pontos) ficou a 0,82 p.p. No Prêmio 2025, o IDS de 2024 (52,6%) não pontuou: o índice subiu 6,58 p.p., mas o ganho de 10 pontos veio da nova faixa inicial de 50%, pois pela régua de 2026 os 52,6% também valeriam 10. A dificuldade é comum ao grupo: os pares fizeram, em média, 20% da pontuação, e nenhum obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026, praticamente encerrado: a ação possível agora é garantir o envio completo e consistente via PLS-Jud — em 2027, inconsistência ou falta de envio implicam perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores de maior peso, com alvo de IDS ≥ 70%."
+  },
+  "2026.GOV.09.X": {
+   "diag": "O item e (servidoras em cargos de chefia ou assessoramento), não cumprido em 2025, foi atendido em 2026 e rendeu 10 pontos. No item c, a alta administração tinha 3 magistradas e 8 magistrados (11 cargos); a paridade exigia ao menos 5 mulheres. Um dos 2 pares obteve a nota máxima no requisito.",
+   "acao": "Levar à Presidência, antes das próximas designações (até a data-base de 30/6/2027), o efeito de cada nomeação no item c: com 11 cargos, são necessárias ao menos 5 magistradas, 2 a mais que em 2026. Manter a proporção de servidoras em chefia e assessoramento que garantiu o item e."
+  },
+  "2026.GOV.09.XII": {
+   "diag": "Itens a e b atendidos: 551 servidores(as) capacitados(as), 19,2% dos 2.874 ativos em 31/7/2026 (6,65% em 2025, quando o item não pontuou). Nenhum(a) dos 90 magistrados(as) ativos(as) cumpriu a capacitação exigida, contra o mínimo de 7% (cerca de 7 pessoas). A perda de 10 pontos repete a de 2025 (35/45); um dos 2 pares obteve a nota máxima.",
+   "acao": "Turma de capacitação em acessibilidade e inclusão, com no mínimo 12 horas-aula, para ao menos 10 magistrados(as) até 30/6/2027; em 2027 a base são os magistrados(as) ativos(as) nessa data no MPM."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "Dos 17 contratos vigentes com 25 ou mais colaboradores, 15 tinham a cláusula de reserva de vagas: indicador de 88,24%, contra 100% exigidos. Os Contratos nº 023/2023 e nº 018/2021, celebrados segundo o tribunal antes da Res. CNJ 497/2023, não tinham a cláusula em 31/7/2026; o nº 018/2021 só foi adequado em 5/8/2026, após a data de referência. O recurso foi indeferido: a regra exige a cláusula também nos contratos anteriores, com aditamento. Em 2025, quando o requisito avaliava os editais, a nota foi máxima.",
+   "acao": "Aditivar o Contrato nº 023/2023 e qualquer outro contrato vigente sem a cláusula antes da data-base de 2027, e conferir, contrato a contrato, a cláusula nos documentos informados."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 69,6%, a 0,4 p.p. da faixa de 70% (15 pontos); em 2025, 78% renderam 15,65 pontos pela pontuação proporcional, que deu lugar a faixas. O art. 2º, VI não pontuou: os eventos informados tinham natureza de capacitação, um não tinha nome identificado e seis estavam sem link. No art. 2º, IX o tribunal recebeu 5 pontos: há canal centralizado de denúncias, mas não canal exclusivo para racismo nem campo na Ouvidoria para o resultado das apurações.",
+   "acao": "Comprovar, com nome e link de cada evento, as ações do art. 2º, VI, distintas das capacitações, e criar canal exclusivo para denúncias de racismo, com campo no sistema da Ouvidoria para o resultado das apurações. Alvo: Iper ≥ 70% em 2027."
+  },
+  "2026.PRO.10.IV": {
+   "diag": "Seis das oito Metas Nacionais cumpridas, entre elas as Metas 4, 6 e 7, não cumpridas em 2025. As perdas vieram de dois quase acertos: Meta 2 com 99,38% e Meta 8 com 99,65%. Em 2025 a Meta 2 (98,21%) rendera 10 pontos pela pontuação parcial, extinta em 2026; pela regra antiga, a Meta 8 de 2026 também valeria 5. Nenhum dos 2 pares obteve a nota máxima (média de 44%).",
+   "acao": "O Prêmio 2027 usa as Metas Nacionais de 2026, aferidas até 31/12/2026: acompanhamento diário das Metas 2 e 8 até o fim do ano, com esforço concentrado nos processos que faltam. Cada meta é tudo ou nada."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "Pela apuração do CNJ, 18 das 37 unidades com IAD apurado e classificação válida no MPM alcançaram IAD de 100% ou mais (48,65%), na faixa de 40,01% a 50% (8 pontos); uma unidade a mais levaria à faixa de 12 pontos. Em 2025 foram 67,65% (15 pontos). O recurso, que apontava 42 unidades com apenas 2 abaixo de 100% e processos sob o órgão julgador genérico “Superior Tribunal de Justiça”, não alterou a nota: o indicador mede as unidades, não o IAD global do tribunal (100,09%). Ainda assim, o STJ (40%) ficou acima da média dos pares (20%).",
+   "acao": "Obter da unidade técnica do CNJ a memória de cálculo por unidade, conciliar a base de unidades (37 × 42) e a vinculação dos processos aos gabinetes no DataJud e acompanhar mensalmente o IAD de cada unidade. Em 2027 o IAD passa a somar no numerador os processos com os movimentos 15730 ou 14702."
+  },
+  "2026.TRA.11.I": {
+   "diag": "Ranking da Transparência de 90,58% em 2026 (93,1% em 2025): abaixo de 95%, o requisito não pontua pela segunda edição seguida e é a maior perda do STJ — 100 dos 242 pontos. A faixa de 95% a 99,99% vale 80 pontos e o atendimento integral, 100. Os pares fizeram, em média, 90% da pontuação, e um deles obteve a nota máxima.",
+   "acao": "Revisão item a item da lista do Ranking antes da avaliação de 2027, com responsável por item e prioridade para os itens não atendidos em 2026; alvo de 100%, com piso de 95%, que já vale 80 pontos."
+  },
+  "2026.DAT.12.III": {
+   "diag": "Classes e assuntos válidos atendidos. A perda está no documento das partes por unidade: 69% das unidades têm mais de 98% dos processos com documento válido no polo ativo, e 76% no polo passivo, contra 95% das unidades exigidos. Em 2025 o requisito teve nota máxima, com a régua por processo em 95%; em 2026 os 2 pares obtiveram a nota máxima.",
+   "acao": "Relatório por unidade dos processos sem documento principal (CPF/CNPJ) válido nas partes, com meta de saneamento por unidade e acompanhamento quinzenal, começando pelas unidades mais próximas de 98%."
+  }
+ },
+ "req_max": {
+  "2026.PRO.10.II": "Nota máxima (70/70) no tempo médio dos pendentes líquidos, que nenhum dos 2 pares alcançou (média de 71%).",
+  "2026.DAT.12.VII": "Plataforma Codex com 135/135; nenhum dos 2 pares obteve a nota máxima (média de 80%).",
+  "2026.GOV.09.XVII": "Nota máxima em 2026, depois de zerado em 2025, quando o tribunal informou não cumprir a Res. CNJ 526/2023.",
+  "2026.DAT.12.I": "Nota máxima no DataJud (130/130), como os 2 pares; em 2027 o requisito passa a valer 125 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio íntegro ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 70% em 2028.",
+  "2026.GOV.09.X|c": "Ao menos 5 magistradas entre os 11 cargos da alta administração nas próximas designações.",
+  "2026.GOV.09.XII|c": "Turma de 12 h-aula em acessibilidade para ao menos 10 magistrados(as) até 30/6/2027.",
+  "2026.GOV.09.XVI": "Aditivar o Contrato nº 023/2023 e conferir a cláusula em todos os contratos vigentes.",
+  "2026.GOV.09.XX": "Comprovar os eventos do art. 2º, VI (nome e link) e criar canal exclusivo para denúncias de racismo.",
+  "2026.PRO.10.IV|m2": "Meta 2 de 2026: acompanhamento diário e esforço concentrado nos processos antigos até 31/12/2026.",
+  "2026.PRO.10.IV|m8": "Meta 8 de 2026: acompanhamento diário até 31/12/2026; cada meta é tudo ou nada.",
+  "2026.PRO.10.XI|b": "Conciliar com o CNJ a base de unidades (37 × 42) e acompanhar mensalmente o IAD de cada unidade.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking, com responsável por item; alvo de 100% (95% já vale 80 pontos).",
+  "2026.DAT.12.III|c1": "Sanear o documento (CPF/CNPJ) do polo ativo por unidade, com relatório quinzenal.",
+  "2026.DAT.12.III|c2": "Sanear o documento (CPF/CNPJ) do polo passivo por unidade, com relatório quinzenal."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "regra",
+    -10
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XVI": [
+   [
+    "regra",
+    20
+   ]
+  ],
+  "2026.GOV.09.XVII": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    0.65
+   ],
+   [
+    "piora",
+    5
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "regra",
+    15
+   ],
+   [
+    "melhora",
+    -30
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "piora",
+    7
+   ]
+  ],
+  "2026.DAT.12.III": [
+   [
+    "regra",
+    10
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XVI",
+   "mudou": "Reserva de vagas: a base passou dos editais publicados para todos os contratos vigentes, inclusive os anteriores à Res. CNJ 497/2023 (aditamento)",
+   "antes": "20/20",
+   "depois": "88,24% → 0 pts",
+   "efeito": -20
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "mudou": "Metas Nacionais: fim da pontuação parcial (metade dos pontos com cumprimento ≥ 95%); cada meta só pontua com 100%",
+   "antes": "Meta 2 com 98,21% → 10 pts",
+   "depois": "Meta 2 com 99,38% e Meta 8 com 99,65% → 0 pts (15 pela regra de 2025)",
+   "efeito": -15
+  },
+  {
+   "req": "2026.DAT.12.III",
+   "mudou": "Saneamento por unidade: documento das partes em mais de 98% dos processos de cada unidade (antes, 95%)",
+   "antes": "30/30",
+   "depois": "69% e 76% das unidades → 20/30",
+   "efeito": -10
+  }
+ ],
+ "mudancas_nota": "As demais perdas de 2026 não decorrem de regra nova: o Ranking da Transparência ficou abaixo de 95% pela segunda edição (100 pontos), o Iper caiu de 78% para 69,6% e as unidades com IAD adequado, de 67,65% para 48,65%.",
+ "trajetoria": "O STJ obteve selo em todas as edições de 2020 a 2026: Diamante em 2021, 2024 e 2025, Ouro em 2023 e 2026 e Prata em 2020 e 2022. A pontuação oscilou muito — de 51,85% (2022) a 85,37% (2024) —, mas se mantém acima de 75% desde 2023. Na colocação, o tribunal liderou a categoria apenas em 2021 e ficou em 2º lugar em todas as edições desde 2022; em 2026, atrás do STM (87,34%) e à frente do TST (70,75%), perdeu o Diamante por 0,51 p.p.",
+ "mensagens": [
+  [
+   "Faltaram 7 pontos para o Diamante.",
+   "Com 938 de 1.180 pontos (79,49%), o STJ ficou 0,51 p.p. abaixo do limiar de 80% (945 pontos) e recebeu o Ouro; pela colocação, o Diamante exigiria superar o STM, 93 pontos à frente. A Meta 2 (99,38%), a Meta 8 (99,65%), o IDS (0,82 p.p. da faixa de 60%) ou a capacitação de 7 magistrados(as) em acessibilidade bastariam, cada um, para fechar a diferença."
+  ],
+  [
+   "O Ranking da Transparência responde por 100 dos 242 pontos perdidos.",
+   "Com 90,58% (93,1% em 2025), o STJ ficou abaixo dos 95% que valem 80 pontos e zerou o requisito pela segunda edição. Na Transparência, o tribunal fez 28,6% dos pontos, contra 92,9% dos pares."
+  ],
+  [
+   "O desempenho de 2026 repete o de 2025; foram as regras que mudaram.",
+   "Os pontos não obtidos caíram de 244,35 para 242, mas o total máximo passou de 1.234 para 1.180 e o percentual, de 80,20% para 79,49%. Três mudanças de regra custaram 45 pontos e as pioras do Iper e do IAD, 12,65; Metas Nacionais, participação feminina, aposentadoria e a nova faixa do IDS devolveram 60."
+  ],
+  [
+   "Quase acertos somam 49 pontos.",
+   "Meta 2 a 0,62 p.p. e Meta 8 a 0,35 p.p. de 100%, IDS a 0,82 p.p. da faixa de 60%, Iper a 0,4 p.p. da faixa de 70% e uma unidade a mais no IAD."
+  ],
+  [
+   "Produtividade e Dados e Tecnologia acima dos pares; Transparência e Governança, abaixo.",
+   "Produtividade 83,8% contra 52,4% e Dados e Tecnologia 97,9% contra 88,0%; Governança 69,5% contra 78,0% e Transparência 28,6% contra 92,9%. O STJ teve nota máxima no tempo médio dos pendentes e no Codex, que nenhum par alcançou."
+  ],
+  [
+   "O pacote Prata, sozinho, garante o Diamante pelo limiar.",
+   "São 115 pontos de governabilidade alta — Ranking da Transparência a partir de 95%, aditamento dos contratos, capacitação de magistrados(as) e evidências do Iper —, que levariam o STJ a cerca de 89%."
+  ]
+ ],
+ "conclusao": [
+  "O STJ obteve 938 de 1.180 pontos (79,49%) e o selo Ouro em 2026, 2º colocado entre os três tribunais superiores. Pelo limiar de 80%, faltaram 7 pontos para o Diamante, recebido em 2024 e 2025; pela colocação, seria preciso superar o STM (87,34%), 93 pontos à frente. Qualquer um dos quase acertos de 2026 — Meta 2 com 99,38%, Meta 8 com 99,65%, IDS a 0,82 p.p. da faixa de 60% — ou a capacitação de 7 magistrados(as) em acessibilidade teria bastado para o Diamante.",
+  "Na comparação com 2025 (80,20%, Diamante), o desempenho ficou praticamente estável: os pontos não obtidos caíram de 244,35 para 242, mas o total máximo diminuiu de 1.234 para 1.180, e o percentual recuou 0,71 p.p. Três mudanças de regra custaram 45 pontos — reserva de vagas exigida em todos os contratos vigentes (20), fim da pontuação parcial das Metas Nacionais (15) e régua mais alta no saneamento do DataJud por unidade (10) —, e as pioras do Iper e do IAD, outros 12,65. Em sentido contrário, o STJ melhorou as Metas 4, 6, 7 e 8, passou a atender o item de servidoras em chefia, instituiu o programa de preparação à aposentadoria e ganhou 10 pontos com a nova faixa do IDS. Por eixo, Produtividade subiu (82,1% → 83,8%), Transparência repetiu 28,6%, e Governança (71,8% → 69,5%) e Dados e Tecnologia (100% → 97,9%) recuaram.",
+  "Na comparação com os pares, o STJ supera a média em Produtividade (83,8% contra 52,4%) e em Dados e Tecnologia (97,9% contra 88,0%), com nota máxima em requisitos que nenhum par alcançou — tempo médio dos pendentes líquidos e Plataforma Codex. A diferença decisiva está na Transparência (28,6% contra 92,9%): o Ranking da Transparência zerou, enquanto os pares fizeram, em média, 90% dos pontos. Em Governança (69,5% contra 78,0%), pesaram a reserva de vagas nos contratos, a capacitação de magistrados(as) em acessibilidade e a paridade na alta administração, em que um dos dois pares obteve a nota máxima; no saneamento do DataJud por unidade, ambos a obtiveram. Sustentabilidade, Metas Nacionais e IAD são dificuldades comuns: nenhum par obteve a nota máxima.",
+  "Dos 242 pontos não obtidos, 115 são recuperáveis no curto prazo, com governabilidade alta (pacote Prata) — sobretudo os 80 pontos do Ranking da Transparência a partir de 95% —, o que levaria o STJ a cerca de 89%, acima do limiar do Diamante. Outros 84 dependem de quase acertos de desempenho e de correções conhecidas de dados (pacote Ouro): Metas 2 e 8, IDS, paridade na alta administração, Ranking a 100%, IAD e documento das partes no DataJud. Juntos, 199 pontos levariam o tribunal a cerca de 96%. Os 43 restantes (pacote Diamante) são estruturais: IDS nas faixas superiores, IAD acima de 80% das unidades e Iper a 90%.",
+  "A recuperação depende de acompanhamento contínuo ao longo do ciclo. As perdas de 2026 por margens mínimas (0,62 p.p. na Meta 2, 0,35 p.p. na Meta 8, 0,82 p.p. no IDS, 0,4 p.p. no Iper, uma unidade no IAD) e por providência fora do prazo (contrato adequado cinco dias após a data de referência) só se evitam com a leitura periódica de cada indicador contra o limiar. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com responsável por requisito, medições quinzenais registradas pelas áreas e reports à Administração sempre que a margem de um item se estreitar (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Itens de governabilidade alta, que não dependem de mudança de desempenho: Ranking da Transparência a partir de 95%, aditamento dos contratos sem cláusula de reserva de vagas, capacitação de magistrados(as) em acessibilidade e evidências do Iper (art. 2º, VI e IX). São 115 pontos, que sozinhos levariam o STJ a cerca de 89%, acima do limiar do Diamante.",
+  "Ouro": "Quase acertos de desempenho e correções conhecidas de dados: Metas 2 e 8 de 2026, IDS na faixa de 60%, paridade na alta administração, Ranking da Transparência a 100%, uma unidade a mais no IAD e documento das partes por unidade no DataJud. Com Prata e Ouro (199 pontos), o STJ chegaria a cerca de 96%.",
+  "Diamante": "Lacunas estruturais: IDS nas faixas superiores, IAD acima de 80% das unidades e Iper a 90%. São 43 pontos — horizonte de dois ciclos (2027–2028), com início imediato."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação para cada perda e medição quinzenal registrada pelas áreas (seção 9.2).",
+    "Acompanhar diariamente as Metas 2 e 8 de 2026, que serão usadas no Prêmio 2027 [PRO.10.IV]; cada meta é tudo ou nada.",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud [GOV.09.III].",
+    "Aditivar o Contrato nº 023/2023 e conferir a cláusula de reserva de vagas em todos os contratos vigentes [GOV.09.XVI].",
+    "Solicitar ao CNJ a memória de cálculo do IAD por unidade e conciliar a base de unidades [PRO.10.XI]."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Revisar item a item a lista do Ranking da Transparência, com responsável por item e prioridade para os itens não atendidos em 2026 [TRA.11.I].",
+    "Ofertar turma de acessibilidade e inclusão (12 h-aula) para magistrados(as) [GOV.09.XII].",
+    "Comprovar os eventos do art. 2º, VI com nome e link e criar canal exclusivo para denúncias de racismo [GOV.09.XX].",
+    "Iniciar o saneamento do documento das partes (polo ativo e passivo) por unidade, com relatório quinzenal [DAT.12.III]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Concluir a capacitação de ao menos 10 magistrados(as) ativos(as) em 30/6/2027 [GOV.09.XII].",
+    "Observar a paridade nas designações para a alta administração (ao menos 5 magistradas em 11 cargos) [GOV.09.X].",
+    "Acompanhar mensalmente o IAD de cada unidade e a vinculação dos processos aos gabinetes no DataJud [PRO.10.XI].",
+    "Ranking da Transparência acima de 95%, com alvo de 100% [TRA.11.I], e unidades com documento das partes acima de 98% [DAT.12.III]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Metas do Plano de Logística Sustentável para IDS ≥ 70% [GOV.09.III].",
+    "Ações de equidade racial para levar o Iper a 90% [GOV.09.XX] e IAD adequado em mais de 80% das unidades [PRO.10.XI].",
+    "Manter a nota máxima em Produtividade e Dados e Tecnologia, em especial tempo médio dos pendentes, Codex e DataJud [PRO.10.II, DAT.12.VII, DAT.12.I]."
+   ]
+  ]
+ ]
+}
