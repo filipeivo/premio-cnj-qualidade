@@ -1,0 +1,229 @@
+{
+ "tribunal": "TRE-AC",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "61,55%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "8,45 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 30
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "53,57% (30 de 56 servidoras)",
+   "exigido": "≥ 53,96% (e.2) ou ≥ 37 servidoras (e.1)",
+   "margem": "0,39 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "Contrato nº 13/2025 sem a cláusula da Res. 497/2023",
+   "exigido": "cláusula de reserva em 100% dos contratos com 25 postos ou mais",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 5,
+   "apurado": "85,7% (após recurso)",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "4,3 p.p.",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "b",
+   "rotulo": "Aderência de casos baixados Codex × DataJud",
+   "perda": 10,
+   "apurado": "94,5%",
+   "exigido": "≥ 98% (25 pts)",
+   "margem": "3,5 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS do tribunal no ano de 2025 foi de 61,55%: 20 pontos pela faixa de 60% a 69,99%. Em 2025 o requisito havia sido zerado (IDS de 59,5% no ano de 2024), e a perda caiu de 50 para 30 pontos. A faixa seguinte (70%) vale 30 pontos e ficou a 8,45 p.p. O TRE-AC ficou abaixo da média dos pares no requisito (40% contra 47%), e só 1 dos 11 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano de 2026, período praticamente encerrado: a ação possível agora é garantir o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também passa a causar perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas ao IDS de 70% ou mais, com alvo de 80%."
+  },
+  "2026.GOV.09.X": {
+   "diag": "O item c (magistradas na alta administração) foi atendido. No item e, a apuração preliminar atribuiu 10 pontos, mas o CNJ reprocessou de ofício o critério para todos os TREs (art. 16, § 6º) e excluiu do total geral os 32 servidores(as) requisitados(as) do 1º grau (de 171 para 139). Com a correção, a proporção de servidoras em chefia ou assessoramento (30 de 56, 53,57%) ficou 0,39 p.p. abaixo da proporção geral (75 de 139, 53,96%), e a paridade exigiria 37 servidoras. Em 2025 o mesmo critério não foi atendido (27 de 67 servidoras em chefia), e só 5 dos 11 pares obtiveram a nota máxima no requisito.",
+   "acao": "Avaliar o efeito de cada designação para chefia ou assessoramento sobre as duas proporções do critério e.2, já com a exclusão dos(as) requisitados(as) do 1º grau também do total geral. Mantida a base de 2026, uma servidora a mais em chefia ou assessoramento atenderia o critério."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "Requisito cumprido em 2025 (20/20) e zerado em 2026. O TRE-AC informou 1 contrato com cláusula de reserva e 11 com menos de 25 vagas, estes de acordo. O Contrato nº 13/2025, com mais de 25 postos, prevê no item 38 a ocupação mínima de 50% dos postos por mulheres, com base na Res. CNJ 255/2018, que tem outro objeto, e não contém a cláusula de reserva da Res. CNJ 497/2023. O recurso, que alegou a vinculação do Termo de Referência e do Edital do Pregão Eletrônico nº 90004/2025, foi indeferido: esses documentos não estavam no link informado, e os juntados no recurso não podem ser considerados (art. 16, § 5º). Só 2 dos 8 pares avaliados obtiveram a nota máxima.",
+   "acao": "Aditivar o Contrato nº 13/2025 com cláusula expressa de reserva de ao menos 5% das vagas, nos termos da Res. CNJ 497/2023, e publicar no link informado ao CNJ o contrato, o Termo de Referência e o Edital. Conferir, antes do envio, a cláusula em cada contrato com 25 postos ou mais."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 85,7% após recurso deferido (82,6% na apuração preliminar): o CNJ corrigiu o inciso X do art. 2º (capacitação, de 15 para 20 pontos) e excluiu, para todos os TREs, a alínea a do inciso XI. O índice ficou na faixa de 70% a 89,9% (15 pontos), a 4,3 p.p. da faixa de 90%, que vale 20. A única dimensão sem pontuação foi a representatividade do inciso IV: servidores(as) negros(as) são 53,52% dos que ocupam chefia e 56,3% dos que ocupam cargos em comissão ou funções comissionadas sem chefia, abaixo do parâmetro de 59,1%. Em 2025 o Iper foi de 78% (15,65 pontos); o TRE-AC está acima da média dos pares no requisito (75% contra 60%).",
+   "acao": "Considerar a representatividade racial nas designações para chefia e para cargos em comissão ou funções comissionadas, com o parâmetro de 59,1% como referência para os dois indicadores do inciso IV, e manter as demais dimensões pontuadas. Alvo: Iper de 90% ou mais no cálculo de 2027."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Quatro dos cinco itens com nota máxima: casos novos (99,5%), correlação de órgãos julgadores (99,86%), classes (100%) e assuntos (99,76%). A perda está na aderência dos casos baixados: 94,5%, 3,5 p.p. abaixo do limiar de 98% que vale 25 pontos (93,06% em 2025, com a mesma perda). O recurso, que atribuiu as divergências a ajustes sistêmicos a cargo do Tribunal Superior Eleitoral, foi indeferido: a integridade das movimentações é do tribunal de origem (art. 17, § 2º), e a maior parte dos movimentos de baixa divergentes ocorreu antes de junho de 2026. A média dos pares é de 93%, e 6 dos 11 obtiveram a nota máxima.",
+   "acao": "Conciliar a cada quinzena os casos baixados no Codex e no DataJud, identificar as divergências nos movimentos de baixa e comunicá-las ao TSE com antecedência, com registro das providências. Alvo: aderência de 98% ou mais na apuração de 2027."
+  }
+ },
+ "req_max": {
+  "2026.TRA.11.I": "100% no Ranking da Transparência (96,8% em 2025): 20 pontos a mais. Só 3 dos 11 pares obtiveram a nota máxima; abaixo de 100%, o requisito cai para 80 pontos.",
+  "2026.DAT.12.III": "Nota máxima recuperada: em 2025 (25/30), 94% das unidades tinham documento válido no polo passivo, contra 95% exigidos.",
+  "2026.DAT.12.VIII": "Nota máxima, como todos os pares; em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.GOV.09.XXIII": "Requisito novo em 2026, com nota máxima; só 5 dos 11 pares a obtiveram (média de 57%)."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano 2026); metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.X|e": "Simular cada designação no critério e.2; uma servidora a mais em chefia atenderia (base 2026).",
+  "2026.GOV.09.XVI": "Aditivar o Contrato nº 13/2025 com a cláusula da Res. 497/2023; TR e Edital no link.",
+  "2026.GOV.09.XX": "Representatividade de servidores(as) negros(as) em chefia e funções comissionadas (inciso IV).",
+  "2026.DAT.12.VII|b": "Conciliação quinzenal Codex × DataJud dos baixados; divergências comunicadas ao TSE a tempo."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.GOV.09.XVI": [
+   [
+    "doc",
+    20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    0.65
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.DAT.12.III": [
+   [
+    "melhora",
+    -5
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: pontuação passou a ser por faixas (70,0% a 89,9% = 15 pts)",
+   "antes": "78% → 15,65 pts",
+   "depois": "85,7% → 15 pts",
+   "efeito": -0.65
+  }
+ ],
+ "mudancas_nota": "A única perda que cresceu em 2026 sem regra nova foi a do art. 9º, XVI (20 pontos): cumprido em 2025, o requisito foi zerado porque o Contrato nº 13/2025 não trazia a cláusula de reserva de vagas da Res. CNJ 497/2023.",
+ "trajetoria": "O TRE-AC obteve selo em cinco das sete edições de 2020 a 2026: Prata em 2020 (71,28%), 2023 (89,66%) e 2024 (85,27%) e Ouro em 2025 (92,28%) e 2026 (93,70%); ficou sem selo em 2021 (79,60%) e 2022 (76,11%). Até 2023, entre os 27 tribunais regionais eleitorais, ficou entre o 13º e o 20º lugar. Desde 2024, com a comparação por porte, subiu do 10º lugar entre 11 (2024) para o 6º (2025) e o 3º entre 12 (2026). O resultado de 2026 é o melhor da série, e a subida de posições mostra que o tribunal avançou mais rápido que o grupo.",
+ "mensagens": [
+  [
+   "O Diamante ficou a 16 pontos.",
+   "Com 1.115 de 1.190 pontos (93,70%), o TRE-AC manteve o Ouro com 43 pontos de folga sobre o limiar de 90% e ficou 16 pontos abaixo do limiar do Diamante (95%, 1.131 pontos). Pela colocação, seria preciso superar o TRE-RO (99,17%), 66 pontos à frente."
+  ],
+  [
+   "Um único requisito documental custou o Diamante.",
+   "A reserva de vagas para mulheres em situação de vulnerabilidade nos contratos (art. 9º, XVI), cumprida em 2025, foi zerada em 2026 por falta da cláusula da Res. CNJ 497/2023 no Contrato nº 13/2025. Os 20 pontos, sozinhos, levariam o TRE-AC a 1.135 pontos (95,38%), acima do limiar do Diamante."
+  ],
+  [
+   "Dois quase acertos valem mais que a distância para o Diamante.",
+   "A proporção de servidoras em chefia ou assessoramento ficou 0,39 p.p. abaixo da proporção geral (10 pontos), e a aderência dos casos baixados no Codex, 3,5 p.p. abaixo de 98% (10 pontos). Juntos, somam 20 pontos."
+  ],
+  [
+   "Produtividade e Transparência chegaram a 100%.",
+   "Os dois eixos não tiveram perda em 2026 (médias dos pares de 88,0% e 76,6%); o Ranking da Transparência passou de 96,8% para 100%, 20 pontos a mais. Em Dados e Tecnologia, o TRE-AC obteve 435 de 445 pontos (97,75%), contra 93,9% da média dos pares."
+  ],
+  [
+   "A sustentabilidade é a maior perda e a principal lacuna estrutural.",
+   "O IDS de 61,55% rendeu 20 dos 50 pontos (zero em 2025, com 59,5%); a faixa de 70% vale 30. No requisito, o TRE-AC ficou abaixo da média dos pares (40% contra 47%)."
+  ],
+  [
+   "O TRE-AC subiu do 6º para o 3º lugar no grupo.",
+   "Com o melhor resultado da série, ficou 0,31 p.p. à frente do TRE-MT (93,39%) e 8,11 p.p. acima da média dos 11 pares (85,59%)."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-AC obteve em 2026 o segundo Ouro consecutivo, com 1.115 de 1.190 pontos (93,70%), o melhor resultado da série, e o 3º lugar entre os 12 tribunais regionais eleitorais de pequeno porte. O selo veio com 43 pontos de folga sobre o limiar de 90%; o Diamante, pelo limiar de 95%, ficou a 16 pontos, e foi obtido apenas pelos dois primeiros colocados (TRE-RR, 100%, e TRE-RO, 99,17%).",
+  "Na comparação com 2025 (92,28%, 6º lugar), os pontos não obtidos caíram de 99,35 para 75, com o máximo do Prêmio passando de 1.287 para 1.190. As maiores contribuições vieram do Ranking da Transparência (de 96,8% para 100%, 20 pontos), do IDS (de 59,5% para 61,55%, 20 pontos) e do saneamento do DataJud por unidade (5 pontos). Em sentido contrário pesaram a perda integral da reserva de vagas nos contratos (20 pontos), requisito cumprido em 2025, e a troca da pontuação do Iper por faixas (0,65 ponto). A Governança caiu de 84,49% para 80,60%, também pela saída de quatro requisitos de 2025 em que o tribunal tinha nota máxima; os demais eixos ficaram estáveis ou melhoraram.",
+  "Frente aos pares, o TRE-AC ficou acima da média nos quatro eixos: Governança (80,60% contra 75,9%), Produtividade (100% contra 88,0%), Transparência (100% contra 76,6%) e Dados e Tecnologia (97,75% contra 93,9%). Ficou abaixo da média do grupo em quatro dos cinco requisitos com perda: IDS (40% contra 47%), participação institucional feminina (50% contra 68%), reserva de vagas nos contratos (0% contra 25%) e Plataforma Codex (87,5% contra 93%). No Iper, ficou acima (75% contra 60%).",
+  "Dos 75 pontos não obtidos, 20 são recuperáveis no curto prazo apenas com comprovação (Prata): a cláusula de reserva de vagas no Contrato nº 13/2025 e os documentos publicados no link informado. Esses 20 pontos, sozinhos, superam a distância para o Diamante. Outros 25 dependem de quase acertos — servidoras em chefia (0,39 p.p.), casos baixados no Codex (3,5 p.p.) e Iper (4,3 p.p.) — e, com o pacote Prata, levariam o TRE-AC a 1.160 pontos (97,48%). Os 30 restantes estão no IDS, lacuna estrutural de horizonte 2028, já que o Prêmio 2027 usa o IDS de 2026.",
+  "A distância para o Diamante é pequena e está concentrada em itens que se perdem por detalhe: uma cláusula contratual, uma designação, divergências de baixa entre o Codex e o DataJud. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, checklist de comprovação e medições quinzenais das margens dos itens em risco (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Comprovação documental de governabilidade alta: cláusula expressa de reserva de vagas da Res. CNJ 497/2023 no Contrato nº 13/2025 e contrato, Termo de Referência e Edital publicados no link informado ao CNJ. São 20 pontos que, sozinhos, levariam o TRE-AC acima do limiar do Diamante (95,38% na base de 2026).",
+  "Ouro": "Quase acertos: servidoras em chefia ou assessoramento (0,39 p.p. abaixo da proporção geral), aderência dos casos baixados no Codex (3,5 p.p. abaixo de 98%) e representatividade racial no Iper (4,3 p.p. abaixo de 90%). São 25 pontos que, com o pacote Prata, levariam o TRE-AC a cerca de 97,5%.",
+  "Diamante": "Lacuna estrutural do IDS (61,55%, contra 70% para a faixa seguinte e 80% para a nota máxima), que depende de metas do Plano de Logística Sustentável. São 30 pontos; como o Prêmio 2027 usa o IDS de 2026, o ganho é horizonte do ciclo 2028."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Aditivar o Contrato nº 13/2025 com a cláusula de reserva de vagas da Res. CNJ 497/2023 e revisar os demais contratos com 25 postos ou mais [GOV.09.XVI].",
+    "Conferir o envio completo e consistente dos dados do Balanço da Sustentabilidade (ano 2026) pelo PLS-Jud; em 2027, a inconsistência também causa perda integral [GOV.09.III].",
+    "Primeiro report à Administração, com a distância para o Diamante (16 pontos) e os itens em risco."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Publicar, no link a ser informado ao CNJ, os contratos contabilizados com o Termo de Referência e o Edital correspondentes [GOV.09.XVI].",
+    "Iniciar a conciliação quinzenal Codex × DataJud dos casos baixados e comunicar ao TSE as divergências identificadas, com registro das providências [DAT.12.VII].",
+    "Levantar a proporção de servidoras em chefia ou assessoramento e a proporção geral, já sem os(as) requisitados(as) do 1º grau no total, e simular o efeito das designações previstas [GOV.09.X]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Manter a proporção de servidoras em chefia ou assessoramento igual ou superior à proporção geral [GOV.09.X].",
+    "Chegar a 98% ou mais de aderência dos casos baixados entre o Codex e o DataJud [DAT.12.VII].",
+    "Considerar a representatividade racial nas designações para chefia e funções comissionadas e manter as demais dimensões do Iper [GOV.09.XX].",
+    "Preservar as notas máximas de Produtividade, Transparência e Dados e Tecnologia, com atenção ao Ranking da Transparência, que cai para 80 pontos abaixo de 100% [TRA.11.I]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Metas do Plano de Logística Sustentável para IDS de 70% ou mais (30 pontos), com alvo de 80% [GOV.09.III].",
+    "Consolidar a política de representatividade racial nas designações, para Iper de 90% ou mais [GOV.09.XX]."
+   ]
+  ]
+ ]
+}
