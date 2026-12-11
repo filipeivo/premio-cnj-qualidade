@@ -2,7 +2,8 @@ import { useState } from 'preact/hooks';
 import { useWidth, useTip, Tip, TipLinha, ticks, compacto, corSerie, colPath, barPath, Legenda } from './base';
 import { mesCurto, mesLongo, nomeCurtoCriterio, num, pct, rotuloCriterio, SITUACAO } from '../../lib/format';
 import type { PontoSerie, ResultadoCriterio, ResultadoEixo } from '../../lib/score';
-import type { Selo, Situacao } from '../../lib/types';
+import type { CriterioFaixa, CriterioIndicador, Selo, Situacao } from '../../lib/types';
+import { fmtValor, pontosDaFaixa } from '../../lib/indicador';
 import { corSelo, corSituacao } from '../ui';
 
 /** Corta o texto em n caracteres, com reticências. */
@@ -440,6 +441,106 @@ export function HistoricoPontuacao({ r, pontos, meses }: { r: ResultadoCriterio;
       </svg>
       <Tip tip={tip} largura={w} />
       <Legenda itens={[{ cor: 'var(--s1)', rotulo: quinzenal ? 'Pontuação na quinzena' : 'Pontuação do mês' }, { cor: 'var(--s7)', rotulo: 'Expectativa final', linha: true }, { cor: 'var(--s2)', rotulo: 'Meta', linha: true }]} />
+    </div>
+  );
+}
+
+/** Ponto do histórico do indicador: valor medido, valor esperado ao final e pontos da medição. */
+export interface PontoIndicador { data: string; quinzenal: boolean; valor: number | null; esperado: number | null; pontuacao: number | null }
+
+/** Histórico do indicador do critério: linha do valor medido em cada medição (quinzenal: uma por data; mensal: uma por mês
+ *  do certame), linha tracejada do valor esperado ao final e, ao fundo, as faixas de pontuação do ramo. */
+export function HistoricoIndicador({ ind, faixas, max, pontos, meses }: {
+  ind: CriterioIndicador; faixas: CriterioFaixa[]; max: number; pontos: PontoIndicador[]; meses: string[];
+}) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const { tip, mostrar, esconder } = useTip();
+  const simNao = ind.tipo === 'sim_nao';
+  const lista = [...pontos].filter((p) => p.valor != null || p.esperado != null).sort((a, b) => a.data.localeCompare(b.data));
+  const quinzenal = lista.some((p) => p.quinzenal);
+  const slots = quinzenal
+    ? lista.map((p) => ({ chave: p.data, rotulo: dataCurta(p.data), mes: p.data.slice(0, 7), ponto: p as PontoIndicador | null }))
+    : meses.map((mes) => ({ chave: mes, rotulo: mesCurto(mes), mes: mes.slice(0, 7), ponto: lista.find((p) => p.data.slice(0, 7) === mes.slice(0, 7)) ?? null }));
+
+  // eixo vertical: valores medidos, esperados e limites das faixas, com folga; Sim/Não vai de 0 a 1
+  const numeros = [...lista.flatMap((p) => [p.valor, p.esperado]), ...(simNao ? [] : faixas.flatMap((f) => [f.minimo, f.maximo]))]
+    .filter((v): v is number => v != null && Number.isFinite(v));
+  let lo = simNao ? 0 : Math.min(...numeros), hi = simNao ? 1 : Math.max(...numeros);
+  if (!numeros.length && !simNao) { lo = 0; hi = 1; }
+  if (!simNao) {
+    if (hi === lo) { hi = lo + Math.max(1, Math.abs(lo) * 0.1); }
+    const folga = (hi - lo) * 0.08;
+    lo = lo >= 0 && lo - folga < 0 ? 0 : lo - folga; hi += folga;
+    const passo = (ticks(hi - lo, 4)[1] ?? 1) || 1;
+    lo = Math.floor(lo / passo) * passo; hi = Math.ceil(hi / passo) * passo;
+  }
+  const passo = simNao ? 1 : (ticks(hi - lo, 4)[1] ?? 1) || 1;
+  const tk: number[] = [];
+  for (let v = lo; v <= hi + passo * 0.001; v += passo) tk.push(Math.round(v * 1e6) / 1e6);
+
+  const H = simNao ? 170 : quinzenal ? 262 : 240, m = { t: 12, r: 64, b: quinzenal ? 50 : 28, l: simNao ? 92 : 52 };
+  const iw = Math.max(10, w - m.l - m.r), ih = H - m.t - m.b;
+  const n = Math.max(1, slots.length), band = iw / n;
+  const xc = (i: number) => m.l + band * i + band / 2;
+  const y = (v: number) => m.t + ih - ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * ih;
+  const linha = (pts: number[][]) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join('');
+  const val = slots.map((sl, i) => (sl.ponto?.valor != null ? [xc(i), y(sl.ponto.valor)] : null)).filter(Boolean) as number[][];
+  const esp = slots.map((sl, i) => (sl.ponto?.esperado != null ? [xc(i), y(sl.ponto.esperado)] : null)).filter(Boolean) as number[][];
+  const grupos: { mes: string; ini: number; fim: number }[] = [];
+  if (quinzenal) slots.forEach((sl, i) => { const g = grupos[grupos.length - 1]; if (g && g.mes === sl.mes) g.fim = i; else grupos.push({ mes: sl.mes, ini: i, fim: i }); });
+  const passoRotulo = band < 34 ? Math.ceil(34 / band) : 1;
+  // faixas que pontuam, ao fundo: mais forte quanto mais pontos valem
+  const bandas = simNao ? [] : faixas.map((f) => {
+    const a = y(f.maximo ?? hi), b = y(f.minimo ?? lo);
+    return { f, top: Math.min(a, b), alt: Math.abs(b - a), pts: pontosDaFaixa(f, max) };
+  }).filter((x) => x.alt > 0.5);
+
+  return (
+    <div class="chart" ref={ref} onMouseLeave={esconder}>
+      <svg width={w} height={H} role="img" aria-label={`Histórico do indicador ${ind.nome}: ${lista.filter((p) => p.valor != null).length} medição(ões) com valor`}>
+        {bandas.map((b, k) => (
+          <g key={b.f.id ?? k}>
+            <rect x={m.l} y={b.top} width={iw} height={b.alt} fill="var(--s3)" opacity={0.04 + 0.14 * (max > 0 ? b.pts / max : 0)} />
+            {b.alt >= 12 && <text x={m.l + iw + 6} y={b.top + b.alt / 2} dominant-baseline="middle" class="tick">{num(b.pts)} pts</text>}
+          </g>
+        ))}
+        {tk.map((t) => (
+          <g key={t}>
+            <line x1={m.l} x2={m.l + iw} y1={y(t)} y2={y(t)} stroke="var(--grid)" />
+            <text class="tick" x={m.l - 8} y={y(t)} text-anchor="end" dominant-baseline="middle">{simNao ? (t >= 1 ? 'Atendido' : 'Não atendido') : compacto(t)}</text>
+          </g>
+        ))}
+        {grupos.map((g, k) => (
+          <g key={g.mes}>
+            {k > 0 && <line x1={m.l + band * g.ini} x2={m.l + band * g.ini} y1={m.t} y2={H - 6} stroke="var(--grid)" stroke-dasharray="2 4" />}
+            <text x={(xc(g.ini) + xc(g.fim)) / 2} y={H - 8} text-anchor="middle" style={{ fontWeight: 600 }}>{mesCurto(g.mes + '-01')}</text>
+          </g>
+        ))}
+        <line x1={m.l} x2={m.l + iw} y1={m.t + ih} y2={m.t + ih} stroke="var(--axis)" />
+        {slots.map((sl, i) => i % passoRotulo === 0 && <text key={'r' + sl.chave} x={xc(i)} y={quinzenal ? H - 30 : H - 8} text-anchor="middle">{sl.rotulo}</text>)}
+        {esp.length > 1 && <path d={linha(esp)} fill="none" stroke="var(--s7)" stroke-width="2" stroke-dasharray="5 4" />}
+        {esp.map((p, i) => <circle key={'e' + i} cx={p[0]} cy={p[1]} r="3" fill="var(--s7)" />)}
+        {val.length > 1 && <path d={linha(val)} fill="none" stroke="var(--s1)" stroke-width="2.5" />}
+        {val.map((p, i) => <circle key={'v' + i} cx={p[0]} cy={p[1]} r="4.5" fill="var(--s1)" stroke="var(--chart-surface)" stroke-width="2" />)}
+        {slots.map((sl, i) => (
+          <rect key={'h' + sl.chave} x={xc(i) - band / 2} y={m.t} width={band} height={ih} fill="transparent"
+            onMouseMove={() => mostrar(xc(i), sl.ponto?.valor != null ? y(sl.ponto.valor) : m.t + ih / 2, (
+              <><b>{quinzenal ? `${sl.chave.slice(8, 10)}/${sl.chave.slice(5, 7)}/${sl.chave.slice(0, 4)}` : mesLongo(sl.chave)}</b>
+                {sl.ponto ? <>
+                  <TipLinha cor="var(--s1)" rotulo="Valor medido" valor={fmtValor(sl.ponto.valor, ind)} />
+                  <TipLinha cor="var(--s7)" rotulo="Esperado ao final" valor={fmtValor(sl.ponto.esperado, ind)} />
+                  <TipLinha rotulo="Pontos" valor={num(sl.ponto.pontuacao)} /></>
+                  : <span class="muted">Sem medição</span>}
+              </>
+            ))} />
+        ))}
+      </svg>
+      <Tip tip={tip} largura={w} />
+      <Legenda itens={[
+        { cor: 'var(--s1)', rotulo: `Valor medido${ind.unidade && !simNao ? ` (${ind.unidade})` : ''}`, linha: true },
+        { cor: 'var(--s7)', rotulo: 'Valor esperado ao final', linha: true },
+        ...(bandas.length ? [{ cor: 'var(--s3)', rotulo: 'Faixas de pontuação (mais escura = mais pontos)' }] : []),
+      ]} />
     </div>
   );
 }
