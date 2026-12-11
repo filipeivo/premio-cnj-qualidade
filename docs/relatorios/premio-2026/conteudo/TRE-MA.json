@@ -1,0 +1,178 @@
+{
+ "tribunal": "TRE-MA",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 30,
+   "apurado": "69,8%",
+   "exigido": "≥ 70% (+10) · ≥ 80% (50 pts)",
+   "margem": "0,2 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.XXIII",
+   "item": null,
+   "rotulo": "IPopRuaJud – população em situação de rua",
+   "perda": 10,
+   "apurado": "73,2%",
+   "exigido": "≥ 90% (20 pts)",
+   "margem": "16,8 p.p.",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS do ano de 2025 foi de 69,8% e rendeu 20 pontos, pela faixa de 60% a 69,99%: faltaram 0,2 p.p. para a faixa de 70%, que vale 30. No Prêmio 2025, o IDS de 2024 (73,8%) havia rendido 30 pontos, e a queda de 4 p.p. custou 10 pontos. O TRE-MA ficou abaixo da média dos pares no requisito (40% contra 45%), mas a dificuldade é comum ao grupo: nenhum dos 8 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano-base 2026, que se encerra em dezembro: assegurar o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também passa a implicar perda integral, e retificações após a data de referência do Balanço não são aceitas. Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores do IDS, para voltar ao patamar de 2024 (73,8%) e avançar rumo a 80%."
+  },
+  "2026.GOV.09.XXIII": {
+   "diag": "Requisito novo em 2026. O IPopRuaJud de 73,2% (maturidade de nível aprimorado) rendeu 10 pontos, pela faixa de 70% a 89,9%; a nota máxima exige 90%. A capacitação atendeu a todos os quesitos (12 horas, magistrado(a) e servidor(a) capacitados, visita in loco) e a participação interinstitucional no comitê foi completa, mas o comitê não tem desembargador(a) ou juiz(a) auxiliar da presidência nem dois setores diferentes do tribunal: os critérios multinível e multissetorial ficaram sem pontuação. Na documentação do art. 7º, III, o tribunal comprovou 5 dos 8 requisitos; faltaram a participação obrigatória dos órgãos listados na alínea c (entre eles a OAB, os centros de defesa e a rede de proteção social), a celeridade com prazo de julgamento determinado (f) e a priorização na produção de provas e na realização de audiências (g). O TRE-MA ficou abaixo da média dos pares no requisito (50% contra 69%), e 4 dos 8 obtiveram a nota máxima.",
+   "acao": "Recompor o comitê com desembargador(a) ou juiz(a) auxiliar da presidência e com representantes de ao menos dois setores do tribunal. Formalizar, em ato da política, a participação obrigatória dos órgãos listados, o prazo de julgamento determinado e a priorização na produção de provas e audiências (art. 7º, III, c, f e g), e manter a capacitação de 12 horas com visita in loco."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.X": "Nota máxima, obtida por só 2 dos 8 pares (média de 50%).",
+  "2026.GOV.09.XX": "Iper com nota máxima (19,13 de 20 em 2025, após recurso deferido); só 2 dos 8 pares a obtiveram (média de 58%).",
+  "2026.PRO.10.II": "Nota máxima (70/70). Em 2025, o tempo médio de 153,7 dias, na faixa de 151 a 200 dias, rendera 35 de 50 pontos.",
+  "2026.PRO.10.IV": "As quatro Metas Nacionais com pontuação máxima (55/60 em 2025, quando a Meta 4 ficou em 93,02% na apuração preliminar e o recurso foi deferido). Cada meta é tudo ou nada, e em 2025 a Meta 9 ficou exatamente em 100%.",
+  "2026.PRO.10.XI": "Nota máxima (20/50 em 2025). Em 2025, 61,9% das unidades de 1º grau tinham IAD acima de 100%, e o 2º grau ficou em 0%, com recurso indeferido sobre a classificação das unidades no MPM. Na Justiça Eleitoral, a unidade só atende com IAD de 100% ou mais.",
+  "2026.TRA.11.I": "100% no Ranking da Transparência, como em 2025; só 5 dos 8 pares obtiveram a nota máxima (média de 72%).",
+  "2026.DAT.12.V": "Nota máxima, obtida por só 4 dos 8 pares (média de 81%).",
+  "2026.DAT.12.VIII": "Nota máxima, como todos os pares; em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Em 2027 o requisito passa de 20 para 55 pontos: é o maior acréscimo de peso entre os requisitos do tribunal.",
+  "2026.DAT.12.XI": "Sem pontuação para o TRE-MA em 2026 (0 de 0); em 2027 a implantação do DJEN passa a valer 20 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano-base 2026); metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.XXIII": "Comitê com desembargador(a) e dois setores; formalizar as alíneas c, f e g do art. 7º, III."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    -0.87
+   ]
+  ],
+  "2026.GOV.09.XXIII": [
+   [
+    "novo",
+    10
+   ]
+  ],
+  "2026.PRO.10.II": [
+   [
+    "melhora",
+    -15
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -30
+   ]
+  ]
+ },
+ "mudancas": [],
+ "mudancas_nota": "Nenhuma mudança de regra pesou contra o TRE-MA em 2026: a única perda que cresceu em requisito já existente foi a do IDS, que caiu de 73,8% para 69,8% (10 pontos), e os outros 10 pontos vêm do IPopRuaJud, requisito criado em 2026.",
+ "trajetoria": "O TRE-MA saiu de 61,14% em 2020, sem selo e em 26º lugar entre os 27 tribunais regionais eleitorais, para o Ouro em 2021 (83,97%, 10º) e a Prata em 2022 (78,58%, 16º). Desde 2023 obtém o Diamante em todas as edições: 97,39% em 2023 (3º de 27), 97,71% em 2024 (2º de 10), já na comparação por porte, 94,49% em 2025 (1º de 10) e 96,69% em 2026 (2º de 9). A pontuação se mantém acima de 94% há quatro edições e voltou a subir 2,20 p.p. em 2026, mas o tribunal cedeu o 1º lugar do grupo de médio porte ao TRE-GO (98,35%).",
+ "mensagens": [
+  [
+   "O Diamante veio com 20 pontos de folga e o 2º lugar no grupo.",
+   "Com 1.170 de 1.210 pontos (96,69%), o TRE-MA superou em 20 pontos o limiar de 95% (1.150) e ficou 1,66 p.p. atrás do TRE-GO (98,35%). Os 40 pontos não obtidos estão todos em Governança, em dois requisitos: IDS (30) e IPopRuaJud (10)."
+  ],
+  [
+   "Três dos quatro eixos ficaram em 100%.",
+   "Produtividade, Transparência e Dados e Tecnologia não tiveram perda, contra médias dos pares de 92,4%, 80,4% e 94,6%. A Produtividade saltou de 82,14% (2025) para 100%: o IAD das unidades (30 pontos), o tempo médio dos pendentes líquidos (15) e as Metas Nacionais (5) chegaram à nota máxima."
+  ],
+  [
+   "O IDS ficou a 0,2 p.p. da faixa seguinte.",
+   "O IDS de 69,8% (73,8% no ano anterior) rendeu 20 dos 50 pontos; com 70%, seriam 30. É a maior perda do tribunal e a única que cresceu em requisito já existente; nenhum dos 8 pares obteve a nota máxima."
+  ],
+  [
+   "O IPopRuaJud depende da composição do comitê e de três diretrizes formais.",
+   "No requisito novo de 2026, o índice de 73,2% rendeu 10 dos 20 pontos. Faltaram desembargador(a) ou juiz(a) auxiliar da presidência e dois setores do tribunal no comitê, além de 3 dos 8 requisitos documentais; metade dos pares obteve a nota máxima."
+  ],
+  [
+   "Vinte pontos levariam o TRE-MA ao percentual do 1º colocado.",
+   "Com o IDS em 70% (+10) e o IPopRuaJud em 90% (+10), o tribunal chegaria a 1.190 pontos (98,35%), o mesmo percentual do TRE-GO em 2026."
+  ],
+  [
+   "Em 2027, Dados e Tecnologia ganha 65 pontos de peso.",
+   "O Plano Pena Justa no BNMP passa de 20 para 55 pontos, os Pontos de Inclusão Digital, de 30 para 40, e o DJEN, sem pontuação para o TRE-MA em 2026, passa a valer 20. Manter os 100% do eixo depende de preparar essas evidências desde já."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-MA obteve em 2026 o quarto Diamante consecutivo, com 1.170 de 1.210 pontos (96,69%), 20 pontos acima do limiar de 95% (1.150), e o 2º lugar entre os 9 tribunais regionais eleitorais de médio porte. O selo também estaria assegurado pela colocação, já que o Diamante alcança os dois primeiros colocados com 70% ou mais. O TRE-GO (98,35%) ficou em 1º, e o TRE-PA (95,45%), em 3º, também com Diamante.",
+  "Na comparação com 2025 (94,49%, 1º de 10), os pontos não obtidos caíram de 70,87 para 40, com o máximo do Prêmio passando de 1.287 para 1.210. A Produtividade foi de 82,14% para 100%: o IAD das unidades (de 20 para 50 pontos), o tempo médio dos pendentes líquidos (de 35 de 50 para 70 de 70) e as Metas Nacionais (de 55 para 60) chegaram à nota máxima, e o Iper passou de 19,13 para 20 pontos. Em sentido contrário pesaram a queda do IDS de 73,8% para 69,8% (10 pontos) e o requisito novo do IPopRuaJud (10 pontos). A Governança (88,06%, contra 94,97% em 2025) foi o único eixo abaixo de 100%.",
+  "Frente aos pares, o TRE-MA ficou 9,11 p.p. acima da média do grupo (87,58%) e acima da média nos quatro eixos: Governança com 88,06% contra 76,8%, Produtividade e Dados e Tecnologia com 100% contra 92,4% e 94,6%, e Transparência com 100% contra 80,4%. Nos dois requisitos com perda, ficou abaixo da média do grupo — IDS com 40% contra 45% e IPopRuaJud com 50% contra 69%. O IDS é dificuldade comum, pois nenhum dos 8 pares obteve a nota máxima; no IPopRuaJud, metade dos pares chegou aos 20 pontos.",
+  "Dos 40 pontos não obtidos, 10 são recuperáveis no curto prazo com ajustes de governança na política para a população em situação de rua (Prata), e 10 dependem de um quase acerto, o IDS a 0,2 p.p. da faixa de 70% (Ouro): juntos, levariam o TRE-MA a 1.190 pontos (98,35%), o percentual do 1º colocado em 2026. Os 20 restantes (Diamante) exigem IDS de 80% ou mais, horizonte do ciclo 2028, já que o Prêmio 2027 usa o IDS do ano-base 2026. Para um tribunal com quatro Diamantes consecutivos, o risco maior em 2027 está na preservação das 25 notas máximas e nos 65 pontos que Dados e Tecnologia ganha em peso.",
+  "Manter o Diamante e disputar o 1º lugar depende de acompanhamento contínuo ao longo do ciclo, e não apenas no fim, quando a ficha do CNJ já não admite correção. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito e medições quinzenais das margens e dos itens em risco (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Ajustes de governança no IPopRuaJud, de governabilidade alta: recompor o comitê com desembargador(a) ou juiz(a) auxiliar da presidência e com ao menos dois setores do tribunal e formalizar as diretrizes das alíneas c, f e g do art. 7º, III. São 10 pontos; o pacote também funciona como proteção das 25 notas máximas, com evidências e envios conferidos antes de cada prazo.",
+  "Ouro": "Quase acerto do IDS: 69,8% contra 70% da faixa seguinte, patamar já superado no ano-base 2024 (73,8%). São 10 pontos que, com o pacote Prata, levariam o TRE-MA a 1.190 pontos (98,35%); como o Prêmio 2027 usa o IDS de 2026, o ganho depende do resultado já em formação e do envio completo e consistente pelo PLS-Jud.",
+  "Diamante": "Lacuna estrutural do IDS entre 70% e 80% (20 pontos), que depende de metas do Plano de Logística Sustentável e tem efeito a partir do ciclo 2028. É o horizonte para a pontuação máxima no requisito, que nenhum dos 8 pares obteve em 2026."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Conferir o envio completo e consistente dos dados do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud; em 2027, a inconsistência também causa perda integral, e retificações posteriores não são aceitas [GOV.09.III].",
+    "Acompanhar até o fechamento do ano o cumprimento das Metas Nacionais 1, 2, 4 e 9, todas tudo ou nada; em 2025, a Meta 9 ficou exatamente em 100% [PRO.10.IV].",
+    "Primeiro report à Administração, com a folga sobre o Diamante (20 pontos), a distância para o 1º lugar e os requisitos que ganham peso em 2027."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Recompor o comitê da política para a população em situação de rua com desembargador(a) ou juiz(a) auxiliar da presidência e com representantes de ao menos dois setores do tribunal [GOV.09.XXIII].",
+    "Formalizar em ato as diretrizes não comprovadas do art. 7º, III: participação obrigatória dos órgãos listados, prazo de julgamento determinado e priorização na produção de provas e audiências [GOV.09.XXIII].",
+    "Mapear as exigências e as evidências dos requisitos que ganham peso em 2027: Plano Pena Justa no BNMP (55 pontos), Pontos de Inclusão Digital (40) e DJEN (20) [DAT.12.IX, DAT.12.VIII, DAT.12.XI].",
+    "Painel mensal do IAD por unidade de 1º e 2º grau e do tempo médio dos pendentes líquidos, para preservar a nota máxima de 2026 [PRO.10.XI, PRO.10.II]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Manter a nota máxima em Produtividade: tempo médio dos pendentes, processos antigos, IAD das unidades e celeridade nas ações penais [PRO.10.II, PRO.10.V, PRO.10.XI, PRO.10.IX].",
+    "Implantar o DJEN, que passa a valer 20 pontos, e cumprir as exigências ampliadas do Plano Pena Justa no BNMP e dos Pontos de Inclusão Digital [DAT.12.XI, DAT.12.IX, DAT.12.VIII].",
+    "Revisar item a item a lista do Ranking da Transparência e manter a nota máxima da Ouvidoria [TRA.11.I, TRA.11.II].",
+    "Guardar as evidências dos requisitos de Governança com nota máxima, em especial a participação feminina e o Iper, em que só 2 dos 8 pares pontuaram integralmente [GOV.09.X, GOV.09.XX]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Preservar a nota máxima no índice de governança de TIC e no quadro permanente de TIC [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável para IDS de 70% ou mais no ano-base 2027, com alvo de 80% [GOV.09.III].",
+    "Consolidar a política para a população em situação de rua, com alvo de IPopRuaJud de 90% ou mais [GOV.09.XXIII]."
+   ]
+  ]
+ ]
+}
