@@ -1449,7 +1449,8 @@ def linkar_refs(t):
 
     def rep(m):
         cods = [f"{ANO}.{x.strip()}" for x in m.group(1).split(",")]
-        return "[" + ", ".join(f'<a class="ref" href="#ap-{c}">{ROT[c][0]}</a>' for c in cods) + "]"
+        return "[" + ", ".join(f'<a class="ref" href="#ap-{c}">{ROT[c][0]}</a>' if c in ROT else c.split(".", 1)[1]
+                               for c in cods) + "]"
     return re.sub(r"\[((?:GOV|PRO|TRA|DAT)\.[0-9]{2}\.[IVXL]+(?:, *(?:GOV|PRO|TRA|DAT)\.[0-9]{2}\.[IVXL]+)*)\]", rep, e(t))
 
 
