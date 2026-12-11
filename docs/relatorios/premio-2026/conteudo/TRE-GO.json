@@ -1,0 +1,148 @@
+{
+ "tribunal": "TRE-GO",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 20,
+   "apurado": "71,52%",
+   "exigido": "≥ 75% (+10) · ≥ 80% (50 pts)",
+   "margem": "3,48 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 10
+   },
+   "quase": true
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS do tribunal no ano de 2025 foi de 71,52%: 30 pontos pela faixa de 70% a 74,99%, a mesma pontuação de 2025 (IDS de 71,6% no ano de 2024). A faixa seguinte (75%) vale 40 pontos e ficou a 3,48 p.p.; a nota máxima exige 80%. É a única perda do TRE-GO em 2026. O tribunal ficou acima da média dos pares no requisito (60% contra 42%), e nenhum dos 8 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano de 2026, período praticamente encerrado: a ação possível agora é garantir o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também passa a causar perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas ao IDS de 75% ou mais, com alvo de 80%."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.X": "Itens c e e atendidos (10/20 em 2025, quando a proporção de servidoras em chefia, 78 de 359, ficou abaixo da proporção geral, 201 de 729). Só 2 dos 8 pares obtiveram a nota máxima (média de 50%).",
+  "2026.GOV.09.XX": "Nota máxima pela faixa de 90% ou mais, que em 2026 vale os 20 pontos; em 2025, o Iper de 96% rendeu 19,13 pontos. Só 2 dos 8 pares obtiveram a nota máxima (média de 58%).",
+  "2026.TRA.11.I": "100% no Ranking da Transparência (96,3% e 80 pontos em 2025): 20 pontos a mais. Só 5 dos 8 pares obtiveram a nota máxima (média de 72%); qualquer item não atendido derruba o requisito para 80 pontos ou menos.",
+  "2026.DAT.12.I": "Nota máxima nos 14 itens (137/142 em 2025, quando só 50% dos processos tinham o campo do Juízo 100% Digital preenchido, item que não integra o requisito em 2026). Em 2027 o item de raça/cor abrange os processos ajuizados a partir de 1º/1/2026, e a ausência de parte no polo ativo ou passivo gera perda.",
+  "2026.DAT.12.V": "Nota máxima recuperada: em 2025 (30/60), o item do quadro permanente de TIC (28 servidores(as) efetivos(as) de TIC) não pontuou. O item exige ao menos 70% do referencial mínimo; só 4 dos 8 pares obtiveram a nota máxima (média de 81%).",
+  "2026.DAT.12.VIII": "Nota máxima, como todos os pares; em 2027 o requisito passa de 30 para 40 pontos.",
+  "2026.DAT.12.IX": "Nota máxima (20/20); 6 dos 7 pares avaliados também a obtiveram. No Prêmio 2027 o requisito soma até 55 pontos: verificar desde já os itens aplicáveis ao tribunal."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano 2026); metas do PLS para IDS ≥ 75% em 2028."
+ },
+ "delta_causa": {
+  "2026.GOV.09.X": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    -0.87
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "melhora",
+    -20
+   ]
+  ],
+  "2026.DAT.12.I": [
+   [
+    "regra",
+    -5
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "melhora",
+    -30
+   ]
+  ]
+ },
+ "mudancas": [],
+ "mudancas_nota": "Nenhuma perda de 2026 decorre de regra nova: a única, no IDS (20 pontos), repete a de 2025 com o índice praticamente estável (71,6% no ano de 2024 e 71,52% no ano de 2025), e as mudanças de regra favoreceram o tribunal — Iper pontuado por faixas (0,87 ponto) e saída do item do Juízo 100% Digital do DataJud (5 pontos).",
+ "trajetoria": "O TRE-GO obteve selo em todas as edições de 2020 a 2026, com pontuação crescente em cada uma delas: Prata de 2020 a 2023 (de 70,28% a 86,52%), Ouro em 2024 (93,09%) e 2025 (93,22%) e Diamante em 2026 (98,35%). Até 2023, entre os 27 tribunais regionais eleitorais, ficou entre o 11º e o 19º lugar; desde 2024, com a comparação por porte, foi 3º de 10 em 2024 e 2025 e 1º de 9 em 2026. O salto de 5,13 p.p. em 2026 levou o tribunal ao primeiro Diamante e à primeira liderança da série, à frente de dois pares que também passaram de 95% (TRE-MA, 96,69%, e TRE-PA, 95,45%).",
+ "mensagens": [
+  [
+   "O Diamante veio com 40 pontos de folga e o 1º lugar no grupo.",
+   "Com 1.190 de 1.210 pontos (98,35%), o TRE-GO superou em 40 pontos o limiar de 95% (1.150 pontos) e ficou 1,66 p.p. à frente do TRE-MA (96,69%). Ainda deixou de obter 20 pontos, todos no IDS."
+  ],
+  [
+   "Três eixos chegaram a 100%.",
+   "Produtividade, Transparência e Dados e Tecnologia não tiveram perda em 2026, contra médias dos pares de 92,4%, 80,4% e 94,6%. Em Governança, o TRE-GO obteve 315 de 335 pontos (94,03%), contra 76,0% da média dos pares."
+  ],
+  [
+   "Os pontos não obtidos caíram de 85,87 para 20.",
+   "O quadro permanente de TIC (30 pontos), o Ranking da Transparência (de 96,3% para 100%, 20), as servidoras em chefia ou assessoramento (10), a saída do item do Juízo 100% Digital do DataJud (5) e o Iper por faixas (0,87) zeraram as demais perdas de 2025."
+  ],
+  [
+   "O IDS é a única perda e ficou a 3,48 p.p. da faixa seguinte.",
+   "O IDS de 71,52% (71,6% no ano anterior) rendeu 30 dos 50 pontos; com 75%, seriam 40, e com 80%, a nota máxima. Nenhum par obteve a nota máxima no requisito (média de 42%, contra 60% do TRE-GO)."
+  ],
+  [
+   "Em 2027 há pontos novos a defender.",
+   "O DJEN, sem pontuação em 2026 (0/0), vale 20 pontos no Prêmio 2027, e os Pontos de Inclusão Digital passam de 30 para 40. No DataJud, o item de raça/cor passa a abranger todos os processos ajuizados desde 1º/1/2026."
+  ],
+  [
+   "A pontuação cresceu em todas as edições desde 2020.",
+   "De 70,28% (Prata, 18º de 27) em 2020 a 98,35% em 2026, o TRE-GO chegou ao Ouro em 2024 e ao primeiro Diamante e ao 1º lugar da série, 10,98 p.p. acima da média dos 8 pares (87,37%)."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-GO obteve em 2026 o selo Diamante, com 1.190 de 1.210 pontos (98,35%), o melhor resultado da série, e o 1º lugar entre os 9 tribunais regionais eleitorais de médio porte. O selo veio pelos dois caminhos previstos — o limiar de 95%, superado em 40 pontos, e a colocação até o 2º lugar — e é o primeiro Diamante do tribunal na série iniciada em 2020. A vantagem sobre o TRE-MA (96,69%), 2º colocado, é de 1,66 p.p.",
+  "Na comparação com 2025 (93,22%, 3º lugar, Ouro), os pontos não obtidos caíram de 85,87 para 20, com o máximo do Prêmio passando de 1.267 para 1.210. Contribuíram o quadro permanente de TIC, que passou a atender ao referencial mínimo exigido (30 pontos), o Ranking da Transparência, de 96,3% para 100% (20 pontos), a proporção de servidoras em chefia ou assessoramento (10 pontos), a saída do item do Juízo 100% Digital do DataJud, em que o tribunal perdera 5 pontos, e a pontuação do Iper por faixas (0,87 ponto). Os cinco requisitos de 2025 extintos em 2026 tinham nota máxima. Só o IDS repetiu a perda de 2025, com o índice estável.",
+  "Frente aos pares, o TRE-GO ficou acima da média nos quatro eixos: Governança (94,03% contra 76,0%), Produtividade (100% contra 92,4%), Transparência (100% contra 80,4%) e Dados e Tecnologia (100% contra 94,6%). A média do grupo foi de 87,37%, 10,98 p.p. abaixo do TRE-GO. No único requisito com perda, o IDS, o tribunal também ficou acima da média dos pares (60% contra 42%), e nenhum deles obteve a nota máxima.",
+  "Dos 20 pontos não obtidos, nenhum decorre de falha de comprovação ou de capacitação: o pacote Prata não tem pontos a recuperar. Todos estão no IDS: 10 dependem de chegar à faixa de 75%, a 3,48 p.p. do índice atual (Ouro), e levariam o TRE-GO a 1.200 pontos (99,17%); os outros 10 exigem IDS de 80% ou mais (Diamante). Como o Prêmio 2027 usa o IDS do ano de 2026, esse ganho é horizonte do ciclo 2028. Para 2027, o desafio é preservar as notas máximas, inclusive nos requisitos que ganham peso, como o DJEN (20 pontos) e os Pontos de Inclusão Digital (de 30 para 40).",
+  "Com uma única perda, a manutenção do Diamante depende menos de recuperar pontos do que de não perder os já obtidos: um só requisito perdido por evidência, por margem ou por mudança de regra pode custar tanto ou mais que toda a perda de 2026. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, checklist de comprovação e medições quinzenais das margens e dos itens em risco (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "O TRE-GO não teve perdas por falha de comprovação ou de capacitação em 2026: o pacote não tem pontos a recuperar. Funciona como horizonte de proteção: garantir as evidências e os envios dos requisitos com nota máxima, em especial o Balanço da Sustentabilidade pelo PLS-Jud, cuja inconsistência passa a causar perda integral em 2027.",
+  "Ouro": "Quase acerto no IDS: a faixa de 75%, 3,48 p.p. acima do índice do ano de 2025 (71,52%), vale 10 pontos e levaria o TRE-GO a 1.200 pontos (99,17%) na base de 2026. Como o Prêmio 2027 usa o IDS do ano de 2026, o ganho tende a se realizar no ciclo 2028.",
+  "Diamante": "Nota máxima do IDS (80% ou mais), que depende de metas do Plano de Logística Sustentável e de mais de um ciclo de apuração. São 10 pontos; para um tribunal que já lidera o grupo, é o horizonte para chegar à pontuação máxima."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Conferir o envio completo e consistente dos dados do Balanço da Sustentabilidade (ano 2026) pelo PLS-Jud; em 2027, a inconsistência também causa perda integral [GOV.09.III].",
+    "Acompanhar o cumprimento das Metas Nacionais até o fechamento do ano [PRO.10.IV].",
+    "Primeiro report à Administração, com a folga sobre o limiar do Diamante (40 pontos) e os requisitos que ganham peso em 2027."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Mapear com as áreas responsáveis as condições para pontuar no DJEN, sem pontuação em 2026 e com 20 pontos no Prêmio 2027 [DAT.12.XI].",
+    "Verificar os itens aplicáveis ao tribunal no Plano Pena Justa, que soma até 55 pontos em 2027, e a ampliação dos Pontos de Inclusão Digital para 40 pontos [DAT.12.IX, DAT.12.VIII].",
+    "Simular a nova regra de raça/cor no DataJud: processos ajuizados desde 1º/1/2026, com perda na ausência de parte no polo ativo ou passivo [DAT.12.I]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Preservar as notas máximas de Produtividade, com medição quinzenal do tempo médio dos pendentes, dos processos antigos e do IAD das unidades [PRO.10.II, PRO.10.V, PRO.10.XI].",
+    "Manter 100% no Ranking da Transparência; qualquer item não atendido derruba o requisito para 80 pontos ou menos [TRA.11.I].",
+    "Manter a paridade na alta administração e a proporção de servidoras em chefia ou assessoramento [GOV.09.X].",
+    "Monitorar a qualidade dos dados no DataJud e no MPM, em especial a raça/cor das partes [DAT.12.I, DAT.12.II]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Preservar o quadro permanente de TIC em ao menos 70% do referencial mínimo até a apuração do iGov-TIC-JUD [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável para IDS de 75% ou mais (40 pontos), com alvo de 80% [GOV.09.III]."
+   ]
+  ]
+ ]
+}
