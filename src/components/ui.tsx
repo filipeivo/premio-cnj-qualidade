@@ -186,21 +186,23 @@ export function Btn({ carregando, children, ...p }: ButtonHTMLAttributes<HTMLBut
 }
 
 // ---------- Card recolhível: botão + / − no canto; a escolha fica salva no navegador ----------
-export function CardRecolhivel({ id, titulo, rotulo, sub, acoes, inicial = true, flush, children }: {
+export function CardRecolhivel({ id, titulo, rotulo, sub, acoes, inicial = true, persistir = true, flush, children }: {
   id: string;                    // chave do estado salvo (localStorage "criterio.<id>") e base dos ids de acessibilidade
   titulo: ComponentChildren;     // conteúdo do cabeçalho (sempre visível)
   rotulo: string;                // nome do card para o leitor de tela ("Recolher <rotulo>")
   sub?: ComponentChildren;
   acoes?: ComponentChildren;     // botões à direita, antes do + / −
   inicial?: boolean;             // aberto por padrão?
+  persistir?: boolean;           // lembra aberto/recolhido entre visitas (false: sempre começa em `inicial`)
   flush?: boolean;
   children: ComponentChildren;
 }) {
   const chave = 'criterio.' + id;
   const [aberto, setAberto] = useState(() => {
+    if (!persistir) return inicial;
     try { const v = localStorage.getItem(chave); return v ? v === 'aberto' : inicial; } catch { return inicial; }
   });
-  const alternar = () => setAberto((v) => { try { localStorage.setItem(chave, v ? 'recolhido' : 'aberto'); } catch { /* */ } return !v; });
+  const alternar = () => setAberto((v) => { if (persistir) { try { localStorage.setItem(chave, v ? 'recolhido' : 'aberto'); } catch { /* */ } } return !v; });
   return (
     <section class={'card recolhivel' + (flush ? ' flush' : '') + (aberto ? '' : ' recolhido')} aria-labelledby={id + '-titulo'}>
       <div class="card-head">

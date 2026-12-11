@@ -17,6 +17,7 @@ import { Icon } from '../components/icons';
 import { ArteCabecalho } from '../components/ArteCabecalho';
 import { HistoricoSubpremio } from '../components/HistoricoSubpremio';
 import { ReferenciasJN } from '../components/ReferenciasJN';
+import { CardSubpremio } from '../components/CardSubpremio';
 
 export default function CriterioDetalhe() {
   const { params } = useRoute();
@@ -180,12 +181,13 @@ export default function CriterioDetalhe() {
         {r.requisito?.teto != null && <p class="small muted">Teto do requisito {r.requisito.referencia}: {num(r.requisito.teto)} pts (soma dos itens limitada).</p>}
         {r.foraDaBase && <div class="alert info small">Marcado como “não se aplica”: este item está fora da pontuação máxima do tribunal.</div>}
         {c.nota && <div class="alert info small" style={{ marginTop: 12 }}>{c.nota}</div>}
-        {(sub?.regras || subVinculado?.regras) && <><div class="card-head" style={{ marginTop: 16 }}><h3>Regras do sub-prêmio</h3></div><p class="prose">{sub?.regras || subVinculado?.regras}</p></>}
         {certame?.url_regulamento && <p style={{ marginTop: 12 }}><a href={certame.url_regulamento} target="_blank" rel="noopener">Regulamento oficial <Icon n="externo" style={{ width: 12, height: 12 }} /></a></p>}
       </CardRecolhivel>
 
       {ind && <CartaoIndicador c={c} ind={ind} ramo={tribunal?.ramo} max={r.max}
         ultimo={ultimoValor ? { valor: ultimoValor.valor!, data: ultimoValor.data, quinzenal: ultimoValor.quinzenal, esperado: ultimoValor.esperado } : null} />}
+
+      {(sub ?? subVinculado) && <CardSubpremio s={(sub ?? subVinculado)!} vinculado={!sub} />}
 
       {tribunal && <ReferenciasJN c={c} tribunal={tribunal} max={r.max} />}
 
