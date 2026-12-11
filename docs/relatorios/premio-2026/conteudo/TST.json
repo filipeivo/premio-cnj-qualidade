@@ -1,0 +1,528 @@
+{
+ "tribunal": "TST",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 40,
+   "apurado": "52,61% (ano-base 2025)",
+   "exigido": "≥ 60% (+10) · ≥ 80% (50 pts)",
+   "margem": "7,39 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 40
+   }
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em cargos de chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "144 de 342 (11,18% das servidoras)",
+   "exigido": "≥ 171 de 342 ou ≥ 14,27% das servidoras",
+   "margem": "27 servidoras",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XII",
+   "item": "b",
+   "rotulo": "Servidores(as) capacitados(as) em acessibilidade",
+   "perda": 10,
+   "apurado": "0,3% (8 de 2.397)",
+   "exigido": "≥ 10% (≈ 240)",
+   "margem": "≈ 232 servidores(as)",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "item": null,
+   "rotulo": "Reserva de vagas para mulheres vulneráveis nos contratos",
+   "perda": 20,
+   "apurado": "57,14% (8 de 14 contratos com a cláusula)",
+   "exigido": "100% dos contratos com 25 vagas ou mais",
+   "margem": "6 contratos",
+   "causa": "cap",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "item": null,
+   "rotulo": "Iper – equidade racial",
+   "perda": 10,
+   "apurado": "60,9%",
+   "exigido": "≥ 70% (+5) · ≥ 90% (20 pts)",
+   "margem": "9,1 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 5
+   }
+  },
+  {
+   "req": "2026.PRO.10.II",
+   "item": null,
+   "rotulo": "Tempo médio dos processos pendentes líquidos",
+   "perda": 20,
+   "apurado": "434,7 dias",
+   "exigido": "≤ 300 dias (70 pts)",
+   "margem": "134,7 dias",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m1",
+   "rotulo": "Meta Nacional 1 – julgar mais que os distribuídos",
+   "perda": 20,
+   "apurado": "94,29%",
+   "exigido": "≥ 100%",
+   "margem": "5,71 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 20
+   }
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m2",
+   "rotulo": "Meta Nacional 2 – julgar os processos mais antigos",
+   "perda": 20,
+   "apurado": "76,3%",
+   "exigido": "≥ 100%",
+   "margem": "23,7 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 20
+   }
+  },
+  {
+   "req": "2026.PRO.10.IV",
+   "item": "m5",
+   "rotulo": "Meta Nacional 5 – reduzir a taxa de congestionamento",
+   "perda": 10,
+   "apurado": "93,55%",
+   "exigido": "≥ 100%",
+   "margem": "6,45 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.V",
+   "item": null,
+   "rotulo": "Processos antigos (ajuizados até 2023)",
+   "perda": 70,
+   "apurado": "20,77% dos pendentes",
+   "exigido": "≤ 15% (+35) · ≤ 10% (70 pts)",
+   "margem": "5,77 p.p.",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 70
+   }
+  },
+  {
+   "req": "2026.PRO.10.XI",
+   "item": "b",
+   "rotulo": "Unidades judiciárias com IAD adequado",
+   "perda": 12,
+   "apurado": "50%",
+   "exigido": "> 50% (+4) · > 65% (+7) · > 80% (20 pts)",
+   "margem": "1 unidade",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 4,
+    "Diamante": 8
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.II",
+   "item": "d",
+   "rotulo": "Cadastro da força auxiliar no MPM",
+   "perda": 15,
+   "apurado": "19,08% com inconsistência",
+   "exigido": "≤ 3%",
+   "margem": "16,08 p.p.",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Ouro": 15
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "a",
+   "rotulo": "Classificação no iGov-TIC-JUD",
+   "perda": 10,
+   "apurado": "86,01 (aprimorado)",
+   "exigido": "≥ 90 (excelência)",
+   "margem": "3,99",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "b",
+   "rotulo": "Quadro permanente de TIC",
+   "perda": 30,
+   "apurado": "68,64% (116 de 169)",
+   "exigido": "≥ 70% (≥ 119)",
+   "margem": "3 servidores(as)",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 30
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "f",
+   "rotulo": "Latência de transmissão ao Codex",
+   "perda": 20,
+   "apurado": "24 min 54 s",
+   "exigido": "< 10 min (+5) · < 5 min (35 pts)",
+   "margem": "14 min 55 s",
+   "causa": "dad",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 20
+   }
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "item": "g",
+   "rotulo": "Sucesso do download de binários no Codex",
+   "perda": 15,
+   "apurado": "51,72%",
+   "exigido": "> 60% (+5) · > 80% (20 pts)",
+   "margem": "8,29 p.p.",
+   "causa": "dad",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 5,
+    "Diamante": 10
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS de 2025 foi de 52,61%, na faixa de 50% a 59,99% (10 de 50 pontos), 7,39 p.p. abaixo da faixa seguinte. Em 2025 o índice era de 60,8% e não pontuou; pela régua de 2026, que passou a pontuar a partir de 50%, valeria 20 pontos — a queda de 8,19 p.p. custou uma faixa. A dificuldade é comum ao grupo: nenhum dos dois pares teve a nota máxima (média de 20%).",
+   "acao": "O Prêmio 2027 usa o Balanço da Sustentabilidade de ano-base 2026, já encerrado: a ação possível agora é garantir o envio completo e consistente via PLS-Jud (inconsistência ou falta de envio implica perda integral). Para 2028, metas do Plano de Logística Sustentável dirigidas aos indicadores de maior peso, com alvo de IDS de 60% ou mais."
+  },
+  "2026.GOV.09.X": {
+   "diag": "A paridade na designação de magistradas (item c) foi atendida. A perda está no item e: 144 servidoras e 198 servidores em cargos de chefia ou assessoramento (342 pessoas). A paridade exigia 171 mulheres, e a proporção de servidoras em chefia (11,18% das 1.288 servidoras) ficou abaixo da geral (14,27%). Em 2025 o item também não pontuou (133 servidoras e 204 servidores em chefia). Um dos dois pares teve a nota máxima.",
+   "acao": "Considerar a equidade de gênero nas designações para chefia e assessoramento até a data-base de 30/6/2027: com o total atual de 342 cargos, a paridade exige 171 servidoras (hoje, 144). Acompanhar o indicador mensalmente pelo MPM."
+  },
+  "2026.GOV.09.XII": {
+   "diag": "Ação de capacitação realizada (item a) e capacitação de magistrados(as) atendida (item c). A perda está nos(as) servidores(as): 8 capacitados(as) de 2.397 ativos(as) (0,3%), contra 10% exigidos, com mínimo de 12 horas-aula. Em 2025, pela regra anterior, o indicador de servidores(as) foi de 13,24%. O requisito foi reorganizado: saiu a acessibilidade comunicacional, que custara 10 pontos em 2025, e a capacitação de magistrados(as), zerada em 2025, passou a pontuar. Um dos dois pares teve a nota máxima.",
+   "acao": "Curso de acessibilidade e inclusão de ao menos 12 horas-aula com vagas para ao menos 240 servidores(as), concluído até a data-base de 30/6/2027 e acompanhado pelo MPM. Em 2027 cursos em parceria passam a valer para os(as) servidores(as)."
+  },
+  "2026.GOV.09.XVI": {
+   "diag": "O TST informou 8 contratos vigentes com a cláusula de reserva de vagas, 6 sem ela e 15 com menos de 25 vagas: indicador de 57,14%, contra 100% exigido. A Comissão apontou ainda inconsistências: o contrato PE-003/2026, contado com a cláusula, não a contém; o link do PE-122/2023 levava ao resumo de outro contrato; e o PE-074/2024, com menos de 25 postos, deveria estar entre os contratos menores. Em 2025 o requisito, que avaliava os editais publicados no período, teve nota máxima; em 2026 passou a abranger todos os contratos vigentes. Um dos dois pares pontuou.",
+   "acao": "Aditivar os contratos vigentes sem a cláusula (exigência expressa também para os anteriores à Lei 14.133/2021 e à Res. CNJ 497/2023), reclassificar os contratos com menos de 25 postos e manter lista com um link por contrato, conferindo quantidades e arquivos antes do envio; situação em 30/6/2027."
+  },
+  "2026.GOV.09.XX": {
+   "diag": "Iper de 60,9% (57% em 2025), na faixa de 50% a 69,9% (10 pontos), 9,1 p.p. abaixo da faixa de 70% (15 pontos). Os incisos III, IV, V, VII e VIII do art. 2º pontuaram; a perda vem do VI, enviado em modelo desatualizado de relatório, do IX, que o tribunal declarou não cumprir, e do X, sem capacitação aceita (0% dos(as) magistrados(as) e 2,33% dos(as) servidores(as)) — um dos dois links de comprovação não indicava perspectiva racial. Em 2025 a pontuação era proporcional ao índice (11,3 pontos). Um dos dois pares teve a nota máxima.",
+   "acao": "Enviar o relatório do art. 2º, VI no modelo atualizado, cumprir o art. 2º, IX e ofertar capacitação com perspectiva racial explícita para magistrados(as) e servidores(as), com objetivo e proposta pedagógica (art. 2º, X). Alvo: Iper de 70% ou mais em 2027."
+  },
+  "2026.PRO.10.II": {
+   "diag": "Tempo médio dos pendentes líquidos de 434,7 dias (441,5 em 2025), na faixa de 301 a 500 dias (50 de 70 pontos); os 70 pontos exigem até 300 dias. O peso do requisito subiu de 50 para 70 pontos, com a mesma faixa. Um dos dois pares teve a nota máxima. Em 2027 as faixas dos tribunais superiores ficam mais rígidas (até 250 dias = 70; 251 a 350 = 50; 351 a 450 = 25): no patamar atual, o requisito cairia para 25 pontos.",
+   "acao": "Reduzir o tempo médio para até 350 dias na data-base de 30/6/2027 — cerca de 85 dias a menos —, para manter os 50 pontos, com esforço concentrado nos processos mais antigos das unidades de maior tempo médio; os 250 dias da faixa máxima são horizonte de 2028."
+  },
+  "2026.PRO.10.IV": {
+   "diag": "Das quatro Metas Nacionais de 2025 avaliadas para o TST, só a Meta 9 foi cumprida. A Meta 1 ficou em 94,29%, a Meta 5 em 93,55% e a Meta 2 em 76,3% — cada meta é tudo ou nada. No Prêmio 2025 o TST também não cumprira as Metas 1 (98,32%) e 2 (92,43%), e a Meta 5 (96,15%) rendera 5 pontos. Nenhum dos pares teve a nota máxima (média de 71%).",
+   "acao": "O Prêmio 2027 usa as Metas Nacionais de 2026, aferidas até 31/12/2026 (Meta 1: distribuídos e julgados de 20/12/2025 a 19/12/2026): acompanhamento diário das Metas 1, 2 e 5 até o fechamento do ano. Para 2028, plano de julgamento dos processos da Meta 2 desde o início de 2027."
+  },
+  "2026.PRO.10.V": {
+   "diag": "Os processos ajuizados até 2023 eram 20,77% dos pendentes líquidos não julgados em 31/7/2026, acima do limite de 15% para pontuar (35 pontos até 15%; 70 até 10%). Em 2025, com corte em 2022, foram 20,38%, também sem pontos; o requisito passou de 50 para 70 pontos. Os dois pares obtiveram a nota máxima. Em 2027 contam os ajuizados até 2025, com as mesmas faixas.",
+   "acao": "Lista nominal, por unidade judiciária, dos processos mais antigos ainda sem julgamento, com meta de julgamento até a data-base de 30/6/2027 e medição mensal pelo novo marco (ajuizados até 2025); alvo de 15% ou menos para os primeiros 35 pontos."
+  },
+  "2026.PRO.10.XI": {
+   "diag": "Exatamente metade das unidades judiciárias do TST (50%) atingiu o IAD exigido — 100% ou mais, ou 90% com taxa de congestionamento líquida abaixo de 25% —, na faixa de 40,01% a 50% (8 de 20 pontos). Uma unidade a mais levaria o resultado à faixa seguinte (12 pontos). Em 2025 foram 54,55% (12 pontos). A dificuldade é comum: os pares tiveram média de 20%, sem nota máxima.",
+   "acao": "Painel mensal do IAD por unidade judiciária, com atenção às unidades próximas de 100% (ou de 90% com congestionamento abaixo de 25%), no período de 1º/7/2026 a 30/6/2027. Em 2027 o IAD passa a contar também os processos com os movimentos 15730 e 14702."
+  },
+  "2026.DAT.12.II": {
+   "diag": "Magistrados(as) (0%) e servidores(as) (0,67%) dentro do limite de 1%. As serventias (1,47%) foram corrigidas em recurso deferido: o alerta vinha da unidade “Secretaria de Pesquisa Judiciária e Ciência de Dados”, criada no SCA em 31/8/2026, e, desconsiderada, o índice caiu a 0%; a Comissão registrou que a unidade, administrativa, não deveria constar como unidade no SCA. A perda está na força auxiliar, item novo de 2026: 19,08% de registros inconsistentes ou sem informação, contra o limite de 3%. Os dois pares tiveram a nota máxima.",
+   "acao": "Saneamento do cadastro da força auxiliar no MPM, com responsável e conferência mensal do relatório de inconsistências até 31/7/2027; retirar do SCA e do sistema corporativo o cadastro da unidade administrativa apontada no recurso."
+  },
+  "2026.DAT.12.V": {
+   "diag": "iGov-TIC-JUD de 86,01 (82,28 em 2025), na faixa “aprimorado” (20 de 30 pontos), 3,99 abaixo da excelência. O quadro permanente de TIC tem 116 servidores(as) efetivos(as) para um referencial mínimo de 169 (68,64%), contra 70% exigidos: faltaram 3 servidores(as). Em 2025, com 115 para 149 (77,18%), o item pontuou pela régua anterior, de 60%; o referencial cresceu com o total de advogados(as) informado (de 117.267 para 197.127). Os dois pares obtiveram 60/60.",
+   "acao": "Prover ou relotar ao menos 3 servidores(as) efetivos(as) da especialidade TIC nas áreas de TIC antes da apuração de 15/9/2027, com folga para o crescimento do referencial, e conferir os totais de usuários informados (perguntas 13 e 14). A faixa de excelência (90 ou mais) acrescenta 10 pontos."
+  },
+  "2026.DAT.12.VII": {
+   "diag": "Correlação de órgãos, classes e assuntos com nota máxima. As aderências de casos novos (97,06%) e baixados (96,61%) passaram de 15 para 25 pontos cada após recurso deferido: as regras do Codex não contemplam processos com múltiplas distribuições ou baixas. A perda está na latência média de envio, de 24 min 54 s (15 de 35 pontos; 35 só abaixo de 5 minutos), e no download de binários, item novo, com 51,72% de sucesso (5 de 20). O recurso sobre o download foi indeferido: a Comissão constatou demora da fonte do TST na disponibilização dos arquivos. Em 2025 o requisito teve 70/115, com a aderência de baixados em 32,46%.",
+   "acao": "Diagnosticar com a área de tecnologia a latência de envio e a capacidade da fonte de dados para o download de binários, com alvo de latência abaixo de 5 minutos e sucesso acima de 80% no período de 1º/1 a 30/6/2027; conciliar mensalmente Codex × DataJud para preservar as aderências."
+  }
+ },
+ "req_max": {
+  "2026.TRA.11.I": "Nota máxima no Ranking da Transparência em 2025 e em 2026, que nenhum dos dois pares alcançou (média de 40%).",
+  "2026.DAT.12.III": "Nota máxima no saneamento do DataJud por unidade, alcançada por 1 dos 2 pares (média de 83%)."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Garantir o envio integral ao PLS-Jud (ano-base 2026) e metas do PLS para IDS ≥ 60% em 2028.",
+  "2026.GOV.09.X|e": "Equidade nas designações para chefia: 171 servidoras nos 342 cargos (hoje, 144).",
+  "2026.GOV.09.XII|b": "Curso de 12 h-aula em acessibilidade para ao menos 240 servidores(as) até 30/6/2027.",
+  "2026.GOV.09.XVI": "Aditivar os 6 contratos sem a cláusula; lista com um link por contrato contabilizado.",
+  "2026.GOV.09.XX": "Relatório no modelo atualizado, art. 2º, IX cumprido e capacitação com perspectiva racial.",
+  "2026.PRO.10.II": "Chegar a 350 dias em 30/6/2027 para manter 50 pts na régua de 2027 (70 pts: ≤ 250 dias).",
+  "2026.PRO.10.IV|m1": "Meta 1 de 2026: acompanhamento diário até 19/12/2026 (94,29% no Prêmio 2026).",
+  "2026.PRO.10.IV|m2": "Meta 2 de 2026: esforço concentrado nos processos mais antigos até 31/12/2026.",
+  "2026.PRO.10.IV|m5": "Meta 5 de 2026: acompanhamento da taxa de congestionamento até 31/12/2026.",
+  "2026.PRO.10.V": "Lista nominal dos processos antigos por unidade, com alvo de 15% ou menos em 30/6/2027.",
+  "2026.PRO.10.XI|b": "Painel mensal do IAD por unidade; uma unidade a mais acima de 50% vale 4 pontos.",
+  "2026.DAT.12.II|d": "Saneamento do cadastro da força auxiliar no MPM (≤ 3%) até 31/7/2027.",
+  "2026.DAT.12.V|a": "Plano de ação do iGov-TIC-JUD para a faixa de excelência (≥ 90).",
+  "2026.DAT.12.V|b": "Prover ou relotar ao menos 3 servidores(as) efetivos(as) de TIC até 15/9/2027.",
+  "2026.DAT.12.VII|f": "Reduzir a latência de envio ao Codex para menos de 5 minutos (hoje, 24 min 54 s).",
+  "2026.DAT.12.VII|g": "Ampliar a capacidade da fonte de download de binários (alvo acima de 80%)."
+ },
+ "delta_causa": {
+  "2026.GOV.09.III": [
+   [
+    "regra",
+    -20
+   ],
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.GOV.09.XII": [
+   [
+    "regra",
+    -10
+   ],
+   [
+    "regra",
+    10
+   ],
+   [
+    "melhora",
+    -5
+   ]
+  ],
+  "2026.GOV.09.XVI": [
+   [
+    "regra",
+    20
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "regra",
+    1.3
+   ]
+  ],
+  "2026.PRO.10.II": [
+   [
+    "regra",
+    5
+   ]
+  ],
+  "2026.PRO.10.IV": [
+   [
+    "piora",
+    5
+   ]
+  ],
+  "2026.PRO.10.V": [
+   [
+    "regra",
+    20
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "piora",
+    4
+   ]
+  ],
+  "2026.DAT.12.II": [
+   [
+    "novo",
+    15
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "regra",
+    30
+   ]
+  ],
+  "2026.DAT.12.VII": [
+   [
+    "melhora",
+    -25
+   ],
+   [
+    "novo",
+    15
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.DAT.12.V",
+   "mudou": "Quadro permanente de TIC: mínimo passou de 60% para 70% do referencial da ENTIC-JUD",
+   "antes": "77,18% (115 de 149) → 30 pts",
+   "depois": "68,64% (116 de 169) → 0 pts",
+   "efeito": -30
+  },
+  {
+   "req": "2026.GOV.09.XVI",
+   "mudou": "Reserva de vagas para mulheres vulneráveis: a base passou dos editais publicados no período para todos os contratos vigentes, inclusive os anteriores à Res. CNJ 497/2023",
+   "antes": "20/20",
+   "depois": "57,14% (8 de 14) → 0 pts",
+   "efeito": -20
+  },
+  {
+   "req": "2026.PRO.10.V",
+   "mudou": "Processos antigos: requisito passou de 50 para 70 pts; só pontua até 15% dos pendentes (antes, até 20%)",
+   "antes": "20,38% → 0/50",
+   "depois": "20,77% → 0/70",
+   "efeito": -20
+  },
+  {
+   "req": "2026.DAT.12.II",
+   "mudou": "MPM: item novo de cadastro da força auxiliar (até 3% de inconsistência)",
+   "antes": "—",
+   "depois": "19,08% → 0 pts",
+   "efeito": -15
+  },
+  {
+   "req": "2026.DAT.12.VII",
+   "mudou": "Codex: item novo de taxa de sucesso do download de binários (20 pts)",
+   "antes": "—",
+   "depois": "51,72% → 5 pts",
+   "efeito": -15
+  },
+  {
+   "req": "2026.GOV.09.XII",
+   "mudou": "Acessibilidade: capacitação de servidores(as) passou a exigir 12 horas-aula e a valer 10 pts (antes, 5)",
+   "antes": "13,24% → 5 pts",
+   "depois": "0,3% → 0 pts",
+   "efeito": -10
+  },
+  {
+   "req": "2026.PRO.10.II",
+   "mudou": "Tempo médio: requisito passou de 50 para 70 pts; a faixa de 301 a 500 dias passou a valer 50",
+   "antes": "441,5 dias → 35/50",
+   "depois": "434,7 dias → 50/70",
+   "efeito": -5
+  },
+  {
+   "req": "2026.GOV.09.XX",
+   "mudou": "Iper: pontuação por faixas (50% a 69,9% = 10 pts; 70% a 89,9% = 15 pts)",
+   "antes": "57% → 11,3 pts",
+   "depois": "60,9% → 10 pts",
+   "efeito": -1.3
+  }
+ ],
+ "mudancas_nota": "Três perdas de 2026 não decorrem de regra nova: a queda do IDS de 60,8% para 52,61% custou uma faixa (10 pontos), a Meta 5 caiu de 96,15% para 93,55% (5 pontos) e o IAD adequado, de 54,55% para 50% das unidades (4 pontos).",
+ "trajetoria": "O TST recebeu selo em todas as edições desde 2020: Diamante em 2020 (73,05%, 1º de 4 tribunais superiores), 2021 (77,27%, 3º de 3) e 2023 (85,47%, 1º de 3, a maior pontuação da série), Ouro em 2022 (69,68%, 1º de 3) e Prata desde 2024 — 72,68% (3º de 4), 74,31% e 70,75% (3º de 3). Depois do pico de 2023, a pontuação ficou entre 70% e 75%, e o TST passou ao último lugar do grupo em todas as edições desde 2024. Em 2026 recuou 3,56 p.p., e a média dos dois pares (83,4%) ficou 12,7 p.p. acima.",
+ "mensagens": [
+  [
+   "O Ouro ficou a 49 pontos; o Diamante, a 106.",
+   "Com 803 de 1.135 pontos (70,75%), o TST manteve a Prata e ficou em 3º entre os 3 tribunais superiores. O Ouro exigia mais de 75% (852 pontos) ou superar o STJ (79,49%); o Diamante, mais de 80% (909 pontos) ou superar o STM (87,34%)."
+  ],
+  [
+   "A Produtividade concentra quase metade dos pontos perdidos.",
+   "Foram 152 dos 332 pontos (30,9% do eixo, contra 78,9% de média dos pares): processos antigos (70, com os dois pares na nota máxima), Metas Nacionais (50), tempo médio (20) e IAD (12)."
+  ],
+  [
+   "Três ações de governabilidade alta valem 50 pontos — o bastante para o Ouro, sem folga.",
+   "Aditivar os 6 contratos sem a cláusula de reserva de vagas (20), reduzir a latência de envio ao Codex, hoje de 24 min 54 s (20), e capacitar servidores(as) em acessibilidade com 12 horas-aula (10)."
+  ],
+  [
+   "Dois quase acertos valiam 34 pontos.",
+   "O quadro permanente de TIC ficou 3 servidores(as) efetivos(as) abaixo de 70% do referencial (68,64%; 30 pontos), e o IAD adequado em exatamente 50% das unidades ficou a uma unidade da faixa seguinte (+4)."
+  ],
+  [
+   "A alta das perdas sobre 2025 veio de regras e itens novos.",
+   "Os pontos não obtidos passaram de 306,70 para 332. O novo mínimo do quadro de TIC (30), a reserva de vagas em todos os contratos vigentes (20), o maior peso dos processos antigos (20) e dois itens novos, no MPM e no Codex (15 cada), pesaram mais que a extinção do requisito de taxa de congestionamento (50 pontos perdidos em 2025) e a melhora da aderência de baixados ao Codex (25)."
+  ],
+  [
+   "As regras de 2027 põem em risco 25 pontos do tempo médio.",
+   "Nas faixas de 2027 dos tribunais superiores, 50 pontos exigem até 350 dias e 25 pontos, até 450: com os 434,7 dias de 2026, o requisito cairia de 50 para 25 pontos. Nos processos antigos, passam a contar os ajuizados até 2025."
+  ]
+ ],
+ "conclusao": [
+  "O TST manteve o selo Prata em 2026, com 803 de 1.135 pontos (70,75%), e ficou em 3º entre os 3 tribunais superiores, como em 2025. O Ouro exigia mais de 75% (852 pontos) — 49 a mais — ou a 2ª colocação, que pedia superar o STJ (79,49%); o Diamante, mais de 80% (909 pontos) ou superar o STM (87,34%).",
+  "Na comparação com 2025 (74,31%, Prata), os pontos não obtidos subiram de 306,70 para 332, com o máximo do Prêmio passando de 1.194 para 1.135. Pesaram contra o tribunal o novo mínimo do quadro permanente de TIC (−30, com o referencial também maior: 169 em vez de 149), a extensão da reserva de vagas para mulheres a todos os contratos vigentes (−20), o maior peso dos processos antigos (−20) e do tempo médio (−5) e dois itens novos — força auxiliar no MPM e download de binários no Codex (−15 cada). Em sentido contrário, o requisito de taxa de congestionamento líquida, zerado em 2025 (50 pontos), foi extinto; a aderência de casos baixados ao Codex passou de 32,46% para 96,61% (+25, após recurso); e a nova régua do IDS devolveu 10 pontos, apesar da queda do índice de 60,8% para 52,61%.",
+  "Frente aos pares — STM (87,34%, Diamante) e STJ (79,49%, Ouro) —, a distância está sobretudo em Produtividade: 30,9% do eixo, contra 78,9% de média dos pares. Nos processos antigos, os dois pares obtiveram a nota máxima e o TST, zero. O TST também ficou abaixo da média em Dados e Tecnologia (81,3% contra 96,4%; os pares tiveram nota máxima no MPM e no iGov-TIC-JUD) e em Governança (69,5% contra 78,0%). Em Transparência teve 100%, contra 57,1% dos pares, com nota máxima no Ranking da Transparência, que nenhum par alcançou. IDS e IAD são dificuldades comuns: no IAD, o TST (40% do requisito) ficou acima da média dos pares (20%).",
+  "Dos 332 pontos não obtidos, 50 dependem de ações de governabilidade alta — aditivar os contratos sem a cláusula de reserva de vagas, reduzir a latência de envio ao Codex e capacitar servidores(as) em acessibilidade — e bastariam, na base de 2026, para o Ouro (853 pontos, 75,15%), sem folga. Outros 79 vêm de quase acertos e de correções conhecidas — 3 servidores(as) efetivos(as) de TIC, a Meta 1, o cadastro da força auxiliar no MPM, uma unidade a mais com IAD adequado e as faixas seguintes do Iper e do download de binários — e levariam o TST a 932 pontos (82,1%), acima do limiar do Diamante. Os 203 restantes são estruturais: processos antigos (70), IDS (40), Metas 2 e 5 (30), tempo médio (20), equidade de gênero nas chefias (10) e faixas superiores de iGov-TIC-JUD, IAD, Iper e download (33). Ao mesmo tempo, as faixas de 2027 do tempo médio põem em risco 25 dos 50 pontos obtidos em 2026: se o tempo médio não chegar a 350 dias, Prata e Ouro integrais dariam 907 pontos (79,9%), abaixo do limiar do Diamante.",
+  "Converter esses pontos — e proteger os que estão em risco — depende de acompanhamento contínuo ao longo do ciclo, e não apenas no fim, quando a ficha do CNJ já não admite correção. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito e medições quinzenais dos indicadores e das margens (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Três itens de governabilidade alta, que não dependem de desempenho jurisdicional: aditivar os 6 contratos vigentes sem a cláusula de reserva de vagas e corrigir a lista e os links (20 pontos), reduzir a latência de envio ao Codex para menos de 5 minutos (20) e capacitar servidores(as) em acessibilidade com 12 horas-aula (10). São 50 pontos — na base de 2026, o bastante para o Ouro (75,15%), sem folga.",
+  "Ouro": "Quase acertos e correções conhecidas: 3 servidores(as) efetivos(as) de TIC a mais nas áreas de TIC (30 pontos), o cadastro da força auxiliar no MPM (15), a Meta 1 (20), uma unidade a mais com IAD adequado (4) e as faixas seguintes do Iper e do download de binários no Codex (5 cada). São 79 pontos; com o Prata, levariam o TST a 82,1% na base de 2026, acima do limiar do Diamante.",
+  "Diamante": "Ganhos estruturais e de desempenho: processos antigos abaixo de 15% e de 10% dos pendentes (70 pontos), IDS (40), Metas 2 e 5 (30), tempo médio até 300 dias (20), equidade de gênero nas chefias (10), faixa de excelência do iGov-TIC-JUD (10) e as faixas superiores do IAD, do Iper e do download (23). Este pacote dá a folga do Diamante e compensa as faixas mais rígidas de 2027 no tempo médio — horizonte de 2027–2028, com início imediato."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Acompanhamento diário das Metas 1 (até 19/12/2026), 2 e 5 de 2026, que serão usadas no Prêmio 2027 [PRO.10.IV]; cada meta é tudo ou nada.",
+    "Conferir o envio completo e consistente do Balanço da Sustentabilidade (ano-base 2026) pelo PLS-Jud [GOV.09.III].",
+    "Simular o tempo médio e os processos antigos pelas regras de 2027 — até 350 dias para 50 pontos; ajuizados até 2025 [PRO.10.II, PRO.10.V].",
+    "Primeiro report à Administração, com a distância para o Ouro e o Diamante e os 25 pontos em risco no tempo médio."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Aditivar os contratos vigentes sem a cláusula de reserva de vagas e publicar a lista com um link por contrato [GOV.09.XVI].",
+    "Reduzir a latência de envio ao Codex para menos de 5 minutos e ampliar a capacidade da fonte de download de binários, já no período de apuração iniciado em 1º/1/2027 [DAT.12.VII].",
+    "Sanear o cadastro da força auxiliar no MPM e retirar do SCA a unidade administrativa apontada no recurso [DAT.12.II].",
+    "Programar o curso de acessibilidade de 12 horas-aula para servidores(as) e as capacitações em equidade racial, com o modelo atualizado de relatório [GOV.09.XII, GOV.09.XX].",
+    "Iniciar o provimento ou a relotação de ao menos 3 servidores(as) efetivos(as) de TIC nas áreas de TIC [DAT.12.V]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Reduzir o tempo médio dos pendentes líquidos para até 350 dias [PRO.10.II] e julgar os processos mais antigos, rumo a 15% ou menos dos pendentes [PRO.10.V].",
+    "Levar mais de 50% das unidades judiciárias ao IAD adequado [PRO.10.XI].",
+    "Considerar a paridade de gênero nas designações para chefia e assessoramento [GOV.09.X].",
+    "Concluir as capacitações de acessibilidade e de equidade racial do período e cumprir o art. 2º, IX do Iper [GOV.09.XII, GOV.09.XX]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Quadro permanente de TIC em 70% ou mais do referencial na apuração do iGov-TIC-JUD, com folga, e plano para a faixa de excelência [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável para elevar o IDS a 60% ou mais no ano-base 2027 [GOV.09.III].",
+    "Plano plurianual para reduzir o acervo antigo a 10% dos pendentes e o tempo médio a 250 dias, e cumprir as Metas 1, 2 e 5 de 2027 [PRO.10.V, PRO.10.II, PRO.10.IV]."
+   ]
+  ]
+ ]
+}
