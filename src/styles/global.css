@@ -15,8 +15,8 @@
   /* contornos em roxo translúcido (cor da marca) para os cartões e linhas aparecerem sobre o fundo claro */
   --border: rgba(91, 82, 240, 0.22);
   --border-2: rgba(91, 82, 240, 0.34);
-  /* menu lateral: branco com véu roxo, para se destacar do conteúdo */
-  --sidebar-bg: linear-gradient(rgba(91, 82, 240, 0.075), rgba(91, 82, 240, 0.075)), #ffffff;
+  /* menu lateral: mesma tonalidade das barras informativas (.alert.info = --accent-soft sobre --bg) */
+  --sidebar-bg: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--bg);
   --nav-hover: rgba(91, 82, 240, 0.1);
   --nav-ativo: #ffffff;
   --text: #0a0a0a;
