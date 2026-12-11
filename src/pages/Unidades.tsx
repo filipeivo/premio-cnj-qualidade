@@ -1,3 +1,4 @@
+import { AjudaPagina, BotaoAjuda } from '../components/Ajuda';
 import { useState } from 'preact/hooks';
 import { useApp, useAsync } from '../lib/app';
 import { sb, msgErro, enviarConvite } from '../lib/supabase';
@@ -42,13 +43,13 @@ export default function Unidades() {
     <>
       <div class="page-head com-arte">
         <ArteCabecalho nome="unidades" />
-        <div><h1>Unidades responsáveis</h1><p>{tribunal.sigla} · cada unidade pode ter 1 Ponto Focal com acesso aos critérios sob sua responsabilidade</p></div>
+        <div><h1>Unidades responsáveis</h1><p>{tribunal.sigla} · cada unidade pode ter 1 Ponto Focal com acesso aos critérios sob sua responsabilidade</p><AjudaPagina id="pagina.unidades" /></div>
         <button class="btn primary" onClick={() => setEdit({})}><Icon n="mais" />Nova unidade</button>
       </div>
       <div class="card flush">
         {unidades.length ? (
           <div class="table-wrap"><table class="t">
-            <thead><tr><th>Sigla</th><th>Nome</th><th>Responsável</th><th>Ponto Focal</th><th /></tr></thead>
+            <thead><tr><th>Sigla</th><th>Nome</th><th>Responsável<BotaoAjuda id="unidades.responsavel" /></th><th>Ponto Focal<BotaoAjuda id="unidades.pontoFocal" /></th><th /></tr></thead>
             <tbody>
               {unidades.map((u) => {
                 const usu = perfis.find((p) => p.unidade_id === u.id && p.papel === 'usuario' && p.status === 'ativo');
@@ -134,12 +135,12 @@ function FormUnidade({ tribunalId, u, onClose, onSaved }: {
       <form onSubmit={salvar} class="stack">
         {erro && <div class="alert error">{erro}</div>}
         <div class="grid g3">
-          <Field label="Sigla"><input class="input" required value={f.sigla} onInput={set('sigla')} placeholder="DGE" /></Field>
+          <Field label="Sigla" ajuda="unidades.sigla"><input class="input" required value={f.sigla} onInput={set('sigla')} placeholder="DGE" /></Field>
           <div class="span2"><Field label="Nome"><input class="input" required value={f.nome} onInput={set('nome')} placeholder="Diretoria de Gestão Estratégica" /></Field></div>
         </div>
         {!u.id && (
           <div class="grid g3">
-            <Field label="Responsável"><input class="input" value={r.nome} onInput={setResp('nome')} /></Field>
+            <Field label="Responsável" ajuda="unidades.responsavel"><input class="input" value={r.nome} onInput={setResp('nome')} /></Field>
             <Field label="E-mail do responsável"><input class="input" type="email" value={r.email} onInput={setResp('email')} /></Field>
             <Field label="Responde desde"><input class="input" type="date" value={r.inicio} onInput={setResp('inicio')} /></Field>
           </div>
@@ -208,7 +209,7 @@ function HistoricoResponsaveis({ unidadeId, sigla, inicial, onChanged }: {
   return (
     <section class="stack resp-hist" aria-label="Responsáveis pela unidade">
       <div class="row between">
-        <div><h3>Responsáveis pela unidade</h3><p class="small muted">Um período por pessoa. Ao trocar o responsável, o atual é encerrado na véspera do início do novo.</p></div>
+        <div><h3>Responsáveis pela unidade<BotaoAjuda id="unidades.responsavel" /></h3><p class="small muted">Um período por pessoa. Ao trocar o responsável, o atual é encerrado na véspera do início do novo.</p></div>
         {!novo && <button type="button" class="btn sm primary" disabled={ocupado} onClick={() => { setErro(''); setEditId(null); setNovo({ nome: '', email: '', inicio: hoje }); }}>
           <Icon n="mais" />{lista.length ? 'Trocar responsável' : 'Adicionar responsável'}</button>}
       </div>
@@ -285,7 +286,7 @@ export function FormConvite({ tribunalId, unidade, onClose, onSaved }: { tribuna
       <form onSubmit={salvar} class="stack">
         {erro && <div class="alert error">{erro}</div>}
         <p class="muted">O servidor recebe neste e-mail o link <b>Aceitar convite</b>: ao abri-lo, informa o nome e escolhe a senha, e o acesso é ativado e vinculado à unidade <b>{unidade.nome}</b>. Só quem tem acesso a esta caixa de e-mail consegue entrar.</p>
-        <Field label="E-mail institucional do servidor"><input class="input" type="email" required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></Field>
+        <Field label="E-mail institucional do servidor" ajuda="unidades.convite"><input class="input" type="email" required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></Field>
       </form>
     </Modal>
   );

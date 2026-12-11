@@ -1,3 +1,4 @@
+import { AjudaPagina, BotaoAjuda } from '../components/Ajuda';
 import { useEffect, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useApp } from '../lib/app';
@@ -73,7 +74,7 @@ export default function Dashboard() {
 
       <div class="grid g4">
         <div class="card kpi">
-          <span class="label">{res.final ? 'Pontuação final (oficial)' : 'Pontuação atual'}</span>
+          <span class="label">{res.final ? 'Pontuação final (oficial)' : 'Pontuação atual'}<BotaoAjuda id="painel.pontuacao" /></span>
           <span class="value">{num(total.atual)}</span>
           <span class="sub">{pct(pA)} de {num(total.max)} pontos {res.final ? 'considerados pelo CNJ' : 'possíveis'}</span>
           {res.ajustesOficiais.map((a) => (
@@ -88,19 +89,19 @@ export default function Dashboard() {
           </div>
         ) : (
           <div class="card kpi">
-            <span class="label">Expectativa de pontuação final</span>
+            <span class="label">Expectativa de pontuação final<BotaoAjuda id="painel.expectativa" /></span>
             <span class="value">{num(total.expectativa)}</span>
             <span class="sub">{pct(pE)} · meta somada {num(total.meta)}</span>
           </div>
         )}
         {soUnidade ? (
           <div class="card kpi">
-            <span class="label">Critérios da unidade</span>
+            <span class="label">Critérios da unidade<BotaoAjuda id="painel.criteriosUnidade" /></span>
             <span class="value">{res.criterios.length}</span>
             <span class="sub">{res.situacoes.concluido} concluído(s) · {res.situacoes.em_risco} em risco</span>
           </div>
         ) : <div class="card kpi">
-          <span class="label">{res.final ? (res.concedido ? 'Selo concedido' : 'Selo pelo limiar (sem apuração)') : 'Selo hoje → projetado'}</span>
+          <span class="label">{res.final ? (res.concedido ? 'Selo concedido' : 'Selo pelo limiar (sem apuração)') : 'Selo hoje → projetado'}<BotaoAjuda id="painel.selo" /></span>
           <span style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 }}>
             <SeloChip selo={res.seloAtual} />
             {res.final && res.concedido ? (
@@ -123,7 +124,7 @@ export default function Dashboard() {
           </div>
         ) : (
           <div class="card kpi">
-            <span class="label">Critérios com medição</span>
+            <span class="label">Critérios com medição<BotaoAjuda id="painel.comMedicao" /></span>
             <span class="value">{comMedicao}<span class="faint" style={{ fontSize: 18 }}> / {res.criterios.length}</span></span>
             <span class="sub">{res.situacoes.em_risco} em risco · {res.situacoes.concluido} concluídos</span>
           </div>
@@ -132,7 +133,7 @@ export default function Dashboard() {
 
       <div class={soUnidade ? 'grid' : 'grid g3'}>
         {!soUnidade && <div class="card">
-          <div class="card-head"><div><h3>Medidor de selo</h3><p>Atual e projeção frente às faixas de selo do certame</p></div></div>
+          <div class="card-head"><div><h3>Medidor de selo<BotaoAjuda id="painel.medidor" /></h3><p>Atual e projeção frente às faixas de selo do certame</p></div></div>
           <MedidorSelo atual={total.atual} expectativa={total.expectativa} max={total.max} selos={res.selos} />
         </div>}
         {res.final ? (
@@ -151,7 +152,7 @@ export default function Dashboard() {
           </div>
         ) : (
           <div class={soUnidade ? 'card' : 'card span2'}>
-            <div class="card-head"><div><h3>Trajetória mensal</h3><p>Pontuação acumulada por competência e perspectiva até o fim do certame</p></div></div>
+            <div class="card-head"><div><h3>Trajetória mensal<BotaoAjuda id="painel.trajetoria" /></h3><p>Pontuação acumulada por competência e perspectiva até o fim do certame</p></div></div>
             <Trajetoria serie={res.serie} mesesCertame={mesesCertame} max={total.max} selos={soUnidade ? [] : res.selos} />
           </div>
         )}
@@ -160,23 +161,23 @@ export default function Dashboard() {
       <div class="grid g2 topo">
         <div class="stack" style={{ gap: 16 }}>
           <div class="card">
-            <div class="card-head"><div><h3>Desempenho por eixo</h3><p>Pontos obtidos, expectativa e meta sobre o máximo de cada eixo</p></div></div>
+            <div class="card-head"><div><h3>Desempenho por eixo<BotaoAjuda id="painel.eixos" /></h3><p>Pontos obtidos, expectativa e meta sobre o máximo de cada eixo</p></div></div>
             <EixosBullet eixos={res.eixos} />
           </div>
           <div class="card">
-            <div class="card-head"><div><h3>Situação dos planos de ação</h3><p>Distribuição dos critérios por situação</p></div></div>
+            <div class="card-head"><div><h3>Situação dos planos de ação<BotaoAjuda id="painel.situacoes" /></h3><p>Distribuição dos critérios por situação</p></div></div>
             <BarraSituacao situacoes={res.situacoes} />
           </div>
           {!soUnidade && (isGestor || isAdmin) && <RelatorioCard certameId={certame.id} ano={certame.ano} tribunalId={tribunal.id} sigla={tribunal.sigla} />}
         </div>
         <div class="card" style={{ alignSelf: 'stretch', display: 'flex', flexDirection: 'column' }}>
-          <div class="card-head"><div><h3>Mapa radial dos critérios</h3><p>Clique em uma fatia para abrir o critério</p></div></div>
+          <div class="card-head"><div><h3>Mapa radial dos critérios<BotaoAjuda id="painel.radial" /></h3><p>Clique em uma fatia para abrir o critério</p></div></div>
           <RadialCriterios eixos={res.eixos} onSelect={abrir} tamanhoMax={460} />
         </div>
       </div>
 
       <div class="card flush">
-        <div class="card-head"><div><h3>{res.final ? 'Maiores perdas de pontos' : 'Pontos de atenção'}</h3><p>{res.final ? 'Itens com nota própria na ficha oficial e mais pontos não obtidos' : 'Em risco ou com expectativa abaixo da meta'}</p></div></div>
+        <div class="card-head"><div><h3>{res.final ? 'Maiores perdas de pontos' : 'Pontos de atenção'}<BotaoAjuda id="painel.atencao" /></h3><p>{res.final ? 'Itens com nota própria na ficha oficial e mais pontos não obtidos' : 'Em risco ou com expectativa abaixo da meta'}</p></div></div>
         {atencao.length ? (
           <div class="table-wrap"><table class="t">
             <tbody>
@@ -194,21 +195,21 @@ export default function Dashboard() {
 
       {!res.final && (
         <div class="card">
-          <div class="card-head"><div><h3>Evolução mensal por critério</h3><p>Percentual da pontuação máxima registrado em cada competência</p></div></div>
+          <div class="card-head"><div><h3>Evolução mensal por critério<BotaoAjuda id="painel.mapaCalor" /></h3><p>Percentual da pontuação máxima registrado em cada competência</p></div></div>
           <MapaCalor eixos={res.eixos} meses={mesesCertame} onSelect={abrir} />
         </div>
       )}
 
       {meus.length > 0 && (
         <div class="card flush">
-          <div class="card-head"><div><h3>Critérios sob responsabilidade da sua unidade</h3></div></div>
+          <div class="card-head"><div><h3>Critérios sob responsabilidade da sua unidade<BotaoAjuda id="painel.minhaUnidade" /></h3></div></div>
           <TabelaResumo itens={meus} abrir={abrir} />
         </div>
       )}
 
       {isGestor && res.subpremios.some((s) => s.criterios.length) && (
         <div class="card">
-          <div class="card-head"><div><h3>Sub-prêmios</h3><p>Prêmios que compõem critérios do Prêmio CNJ de Qualidade</p></div></div>
+          <div class="card-head"><div><h3>Sub-prêmios<BotaoAjuda id="painel.subpremios" /></h3><p>Prêmios que compõem critérios do Prêmio CNJ de Qualidade</p></div></div>
           <div class="grid g3">
             {res.subpremios.filter((s) => s.criterios.length).map((s, i) => (
               <div key={s.id} class="stack" style={{ gap: 6 }}>
@@ -256,7 +257,7 @@ function RelatorioCard({ certameId, ano, tribunalId, sigla }: { certameId: strin
 
   return (
     <div class="card">
-      <div class="card-head"><div><h3>Relatório do Prêmio</h3><p>Resultado, comparação com o ano anterior e com os pares, análise por requisito e recomendações para os selos</p></div></div>
+      <div class="card-head"><div><h3>Relatório do Prêmio<BotaoAjuda id="painel.relatorio" /></h3><p>Resultado, comparação com o ano anterior e com os pares, análise por requisito e recomendações para os selos</p></div></div>
       <div class="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <span class="small muted">
           {rel === undefined ? 'Verificando…' : rel
@@ -278,6 +279,7 @@ function Cabecalho({ tribunal, unidade, nome, certame, periodo, extra, admin }: 
         {admin && <p class="small" style={{ marginTop: 0 }}><a href="/">Painel do Administrador</a> › Visão dos Tribunais</p>}
         <h1>{admin ? 'Visão dos Tribunais' : 'Painel'} · {tribunal}{unidade ? ` · ${unidade}` : ''}</h1>
         <p>{nome} — {certame} ({periodo}){extra ? ` · ${extra}` : ''}</p>
+        <AjudaPagina id="pagina.painel" />
       </div>
       <div class="row no-print">
         <a class="btn" href="/criterios">Critérios</a>

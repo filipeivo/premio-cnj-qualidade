@@ -1,3 +1,4 @@
+import { AjudaPagina, BotaoAjuda } from '../components/Ajuda';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { useRoute } from 'preact-iso';
 import { useApp, useAsync } from '../lib/app';
@@ -202,6 +203,7 @@ export default function MedicaoCiclo() {
           </div>
           <h1>Medição de {dataBR(ref)}</h1>
           <p>Prazo: {dataBR(ciclo.abre_em)} a {dataBR(fimPrazo(ciclo, reabMinha))} · {textoPrazo(ciclo, hoje, reabMinha)}</p>
+          <AjudaPagina id="pagina.periodo" />
         </div>
         {filtroUni && (
           <div class="validacao-box">
@@ -221,7 +223,7 @@ export default function MedicaoCiclo() {
       {isGestor && !soUnidade && (
         <section class="card flush">
           <div class="card-head" style={{ padding: '14px 16px 0' }}>
-            <div class="card-titulo"><h3>Unidades</h3><p>{porUnidade.filter((u) => u.envio).length} de {porUnidade.length} enviaram · clique numa unidade para ver os critérios dela</p></div>
+            <div class="card-titulo"><h3>Unidades<BotaoAjuda id="periodo.unidades" /></h3><p>{porUnidade.filter((u) => u.envio).length} de {porUnidade.length} enviaram · clique numa unidade para ver os critérios dela</p></div>
             <div class="card-acoes">
               {situacao !== 'agendado' && <Btn class="btn sm" carregando={lembrando} onClick={lembrar}><Icon n="envelope" />Lembrar pendentes</Btn>}
             </div>
@@ -249,7 +251,7 @@ export default function MedicaoCiclo() {
       {filtroUni && exigidos.length > 0 && (
         <div class="card row wrap medicao-progresso">
           <div class="grow">
-            <span class="campo-rotulo">Preenchimento {soUnidade ? 'da unidade' : `de ${unidades.get(filtroUni)?.sigla ?? ''}`}</span>
+            <span class="campo-rotulo">Preenchimento {soUnidade ? 'da unidade' : `de ${unidades.get(filtroUni)?.sigla ?? ''}`}<BotaoAjuda id="periodo.progresso" /></span>
             <div class="prog-cell"><div class="bar-track"><div class="bar-fill" style={{ width: `${exigidos.length ? (prontos / exigidos.length) * 100 : 0}%`, background: 'var(--good)' }} /></div>
               <span class="num small muted" style={{ minWidth: 90, textAlign: 'right' }}>{prontos} de {exigidos.length}</span></div>
           </div>
@@ -262,7 +264,7 @@ export default function MedicaoCiclo() {
       ) : (
         <section class="card flush" aria-label="Critérios do período">
           <div class="card-head" style={{ padding: '14px 16px 4px' }}>
-            <div class="card-titulo"><h3>Critérios{filtroUni && !soUnidade ? ` de ${unidades.get(filtroUni)?.sigla ?? ''}` : ''}</h3>
+            <div class="card-titulo"><h3>Critérios{filtroUni && !soUnidade ? ` de ${unidades.get(filtroUni)?.sigla ?? ''}` : ''}<BotaoAjuda id="periodo.criterios" /></h3>
               <p>{itens.length} critério(s) · histórico das últimas medições à esquerda, registro do período à direita</p></div>
             {!soUnidade && unidadeSel && <div class="card-acoes"><button class="btn ghost sm" onClick={() => setUnidadeSel('')}>Ver todas as unidades</button></div>}
           </div>
@@ -303,7 +305,7 @@ function ItemMedicao({ it, c, cor, linha, historico, unidade, editavel, falta, r
   const prevAtual = porValor ? enquadrar(c, ramo, it.maximo, normNumero(linha.vi)) : null;
   const prevEsperado = porValor ? enquadrar(c, ramo, it.maximo, normNumero(linha.ve)) : null;
   const campoValor = (campo: 'vi' | 've', rotulo: string, desabilitado: boolean, placeholder: string) => (
-    <Field label={rotulo}>
+    <Field label={rotulo} ajuda={campo === 'vi' ? 'periodo.valorAtual' : 'periodo.valorEsperado'}>
       {ind?.tipo === 'sim_nao' ? (
         <select class={'select' + marca(linha[campo], auto && campo === 'vi')} value={normNumero(linha[campo]) == null ? '' : String(Number(normNumero(linha[campo]) ?? 0) >= 1 ? 1 : 0)} disabled={desabilitado}
           onChange={(e) => { onChange(campo, (e.target as HTMLSelectElement).value); setTimeout(onBlur, 0); }}>
@@ -363,18 +365,18 @@ function ItemMedicao({ it, c, cor, linha, historico, unidade, editavel, falta, r
           </>
         ) : (
           <div class="grid g2" style={{ gap: 10 }}>
-            <Field label={auto ? 'Pontuação atual (coleta)' : 'Pontuação atual'}>
+            <Field label={auto ? 'Pontuação atual (coleta)' : 'Pontuação atual'} ajuda="periodo.pontuacaoAtual">
               <input id={idBase + '-p'} class={'input num' + (auto ? '' : marca(linha.p))} inputMode="decimal"
                 value={linha.p} placeholder={auto ? 'aguardando coleta' : '0'} disabled={!editavel || auto}
                 onInput={(e) => onChange('p', (e.target as HTMLInputElement).value)} onBlur={onBlur} />
             </Field>
-            <Field label="Expectativa final (pts)">
+            <Field label="Expectativa final (pts)" ajuda="periodo.expectativa">
               <input class={'input num' + marca(linha.e)} inputMode="decimal" value={linha.e} placeholder="0" disabled={!editavel}
                 onInput={(e) => onChange('e', (e.target as HTMLInputElement).value)} onBlur={onBlur} />
             </Field>
           </div>
         )}
-        <Field label={`Feedback do período (${linha.f.length}/${FEEDBACK_MAX})`}>
+        <Field label={`Feedback do período (${linha.f.length}/${FEEDBACK_MAX})`} ajuda="periodo.feedback">
           <textarea class={'textarea' + marca(linha.f)} rows={3} maxLength={FEEDBACK_MAX} value={linha.f} disabled={!editavel}
             placeholder="O que mudou desde a última medição, causas e próximos passos."
             onInput={(e) => onChange('f', (e.target as HTMLTextAreaElement).value)} onBlur={onBlur} />
@@ -407,7 +409,7 @@ function FormReabrir({ ciclo, tribunal, unidade, hoje, onClose, onDone }: {
         <Btn class="btn primary" carregando={salvando} disabled={!ate || ate < hoje} onClick={() => gravar(ate)}>Reabrir</Btn>
       </>}>
       <p class="muted">A unidade volta a poder registrar e enviar a medição deste período até a data escolhida. Ela recebe um e-mail avisando.</p>
-      <Field label="Aberto até (inclusive)"><input class="input" type="date" min={hoje} value={ate} onInput={(e) => setAte((e.target as HTMLInputElement).value)} /></Field>
+      <Field label="Aberto até (inclusive)" ajuda="periodo.reabrir"><input class="input" type="date" min={hoje} value={ate} onInput={(e) => setAte((e.target as HTMLInputElement).value)} /></Field>
     </Modal>
   );
 }

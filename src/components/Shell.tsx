@@ -139,6 +139,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
           </>}
           <div class="nav-sec">Público</div>
           <NavLink href="/publico" icone="globo">Resultados públicos</NavLink>
+          <NavLink href="/ajuda" icone="ajuda">Central de Ajuda</NavLink>
         </nav>
         <div class="sidebar-foot">
           <a href="/perfil" class="row" style={{ padding: '8px', borderRadius: 10, color: 'inherit', textDecoration: 'none' }}>

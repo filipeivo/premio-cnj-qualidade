@@ -1,3 +1,4 @@
+import { AjudaPagina, BotaoAjuda } from '../components/Ajuda';
 import { useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useApp, useAsync } from '../lib/app';
@@ -57,6 +58,7 @@ export default function Usuarios() {
         <div>
           <h1>{global ? 'Todos os usuários' : 'Usuários do tribunal'}</h1>
           <p>{global ? 'Aprovação de gestores, papéis e acessos de todos os tribunais' : `${tribunal?.sigla} · gestores ativos: ${gestoresAtivos}/2 · 1 Ponto Focal por unidade`}</p>
+          {!global && <AjudaPagina id="pagina.usuarios" />}
         </div>
         <div class="row">
           <input class="input sm" style={{ width: 220 }} placeholder="Filtrar por nome, e-mail ou tribunal" value={filtro} onInput={(e) => setFiltro((e.target as HTMLInputElement).value)} />
@@ -67,7 +69,7 @@ export default function Usuarios() {
 
       {pendentes.length > 0 && (
         <div class="card flush">
-          <div class="card-head"><div><h3>Aguardando aprovação ({pendentes.length})</h3><p>{isAdmin ? 'Gestores são aprovados pela administração; Pontos Focais pelo gestor do tribunal.' : 'Aprove e vincule cada servidor a uma unidade.'}</p></div></div>
+          <div class="card-head"><div><h3>Aguardando aprovação ({pendentes.length})<BotaoAjuda id="usuarios.pendentes" /></h3><p>{isAdmin ? 'Gestores são aprovados pela administração; Pontos Focais pelo gestor do tribunal.' : 'Aprove e vincule cada servidor a uma unidade.'}</p></div></div>
           <div class="table-wrap"><table class="t">
             <thead><tr><th>Nome</th>{global && <th>Tribunal</th>}<th>Perfil solicitado</th><th>Cadastro</th><th /></tr></thead>
             <tbody>{pendentes.map((p) => (
@@ -89,7 +91,7 @@ export default function Usuarios() {
       )}
 
       <div class="card flush">
-        <div class="card-head"><h3>Usuários</h3></div>
+        <div class="card-head"><h3>Usuários<BotaoAjuda id="usuarios.lista" /></h3></div>
         {demais.length ? (
           <div class="table-wrap"><table class="t">
             <thead><tr><th>Nome</th>{global && <th>Tribunal</th>}<th>Papel</th><th>Unidade</th><th>Situação</th><th /></tr></thead>
@@ -115,7 +117,7 @@ export default function Usuarios() {
       </div>
 
       <div class="card flush">
-        <div class="card-head"><div><h3>Convites abertos</h3><p>Só quem abre o link enviado ao e-mail entra; o convite se encerra quando a pessoa o aceita</p></div></div>
+        <div class="card-head"><div><h3>Convites abertos<BotaoAjuda id="usuarios.convites" /></h3><p>Só quem abre o link enviado ao e-mail entra; o convite se encerra quando a pessoa o aceita</p></div></div>
         {convites.length ? (
           <div class="table-wrap"><table class="t">
             <thead><tr><th>E-mail</th>{global && <th>Tribunal</th>}<th>Papel</th><th>Unidade</th><th>Liberado em</th><th>Situação</th><th /></tr></thead>
@@ -160,7 +162,7 @@ function FormAprovar({ p, unidades, perfis, onClose, onDone }: { p: Perfil; unid
   return (
     <Modal titulo={`Aprovar ${p.nome}`} onClose={onClose}
       rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={ok}>Aprovar</Btn></>}>
-      <Field label="Unidade do usuário" dica="Cada unidade pode ter apenas 1 usuário ativo.">
+      <Field label="Unidade do usuário" ajuda="usuarios.unidade" dica="Cada unidade pode ter apenas 1 usuário ativo.">
         <select class="select" value={u} onChange={(e) => setU((e.target as HTMLSelectElement).value)}>
           <option value="">— selecione —</option>
           {unidades.map((x) => <option value={x.id} disabled={ocupadas.has(x.id)}>{x.sigla} — {x.nome}{ocupadas.has(x.id) ? ' (ocupada)' : ''}</option>)}

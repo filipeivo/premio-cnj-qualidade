@@ -1,3 +1,4 @@
+import { AjudaPagina, BotaoAjuda } from '../components/Ajuda';
 import { useMemo, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useApp, useAsync } from '../lib/app';
@@ -93,6 +94,7 @@ export default function Criterios() {
         <div>
           <h1>{isGestor ? 'Critérios' : 'Meus critérios'}</h1>
           <p>{certame?.nome} · clique em um critério para ver o painel completo, registrar medições e o plano de ação{isGestor ? '; escolha a unidade responsável direto na coluna “Responsável”' : ''}</p>
+          <AjudaPagina id="pagina.criterios" />
         </div>
       </div>
 
@@ -128,14 +130,14 @@ export default function Criterios() {
           <option value="-">Sem unidade responsável</option>
           {[...unidades.values()].map((u) => <option value={u.id}>{u.sigla}</option>)}
         </select>}
-        <span class="small muted">{lista.length} critério(s)</span>
+        <span class="small muted">{lista.length} critério(s)<BotaoAjuda id="criterios.filtros" /></span>
       </div>
 
       <div class="card flush">
         {lista.length ? (
           <div class="table-wrap"><table class="t">
             <thead><tr>
-              <th>Critério</th><th>{aba === 'sub' ? 'Certame' : 'Eixo'}</th><th>Responsável</th><th>Situação</th><th>Alcance</th>
+              <th>Critério</th><th>{aba === 'sub' ? 'Certame' : 'Eixo'}</th><th>Responsável<BotaoAjuda id="criterios.responsavel" /></th><th>Situação<BotaoAjuda id="criterios.preenchimento" /></th><th>Alcance<BotaoAjuda id="criterios.alcance" /></th>
               <th class="n">Atual</th><th class="n">Expectativa</th><th>Última</th>
             </tr></thead>
             <tbody>

@@ -2,6 +2,7 @@ import type { ComponentChildren, ButtonHTMLAttributes } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from './icons';
 import { SITUACAO } from '../lib/format';
+import { BotaoAjuda } from './Ajuda';
 import type { Criterio, Selo, Situacao } from '../lib/types';
 
 // ---------- Nome do critério: apelido em negrito e o código entre parênteses ----------
@@ -91,10 +92,11 @@ export function Modal({ titulo, onClose, children, rodape, largo, sujo }: {
   );
 }
 
-export function Field({ label, children, dica }: { label: string; children: ComponentChildren; dica?: string }) {
+/** Campo de formulário. `ajuda`: id do tópico em lib/ajuda (botão "?" ao lado do rótulo). */
+export function Field({ label, children, dica, ajuda }: { label: string; children: ComponentChildren; dica?: string; ajuda?: string }) {
   return (
     <label class="field">
-      <span>{label}</span>
+      <span>{label}{ajuda && <BotaoAjuda id={ajuda} rotulo={label} />}</span>
       {children}
       {dica && <small>{dica}</small>}
     </label>
@@ -186,7 +188,7 @@ export function Btn({ carregando, children, ...p }: ButtonHTMLAttributes<HTMLBut
 }
 
 // ---------- Card recolhível: botão + / − no canto; a escolha fica salva no navegador ----------
-export function CardRecolhivel({ id, titulo, rotulo, sub, acoes, inicial = true, persistir = true, flush, children }: {
+export function CardRecolhivel({ id, titulo, rotulo, sub, acoes, inicial = true, persistir = true, flush, ajuda, children }: {
   id: string;                    // chave do estado salvo (localStorage "criterio.<id>") e base dos ids de acessibilidade
   titulo: ComponentChildren;     // conteúdo do cabeçalho (sempre visível)
   rotulo: string;                // nome do card para o leitor de tela ("Recolher <rotulo>")
@@ -195,6 +197,7 @@ export function CardRecolhivel({ id, titulo, rotulo, sub, acoes, inicial = true,
   inicial?: boolean;             // aberto por padrão?
   persistir?: boolean;           // lembra aberto/recolhido entre visitas (false: sempre começa em `inicial`)
   flush?: boolean;
+  ajuda?: string;                // id do tópico de ajuda (botão "?" no cabeçalho)
   children: ComponentChildren;
 }) {
   const chave = 'criterio.' + id;
@@ -208,6 +211,7 @@ export function CardRecolhivel({ id, titulo, rotulo, sub, acoes, inicial = true,
       <div class="card-head">
         <div class="card-titulo" id={id + '-titulo'}>{titulo}{sub && <p>{sub}</p>}</div>
         <div class="card-acoes">
+          {ajuda && <BotaoAjuda id={ajuda} rotulo={rotulo} />}
           {acoes}
           <button type="button" class="btn sm icon alternar" aria-expanded={aberto} aria-controls={id + '-corpo'}
             aria-label={(aberto ? 'Recolher ' : 'Expandir ') + rotulo} title={aberto ? 'Recolher' : 'Expandir'} onClick={alternar}>

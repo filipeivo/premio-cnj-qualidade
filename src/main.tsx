@@ -26,6 +26,7 @@ const Medicao = lazy(() => import('./pages/Medicao'));
 const Gestao = lazy(() => import('./pages/Gestao'));
 const MedicaoCiclo = lazy(() => import('./pages/MedicaoCiclo'));
 const PainelAdmin = lazy(() => import('./pages/PainelAdmin'));
+const Ajuda = lazy(() => import('./pages/Ajuda'));
 const AdminCertames = lazy(() => import('./pages/admin/Certames'));
 const AdminCriterios = lazy(() => import('./pages/admin/Criterios'));
 const AdminSubpremios = lazy(() => import('./pages/admin/Subpremios'));
@@ -108,6 +109,7 @@ function Rotas() {
     <Route path="/usuarios" component={Usuarios} />,
     <Route path="/tribunal" component={TribunalConfig} />,
     <Route path="/perfil" component={Perfil} />,
+    <Route path="/ajuda" component={Ajuda} />,
   ];
   // Gestão do Prêmio: só o gestor do Prêmio (e o administrador); o Ponto Focal não tem a rota
   if (isGestor) rotas.push(<Route path="/gestao" component={Gestao} />);

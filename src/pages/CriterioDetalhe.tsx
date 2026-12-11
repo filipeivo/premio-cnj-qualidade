@@ -1,3 +1,4 @@
+import { AjudaPagina, BotaoAjuda } from '../components/Ajuda';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useRoute } from 'preact-iso';
@@ -144,6 +145,7 @@ export default function CriterioDetalhe() {
           </div>
           <h1>{c.apelido?.trim() || c.codigo}{c.apelido?.trim() && <span class="muted" style={{ fontWeight: 400 }}> ({c.codigo})</span>}</h1>
           <p>{c.titulo}</p>
+          <AjudaPagina id="pagina.criterio" />
           {(c.referencia || r.requisito) && (
             <p class="muted">{c.referencia}{r.requisito && r.requisito.titulo !== c.titulo ? ` · ${r.requisito.titulo}` : ''}{r.requisito?.normas && r.requisito.normas !== '—' ? ` · ${r.requisito.normas}` : ''}</p>
           )}
@@ -167,11 +169,11 @@ export default function CriterioDetalhe() {
           ) : (
             <span class="selo-validacao aguardando" role="status"><Icon n="relogio" />Aguardando validação</span>
           )}
-          <StatusSituacao s={r.situacao} />
+          <span class="row" style={{ gap: 0 }}><StatusSituacao s={r.situacao} /><BotaoAjuda id="criterio.validacao" /></span>
         </div>
       </div>
 
-      <CardRecolhivel id="descricao" rotulo="descrição" titulo={<h3>Descrição</h3>}>
+      <CardRecolhivel id="descricao" rotulo="descrição" ajuda="criterio.descricao" titulo={<h3>Descrição</h3>}>
         <p class="prose">{c.descricao || '—'}</p>
         <div class="card-head" style={{ marginTop: 16 }}><h3>Regras de medição</h3></div>
         <p class="prose">{c.regras || '—'}</p>
@@ -194,7 +196,7 @@ export default function CriterioDetalhe() {
       {r.oficial && <CartaoOficial r={r} />}
 
       <div class="grid g2 topo">
-        <CardRecolhivel id="diagnostico" rotulo="diagnóstico" titulo={<h3>Diagnóstico</h3>} sub={`Situação atual: ${SITUACAO[r.situacao]}`} acoes={btnEditar}>
+        <CardRecolhivel id="diagnostico" rotulo="diagnóstico" ajuda="criterio.diagnostico" titulo={<h3>Diagnóstico</h3>} sub={`Situação atual: ${SITUACAO[r.situacao]}`} acoes={btnEditar}>
           <div class="destaque" style={{ '--cor': 'var(--s1)' }}>
             <span class="label">Pontuação atual</span>
             <div class="pontos"><b>{num(ptsAtual)}</b><span>/ {num(r.max)} pts</span></div>
@@ -211,7 +213,7 @@ export default function CriterioDetalhe() {
               <p class="prose">{acomp?.diagnostico || <span class="faint">Diagnóstico não registrado</span>}</p>
             </>}
         </CardRecolhivel>
-        <CardRecolhivel id="plano" rotulo="plano de ação" titulo={<h3>Plano de ação</h3>} sub="Para atingimento da meta" acoes={btnEditar}>
+        <CardRecolhivel id="plano" rotulo="plano de ação" ajuda="criterio.plano" titulo={<h3>Plano de ação</h3>} sub="Para atingimento da meta" acoes={btnEditar}>
           <div class="destaque" style={{ '--cor': 'var(--s7)' }}>
             <span class="label">Expectativa de pontuação</span>
             <div class="pontos"><b>{num(ptsExpect)}</b><span>/ {num(r.max)} pts</span></div>
@@ -226,14 +228,14 @@ export default function CriterioDetalhe() {
         </CardRecolhivel>
       </div>
 
-      <CardRecolhivel id="grafico" rotulo="histórico de pontuação" titulo={<h3>Histórico de pontuação</h3>}
+      <CardRecolhivel id="grafico" rotulo="histórico de pontuação" ajuda="criterio.historicoPontuacao" titulo={<h3>Histórico de pontuação</h3>}
         sub={quinz.length ? 'Pontuação de cada medição quinzenal, expectativa de pontuação final e meta' : 'Pontuação de cada medição, expectativa de pontuação final e meta'}>
         <HistoricoPontuacao r={r} meses={mesesCertame} pontos={quinz.length
           ? quinz.map((z) => ({ data: z.data, quinzenal: true, pontuacao: z.pontuacao == null ? null : Number(z.pontuacao), expectativa: z.expectativa_final == null ? null : Number(z.expectativa_final) }))
           : r.medicoes.map((md) => ({ data: md.competencia, quinzenal: false, pontuacao: md.pontuacao, expectativa: md.expectativa_final }))} />
       </CardRecolhivel>
 
-      <CardRecolhivel id="medicoes" rotulo="histórico de medições" flush
+      <CardRecolhivel id="medicoes" rotulo="histórico de medições" ajuda="criterio.historicoMedicoes" flush
         titulo={<h3>Histórico de medições</h3>}
         sub={quinz.length ? `${quinz.length} medição(ões) quinzenal(is)` : `${meds.length} registro(s)`}
         acoes={podeEditar && (podeManual
@@ -268,7 +270,7 @@ export default function CriterioDetalhe() {
       </CardRecolhivel>
 
       {indicadoresSub && indicadoresSub.criterios.length > 0 && (
-        <CardRecolhivel id="subpremio" rotulo={`indicadores do ${indicadoresSub.nome}`} flush titulo={<h3>Indicadores do {indicadoresSub.nome}</h3>} sub="Critérios próprios do sub-prêmio que compõem este item">
+        <CardRecolhivel id="subpremio" rotulo={`indicadores do ${indicadoresSub.nome}`} ajuda="criterio.subpremio" flush titulo={<h3>Indicadores do {indicadoresSub.nome}</h3>} sub="Critérios próprios do sub-prêmio que compõem este item">
           <div class="table-wrap"><table class="t">
             <thead><tr><th>Indicador</th><th>Alcance</th><th class="n">Atual</th><th class="n">Expectativa</th></tr></thead>
             <tbody>{indicadoresSub.criterios.map((s) => (
@@ -286,7 +288,7 @@ export default function CriterioDetalhe() {
         return sp?.sigla && tribunal ? <HistoricoSubpremio sigla={sp.sigla} nome={sp.nome} tribunalId={tribunal.id} /> : null;
       })()}
 
-      <CardRecolhivel id="historico" rotulo="responsáveis e histórico" inicial={false} titulo={<h3>Responsáveis e histórico</h3>}
+      <CardRecolhivel id="historico" rotulo="responsáveis e histórico" ajuda="criterio.responsaveis" inicial={false} titulo={<h3>Responsáveis e histórico</h3>}
         sub={[r.unidadeCriterio ? `Unidade do critério: ${uni.get(r.unidadeCriterio)?.sigla}` : 'Unidade do critério não definida', anosHist].filter(Boolean).join(' · ')}>
         <div class="grid g2">
           <dl class="dl">
@@ -307,7 +309,7 @@ export default function CriterioDetalhe() {
       </CardRecolhivel>
 
       {isGestor && alteracoes.data && (
-        <CardRecolhivel id="alteracoes" rotulo="histórico de alterações" flush inicial={false}
+        <CardRecolhivel id="alteracoes" rotulo="histórico de alterações" ajuda="criterio.alteracoes" flush inicial={false}
           titulo={<h3>Histórico de alterações</h3>} sub="Quem alterou o acompanhamento, os stakeholders e as medições deste critério (últimas 100)">
           {alteracoes.data.length ? <TabelaAlteracoes linhas={alteracoes.data} unidades={todasUnidades} /> : <Empty icone="calendario">Nenhuma alteração registrada desde a ativação da auditoria.</Empty>}
         </CardRecolhivel>
@@ -335,7 +337,7 @@ function CartaoIndicador({ c, ind, ramo, max, ultimo }: {
   const e = ultimo ? enquadrar(c, ramo, max, ultimo.valor) : null;
   const prox = textoProxima(e, ind);
   return (
-    <CardRecolhivel id="indicador" rotulo="indicador" titulo={<h3>Indicador</h3>} sub={ind.nome}
+    <CardRecolhivel id="indicador" rotulo="indicador" ajuda="criterio.indicador" titulo={<h3>Indicador</h3>} sub={ind.nome}
       acoes={<span class="badge">{TIPO_INDICADOR[ind.tipo]}</span>}>
       <div class="grid g3">
         <div class="kpi"><span class="label">Último valor</span><span class="value">{ultimo ? fmtValor(ultimo.valor, ind) : '—'}</span>
@@ -381,7 +383,7 @@ function CartaoOficial({ r }: { r: import('../lib/score').ResultadoCriterio }) {
   const o = r.oficial!;
   const grupo = o.alinea !== '-' ? `${o.inciso}, ${o.alinea}` : o.inciso;
   return (
-    <CardRecolhivel id="oficial" rotulo="resultado final oficial" titulo={<h3>Resultado final oficial (CNJ)</h3>}
+    <CardRecolhivel id="oficial" rotulo="resultado final oficial" ajuda="criterio.oficial" titulo={<h3>Resultado final oficial (CNJ)</h3>}
       sub={`Ficha avaliativa · ${grupo}${o.descricao ? ` · ${o.descricao}` : ''}`} acoes={<span class="badge accent">final</span>}>
       <div class="grid g3">
         {o.conjunto ? (
@@ -491,33 +493,33 @@ function FormAcompanhamento({ tribunalId, criterioId, max, acomp, unidades, toda
           <br />Seu texto ficou guardado como rascunho neste navegador: feche, recarregue a página e use <b>Recuperar</b> para reaproveitá-lo.
           <div style={{ marginTop: 8 }}><button type="button" class="btn sm" onClick={() => location.reload()}>Recarregar a página</button></div></>}</div>}
         <div class="grid g2">
-          <Field label="Unidade responsável pelo critério" dica={gestor ? undefined : 'Definida pelo gestor do Prêmio'}>
+          <Field label="Unidade responsável pelo critério" ajuda="acomp.unidadeCriterio" dica={gestor ? undefined : 'Definida pelo gestor do Prêmio'}>
             <select class="select" value={f.unidade_criterio_id} onChange={set('unidade_criterio_id')} disabled={!gestor}>
               <option value="">— selecione —</option>
               {unidades.map((u) => <option value={u.id}>{u.sigla} — {u.nome}</option>)}
             </select>
           </Field>
-          <Field label="Unidade responsável pela informação">
+          <Field label="Unidade responsável pela informação" ajuda="acomp.unidadeInformacao">
             <select class="select" value={f.unidade_informacao_id} onChange={set('unidade_informacao_id')} disabled={!gestor}>
               <option value="">— selecione —</option>
               {unidades.map((u) => <option value={u.id}>{u.sigla} — {u.nome}</option>)}
             </select>
           </Field>
-          <Field label={`Meta de pontuação (máx. ${num(max)})`}>
+          <Field label={`Meta de pontuação (máx. ${num(max)})`} ajuda="acomp.meta">
             <input class="input" inputMode="decimal" value={f.meta_pontuacao} onInput={set('meta_pontuacao')} />
           </Field>
-          <Field label="Situação atual">
+          <Field label="Situação atual" ajuda="acomp.situacao">
             <select class="select" value={f.situacao} onChange={set('situacao')}>
               {Object.entries(SITUACAO).map(([k, v]) => <option value={k}>{v}</option>)}
             </select>
           </Field>
-          <Field label="Pontuação no certame anterior (opcional)">
+          <Field label="Pontuação no certame anterior (opcional)" ajuda="acomp.anterior">
             <input class="input" inputMode="decimal" value={f.pontuacao_ano_anterior} onInput={set('pontuacao_ano_anterior')} />
           </Field>
         </div>
         {!unidades.length && gestor && <div class="alert info small">Cadastre as unidades do tribunal em <a href="/unidades">Unidades</a> para atribuir responsáveis.</div>}
         <div>
-          <span class="campo-rotulo" id="stake-rotulo">Stakeholders</span>
+          <span class="campo-rotulo" id="stake-rotulo">Stakeholders<BotaoAjuda id="acomp.stakeholders" /></span>
           <div class="campo-tags">
             <TagsUnidades ids={stake} unidades={mapaUni} vazio="Nenhuma unidade marcada como stakeholder" />
             <button type="button" class="btn sm" aria-describedby="stake-rotulo" onClick={() => setEscolhendo(true)}>
@@ -526,8 +528,8 @@ function FormAcompanhamento({ tribunalId, criterioId, max, acomp, unidades, toda
           </div>
         </div>
         {referencia /* série do JN como referência ao escrever o diagnóstico e o plano */}
-        <Field label="Diagnóstico inicial"><textarea class="textarea" rows={4} value={f.diagnostico} onInput={set('diagnostico')} /></Field>
-        <Field label="Plano de ação para atingimento da meta"><textarea class="textarea" rows={5} value={f.plano_acao} onInput={set('plano_acao')} /></Field>
+        <Field label="Diagnóstico inicial" ajuda="acomp.diagnostico"><textarea class="textarea" rows={4} value={f.diagnostico} onInput={set('diagnostico')} /></Field>
+        <Field label="Plano de ação para atingimento da meta" ajuda="acomp.plano"><textarea class="textarea" rows={5} value={f.plano_acao} onInput={set('plano_acao')} /></Field>
       </form>
       {escolhendo && <EscolherStakeholders unidades={todasUnidades} marcadas={stake}
         onClose={() => setEscolhendo(false)} onOk={(ids) => { setStake(ids); setEscolhendo(false); }} />}
@@ -652,7 +654,7 @@ function FormMedicao({ tribunalId, criterio, ramo, max, med, meses, existentes, 
       rodape={<><button class="btn" onClick={onClose}>Cancelar</button><Btn class="btn primary" carregando={salvando} onClick={salvar}>Salvar</Btn></>}>
       <form onSubmit={salvar} class="stack">
         {erro && <div class="alert error">{erro}</div>}
-        <Field label="Competência (mês de referência)">
+        <Field label="Competência (mês de referência)" ajuda="medicao.mensal">
           <select class="select" value={comp} onChange={(e) => setComp((e.target as HTMLSelectElement).value)} disabled={!!med.id}>
             {disponiveis.map((m) => <option value={m}>{mesLongo(m)}</option>)}
           </select>
