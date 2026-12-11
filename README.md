@@ -249,10 +249,18 @@ que o gestor já acessa (painel, medições do período, stakeholders e preenchi
 - **Unidades** e **Stakeholders:** pontos a buscar por unidade responsável e por unidade colaboradora.
 - **Alertas:** quedas de expectativa e de pontuação na última medição, pontos já perdidos e lacunas de dados.
 
+Três modos, conforme os dados do certame:
+- **Resultado oficial** (certame apurado pelo CNJ): abre pela nota oficial e pelo selo concedido; mostra onde se perderam os
+  pontos (por item, unidade e stakeholder) e, se houve medições, o quadro **Expectativa × resultado oficial**, item a item.
+  O seletor no topo alterna para a visão **Medições do período** (como estava durante o certame).
+- **Medições:** as abas acima, pela última medição registrada.
+- **Planejamento** (certame ainda sem medição): limiares dos selos (e quanto se pode deixar de fazer), carga por unidade,
+  apurações que terminam primeiro (90 dias) e lacunas (sem unidade, sem plano de ação, sem stakeholder).
+
 Regras (em `src/lib/gestao.ts`, testadas em `gestao.test.ts`): débito = expectativa − atual; Monitorar/Fomentar/Atuar pela
 expectativa frente ao máximo; item com período de apuração (`periodo_fim`) encerrado na data da última medição tem o que
-falta perdido; teto alcançável = máximo − perdidos, com o teto de cada requisito. Certame com resultado oficial: a página
-mostra o acompanhamento pelas medições, como estava durante o certame.
+falta perdido; teto alcançável = máximo − perdidos, com o teto de cada requisito. No resultado oficial, as notas publicadas
+só em conjunto entram no total, mas não nas listas por item.
 
 ## Acompanhamento importado da planilha do tribunal
 A PLANILHA_MESTRE do tribunal (abas MATRIZ, DIAGNÓSTICOS e MEDICOES) é carregada com

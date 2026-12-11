@@ -121,7 +121,40 @@ describe('gestão do Prêmio', () => {
     const vazio = calcular(est, { ramo: 'estadual', id: 't', sigla: 'T' }, { ...painel, medicoes: [] });
     const g0 = calcularGestao({ res: vazio, requisitos, periodos: [], stakeholders: [], preenchimento: null, unidades: [], hoje: '2024-03-15' });
     expect(g0.fonteJornada).toBe('nenhuma');
+    expect(g0.modo).toBe('planejamento');
     expect(g0.jornada).toEqual([]);
     expect(g0.leitura[0]).toContain('Ainda não há medições');
+  });
+
+  it('resultado oficial: nota = atual = expectativa, o que faltou está perdido e as notas em conjunto ficam fora das listas', () => {
+    const linha = (id: string, criterios: string[], pontuacao: number, maximo: number, itens: boolean) => ({
+      id, tipo: 'criterio', requisito_id: null, inciso: id, alinea: '-', descricao: null, comentario: null, maximo, pontuacao, criterios,
+      itens: itens ? criterios.map((c) => ({ criterio_id: c, pontuacao, maximo, origem: 'ficha' })) : [],
+    });
+    const oficiais = [linha('L1', ['a'], 10, 10, true), linha('L2', ['b'], 12, 20, true), linha('L3', ['c'], 0, 30, true),
+      linha('L4', ['d'], 40, 40, true), linha('L5', ['f', 'g'], 12, 15, false)];
+    const resOf = calcular(est, { ramo: 'estadual', id: 't', sigla: 'T' }, { ...painel, oficiais } as unknown as Painel);
+    const of = calcularGestao({ res: resOf, oficial: true, requisitos, periodos, stakeholders: [], preenchimento: null, unidades: painel.unidades, hoje: '2025-01-10' });
+    expect(of.modo).toBe('oficial');
+    expect(of.itens.map((i) => i.id).sort()).toEqual(['a', 'b', 'c', 'd']);
+    expect(of.total).toMatchObject({ max: 115, atual: 74, expectativa: 74, teto: 74, perdido: 41, debito: 0, vivo: 0 });
+    expect(of.conjunto).toEqual({ linhas: 1, max: 15, pontos: 12 });
+    expect(of.jornada).toEqual([]);
+    expect(of.itens.find((i) => i.id === 'b')).toMatchObject({ enfrentamento: 'fomentar', encerrado: true, perdido: 8 });
+    expect(of.unidades.map((u) => [u.sigla, u.perdido])).toEqual([['U2', 30], ['U1', 8]]);
+    expect(of.seloAtual?.nome).toBe('Prata');
+    expect(of.leitura[0]).toBe('Resultado oficial: 74 de 115 pontos (64,3%), selo Prata.');
+    expect(of.leitura.some((l) => l.includes('1 nota(s) publicada(s) só em conjunto'))).toBe(true);
+  });
+
+  it('planejamento: sem medição, prazos de apuração próximos e lacunas', () => {
+    const vazio = calcular(est, { ramo: 'estadual', id: 't', sigla: 'T' }, { ...painel, medicoes: [] });
+    const p = calcularGestao({ res: vazio, requisitos, periodos: [], stakeholders: [], preenchimento: [], unidades: painel.unidades, hoje: '2023-12-01' });
+    expect(p.modo).toBe('planejamento');
+    expect(p.dataRef).toBe('2023-12-01');
+    expect(p.itens.find((i) => i.id === 'c')).toMatchObject({ diasParaFim: 61, encerrado: false });
+    expect(p.unidades.find((u) => u.chave === 'u2')).toMatchObject({ proximos: 1, proximosPts: 30 });
+    expect(p.leitura.some((l) => l.includes('1 item (30 pontos) encerra a apuração até 31/01/2024'))).toBe(true);
+    expect(p.leitura.some((l) => l.includes('Lacunas: 1 sem unidade responsável, 6 sem plano de ação, 6 sem stakeholder'))).toBe(true);
   });
 });
