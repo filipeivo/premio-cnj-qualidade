@@ -1,0 +1,311 @@
+{
+ "tribunal": "TRE-ES",
+ "ano": 2026,
+ "perdas": [
+  {
+   "req": "2026.GOV.09.III",
+   "item": null,
+   "rotulo": "IDS – Índice de Desempenho de Sustentabilidade",
+   "perda": 40,
+   "apurado": "59,79%",
+   "exigido": "≥ 60% (+10) · ≥ 80% (50 pts)",
+   "margem": "0,21 p.p.",
+   "causa": "cap",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10,
+    "Diamante": 30
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.GOV.09.X",
+   "item": "e",
+   "rotulo": "Servidoras em chefia ou assessoramento",
+   "perda": 10,
+   "apurado": "38,41% (63 de 164 servidoras)",
+   "exigido": "≥ 41,74% (e.2) ou ≥ 72 servidoras (e.1)",
+   "margem": "3,33 p.p. (≈ 6 servidoras)",
+   "causa": "est",
+   "gov": "Média",
+   "pac": {
+    "Ouro": 10
+   }
+  },
+  {
+   "req": "2026.GOV.09.XXIV",
+   "item": "a",
+   "rotulo": "Links para a Corte IDH e a Comissão IDH no portal",
+   "perda": 10,
+   "apurado": "link incorreto da Comissão IDH",
+   "exigido": "links corretos da Corte IDH e da Comissão IDH",
+   "margem": "formal",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 10
+   }
+  },
+  {
+   "req": "2026.PRO.10.IX",
+   "item": "a",
+   "rotulo": "Tempo médio das ações penais pendentes",
+   "perda": 10,
+   "apurado": "640 dias",
+   "exigido": "≤ 500 dias (20 pts)",
+   "margem": "140 dias",
+   "causa": "des",
+   "gov": "Média",
+   "pac": {
+    "Diamante": 10
+   }
+  },
+  {
+   "req": "2026.TRA.11.I",
+   "item": null,
+   "rotulo": "Ranking da Transparência",
+   "perda": 100,
+   "apurado": "94,97%",
+   "exigido": "≥ 95% (+80) · 100% (100 pts)",
+   "margem": "0,03 p.p.",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 80,
+    "Ouro": 20
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.TRA.11.II",
+   "item": null,
+   "rotulo": "Ouvidoria – respostas resolutivas em até 30 dias",
+   "perda": 40,
+   "apurado": "0% (0 de 1 demanda)",
+   "exigido": "≥ 80,1% (+20) · > 95% (40 pts)",
+   "margem": "1 resposta",
+   "causa": "des",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 40
+   },
+   "quase": true
+  },
+  {
+   "req": "2026.DAT.12.V",
+   "item": "b",
+   "rotulo": "Quadro permanente de TIC",
+   "perda": 30,
+   "apurado": "65,22% (30 de 46)",
+   "exigido": "≥ 70% (≥ 33 de 46)",
+   "margem": "dado informado (ou 3 servidores(as))",
+   "causa": "doc",
+   "gov": "Alta",
+   "pac": {
+    "Prata": 30
+   }
+  }
+ ],
+ "req": {
+  "2026.GOV.09.III": {
+   "diag": "O IDS do tribunal no ano de 2025 foi de 59,79%: 10 pontos pela faixa de 50% a 59,99%. A faixa seguinte (60%), que vale 20 pontos, ficou a 0,21 p.p. Em 2025 o requisito havia sido zerado (IDS de 57,3% no ano de 2024), e a perda caiu de 50 para 40 pontos. O TRE-ES ficou abaixo da média dos pares no requisito (20% contra 49%), e só 1 dos 11 obteve a nota máxima.",
+   "acao": "O Prêmio 2027 usa o IDS do ano de 2026, período praticamente encerrado: a ação possível agora é garantir o envio completo e consistente pelo PLS-Jud, pois em 2027 a inconsistência também passa a causar perda integral. Para 2028, metas do Plano de Logística Sustentável dirigidas ao IDS de 70% ou mais, com alvo de 80%."
+  },
+  "2026.GOV.09.X": {
+   "diag": "O item c (magistradas na alta administração) foi atendido, e a perda caiu de 20 para 10 pontos em relação a 2025. No item e, a apuração preliminar atribuiu 10 pontos, mas o CNJ reprocessou de ofício o critério para todos os TREs (art. 16, § 6º) e excluiu do total geral os 131 servidores(as) requisitados(as) do 1º grau (de 476 para 345). Com a correção, a proporção de servidoras em chefia ou assessoramento (63 de 164, 38,41%) ficou 3,33 p.p. abaixo da proporção geral (144 de 345, 41,74%), e a paridade exigiria 72 servidoras. Em 2025 o critério também não foi atendido (45 de 248 servidoras em chefia), e só 5 dos 11 pares obtiveram a nota máxima no requisito.",
+   "acao": "Avaliar o efeito de cada designação para chefia ou assessoramento sobre as duas proporções do critério e.2, já sem os(as) requisitados(as) do 1º grau no total geral. Mantida a base de 2026, seriam necessárias 69 servidoras entre as 144 pessoas em chefia ou assessoramento, 6 a mais que em 2026."
+  },
+  "2026.GOV.09.XXIV": {
+   "diag": "Requisito novo em 2026, de 10 pontos: exige no portal os links para a Corte Interamericana e para a Comissão Interamericana de Direitos Humanos (Ação nº 3 do Pacto Nacional do Judiciário pelos Direitos Humanos). O CNJ registrou que não foi utilizado o link correto da Comissão, e o requisito foi zerado. Dez dos 11 pares obtiveram a nota máxima.",
+   "acao": "Corrigir no portal o link da Comissão IDH, conferir o da Corte IDH e guardar a evidência da página antes do envio de 2027."
+  },
+  "2026.PRO.10.IX": {
+   "diag": "O tempo médio das ações penais pendentes líquidas, contado do início da ação à data-base de cálculo, foi de 640 dias, na faixa de 501 a 700 dias (10 pontos); a nota máxima exige 500 dias ou menos, 140 dias abaixo do resultado. Em 2025 o requisito teve nota máxima (20/20). A média dos pares é de 73%, e 7 dos 11 obtiveram a nota máxima.",
+   "acao": "Plano de julgamento das ações penais pendentes mais antigas, com acompanhamento mensal do tempo médio até a data-base de 2027; alvo de 500 dias ou menos (20 pontos)."
+  },
+  "2026.TRA.11.I": {
+   "diag": "O Ranking da Transparência de 2026 ficou em 94,97%, 0,03 p.p. abaixo do mínimo de 95%, e o requisito foi zerado (80/100 em 2025, com 96,8%). O recurso, que pediu equivalência material e alegou o cumprimento dos itens 4, 40 e 48 do Ranking, foi indeferido: o regulamento não prevê tolerância, o mínimo era alcançável com 171 pontos no Ranking (95,53%) e a revisão dos itens cabe à fase de impugnação do próprio Ranking (Portaria CNJ nº 468/2025, art. 11). A média dos pares é de 80%, e 4 dos 11 obtiveram a nota máxima.",
+   "acao": "Revisão item a item da lista do Ranking antes da avaliação de 2027, com responsável por item e prioridade para os itens 4, 40 e 48; usar a fase de impugnação do Ranking, única em que a avaliação dos itens pode ser revista. Alvo: 100% (100 pontos); abaixo disso, 95% garante 80."
+  },
+  "2026.TRA.11.II": {
+   "diag": "Uma única demanda foi recebida pela Ouvidoria do CNJ, e não houve resposta de caráter resolutivo em até 30 dias (0%). Com uma só demanda, a falta de resposta no prazo zerou o requisito, que teve nota máxima em 2025. Todos os 11 pares obtiveram a nota máxima.",
+   "acao": "Controle individual das demandas da Ouvidoria do CNJ, com prazo interno inferior a 30 dias, resposta de caráter resolutivo e registro do envio; o prazo fica suspenso no recesso (20/12 a 6/1). Em 2027, sem demandas do tribunal na Ouvidoria do CNJ, a pontuação é integral."
+  },
+  "2026.DAT.12.V": {
+   "diag": "O iGov-TIC-JUD de 95,11 (excelência) garantiu os 30 pontos do item a. No item b, o CNJ apurou 30 servidores(as) efetivos(as) de TIC para um referencial mínimo de 46 (65,22%, abaixo dos 70%), calculado com os 990 usuários internos informados na pergunta 13 e os 3.898 externos da pergunta 14. O recurso sustentou que a planilha do subitem 17.1 registra 600 usuários internos e TURTIC de 990, com referencial de 36 e 83,33%, mas foi indeferido: o dado informado é de responsabilidade do tribunal (art. 17, § 2º), e a fase recursal não admite retificação (art. 16, § 5º). O requisito teve nota máxima em 2025; em 2026, 7 dos 11 pares a obtiveram.",
+   "acao": "No iGov-TIC-JUD de 2027, conferir antes do envio a pergunta 13 (usuários internos) com a planilha do subitem 17.1 — o valor de 990 informado em 2026 coincide com o TURTIC da planilha — e recalcular o referencial pela fórmula da ENTIC-JUD. Manter ao menos 30 servidores(as) efetivos(as) de TIC; se os usuários internos forem de fato 990, serão necessários 33."
+  }
+ },
+ "req_max": {
+  "2026.GOV.09.II": "Nota máxima (60/60), depois de 30/60 em 2025, quando a reunião virtual de proposição das Metas Nacionais não foi considerada por falta de comprovação clara.",
+  "2026.GOV.09.XX": "Iper com nota máxima (20/20), depois de 78% em 2025 (15,65 pontos); só 5 dos 11 pares a obtiveram (média de 58%).",
+  "2026.GOV.09.XXIII": "Requisito novo em 2026, com nota máxima; só 5 dos 11 pares a obtiveram (média de 57%).",
+  "2026.PRO.10.II": "Nota máxima (70/70), depois de 20/50 em 2025, quando o tempo médio dos pendentes líquidos foi de 203,663 dias; 7 dos 11 pares a obtiveram.",
+  "2026.PRO.10.XI": "Nota máxima (50/50), depois de 20/50 em 2025, quando só 22% das unidades de 1º grau tinham IAD acima de 100%.",
+  "2026.DAT.12.VII": "Nota máxima na Plataforma Codex (80/80), mantida desde 2025; só 5 dos 11 pares a obtiveram.",
+  "2026.DAT.12.IX": "Nota máxima, como os 9 pares avaliados; em 2027 o requisito passa de 20 para 55 pontos."
+ },
+ "acao_item": {
+  "2026.GOV.09.III": "Envio completo e consistente ao PLS-Jud (ano 2026); metas do PLS para IDS ≥ 70%.",
+  "2026.GOV.09.X|e": "Simular cada designação no critério e.2: 69 servidoras em chefia (6 a mais), na base de 2026.",
+  "2026.GOV.09.XXIV|a": "Corrigir o link da Comissão IDH no portal e conferir o da Corte IDH.",
+  "2026.PRO.10.IX|a": "Julgar as ações penais mais antigas: tempo médio de 500 dias ou menos.",
+  "2026.TRA.11.I": "Revisão item a item do Ranking (itens 4, 40 e 48 primeiro) e uso da fase de impugnação.",
+  "2026.TRA.11.II": "Controle de cada demanda da Ouvidoria do CNJ, com prazo interno abaixo de 30 dias.",
+  "2026.DAT.12.V|b": "Conferir a pergunta 13 do iGov-TIC-JUD com a planilha 17.1 antes do envio."
+ },
+ "delta_causa": {
+  "2026.GOV.09.II": [
+   [
+    "melhora",
+    -30
+   ]
+  ],
+  "2026.GOV.09.III": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.X": [
+   [
+    "melhora",
+    -10
+   ]
+  ],
+  "2026.GOV.09.XX": [
+   [
+    "melhora",
+    -4.35
+   ]
+  ],
+  "2026.GOV.09.XXIV": [
+   [
+    "novo",
+    10
+   ]
+  ],
+  "2026.PRO.10.II": [
+   [
+    "melhora",
+    -30
+   ]
+  ],
+  "2026.PRO.10.IX": [
+   [
+    "piora",
+    10
+   ]
+  ],
+  "2026.PRO.10.XI": [
+   [
+    "melhora",
+    -30
+   ]
+  ],
+  "2026.TRA.11.I": [
+   [
+    "piora",
+    80
+   ]
+  ],
+  "2026.TRA.11.II": [
+   [
+    "piora",
+    40
+   ]
+  ],
+  "2026.DAT.12.V": [
+   [
+    "doc",
+    30
+   ]
+  ]
+ },
+ "mudancas": [
+  {
+   "req": "2026.GOV.09.XXIV",
+   "mudou": "SIDH: requisito novo (10 pts), com links para a Corte IDH e a Comissão IDH no portal",
+   "antes": "—",
+   "depois": "0/10 (link incorreto da Comissão IDH)",
+   "efeito": -10
+  }
+ ],
+ "mudancas_nota": "As demais perdas adicionais de 2026 não decorrem de regra nova, mas de recuos de resultado e de informação: o Ranking da Transparência caiu de 96,8% para 94,97% (80 pontos), a única demanda da Ouvidoria do CNJ ficou sem resposta no prazo (40), a pergunta 13 do iGov-TIC-JUD registrou 990 usuários internos, contra 600 na planilha do subitem 17.1 (30), e o tempo médio das ações penais chegou a 640 dias (10).",
+ "trajetoria": "O TRE-ES obteve selo em seis das sete edições de 2020 a 2026: Ouro em 2021 (84,54%) e 2024 (90,02%) e Prata em 2020 (75,53%), 2023 (87,97%), 2025 (85,45%) e 2026 (79,83%); ficou sem selo apenas em 2022 (67,23%, 26º de 27). Até 2023, entre os 27 tribunais regionais eleitorais, oscilou do 9º ao 26º lugar. Desde 2024, com a comparação por porte, ficou em 8º de 11 e, em 2025 e 2026, em 9º de 12. Depois do melhor resultado da série, em 2024, a pontuação caiu em duas edições seguidas, e em 2026 o tribunal ficou 7,02 p.p. abaixo da média dos 11 pares (86,85%), na última posição que ainda dá a Prata.",
+ "mensagens": [
+  [
+   "O Ouro está a 122 pontos; a Prata veio pela colocação.",
+   "Com 950 de 1.190 pontos (79,83%), o TRE-ES manteve a Prata pela 9ª colocação — a última que dá o selo —, 62 pontos abaixo do limiar de 85% e 1,73 p.p. à frente do 10º colocado (TRE-AM, sem selo). O Ouro exigia mais 122 pontos (90%) e o Diamante, mais 181 (95%)."
+  ],
+  [
+   "A Transparência zerada custou mais que a distância para o Ouro.",
+   "O eixo passou de 120 para 0 de 140 pontos: o Ranking da Transparência ficou em 94,97%, 0,03 p.p. abaixo do mínimo de 95% (100 pontos), e a única demanda da Ouvidoria do CNJ não teve resposta resolutiva em até 30 dias (40). Os 140 pontos superam os 122 que faltaram para o Ouro."
+  ],
+  [
+   "Os ganhos de 2026 foram superados pelas perdas novas.",
+   "Gestão participativa, tempo médio dos pendentes, IAD do 1º grau, IDS, participação feminina e Iper reduziram as perdas em 114,35 pontos; Ranking da Transparência (80), Ouvidoria (40), quadro de TIC (30), ações penais (10) e o requisito novo do SIDH (10) acrescentaram 170."
+  ],
+  [
+   "Cento e sessenta pontos dependem só do tribunal e levam ao Ouro.",
+   "O link da Comissão IDH (10), a resposta no prazo à Ouvidoria (40), o dado de usuários internos do iGov-TIC-JUD (30) e 0,03 p.p. no Ranking da Transparência (80) somam 160 pontos — na base de 2026, 1.110 pontos (93,28%), acima do limiar do Ouro."
+  ],
+  [
+   "Um dado informado pelo próprio tribunal custou 30 pontos.",
+   "O quadro de TIC foi apurado com os 990 usuários internos da pergunta 13 do iGov-TIC-JUD (65,22% do referencial); com os 600 da planilha do subitem 17.1, o percentual seria de 83,33%, acima dos 70%. O recurso foi indeferido porque a fase recursal não admite retificação de dados."
+  ],
+  [
+   "Produtividade e Governança ficaram acima da média dos pares.",
+   "A Produtividade subiu de 78,57% para 96,30% (média dos pares, 88,4%) e a Governança, de 73,58% para 80,95% (75,9%). Em Dados e Tecnologia, o TRE-ES ficou em 93,55%, perto da média do grupo (94,3%)."
+  ]
+ ],
+ "conclusao": [
+  "O TRE-ES manteve em 2026 o selo Prata, com 950 de 1.190 pontos (79,83%) e a 9ª colocação entre os 12 tribunais regionais eleitorais de pequeno porte. O selo veio pela colocação — a última que dá a Prata —, e não pelo limiar de 85%, do qual ficou a 62 pontos; o 10º colocado (TRE-AM, 78,10%) ficou 1,73 p.p. atrás, sem selo. Para o Ouro faltaram 122 pontos; para o Diamante, 181.",
+  "Na comparação com 2025 (85,45%, também 9º lugar e Prata), o percentual recuou 5,62 p.p.: os pontos não obtidos subiram de 184,35 para 240, com o máximo do Prêmio passando de 1.267 para 1.190. Governança (73,58% → 80,95%) e Produtividade (78,57% → 96,30%) avançaram, com ganhos na gestão participativa das Metas Nacionais, no tempo médio dos pendentes, no IAD do 1º grau, no IDS, na participação feminina e no Iper (114,35 pontos). A queda veio da Transparência (85,71% → 0%), com o Ranking da Transparência abaixo de 95% (80 pontos) e a demanda da Ouvidoria sem resposta no prazo (40), e de Dados e Tecnologia (100% → 93,55%), pelo quadro de TIC (30); as ações penais (10) e o requisito novo do SIDH (10) completam as perdas novas.",
+  "Frente aos pares, o TRE-ES ficou acima da média em Governança (80,95% contra 75,9%) e em Produtividade (96,30% contra 88,4%), pouco abaixo em Dados e Tecnologia (93,55% contra 94,3%) e muito abaixo em Transparência (0% contra 85,7%). Na Ouvidoria, todos os 11 pares obtiveram a nota máxima; no SIDH, 10 dos 11. A média dos 11 pares foi de 86,85%, 7,02 p.p. acima do TRE-ES.",
+  "Dos 240 pontos não obtidos, 160 são recuperáveis no curto prazo com ações de governabilidade alta (Prata): o link da Comissão IDH, a resposta no prazo às demandas da Ouvidoria do CNJ, o preenchimento consistente do iGov-TIC-JUD e o retorno do Ranking da Transparência a 95% ou mais. Na base de 2026, esses pontos levariam o TRE-ES a 1.110 pontos (93,28%), acima do limiar do Ouro. Outros 40 dependem de quase acertos e de ganhos de faixa — IDS a 0,21 p.p. de 60%, servidoras em chefia ou assessoramento e Ranking a 100% — e, com o pacote Prata, levariam a 1.150 pontos (96,64%), acima do limiar do Diamante. Os 40 restantes (IDS de 70% em diante e tempo médio das ações penais) exigem ganhos consistentes de desempenho.",
+  "A distância para o Ouro está em itens que se perdem por detalhe — uma demanda da Ouvidoria, um link no portal, um dado de questionário, 0,03 p.p. no Ranking — e que não dependem de desempenho jurisdicional. Os dois recursos de 2026, sobre o Ranking da Transparência e o quadro de TIC, foram indeferidos, porque a fase recursal não admite retificação de dados nem reanálise dos itens do Ranking: essas perdas só se evitam antes do envio. Recomenda-se instituir, ainda em dezembro de 2026, o acompanhamento centralizado do Prêmio, com um responsável por requisito, conferência das informações prestadas antes de cada envio e medições quinzenais das margens dos itens em risco (seção 9.2)."
+ ],
+ "pacotes": {
+  "Prata": "Quatro itens de governabilidade alta, que não dependem de desempenho jurisdicional: corrigir o link da Comissão IDH no portal (10 pontos), responder no prazo e com caráter resolutivo as demandas da Ouvidoria do CNJ (40), informar o iGov-TIC-JUD de forma consistente com a planilha do subitem 17.1 (30) e levar o Ranking da Transparência a 95% ou mais (80), mínimo do qual o tribunal ficou a 0,03 p.p. São 160 pontos, que levariam o TRE-ES a 93,28% na base de 2026, acima do limiar do Ouro.",
+  "Ouro": "Quase acertos e ganhos de faixa: IDS a 0,21 p.p. da faixa de 60% (10 pontos), servidoras em chefia ou assessoramento a 3,33 p.p. da proporção geral (10) e Ranking da Transparência integral, de 100% (20). São 40 pontos que, com o pacote Prata, levariam o TRE-ES a 96,64%, acima do limiar do Diamante; o ganho do IDS depende do índice de 2026, já praticamente definido.",
+  "Diamante": "Ganhos consistentes de desempenho: IDS de 70% em diante, até 80% (30 pontos), com metas do Plano de Logística Sustentável, e tempo médio das ações penais de 500 dias ou menos, hoje em 640 (10). São 40 pontos, com horizonte nos ciclos 2027 e 2028."
+ },
+ "horizontes": [
+  [
+   "Até 31/12/2026",
+   [
+    "Instituir o acompanhamento centralizado do ciclo 2027: responsável por requisito, diagnóstico e plano de ação por item e medição quinzenal configurada na plataforma (seção 9.2).",
+    "Corrigir no portal o link da Comissão Interamericana de Direitos Humanos e conferir o da Corte IDH [GOV.09.XXIV].",
+    "Controle individual das demandas da Ouvidoria do CNJ, com prazo interno inferior a 30 dias e resposta de caráter resolutivo [TRA.11.II].",
+    "Conferir o envio completo e consistente dos dados do Balanço da Sustentabilidade (ano 2026) pelo PLS-Jud; em 2027, a inconsistência também causa perda integral [GOV.09.III].",
+    "Primeiro report à Administração, com a distância para o Ouro (122 pontos) e os itens em risco."
+   ]
+  ],
+  [
+   "1º trimestre de 2027",
+   [
+    "Revisão item a item da lista do Ranking da Transparência, com responsável por item e prioridade para os itens 4, 40 e 48, contestados no recurso de 2026 [TRA.11.I].",
+    "Levantar os usuários internos e externos de TIC pela metodologia da ENTIC-JUD e conciliar a pergunta 13 do iGov-TIC-JUD com a planilha do subitem 17.1 [DAT.12.V].",
+    "Levantar a proporção de servidoras em chefia ou assessoramento e a proporção geral, já sem os(as) requisitados(as) do 1º grau, e simular o efeito das designações previstas [GOV.09.X].",
+    "Plano de julgamento das ações penais pendentes mais antigas, com acompanhamento mensal do tempo médio [PRO.10.IX]."
+   ]
+  ],
+  [
+   "Até 30/6/2027 (data-base)",
+   [
+    "Ranking da Transparência em 100%, com uso da fase de impugnação do Ranking antes do resultado final [TRA.11.I].",
+    "Tempo médio das ações penais pendentes de 500 dias ou menos [PRO.10.IX].",
+    "Proporção de servidoras em chefia ou assessoramento igual ou superior à proporção geral [GOV.09.X].",
+    "Preservar as notas máximas de Produtividade, com atenção ao tempo médio dos pendentes e ao IAD [PRO.10.II, PRO.10.XI], e preparar os requisitos que crescem em 2027 [DAT.12.VIII, DAT.12.IX, DAT.12.XI]."
+   ]
+  ],
+  [
+   "Até 15/9/2027 e ciclo 2028",
+   [
+    "Responder ao iGov-TIC-JUD 2027 com os dados conferidos e manter ao menos 70% do referencial de TIC no quadro permanente [DAT.12.V].",
+    "Metas do Plano de Logística Sustentável para IDS de 70% ou mais, com alvo de 80% [GOV.09.III]."
+   ]
+  ]
+ ]
+}
