@@ -238,6 +238,21 @@ que envia os PDFs gerados ao bucket e registra cada relatório (aceita a chave `
 no Windows, defina as variáveis com `$env:` no PowerShell, conforme o cabeçalho do script). Rodar de novo substitui os
 arquivos; com siglas no fim (`2026 TJSC TJSP`), publica só esses tribunais.
 
+## Gestão do Prêmio (só gestor)
+Menu **Gestão do tribunal › Gestão do Prêmio** (`/gestao`): leitura gerencial do acompanhamento, inspirada nos painéis de
+gestão de 2025. A rota só existe para o gestor do Prêmio e o administrador (o Ponto Focal não a vê). A página **só lê** dados
+que o gestor já acessa (painel, medições do período, stakeholders e preenchimento): não há migração nem gravação.
+- **Visão geral:** atual, expectativa, teto alcançável e débito; leitura automática (selo garantido, o que recuperar, o que
+  perseguir); distância de cada selo; matriz enfrentamento × situação (clique para ver os itens); jornada por medição.
+- **Plano de ação:** 1) cobrar o débito, 2) negociar a expectativa (Fomentar), 3) decidir os zerados (Atuar), por unidade.
+- **Unidades** e **Stakeholders:** pontos a buscar por unidade responsável e por unidade colaboradora.
+- **Alertas:** quedas de expectativa e de pontuação na última medição, pontos já perdidos e lacunas de dados.
+
+Regras (em `src/lib/gestao.ts`, testadas em `gestao.test.ts`): débito = expectativa − atual; Monitorar/Fomentar/Atuar pela
+expectativa frente ao máximo; item com período de apuração (`periodo_fim`) encerrado na data da última medição tem o que
+falta perdido; teto alcançável = máximo − perdidos, com o teto de cada requisito. Certame com resultado oficial: a página
+mostra o acompanhamento pelas medições, como estava durante o certame.
+
 ## Acompanhamento importado da planilha do tribunal
 A PLANILHA_MESTRE do tribunal (abas MATRIZ, DIAGNÓSTICOS e MEDICOES) é carregada com
 ```bash

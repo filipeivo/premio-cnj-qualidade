@@ -111,6 +111,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
           <NavLink href="/criterios" icone="lista">{isGestor ? 'Critérios' : 'Meus critérios'}</NavLink>
           {isGestor && <>
             <div class="nav-sec">Gestão do tribunal</div>
+            <NavLink href="/gestao" icone="camadas">Gestão do Prêmio</NavLink>
             <NavLink href="/unidades" icone="predio">Unidades</NavLink>
             <NavLink href="/usuarios" icone="usuarios">Usuários</NavLink>
             <NavLink href="/tribunal" icone="engrenagem">Página pública</NavLink>
