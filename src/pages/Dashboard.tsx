@@ -42,7 +42,7 @@ export default function Dashboard() {
   if (!res.criterios.length) {
     return (
       <>
-        <Cabecalho tribunal={tribunal.sigla} unidade={soUnidade ? perfil?.unidade?.sigla : undefined} nome={tribunal.nome} certame={certame.nome} periodo={`${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}`} />
+        <Cabecalho admin={isAdmin} tribunal={tribunal.sigla} unidade={soUnidade ? perfil?.unidade?.sigla : undefined} nome={tribunal.nome} certame={certame.nome} periodo={`${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}`} />
         <Empty icone="regua">{soUnidade ? 'Nenhum critério deste certame está sob responsabilidade da sua unidade.' : `Este certame ainda não tem critérios para a ${tribunal.ramo === 'estadual' ? 'Justiça Estadual' : 'justiça deste tribunal'}.`}</Empty>
       </>
     );
@@ -50,7 +50,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <Cabecalho tribunal={tribunal.sigla} unidade={soUnidade ? perfil?.unidade?.sigla : undefined} nome={tribunal.nome} certame={certame.nome}
+      <Cabecalho admin={isAdmin} tribunal={tribunal.sigla} unidade={soUnidade ? perfil?.unidade?.sigla : undefined} nome={tribunal.nome} certame={certame.nome}
         periodo={`${dataBR(certame.data_inicio)} a ${dataBR(certame.data_fim)}`}
         extra={res.final ? 'Resultado final oficial (fichas avaliativas do CNJ)' : ultimaComp ? `Última competência registrada: ${mesLongo(ultimaComp)}` : 'Nenhuma medição registrada ainda'} />
 
@@ -270,12 +270,13 @@ function RelatorioCard({ certameId, ano, tribunalId, sigla }: { certameId: strin
   );
 }
 
-function Cabecalho({ tribunal, unidade, nome, certame, periodo, extra }: { tribunal: string; unidade?: string; nome: string; certame: string; periodo: string; extra?: string }) {
+function Cabecalho({ tribunal, unidade, nome, certame, periodo, extra, admin }: { tribunal: string; unidade?: string; nome: string; certame: string; periodo: string; extra?: string; admin?: boolean }) {
   return (
     <div class="page-head com-arte">
       <ArteCabecalho nome="painel" />
       <div>
-        <h1>Painel · {tribunal}{unidade ? ` · ${unidade}` : ''}</h1>
+        {admin && <p class="small" style={{ marginTop: 0 }}><a href="/">Painel do Administrador</a> › Visão dos Tribunais</p>}
+        <h1>{admin ? 'Visão dos Tribunais' : 'Painel'} · {tribunal}{unidade ? ` · ${unidade}` : ''}</h1>
         <p>{nome} — {certame} ({periodo}){extra ? ` · ${extra}` : ''}</p>
       </div>
       <div class="row no-print">

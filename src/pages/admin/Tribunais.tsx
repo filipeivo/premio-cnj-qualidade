@@ -45,7 +45,7 @@ export default function AdminTribunais() {
               <td class="n num">{pend(t.id) || <span class="faint">0</span>}</td>
               <td>{t.pagina_publica ? <span class="badge accent">sim</span> : <span class="faint">não</span>}</td>
               <td class="nowrap" style={{ textAlign: 'right' }}>
-                <button class="btn ghost sm" onClick={() => { setTribunalId(t.id); route('/'); }}><Icon n="painel" />Painel</button>
+                <button class="btn ghost sm" onClick={() => { setTribunalId(t.id); route('/visao-tribunais'); }}><Icon n="painel" />Painel</button>
                 <button class="btn ghost sm icon" aria-label="Editar" onClick={() => setEdit(t)}><Icon n="lapis" /></button>
               </td>
             </tr>))}

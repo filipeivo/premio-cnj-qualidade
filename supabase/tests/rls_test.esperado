@@ -465,3 +465,22 @@ ERROR:  Falta preencher: Art. 6 (feedback).
 
 --- o critério volta a ser manual: a pontuação passa a ser exigida (deve falhar: falta pontuação)
 ERROR:  Falta preencher: Art. 6 (pontuação).
+=== 042 · PAINEL DO ADMINISTRADOR
+--- gestor pede o painel geral (deve falhar)
+ERROR:  Apenas o administrador do sistema acessa o Painel do Administrador.
+--- cálculo de todos os tribunais direto (deve falhar: sem permissão)
+ERROR:  permission denied for function calcular_resultados
+--- anônimo (deve falhar: sem permissão)
+ERROR:  permission denied for function painel_admin
+--- admin: um item por tribunal ativo, seções presentes e nenhum e-mail na resposta (esperado: t, t, t)
+ todos_os_tribunais | secoes | sem_email 
+--------------------+--------+-----------
+ t                  | t      | t
+(1 row)
+
+--- admin: TJSC no certame de teste (pessoas, unidades e itens acompanhados)
+ gestores | pontos_focais | unidades | itens | com_unidade 
+----------+---------------+----------+-------+-------------
+ 2        | 1             | 3        | 3     | 3
+(1 row)
+
