@@ -12,7 +12,7 @@ import { normNumero } from '../lib/planilha';
 import { enquadrar, faixasDoRamo, fmtValor, indicadorCalcula, pontosDaFaixa, rotuloFaixa, textoProxima, TIPO_INDICADOR } from '../lib/indicador';
 import type { Acompanhamento, Criterio, CriterioIndicador, Historico, Medicao, MedicaoQuinzenal, Situacao } from '../lib/types';
 import { Btn, CardRecolhivel, Empty, Erro, Field, Loading, Modal, NomeCriterio, ProgressCell, StatusSituacao, TagsUnidades, toast } from '../components/ui';
-import { HistoricoPontuacao } from '../components/charts/charts';
+import { HistoricoIndicador, HistoricoPontuacao } from '../components/charts/charts';
 import { corSerie } from '../components/charts/base';
 import { Icon } from '../components/icons';
 import { ArteCabecalho } from '../components/ArteCabecalho';
@@ -227,6 +227,16 @@ export default function CriterioDetalhe() {
             : <p class="prose">{acomp?.plano_acao || <span class="faint">Plano de ação não registrado</span>}</p>}
         </CardRecolhivel>
       </div>
+
+      {ind && (
+        <CardRecolhivel id="grafico-indicador" rotulo="histórico do indicador" ajuda="criterio.historicoIndicador" titulo={<h3>Histórico do indicador</h3>}
+          sub={`${ind.nome} em cada medição${ind.sentido ? ` · ${ind.sentido === 'menor_melhor' ? 'quanto menor, melhor' : 'quanto maior, melhor'}` : ''}`}>
+          {linhasMed.some((l) => l.valor != null || l.esperado != null)
+            ? <HistoricoIndicador ind={ind} faixas={ind.tipo === 'manual' ? [] : faixasDoRamo(c, tribunal?.ramo)} max={r.max} meses={mesesCertame}
+                pontos={linhasMed.map((l) => ({ data: l.data, quinzenal: l.quinzenal, valor: l.valor, esperado: l.esperado, pontuacao: l.pontuacao == null ? null : Number(l.pontuacao) }))} />
+            : <p class="small faint">Nenhum valor do indicador registrado ainda. O valor é informado na Medição do período.</p>}
+        </CardRecolhivel>
+      )}
 
       <CardRecolhivel id="grafico" rotulo="histórico de pontuação" ajuda="criterio.historicoPontuacao" titulo={<h3>Histórico de pontuação</h3>}
         sub={quinz.length ? 'Pontuação de cada medição quinzenal, expectativa de pontuação final e meta' : 'Pontuação de cada medição, expectativa de pontuação final e meta'}>

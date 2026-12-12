@@ -328,6 +328,12 @@ export const AJUDA: Record<string, TopicoAjuda> = {
     oque: 'O que será feito para chegar à meta, com a expectativa de pontuação e a distância até a meta definida.',
     pontoFocal: ['Clique em “Editar” para preencher.'],
   },
+  'criterio.historicoIndicador': {
+    tela: T.criterio, titulo: 'Histórico do indicador',
+    oque: 'Valor do indicador em cada medição (linha azul) e o valor esperado ao final informado pela unidade (linha tracejada). Ao fundo, as faixas de pontuação do regulamento: quanto mais escura, mais pontos vale; o número à direita é a pontuação da faixa.',
+    pontoFocal: ['Compare a linha azul com a faixa que você quer alcançar: a distância até ela é o que o plano de ação precisa entregar.'],
+    gestor: ['Valor parado ou caindo com expectativa alta indica débito a cobrar da unidade.'],
+  },
   'criterio.historicoPontuacao': {
     tela: T.criterio, titulo: 'Histórico de pontuação',
     oque: 'Gráfico com a pontuação de cada medição, a expectativa de pontuação final e a meta ao longo do certame.',
