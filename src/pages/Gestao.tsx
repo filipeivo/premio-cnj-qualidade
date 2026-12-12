@@ -110,7 +110,7 @@ export default function Gestao() {
   return (
     <>
       <div class="page-head com-arte">
-        <ArteCabecalho nome="painel" />
+        <ArteCabecalho nome="gestao" />
         <div>
           <h1>Gestão do Prêmio · {tribunal.sigla}</h1>
           <p>{certame.nome} · {sub} · visível só para o gestor do Prêmio</p>

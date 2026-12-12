@@ -117,7 +117,7 @@ interface Ctx {
 function Cabecalho({ certame, periodo, acoes }: { certame: string; periodo: string; acoes?: ComponentChildren }) {
   return (
     <div class="page-head com-arte">
-      <ArteCabecalho nome="painel" />
+      <ArteCabecalho nome="admin" />
       <div>
         <h1>Painel do Administrador</h1>
         <p>{certame}{periodo ? ` (${periodo})` : ''} · visão geral do sistema, do comportamento dos tribunais e dos resultados do Prêmio</p>

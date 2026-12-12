@@ -223,7 +223,7 @@ export function RadialCriterios({ eixos, onSelect, tamanhoMax = 380 }: { eixos: 
   };
   const tot = eixos.reduce((s, e) => ({ a: s.a + e.atual, m: s.m + e.max }), { a: 0, m: 0 });
   return (
-    <div class="chart" ref={ref} onMouseLeave={esconder} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1 }}>
+    <div class="chart radial" ref={ref} onMouseLeave={esconder} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1 }}>
       <svg viewBox={`0 0 ${S} ${S}`} style={{ width: S, maxWidth: '100%' }} role="img" aria-label="Mapa radial de alcance por critério">
         {[0.25, 0.5, 0.75, 1].map((f) => <circle key={f} cx={c} cy={c} r={r0 + (R - r0) * f} fill="none" stroke="var(--grid)" />)}
         {itens.map(({ r, cor, eixo }) => {
@@ -331,7 +331,7 @@ export function BarraSituacao({ situacoes }: { situacoes: Record<Situacao, numbe
   const tot = ordem.reduce((a, k) => a + situacoes[k], 0) || 1;
   return (
     <div>
-      <div style={{ display: 'flex', gap: 2, height: 28, borderRadius: 4, overflow: 'hidden' }} role="img"
+      <div class="anim-revelar" style={{ display: 'flex', gap: 2, height: 28, borderRadius: 4, overflow: 'hidden' }} role="img"
         aria-label={ordem.map((k) => `${SITUACAO[k]}: ${situacoes[k]}`).join(', ')}>
         {ordem.filter((k) => situacoes[k] > 0).map((k) => {
           const p = (situacoes[k] / tot) * 100;
@@ -361,7 +361,7 @@ export function Sparkline({ valores, max, w = 120, h = 32 }: { valores: number[]
   const y = (v: number) => h - 3 - (v / Math.max(max, 1)) * (h - 6);
   const d = valores.map((v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v)}`).join('');
   return (
-    <svg width={w} height={h} aria-hidden="true">
+    <svg class="anim-revelar" width={w} height={h} aria-hidden="true">
       <path d={`${d}L${x(valores.length - 1)},${h}L${x(0)},${h}Z`} fill="var(--s1)" opacity="0.1" />
       <path d={d} fill="none" stroke="var(--neutral)" stroke-width="1.5" />
       <circle cx={x(valores.length - 1)} cy={y(valores[valores.length - 1])} r="3" fill="var(--s1)" />
@@ -420,7 +420,7 @@ export function HistoricoPontuacao({ r, pontos, meses }: { r: ResultadoCriterio;
         <line x1={m.l} x2={m.l + iw} y1={y(0)} y2={y(0)} stroke="var(--axis)" />
         {slots.map((sl, i) => (
           <g key={sl.chave}>
-            {sl.ponto?.pontuacao != null && sl.ponto.pontuacao > 0 && <path d={colPath(xc(i) - bw / 2, y(sl.ponto.pontuacao), bw, y(0) - y(sl.ponto.pontuacao))} fill="var(--s1)" />}
+            {sl.ponto?.pontuacao != null && sl.ponto.pontuacao > 0 && <path class="col" style={{ '--i': i }} d={colPath(xc(i) - bw / 2, y(sl.ponto.pontuacao), bw, y(0) - y(sl.ponto.pontuacao))} fill="var(--s1)" />}
             {sl.ponto?.pontuacao === 0 && <line x1={xc(i) - bw / 2} x2={xc(i) + bw / 2} y1={y(0) - 1} y2={y(0) - 1} stroke="var(--s1)" stroke-width="3" />}
             {i % passoRotulo === 0 && <text x={xc(i)} y={quinzenal ? H - 30 : H - 8} text-anchor="middle">{sl.rotulo}</text>}
           </g>

@@ -583,3 +583,30 @@ h1 .btn-ajuda, h2 .btn-ajuda { vertical-align: middle; }
 .central-ajuda .topico h3 { font-size: 14px; margin: 0 0 6px; }
 .central-ajuda .topico:target { background: var(--accent-soft); margin: 0 -16px; padding: 12px 16px; border-radius: var(--r-md); }
 @media print { .btn-ajuda { display: none; } }
+
+/* ---------- Animação de entrada dos gráficos ----------
+   Todo gráfico (.chart > svg) se revela da esquerda para a direita ao aparecer: linhas "se desenham",
+   barras horizontais crescem e mapas se preenchem. Colunas (.col) também sobem a partir do eixo, em sequência;
+   o mapa radial (.chart.radial) cresce do centro. Barras de progresso (.bar-fill) enchem da esquerda.
+   O recorte final é negativo (nada cortado), para não esconder rótulos fora da área do SVG. */
+@keyframes grafico-revelar {
+  from { clip-path: inset(-50% 100% -50% -50%); }
+  to { clip-path: inset(-50% -50% -50% -50%); }
+}
+@keyframes grafico-subir { from { transform: scaleY(0); } }
+@keyframes grafico-surgir { from { transform: scale(0.55) rotate(-25deg); opacity: 0; } }
+@keyframes barra-encher { from { transform: scaleX(0); } }
+.chart > svg, .anim-revelar { animation: grafico-revelar 1s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
+.chart .col {
+  transform-box: fill-box; transform-origin: 50% 100%;
+  animation: grafico-subir 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: min(calc(var(--i, 0) * 35ms), 700ms);
+}
+.chart.radial > svg { animation: grafico-surgir 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 50% 50%; }
+.bar-fill { transform-origin: 0 50%; animation: barra-encher 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .chart > svg, .anim-revelar, .chart .col, .chart.radial > svg, .bar-fill { animation: none !important; }
+}
+@media print {
+  .chart > svg, .anim-revelar, .chart .col, .chart.radial > svg, .bar-fill { animation: none !important; }
+}
