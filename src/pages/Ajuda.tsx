@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { topicosDoPerfil } from '../lib/ajuda';
 import { ConteudoAjuda, usePerfilAjuda } from '../components/Ajuda';
 import { Seg } from '../components/ui';
+import { ArteCabecalho } from '../components/ArteCabecalho';
 import { Icon } from '../components/icons';
 import { useApp } from '../lib/app';
 import type { PerfilAjuda } from '../lib/ajuda';
@@ -32,7 +33,8 @@ export default function Ajuda() {
 
   return (
     <>
-      <div class="page-head">
+      <div class="page-head com-arte">
+        <ArteCabecalho nome="ajuda" />
         <div>
           <h1>Central de Ajuda</h1>
           <p>Para que serve cada tela, card e campo, e como preencher — {perfil === 'pontoFocal' ? 'visão do Ponto Focal' : 'visão do Gestor do Prêmio'}.</p>

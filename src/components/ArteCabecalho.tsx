@@ -6,7 +6,7 @@ const URLS = import.meta.glob('../assets/cabecalhos/*.webp', { eager: true, quer
 
 export type NomeArte =
   | 'painel' | 'medicao' | 'criterios' | 'unidades' | 'usuarios' | 'tribunal' | 'perfil' | 'publico'
-  | 'certames' | 'regras' | 'subpremios' | 'tribunais';
+  | 'certames' | 'regras' | 'subpremios' | 'tribunais' | 'ajuda' | 'gestao' | 'admin';
 
 const url = (nome: NomeArte, tema: 'claro' | 'escuro') => URLS[`../assets/cabecalhos/${nome}-${tema}.webp`];
 

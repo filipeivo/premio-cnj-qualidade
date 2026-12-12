@@ -93,7 +93,7 @@ export function Colunas({ dados, cor = 'var(--s1)', altura = 180, rotuloCada = 1
           const xc = m.l + band * i + band / 2;
           return (
             <g key={d.chave}>
-              {d.valor > 0 && <path d={colPath(xc - cw / 2, y(d.valor), cw, y(0) - y(d.valor), Math.min(4, cw / 2))}
+              {d.valor > 0 && <path class="col" style={{ '--i': i }} d={colPath(xc - cw / 2, y(d.valor), cw, y(0) - y(d.valor), Math.min(4, cw / 2))}
                 fill={d.cor ?? cor} opacity={foco == null || foco === i ? 1 : 0.55} />}
               {(i % rotuloCada === 0 || i === dados.length - 1) && <text x={xc} y={altura - 6} text-anchor="middle">{d.rotulo}</text>}
               <rect x={xc - band / 2} y={m.t} width={band} height={ih} fill="transparent"
@@ -270,6 +270,7 @@ export function ColunasEmpilhadas({ x, series, altura = 240 }: {
             <g key={r} onMouseMove={() => mostrar(xc, y(tots[i]), (
               <><b>{r}</b>{series.map((s) => <TipLinha key={s.rotulo} cor={s.cor} rotulo={s.rotulo} valor={String(s.valores[i] ?? 0)} />)}
                 <TipLinha rotulo="Total" valor={String(tots[i])} /></>))}>
+              <g class="col" style={{ '--i': i }}>
               {series.map((s, k) => {
                 const v = s.valores[i] ?? 0;
                 if (!v) return null;
@@ -281,6 +282,7 @@ export function ColunasEmpilhadas({ x, series, altura = 240 }: {
                   ? <path key={k} d={colPath(xc - cw / 2, y1, cw, h)} fill={s.cor} />
                   : <rect key={k} x={xc - cw / 2} y={y1 + 2} width={cw} height={Math.max(1, h)} fill={s.cor} />;
               })}
+              </g>
               <rect x={xc - band / 2} y={m.t} width={band} height={ih} fill="transparent" />
               <text x={xc} y={altura - 6} text-anchor="middle">{r}</text>
             </g>
