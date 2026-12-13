@@ -328,6 +328,11 @@ export const AJUDA: Record<string, TopicoAjuda> = {
     oque: 'O que será feito para chegar à meta, com a expectativa de pontuação e a distância até a meta definida.',
     pontoFocal: ['Clique em “Editar” para preencher.'],
   },
+  'criterio.indicadorFichas': {
+    tela: T.criterio, titulo: 'Indicador nas fichas do CNJ',
+    oque: 'Valor do indicador apurado pelo CNJ em cada edição anterior, lido do comentário da ficha avaliativa do tribunal (linha azul), com a pontuação obtida no item. A faixa cinza é o intervalo entre o 1º e o 3º quartil dos tribunais do mesmo ramo e a linha tracejada, a mediana do ramo. O nome e a regra do item podem mudar entre edições: confira o trecho da ficha de cada ano.',
+    pontoFocal: ['Use a série para calibrar a expectativa: veja de onde o tribunal partiu e quanto o ramo costuma alcançar.'],
+  },
   'criterio.historicoIndicador': {
     tela: T.criterio, titulo: 'Histórico do indicador',
     oque: 'Valor do indicador em cada medição (linha azul) e o valor esperado ao final informado pela unidade (linha tracejada). Ao fundo, as faixas de pontuação do regulamento: quanto mais escura, mais pontos vale; o número à direita é a pontuação da faixa.',

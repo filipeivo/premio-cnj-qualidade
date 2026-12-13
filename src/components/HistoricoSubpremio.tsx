@@ -12,6 +12,7 @@ const valor = (v: number | string | null | undefined, unidade?: string) =>
 export function HistoricoSubpremio({ sigla, nome, tribunalId }: { sigla: string; nome: string; tribunalId: string }) {
   const st = useAsync(() => getHistoricoSubpremio(sigla, tribunalId), [sigla, tribunalId]);
   const [aberta, setAberta] = useState<string | null>(null);
+  const [norma, setNorma] = useState<string | null>(null);
   const linhas = st.data ?? [];
   if (st.erro || !linhas.length) return null; // banco sem a 039 ou sub-prêmio sem edição carregada
   const comResultado = linhas.filter((l) => l.resultado);
@@ -33,10 +34,15 @@ export function HistoricoSubpremio({ sigla, nome, tribunalId }: { sigla: string;
                 <td class="n num">{r?.posicao ? `${r.posicao}º` : '—'}{r?.posicao_escopo && <span class="sub">{r.posicao_escopo}</span>}</td>
                 <td>{r?.premiado ?? '—'}</td>
                 <td class="small">
-                  {e.fonte ? <a href={e.fonte} target="_blank" rel="noopener">fonte</a> : '—'}{e.publicado_em && <span class="sub">{dataBR(e.publicado_em)}</span>}
+                  {e.fonte ? <a href={e.fonte.split(/\s*;\s*|\s+/)[0]} target="_blank" rel="noopener">fonte</a> : '—'}{e.publicado_em && <span class="sub">{dataBR(e.publicado_em)}</span>}
+                  {e.norma_ato && <div>{e.norma_url ? <a href={e.norma_url} target="_blank" rel="noopener" title={e.norma_ato}>norma</a> : <span title={e.norma_ato}>norma</span>}
+                    {e.norma_resumo && <button class="btn ghost sm" onClick={() => setNorma(norma === e.id ? null : e.id)}>{norma === e.id ? 'ocultar regras' : 'regras'}</button>}</div>}
                   {det.length > 0 && <div><button class="btn ghost sm" onClick={() => setAberta(aberta === e.id ? null : e.id)}>{aberta === e.id ? 'ocultar detalhes' : `${det.length} detalhes`}</button></div>}
                 </td>
               </tr>
+              {norma === e.id && e.norma_resumo && (
+                <tr><td colSpan={6}><p class="small" style={{ margin: 0 }}><b>{e.norma_ato}</b>{e.norma_data && ` (${dataBR(e.norma_data)})`}</p><p class="small prose" style={{ margin: '4px 0 0', whiteSpace: 'pre-wrap' }}>{e.norma_resumo}</p></td></tr>
+              )}
               {aberta === e.id && det.length > 0 && (
                 <tr><td colSpan={6}><Detalhes edicao={e} det={det} /></td></tr>
               )}

@@ -18,6 +18,7 @@ import { Icon } from '../components/icons';
 import { ArteCabecalho } from '../components/ArteCabecalho';
 import { HistoricoSubpremio } from '../components/HistoricoSubpremio';
 import { ReferenciasJN } from '../components/ReferenciasJN';
+import { IndicadorFichas } from '../components/IndicadorFichas';
 import { CardSubpremio } from '../components/CardSubpremio';
 
 export default function CriterioDetalhe() {
@@ -190,6 +191,8 @@ export default function CriterioDetalhe() {
         ultimo={ultimoValor ? { valor: ultimoValor.valor!, data: ultimoValor.data, quinzenal: ultimoValor.quinzenal, esperado: ultimoValor.esperado } : null} />}
 
       {(sub ?? subVinculado) && <CardSubpremio s={(sub ?? subVinculado)!} vinculado={!sub} />}
+
+      {tribunal && <IndicadorFichas criterioId={c.id} tribunalId={tribunal.id} sigla={tribunal.sigla} />}
 
       {tribunal && <ReferenciasJN c={c} tribunal={tribunal} max={r.max} />}
 

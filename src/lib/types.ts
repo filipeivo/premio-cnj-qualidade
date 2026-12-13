@@ -55,6 +55,8 @@ export interface SubpremioEdicao {
   id: string; sigla: string; ano: number; edicao: string; indicador: string | null; unidade: string;
   maximo: number | null; fonte: string | null; publicado_em: string | null; observacao: string | null;
   codigos: Record<string, string>;
+  /** norma que rege a edição (046) */
+  norma_ato?: string | null; norma_data?: string | null; norma_url?: string | null; norma_resumo?: string | null;
 }
 /** Resultado de um tribunal numa edição do sub-prêmio (039). */
 export interface SubpremioResultado {
@@ -216,6 +218,14 @@ export interface HistoricoLinha {
   oficial?: boolean; comentario?: string | null;
 }
 export interface Historico { itens: HistoricoLinha[]; requisitos: HistoricoLinha[] }
+
+/** Valor do indicador do item numa edição anterior, extraído da ficha avaliativa do CNJ (045), com o quadro do ramo. */
+export interface IndicadorFicha {
+  ano: number; codigo: string; apelido: string | null; referencia: string | null;
+  valor: number; unidade: string; trecho: string; metodo: 'texto' | 'calculado'; fase: 'final' | 'preliminar'; coerente: boolean | null;
+  pontos: number | null; maximo: number | null;
+  ramo: { mediana: number; q1: number; q3: number; n: number } | null;
+}
 
 /** Referência do Justiça em Números (CNJ) para um item (043): série do tribunal por ano-base, num retrato datado. */
 export interface ReferenciaJNIndicador {

@@ -1,5 +1,5 @@
 import { sb } from './supabase';
-import type { Certame, CicloResumo, Criterio, Eixo, Estrutura, MedicaoConfig, Painel, Ramo, ReferenciasJN, Requisito, Selo, SeloConcedido, SeloFaixa, SubPremio, SubpremioEdicao, SubpremioResultado, Tribunal, TribunalPorte, Unidade } from './types';
+import type { IndicadorFicha, Certame, CicloResumo, Criterio, Eixo, Estrutura, MedicaoConfig, Painel, Ramo, ReferenciasJN, Requisito, Selo, SeloConcedido, SeloFaixa, SubPremio, SubpremioEdicao, SubpremioResultado, Tribunal, TribunalPorte, Unidade } from './types';
 
 const cache = new Map<string, Promise<unknown>>();
 function memo<T>(k: string, f: () => Promise<T>): Promise<T> {
@@ -76,6 +76,11 @@ export const getHistoricoSubpremio = (sigla: string, tribunalId: string) =>
 export const getReferenciasJN = (criterioId: string, tribunalId: string) =>
   memo(`ref-jn:${criterioId}:${tribunalId}`, () =>
     q<ReferenciasJN | null>(sb.rpc('referencias_jn', { p_criterio: criterioId, p_tribunal: tribunalId })));
+
+/** Valor do indicador do item nas fichas do CNJ das edições anteriores (045), para o tribunal; [] = sem valor extraído. */
+export const getIndicadorFichas = (criterioId: string, tribunalId: string) =>
+  memo(`ind-fichas:${criterioId}:${tribunalId}`, () =>
+    q<IndicadorFicha[]>(sb.rpc('indicador_fichas', { p_criterio: criterioId, p_tribunal: tribunalId })));
 
 /** Quantos tribunais têm resultado em cada edição publicada dos sub-prêmios (tela do admin). */
 export const getEdicoesSubpremios = () =>
