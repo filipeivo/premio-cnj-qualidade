@@ -7,7 +7,7 @@ import { sorteador } from './destaques';
 export function iniciarHero2D(canvas: HTMLCanvasElement, opts: HeroOpts = {}): Hero {
   const ctx = canvas.getContext('2d')!;
   const aneis = brasil as number[][][];
-  const cores = ['#8052ff', '#ffb829', '#15846e', '#ffffff', '#3cc8e8', '#9887ef'];
+  const cores = ['#6c60cc', '#f8b848', '#b8adf5', '#ffffff', '#d8d4f8', '#8f86e6'];
   const pts: { lon: number; lat: number; c: string; f: number; s: number }[] = [];
   while (pts.length < 1400) {
     const lon = -74 + Math.random() * 40, lat = -34 + Math.random() * 39.5;
@@ -36,9 +36,9 @@ export function iniciarHero2D(canvas: HTMLCanvasElement, opts: HeroOpts = {}): H
     const [bx, by] = xy(bsb[4], bsb[3]);
     CAPITAIS.forEach((c, i) => {
       const [x, y] = xy(c[4], c[3]);
-      ctx.strokeStyle = 'rgba(128,82,255,0.18)';
+      ctx.strokeStyle = 'rgba(184,173,245,0.18)';
       ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo((x + bx) / 2, Math.min(y, by) - 40, bx, by); ctx.stroke();
-      ctx.fillStyle = i === dest.no ? '#fff' : '#ffb829';
+      ctx.fillStyle = i === dest.no ? '#fff' : '#f8b848';
       ctx.beginPath(); ctx.arc(x, y, i === dest.no ? 4 : 2.5, 0, 6.28); ctx.fill();
     });
     for (const p of pts) {

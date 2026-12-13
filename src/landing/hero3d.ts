@@ -16,7 +16,7 @@ export interface HeroOpts { onDestaque?: (d: Destaque, seq: number, x: number, y
 
 const ESCALA = 0.105;
 const proj = (lon: number, lat: number) => [(lon + 53) * ESCALA, (lat + 14.5) * ESCALA] as const;
-const PALETA = ['#8052ff', '#ffb829', '#15846e', '#ffffff', '#3cc8e8', '#ff8a76', '#9887ef'].map((c) => new Color(c));
+const PALETA = ['#6c60cc', '#f8b848', '#b8adf5', '#ffffff', '#d8d4f8', '#f8d888', '#8f86e6'].map((c) => new Color(c));
 
 const VERT = /* glsl */ `
 attribute float aSize; attribute float aPhase; attribute vec3 aColor; attribute vec3 aStart;
@@ -150,7 +150,7 @@ export function iniciarHero(canvas: HTMLCanvasElement, opts: HeroOpts = {}): Her
 
   // contorno em linha fina
   const gL = new BufferGeometry().setFromPoints(principal.map(([lo, la]) => { const [x, y] = proj(lo, la); return new Vector3(x, y, 0); }));
-  const mL = new LineBasicMaterial({ color: 0x8f88ff, transparent: true, opacity: 0.22 });
+  const mL = new LineBasicMaterial({ color: 0xb8adf5, transparent: true, opacity: 0.22 });
   mapa.add(new LineLoop(gL, mL));
 
   // ---- tribunais (nós) ----
@@ -184,13 +184,13 @@ export function iniciarHero(canvas: HTMLCanvasElement, opts: HeroOpts = {}): Her
   // ---- símbolos do Prêmio ----
   scene.add(new AmbientLight(0xffffff, 0.55));
   const dl = new DirectionalLight(0xffffff, 2.2); dl.position.set(3, 4, 5); scene.add(dl);
-  const pl = new PointLight(0x8052ff, 30, 12); pl.position.set(2.5, 1, 3); scene.add(pl);
-  const pl2 = new PointLight(0xffb829, 10, 8); pl2.position.set(3.5, -2.2, 2.5); scene.add(pl2);
+  const pl = new PointLight(0x6c60cc, 30, 12); pl.position.set(2.5, 1, 3); scene.add(pl);
+  const pl2 = new PointLight(0xf8b848, 10, 8); pl2.position.set(3.5, -2.2, 2.5); scene.add(pl2);
 
   const simbolos = new Group();
   scene.add(simbolos);
   const gD = new LatheGeometry([new Vector2(0, -0.62), new Vector2(0.5, 0.06), new Vector2(0.36, 0.24), new Vector2(0, 0.24)], 8);
-  const mD = new MeshStandardMaterial({ color: 0xb8f0ff, metalness: 0.15, roughness: 0.08, flatShading: true, transparent: true, opacity: 0.88, emissive: 0x123a55 });
+  const mD = new MeshStandardMaterial({ color: 0xe6e2fc, metalness: 0.15, roughness: 0.08, flatShading: true, transparent: true, opacity: 0.88, emissive: 0x2c2766 });
   const diamante = new Mesh(gD, mD);
   const eD = new LineSegments(new EdgesGeometry(gD), new LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45 }));
   diamante.add(eD);
@@ -204,7 +204,7 @@ export function iniciarHero(canvas: HTMLCanvasElement, opts: HeroOpts = {}): Her
     g.add(disco, aro, interno);
     return g;
   };
-  const ouro = medalha(0xffb829, 0x3a2400);
+  const ouro = medalha(0xf8b848, 0x3a2400);
   const prata = medalha(0xe4e8f0, 0x2a2e38);
   // a prata não deve refletir a luz âmbar: ajusta a cor percebida
   prata.traverse((o) => { const m = (o as Mesh).material as MeshStandardMaterial | undefined; if (m) { m.metalness = 0.55; m.roughness = 0.35; } });

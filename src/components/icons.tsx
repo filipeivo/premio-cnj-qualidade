@@ -65,8 +65,8 @@ export function Marca({ size = 30 }: { size?: number }) {
         <path d={LOURO} />
         <path d={LOURO} transform="matrix(-1 0 0 1 1024 0)" />
       </g>
-      <path d={DIAMANTE_CLARO} fill="#ffb829" />
-      <path d={DIAMANTE_ESCURO} fill="#db990b" />
+      <path d={DIAMANTE_CLARO} fill="#f8b848" />
+      <path d={DIAMANTE_ESCURO} fill="#d88828" />
     </svg>
   );
 }

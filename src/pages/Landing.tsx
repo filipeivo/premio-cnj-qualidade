@@ -15,9 +15,9 @@ type Aba = 'entrar' | 'cadastrar' | 'recuperar';
 const medalha = (cor: string, aro: string) =>
   `<circle cx="8" cy="8" r="6.5" fill="${cor}"/><circle cx="8" cy="8" r="3.8" fill="none" stroke="${aro}" stroke-width="1.1"/>`;
 const ICONE_SELO: Record<Selo, string> = Object.fromEntries(Object.entries({
-  Excelência: '<path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4l-4.2 2.4 1-4.6L1.3 6l4.7-.5z" fill="#c9a7ff"/>',
-  Diamante: '<path d="M4.2 2.5h7.6L15 6.4 8 14.3 1 6.4z" fill="#8fe3ff"/><path d="M1 6.4h14M5.9 2.5 5 6.4l3 7.9 3-7.9-.9-3.9" fill="none" stroke="#2f7fa3" stroke-width=".8"/>',
-  Ouro: medalha('#ffb829', '#a86f00'),
+  Excelência: '<path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4l-4.2 2.4 1-4.6L1.3 6l4.7-.5z" fill="#8f86e6"/>',
+  Diamante: '<path d="M4.2 2.5h7.6L15 6.4 8 14.3 1 6.4z" fill="#d8d4f8"/><path d="M1 6.4h14M5.9 2.5 5 6.4l3 7.9 3-7.9-.9-3.9" fill="none" stroke="#6c60cc" stroke-width=".8"/>',
+  Ouro: medalha('#f8b848', '#d88828'),
   Prata: medalha('#d5d9e3', '#7d8494'),
 }).map(([selo, svg]) => [selo, `<i class="selo" title="${selo}"><svg viewBox="0 0 16 16" aria-hidden="true">${svg}</svg></i>`])) as Record<Selo, string>;
 
