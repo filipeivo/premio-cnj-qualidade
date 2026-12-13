@@ -9,6 +9,7 @@ sub-prêmios, painéis gráficos e página pública opcional.
 ## Stack (a mais simples que atende ao PRD)
 - **Front-end:** Vite + Preact + TypeScript (SPA leve, ~80 KB gzip), gráficos SVG próprios, tema claro/escuro/automático.
 - **Página de entrada:** three.js (WebGL2) com alternativa Canvas 2D para navegadores sem WebGL2; respeita `prefers-reduced-motion`.
+- **Laboratório WebGL (`/laboratorio`):** página pública com 10 propostas de efeitos funcionando, para escolha (dados ilustrativos, sem banco). Pesquisa em [docs/pesquisa-webgl-2026-12.md](docs/pesquisa-webgl-2026-12.md).
 - **Back-end:** Supabase (Postgres + Auth). Toda a segurança está no banco (RLS + funções `security definer`).
 - **Hospedagem:** Vercel (estático, `vercel.json` com rewrites de SPA e cache de assets).
 

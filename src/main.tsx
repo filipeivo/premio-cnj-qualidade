@@ -16,6 +16,7 @@ import Dashboard from './pages/Dashboard';
 const Landing = lazy(() => import('./pages/Landing'));
 const Publico = lazy(() => import('./pages/Publico'));
 const Confirmar = lazy(() => import('./pages/Confirmar'));
+const Laboratorio = lazy(() => import('./pages/Laboratorio'));
 const Criterios = lazy(() => import('./pages/Criterios'));
 const CriterioDetalhe = lazy(() => import('./pages/CriterioDetalhe'));
 const Unidades = lazy(() => import('./pages/Unidades'));
@@ -73,6 +74,8 @@ function Rotas() {
   const { pronto, session, perfil, isAdmin, isGestor, papelAtivo, aal } = useApp();
   const { path } = useLocation();
 
+  // laboratório de efeitos WebGL: público, sem banco (dados ilustrativos)
+  if (path === '/laboratorio') return <Router>{[<Route path="/laboratorio" component={Laboratorio} />]}</Router>;
   if (!configurado) return <TelaStatus titulo="Configuração pendente" texto="Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY para conectar a plataforma ao banco de dados." />;
   if (path === '/publico') return <Router>{[<Route path="/publico" component={Publico} />]}</Router>;
   // links dos e-mails: funciona com ou sem sessão; valida o link só quando a pessoa clica
