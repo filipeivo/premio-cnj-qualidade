@@ -536,3 +536,17 @@ ERROR:  permission denied for function referencias_jn
  t
 (1 row)
 
+--- gestor SC: só perfis do TJSC sem e-mail confirmado (esperado: sem g1 e sem o TJSP)
+        email        
+---------------------
+ consultor@gmail.com
+(1 row)
+
+--- admin: inclui o gestor SP (esperado: t)
+ ve_sp 
+-------
+ t
+(1 row)
+
+--- anônimo chama a função (deve falhar: sem permissão)
+ERROR:  permission denied for function emails_nao_confirmados

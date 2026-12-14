@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { sb, msgErro } from '../lib/supabase';
+import { sb, msgErro, reenviarConfirmacao } from '../lib/supabase';
 import { getTribunais, getTotalCertames } from '../lib/data';
 import type { Tribunal } from '../lib/types';
 import type { Destaque, Selo } from '../landing/destaques';
@@ -103,21 +103,23 @@ function FormEntrar({ irPara }: { irPara: (a: Aba) => void }) {
   const [carregando, setCarregando] = useState(false);
   const [captcha, setCaptcha] = useState<string | null>(null);
   const [rodada, setRodada] = useState(0);
+  const [naoConfirmado, setNaoConfirmado] = useState(false);   // senha certa, mas o link do cadastro ainda não foi aberto
   const entrar = async (e: Event) => {
-    e.preventDefault(); setErro('');
+    e.preventDefault(); setErro(''); setNaoConfirmado(false);
     if (CHAVE_CAPTCHA && !captcha) { setErro('Confirme que você não é um robô.'); return; }
     setCarregando(true);
     const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: senha, options: { captchaToken: captcha ?? undefined } });
     setCarregando(false);
     setRodada((n) => n + 1);
-    if (error) setErro(msgErro(error));
+    if (error) { setErro(msgErro(error)); setNaoConfirmado(/Email not confirmed/i.test(error.message)); }
   };
   return (
     <form class="landing-form" onSubmit={entrar}>
-      <label><span>E-mail institucional</span><input type="email" autocomplete="email" required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></label>
+      <label><span>E-mail institucional</span><input type="email" autocomplete="email" required value={email} onInput={(e) => { setEmail((e.target as HTMLInputElement).value); setNaoConfirmado(false); }} /></label>
       <label><span>Senha</span><input type="password" autocomplete="current-password" required value={senha} onInput={(e) => setSenha((e.target as HTMLInputElement).value)} /></label>
       <Captcha onToken={setCaptcha} reiniciar={rodada} />
       {erro && <div class="landing-erro" role="alert">{erro}</div>}
+      {naoConfirmado && <ReenviarConfirmacao email={email} captcha={captcha} aoEnviar={() => setRodada((n) => n + 1)} />}
       <Btn class="landing-btn" type="submit" carregando={carregando}>Entrar</Btn>
       <button type="button" class="landing-mini" onClick={() => irPara('recuperar')}>Esqueci minha senha</button>
     </form>
@@ -130,7 +132,7 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
   const [captcha, setCaptcha] = useState<string | null>(null);
   const [rodada, setRodada] = useState(0);
   const [erro, setErro] = useState('');
-  const [ok, setOk] = useState('');
+  const [enviadoPara, setEnviadoPara] = useState('');   // cadastro feito: e-mail que recebeu o link de confirmação
   const [carregando, setCarregando] = useState(false);
   const set = (k: keyof typeof f) => (e: Event) => setF({ ...f, [k]: (e.target as HTMLInputElement).value });
 
@@ -161,10 +163,18 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
     setCarregando(false);
     setRodada((n) => n + 1);
     if (error) return setErro(msgErro(error));
-    if (!data.session) setOk('Cadastro recebido! Confirme o e-mail enviado para você e depois faça login.');
+    if (!data.session) setEnviadoPara(f.email.trim());
   };
 
-  if (ok) return <div class="landing-form"><div class="landing-ok">{ok}</div><button class="landing-btn" onClick={() => irPara('entrar')}>Ir para o login</button></div>;
+  if (enviadoPara) return (
+    <div class="landing-form">
+      <div class="landing-ok" role="status">Cadastro recebido! Enviamos um link de confirmação para <b>{enviadoPara}</b>. No e-mail institucional ele
+        pode levar alguns minutos para chegar: confira também o spam e a quarentena. Depois de confirmar, faça login.</div>
+      <Captcha onToken={setCaptcha} reiniciar={rodada} />
+      <ReenviarConfirmacao email={enviadoPara} captcha={captcha} aoEnviar={() => setRodada((n) => n + 1)} />
+      <button class="landing-btn" onClick={() => irPara('entrar')}>Ir para o login</button>
+    </div>
+  );
   return (
     <form class="landing-form" onSubmit={cadastrar}>
       <label><span>Nome completo</span><input required autocomplete="name" value={f.nome} onInput={set('nome')} /></label>
@@ -199,6 +209,30 @@ function FormCadastro({ tribunais, irPara }: { tribunais: Tribunal[]; irPara: (a
         <Btn class="landing-btn" type="submit" carregando={carregando}>Criar cadastro</Btn>
       </>}
     </form>
+  );
+}
+
+/** Pede um novo link de confirmação do cadastro. O novo invalida o anterior: vale o do e-mail mais recente. */
+function ReenviarConfirmacao({ email, captcha, aoEnviar }: { email: string; captcha: string | null; aoEnviar: () => void }) {
+  const [enviando, setEnviando] = useState(false);
+  const [enviado, setEnviado] = useState(false);
+  const [erro, setErro] = useState('');
+  const enviar = async () => {
+    setErro('');
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setErro('Informe o e-mail usado no cadastro.');
+    if (CHAVE_CAPTCHA && !captcha) return setErro('Confirme que você não é um robô.');
+    setEnviando(true);
+    const falha = await reenviarConfirmacao(email, captcha ?? undefined);
+    setEnviando(false);
+    aoEnviar();
+    if (falha) setErro(falha); else setEnviado(true);
+  };
+  if (enviado) return <div class="landing-ok" role="status">Novo link enviado para <b>{email.trim()}</b>. Use o do e-mail mais recente (o anterior deixa de valer); pode levar alguns minutos para chegar.</div>;
+  return (
+    <>
+      {erro && <div class="landing-erro" role="alert">{erro}</div>}
+      <button type="button" class="landing-mini" disabled={enviando} onClick={enviar}>{enviando ? 'Enviando…' : 'Não recebeu? Reenviar e-mail de confirmação'}</button>
+    </>
   );
 }
 

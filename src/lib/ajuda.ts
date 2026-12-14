@@ -525,11 +525,11 @@ export const AJUDA: Record<string, TopicoAjuda> = {
   },
   'usuarios.pendentes': {
     tela: T.usuarios, titulo: 'Aguardando aprovação', so: 'gestor',
-    oque: 'Servidores que se cadastraram sozinhos. O gestor aprova os Pontos Focais (escolhendo a unidade); gestores são aprovados pela administração.',
+    oque: 'Servidores que se cadastraram sozinhos. O gestor aprova os Pontos Focais (escolhendo a unidade); gestores são aprovados pela administração. “E-mail não confirmado”: a pessoa ainda não abriu o link enviado no cadastro e, mesmo aprovada, só entra depois disso (na tela de login ela pode pedir um novo link).',
   },
   'usuarios.lista': {
     tela: T.usuarios, titulo: 'Usuários', so: 'gestor',
-    oque: 'Usuários do tribunal com papel, unidade e situação. “Editar” muda a unidade do Ponto Focal; “Inativar” bloqueia o acesso sem apagar o histórico.',
+    oque: 'Usuários do tribunal com papel, unidade e situação. “Editar” muda a unidade do Ponto Focal; “Inativar” bloqueia o acesso sem apagar o histórico. “E-mail não confirmado”: ativo, mas ainda não abriu o link do cadastro, por isso não consegue entrar.',
   },
   'usuarios.convites': {
     tela: T.usuarios, titulo: 'Convites abertos', so: 'gestor',
