@@ -19,8 +19,10 @@ export default function Usuarios() {
     let cq = sb.from('convites').select('*').is('usado_em', null).order('created_at', { ascending: false });
     let uq = sb.from('unidades').select('*').order('sigla');
     if (!global && tribunal) { pq = pq.eq('tribunal_id', tribunal.id); cq = cq.eq('tribunal_id', tribunal.id); uq = uq.eq('tribunal_id', tribunal.id); }
-    const [perfis, convites, unidades] = await Promise.all([q<Perfil[]>(pq), q<Convite[]>(cq), q<Unidade[]>(uq)]);
-    return { perfis, convites, unidades };
+    // contas que ainda não abriram o link de confirmação do cadastro (045); sem a função no banco, nenhum aviso
+    const semConfirmar = sb.rpc('emails_nao_confirmados').then(({ data }) => new Set((data as string[] | null) ?? []));
+    const [perfis, convites, unidades, naoConfirmados] = await Promise.all([q<Perfil[]>(pq), q<Convite[]>(cq), q<Unidade[]>(uq), semConfirmar]);
+    return { perfis, convites, unidades, naoConfirmados };
   }, [tribunal?.id, global]);
   const [aprovar, setAprovar] = useState<Perfil | null>(null);
   const [editar, setEditar] = useState<Perfil | null>(null);
@@ -30,7 +32,10 @@ export default function Usuarios() {
   if (!isGestor) return <Empty icone="cadeado">Área restrita ao gestor do Prêmio.</Empty>;
   if (st.erro) return <Erro msg={st.erro} />;
   if (st.carregando || !st.data) return <Loading />;
-  const { perfis, convites, unidades } = st.data;
+  const { perfis, convites, unidades, naoConfirmados } = st.data;
+  const avisoEmail = (p: Perfil) => p.status !== 'inativo' && naoConfirmados.has(p.id) && (
+    <span class="badge aviso" title="A pessoa ainda não abriu o link de confirmação enviado no cadastro e não consegue entrar, mesmo aprovada. Peça para conferir o spam e a quarentena ou usar “Reenviar e-mail de confirmação” na tela de login.">
+      e-mail não confirmado</span>);
   const trib = new Map(tribunais.map((t) => [t.id, t]));
   const uni = new Map(unidades.map((u) => [u.id, u]));
   const visiveis = perfis.filter((p) => !filtro || (p.nome + p.email + (trib.get(p.tribunal_id ?? '')?.sigla ?? '')).toLowerCase().includes(filtro.toLowerCase()));
@@ -74,7 +79,7 @@ export default function Usuarios() {
             <thead><tr><th>Nome</th>{global && <th>Tribunal</th>}<th>Perfil solicitado</th><th>Cadastro</th><th /></tr></thead>
             <tbody>{pendentes.map((p) => (
               <tr key={p.id}>
-                <td><b>{p.nome}</b><span class="sub">{p.email}</span></td>
+                <td><b>{p.nome}</b>{avisoEmail(p)}<span class="sub">{p.email}</span></td>
                 {global && <td>{trib.get(p.tribunal_id ?? '')?.sigla ?? '—'}</td>}
                 <td>{p.papel === 'admin' && p.tribunal_id ? 'Administrador e gestor' : PAPEL[p.papel]}</td>
                 <td class="small muted">{dataBR(p.created_at)}</td>
@@ -97,7 +102,7 @@ export default function Usuarios() {
             <thead><tr><th>Nome</th>{global && <th>Tribunal</th>}<th>Papel</th><th>Unidade</th><th>Situação</th><th /></tr></thead>
             <tbody>{demais.map((p) => (
               <tr key={p.id}>
-                <td><b>{p.nome}</b>{p.id === eu?.id && <span class="badge" style={{ marginLeft: 6 }}>você</span>}<span class="sub">{p.email}</span></td>
+                <td><b>{p.nome}</b>{p.id === eu?.id && <span class="badge" style={{ marginLeft: 6 }}>você</span>}{avisoEmail(p)}<span class="sub">{p.email}</span></td>
                 {global && <td>{trib.get(p.tribunal_id ?? '')?.sigla ?? '—'}</td>}
                 <td>{p.papel === 'admin' && p.tribunal_id ? 'Administrador e gestor' : PAPEL[p.papel]}</td>
                 <td>{p.unidade_id ? uni.get(p.unidade_id)?.sigla ?? '—' : <span class="faint">—</span>}</td>

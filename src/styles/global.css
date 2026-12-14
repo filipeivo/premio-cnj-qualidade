@@ -289,6 +289,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .badge .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
 .badge.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge.aviso { margin-left: 6px; cursor: help; color: color-mix(in srgb, var(--warning) 45%, var(--text)); background: color-mix(in srgb, var(--warning) 14%, transparent); border-color: color-mix(in srgb, var(--warning) 40%, transparent); }
 /* Troca de perfil (admin que também é gestor) */
 .troca-perfil { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px 10px; }
 .troca-perfil .select { width: 100%; }

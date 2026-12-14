@@ -27,7 +27,7 @@ export function msgErro(e: unknown): string {
   const espera = m.match(/only request this after (\d+) seconds?/i);
   if (espera) return `Por segurança, aguarde ${espera[1]} segundos antes de pedir novamente.`;
   if (/rate limit|too many requests/i.test(m)) return 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.';
-  if (/Email not confirmed/i.test(m)) return 'Confirme seu e-mail antes de entrar: abra o link enviado para sua caixa de entrada (veja também o spam).';
+  if (/Email not confirmed/i.test(m)) return 'Seu e-mail ainda não foi confirmado: abra o link enviado no cadastro. No e-mail institucional ele pode levar alguns minutos para chegar; confira também o spam e a quarentena.';
   if (/Unable to validate email address|invalid format/i.test(m)) return 'E-mail inválido.';
   if (/should be different from the old password/i.test(m)) return 'A nova senha deve ser diferente da atual.';
   if (/Token has expired|link is invalid|has expired/i.test(m)) return 'O link expirou ou já foi usado. Peça um novo.';
@@ -41,6 +41,15 @@ export function msgErro(e: unknown): string {
   if (/atuar como gestor ou usuário/i.test(m)) return 'Vincule seu usuário a um tribunal para atuar como gestor ou Ponto Focal.';
   if (/ver o sistema como usuário dela/i.test(m)) return 'Vincule seu usuário a uma unidade para ver o sistema como Ponto Focal dela.';
   return m;
+}
+
+/**
+ * Reenvia o link de confirmação do cadastro (o e-mail institucional pode demorar ou ficar retido na quarentena).
+ * O link novo invalida o anterior. null = enviado; senão, a mensagem de erro.
+ */
+export async function reenviarConfirmacao(email: string, captchaToken?: string): Promise<string | null> {
+  const { error } = await sb.auth.resend({ type: 'signup', email: email.trim(), options: { emailRedirectTo: location.origin + '/', captchaToken } });
+  return error ? msgErro(error) : null;
 }
 
 /** Envia (ou reenvia) por e-mail o convite de acesso, pela Edge Function "convidar". null = enviado; senão, a mensagem de erro. */
