@@ -1,0 +1,406 @@
+<!doctype html>
+<!-- /premio: Prêmio CNJ de Qualidade 2026/2027 e a gestão do Ministro Edson Fachin, análise de Filipe Ivo (versão web do relatório).
+     Dados em premio/dados.json, gerados por scripts/premio/analisar.py; gráficos em premio/graficos.js; identidade Cruzeiro
+     (src/tokens.css, src/estilo.css, src/marca.js, src/modo.js). O relatório em PDF está em /premio/relatorio e a
+     apresentação em /premio/apresentacao. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/relatorio/modo-inicial.js"></script>
+  <title>Prêmio CNJ de Qualidade 2026/2027: o impacto da gestão do Ministro Edson Fachin — Justiça em Dados</title>
+  <meta name="description" content="Avaliação independente do Prêmio CNJ de Qualidade 2026/2027: o regulamento bienal, a retirada dos critérios consolidados, os resultados dos tribunais, as políticas públicas fomentadas pelo CNJ e o cruzamento com o Justiça em Números.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F3F2EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B111C" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Prêmio CNJ de Qualidade 2026/2027: o impacto da gestão do Ministro Edson Fachin">
+  <meta property="og:description" content="Quatro perguntas sobre o Prêmio 2026/2027, respondidas com sete edições, 89 tribunais e o Justiça em Números.">
+  <meta property="og:url" content="https://premiocnj.app/relatorio">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Justiça em Dados">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://premiocnj.app/relatorio/og-imagem.png">
+  <link rel="canonical" href="https://premiocnj.app/relatorio">
+  <link rel="icon" href="/relatorio/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/relatorio/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/relatorio/apple-touch-icon.png">
+  <link rel="stylesheet" href="/relatorio/fontes/fontes.css">
+  <script type="module" crossorigin src="/relatorio/assets/premio-B_t-xFGn.js"></script>
+  <link rel="stylesheet" crossorigin href="/relatorio/assets/premio-MIero0OX.css">
+</head>
+<body>
+<div class="barra-util"><div class="barra-in">
+  <a class="btn btn-ghost btn-xs" href="https://justicaemdados.org">← Justiça em Dados</a>
+  <span class="barra-sep"></span>
+  <div class="seg seg-sm seg-modo" role="group" aria-label="Modo de cor" id="seg-modo"></div>
+  <a class="btn btn-xs" href="/relatorio/relatorio-premio-cnj-qualidade-2026.pdf" target="_blank" rel="noopener">Relatório em PDF</a>
+</div></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="https://justicaemdados.org"><span class="logo" data-simbolo></span><span class="marca-nome">Justiça <i>em</i> Dados</span></a>
+    <nav class="nav" aria-label="Seções" id="nav">
+      <a href="#perguntas">Respostas</a><a href="#mudancas">Mudanças</a><a href="#p1">Retirados</a><a href="#p2">Mantidos</a><a href="#p3">Selos</a>
+      <a href="#p4">Justiça em Números</a><a href="#politicas">Políticas</a><a href="#certames">Certames</a><a href="#propostas">Propostas</a><a href="#tribunais">Tribunais</a>
+    </nav>
+  </div>
+</header>
+
+<main class="conteudo">
+  <!-- capa -->
+  <section class="pc-capa" id="capa">
+    <div class="pc-capa-txt">
+      <span class="pc-rotulo">Avaliação independente · dezembro de 2026</span>
+      <h1>Prêmio CNJ de Qualidade <i>2026/2027</i>: o impacto da gestão do Ministro Edson Fachin</h1>
+      <p class="pc-lead">A gestão fez a mudança mais estrutural do Prêmio desde 2019: um regulamento para dois anos e a retirada dos
+        critérios que os tribunais já cumpriam. Quatro perguntas, respondidas com sete edições de resultados, 89 tribunais e o
+        Justiça em Números: o que saiu regrediu? O que ficou melhorou? Os selos refletem as políticas? O JN explica os resultados?</p>
+      <div class="pc-autor"><img src="/relatorio/img/filipeivo.png" alt="" width="40" height="40"><div><b>Filipe Ivo Rosa</b><span>Matemático · Mestre em Métodos e Gestão em Avaliação (UFSC)</span></div></div>
+      <div class="hero-acoes"><a class="btn btn-pri" href="#perguntas">Ver as respostas ↓</a><a class="btn" href="/relatorio/relatorio-premio-cnj-qualidade-2026.pdf" target="_blank" rel="noopener">Relatório em PDF</a><a class="btn" href="#tribunais">Explorar os tribunais</a></div>
+    </div>
+    <div class="pc-capa-kpis" id="kpis-capa"></div>
+  </section>
+
+  <!-- respostas -->
+  <section class="secao papel" id="perguntas">
+    <h2>Quatro perguntas, quatro respostas</h2>
+    <p class="sec-desc">O veredito de cada pergunta, com os números que o sustentam, e dois achados sobre o calendário e os certames. Cada cartão leva à seção com os gráficos e o método.</p>
+    <div class="pc-achados" id="achados"></div>
+  </section>
+
+  <!-- mudanças -->
+  <section class="secao areia" id="mudancas">
+    <h2>O que a gestão mudou no Prêmio</h2>
+    <p class="sec-desc">A Portaria CNJ 471/2025 instituiu o Regulamento para 2026 e 2027, fixou os requisitos das duas edições e vedou a
+      inclusão de novos em 2027. Em 2026 saíram 31 itens, 24 deles com 93% ou mais de cumprimento, e os pontos foram para a agenda da
+      gestão: Plano Pena Justa, direitos humanos e grupos vulneráveis.</p>
+    <figure class="card pc-fig">
+      <figcaption><h3>O calendário que o regulamento bienal mudou</h3><p>Dias entre o início do período avaliado e a publicação dos critérios. Em 2027, requisitos e anexos separados; valor negativo: publicado antes do início.</p></figcaption>
+      <div class="graf" id="g-crono" data-alto="320"></div>
+      <p class="pc-fonte">Requisitos de 2027 conhecidos 195 dias antes do período (1º/7/2026). Os anexos, prometidos para 30/8/2026, saíram em 16/11/2026 (Portaria 554/2026): 102 dos 148 itens (69%) são idênticos aos de 2026. Fonte: DJe/CNJ.</p>
+    </figure>
+    <div class="pc-grade-2">
+      <figure class="card pc-fig">
+        <figcaption><h3>Para onde foram os pontos</h3><p>Pontuação máxima da Justiça Estadual por tema de política pública, 2025 × 2026. Rótulo: variação.</p></figcaption>
+        <div class="graf" id="g-tema" data-alto="400"></div>
+        <p class="pc-fonte">Classificação dos 53 requisitos em temas: do autor. Fonte: Portarias CNJ 411/2024 e 471/2025.</p>
+      </figure>
+      <figure class="card pc-fig">
+        <figcaption><h3>O peso de cada eixo ao longo das edições</h3><p>Participação na pontuação máxima (%). 2027 já publicado (Portaria 554/2026).</p></figcaption>
+        <div class="pc-ctrl"><div class="seg seg-sm" id="seg-eixo-ramo"></div></div>
+        <div class="graf" id="g-eixos" data-alto="344"></div>
+        <p class="pc-fonte">Fonte: regulamentos do Prêmio, 2020–2027.</p>
+      </figure>
+    </div>
+    <div class="pc-grade-3">
+      <article class="card pc-lista">
+        <h3><span class="pc-tag pc-tag-sai">saíram</span> 8 requisitos</h3>
+        <p class="pc-mini">Seis deles tinham cumprimento médio de 94% ou mais em 2025: já não separavam os tribunais.</p>
+        <ul id="lista-saiu"></ul>
+      </article>
+      <article class="card pc-lista">
+        <h3><span class="pc-tag pc-tag-entra">entraram</span> 5 requisitos</h3>
+        <p class="pc-mini">E o Pena Justa passou a atravessar três eixos (inspeções e fluxos, SEEU e BNMP): 215 pontos na Estadual, 9% do total.</p>
+        <ul id="lista-entrou"></ul>
+      </article>
+      <article class="card pc-lista">
+        <h3><span class="pc-tag">mudaram</span> pesos e resultados</h3>
+        <p class="pc-mini">Requisitos mantidos com maior variação de cumprimento médio de 2025 para 2026.</p>
+        <ul id="lista-mudou"></ul>
+      </article>
+    </div>
+    <article class="card pc-tabcard">
+      <h3>Convergência com o estudo de 2025</h3>
+      <p class="pc-mini">O estudo <i>Prêmio CNJ de Qualidade 2019/2025</i>, apresentado ao Ministro em 2025, fez nove recomendações. O que a Portaria 471/2025 e a Portaria 554/2026 contemplaram (convergência, não relação de causa):</p>
+      <div class="pc-tab-wrap pc-tab-livre"><table class="pc-tab pc-tab-texto" id="tab-estudo"></table></div>
+    </article>
+  </section>
+
+  <!-- P1 -->
+  <section class="secao papel" id="p1">
+    <h2>1. Os critérios retirados mostram sinal de retrocesso?</h2>
+    <div class="pc-veredito" id="v1"></div>
+    <p class="sec-desc">A retirada foi publicada em dezembro de 2025; o primeiro ano inteiro sem esses critérios é 2026, que só aparecerá no
+      Justiça em Números de 2027. O que os dados de hoje oferecem é a linha de base e os sinais onde ainda existe medição: as Metas
+      Nacionais, avaliadas no Prêmio, e a taxa de congestionamento, que saiu do Prêmio.</p>
+    <div class="pc-grade-2">
+      <figure class="card pc-fig">
+        <figcaption><h3>Metas Nacionais no Prêmio</h3><p>Cumprimento médio dos tribunais avaliados em cada meta, edições 2024–2026 (metas do ano anterior).</p></figcaption>
+        <div class="graf" id="g-metas" data-alto="320"></div>
+        <p class="pc-fonte">A Meta 9 (inovação) subiu de 88% para 99% sem o requisito próprio de Gestão da Inovação. As Metas 1 e 5 caíram em 2026, com a demanda em alta. Fonte: fichas avaliativas do CNJ.</p>
+      </figure>
+      <figure class="card pc-fig">
+        <figcaption><h3>Congestionamento: o sentinela que saiu</h3><p>Taxa de congestionamento líquida do 1º grau, mediana dos tribunais (%), anos-base 2019–2025.</p></figcaption>
+        <div class="graf" id="g-tcl" data-alto="320"></div>
+        <p class="pc-fonte">Em 2025, a mediana da Estadual recuou de 60,6% para 59,4%, mas só 16 dos 27 TJs melhoraram (22 em 2024). Fonte: CNJ, Justiça em Números (base de 23/06/2026).</p>
+      </figure>
+    </div>
+    <figure class="card pc-fig">
+      <figcaption><h3>A demanda subiu e a produção não acompanhou</h3><p>Casos novos × baixados (milhões), anos-base 2019–2025.</p></figcaption>
+      <div class="pc-ctrl"><div class="seg seg-sm" id="seg-demanda"></div></div>
+      <div class="graf" id="g-demanda" data-alto="300"></div>
+      <p class="pc-fonte" id="nota-demanda"></p>
+    </figure>
+  </section>
+
+  <!-- P2 -->
+  <section class="secao areia" id="p2">
+    <h2>2. Os critérios mantidos melhoraram com a redução do certame?</h2>
+    <div class="pc-veredito" id="v2"></div>
+    <p class="sec-desc">Para medir a melhora sem a interferência das regras novas, compara-se cada tribunal com ele mesmo nos 48 requisitos
+      comuns às duas edições (núcleo comum). Em 2026, a nota média no núcleo comum subiu 1,4 p.p. e 57 dos 89 tribunais melhoraram,
+      depois da estagnação de 2025.</p>
+    <div class="pc-grade-2">
+      <figure class="card pc-fig">
+        <figcaption><h3>A melhora no núcleo comum, edição a edição</h3><p>Variação média da nota nos requisitos com equivalente na edição anterior (p.p.).</p></figcaption>
+        <div class="graf" id="g-hist" data-alto="320"></div>
+        <p class="pc-fonte">2021→2022: ano de redesenho de critérios e da pandemia. Fonte: fichas avaliativas do CNJ.</p>
+      </figure>
+      <figure class="card pc-fig">
+        <figcaption><h3>Onde a melhora aconteceu</h3><p>Requisitos mantidos com as maiores variações de cumprimento médio, 2025 → 2026 (p.p.).</p></figcaption>
+        <div class="graf" id="g-mud" data-alto="420"></div>
+        <p class="pc-fonte">Os maiores avanços estão nas prioridades da gestão (SEEU, violência doméstica, participação feminina); as quedas, em requisitos cuja regra mudou.</p>
+      </figure>
+    </div>
+    <div class="pc-grade-2">
+      <figure class="card pc-fig">
+        <figcaption><h3>Melhora no que ficou, perda no que mudou</h3><p>Variação média da nota de 2025 para 2026 (p.p.; número ao lado do ramo e losango), decomposta em desempenho nos requisitos comuns às duas edições e efeito das regras novas.</p></figcaption>
+        <div class="graf" id="g-decomp" data-alto="340"></div>
+        <p class="pc-fonte">Núcleo comum: os 48 requisitos de 2026 com equivalente em 2025, cada edição com os seus pontos. Efeito das regras = variação total − variação no núcleo comum.</p>
+      </figure>
+      <figure class="card pc-fig">
+        <figcaption><h3>Cada tribunal, 2025 × 2026</h3><p>Diagonal: mesma nota nas duas edições; acima dela, subiu. Passe o cursor para ver o selo e a decomposição.</p></figcaption>
+        <div class="graf" id="g-disp" data-alto="340"></div>
+        <p class="pc-fonte">Rotulados: variação de 10 p.p. ou mais. Correlação de postos entre as duas edições: ρ = 0,81.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- P3 -->
+  <section class="secao papel" id="p3">
+    <h2>3. O aumento de selos condiz com os resultados das políticas?</h2>
+    <div class="pc-veredito" id="v3"></div>
+    <p class="sec-desc">Os Diamantes passaram de 21 para 30: 15 tribunais mantiveram o Diamante, 3 ex-Excelência o receberam com a extinção
+      daquele selo, 6 subiram do Ouro e 6 da Prata; 6 perderam o Diamante. A pergunta é se esse movimento reflete política pública ou
+      artifício de regra.</p>
+    <div class="pc-grade-2">
+      <figure class="card pc-fig">
+        <figcaption><h3>De onde vieram os selos de 2026</h3><p>Fluxo de cada tribunal entre o selo de 2025 e o de 2026 (89 tribunais nas duas edições).</p></figcaption>
+        <div class="graf" id="g-sankey" data-alto="360"></div>
+        <p class="pc-fonte">Os 4 Excelência de 2025 viraram 3 Diamantes e 1 Ouro. Com o Excelência equiparado ao Diamante, 22 tribunais subiram de selo, 50 mantiveram e 17 desceram.</p>
+      </figure>
+      <figure class="card pc-fig">
+        <figcaption><h3>Quem subiu de selo melhorou nas políticas</h3><p>Variação do cumprimento por tema de política, tribunais que subiram × que desceram de selo (p.p.).</p></figcaption>
+        <div class="graf" id="g-temas" data-alto="400"></div>
+        <p class="pc-fonte">Requisitos comuns às duas edições. As regras novas tiraram cerca de 1 p.p. de todos os grupos, igualmente: a diferença veio do núcleo comum.</p>
+      </figure>
+    </div>
+    <div class="pc-grade-2">
+      <figure class="card pc-fig">
+        <figcaption><h3>Selos por edição</h3><p>Número de tribunais por selo, 2020–2026.</p></figcaption>
+        <div class="graf" id="g-selos" data-alto="360"></div>
+        <p class="pc-fonte">Fonte: resultados oficiais do CNJ. 2026: sem o selo Excelência.</p>
+      </figure>
+      <figure class="card pc-fig">
+        <figcaption><h3>O porte pesa, e o fosso cresce</h3><p>Nota média por porte (Justiça em Números), 2024–2026.</p></figcaption>
+        <div class="pc-ctrl"><div class="seg seg-sm" id="seg-porte"></div></div>
+        <div class="graf" id="g-porte" data-alto="284"></div>
+        <p class="pc-fonte">Na Estadual, os 6 tribunais de grande porte ficaram 26 p.p. abaixo dos de médio porte em 2026 (eram 13 p.p. em 2024). Os selos comparam dentro do porte; a nota, não. A explicação está na carga de trabalho: veja a <a href="#p4">pergunta 4</a>.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- P4 -->
+  <section class="secao areia" id="p4">
+    <h2>4. O Justiça em Números explica os resultados?</h2>
+    <div class="pc-veredito" id="v4"></div>
+    <p class="sec-desc">Explica o nível, confirma a validade e dá o contexto de 2025. Com as 1.332 variáveis do Justiça em Números e as camadas
+      de contexto por estado do justicaemdados.org: a carga de trabalho explica o fosso do porte, a nota acompanha o congestionamento
+      mesmo com controles e dentro de cada tribunal ao longo do tempo.</p>
+    <div class="pc-grade-2 pc-grade-7-5">
+      <figure class="card pc-fig">
+        <figcaption><h3>O fosso do porte é de carga, não de dinheiro</h3><p>Justiça Estadual: nota no Prêmio 2026 × carga de trabalho por magistrado (JN 2025). Cor: porte.</p></figcaption>
+        <div class="graf" id="g-carga" data-alto="380"></div>
+        <p class="pc-fonte">Linha tracejada: tendência (log da carga). Fonte: CNJ, resultados do Prêmio 2026 e Justiça em Números 2026 (ano-base 2025), banco do justicaemdados.org.</p>
+      </figure>
+      <article class="card pc-tabcard">
+        <h3>O que explica a nota (Estadual, 27 TJs)</h3>
+        <table class="pc-mini-tab" id="tab-explica"></table>
+        <p class="pc-mini">R²: parcela da variação da nota de 2026 explicada por cada fator. Os grandes têm carga muito maior com a mesma despesa por habitante: a régua pesa mais sobre quem tem mais processos por magistrado.</p>
+        <table class="pc-mini-tab" id="tab-porte-carga"></table>
+      </article>
+    </div>
+    <div class="pc-grade-2">
+      <figure class="card pc-fig">
+        <figcaption><h3>A validade resiste aos controles</h3><p>ρ de Spearman entre a nota de 2026 e o JN 2025, com o sinal ajustado (positivo = nota maior, resultado melhor). Controles: carga de trabalho, escala e despesa por habitante. * p &lt; 0,05.</p></figcaption>
+        <div class="pc-ctrl"><div class="seg seg-sm" id="seg-val-ramo"></div></div>
+        <div class="graf" id="g-val" data-alto="330"></div>
+        <p class="pc-fonte">"Só eixos de gestão": Governança, Transparência e Dados, que não usam indicadores do JN. Mesmo eles acompanham o congestionamento na Estadual (−0,44) e a produtividade na Trabalho (0,69).</p>
+      </figure>
+      <figure class="card pc-fig">
+        <figcaption><h3>Dentro de cada tribunal, ao longo do tempo</h3><p>Painel 2020–2026 com efeitos fixos de tribunal e de ano: quando a nota de um tribunal sobe, o resultado dele no JN melhora? Ponto: correlação; linha: IC 95%. Sinal ajustado: em congestionamento e tempo, a queda aparece como valor positivo.</p></figcaption>
+        <div class="pc-ctrl"><div class="seg seg-sm" id="seg-painel"></div></div>
+        <div class="graf" id="g-painel" data-alto="330"></div>
+        <p class="pc-fonte" id="nota-painel"></p>
+      </figure>
+    </div>
+    <div class="pc-stats pc-stats-4" id="stats-rob"></div>
+    <div class="pc-grade-2">
+      <figure class="card pc-fig">
+        <figcaption><h3>Nota no Prêmio × indicador do JN</h3><p>Cada ponto é um tribunal. Linha tracejada: tendência linear.</p></figcaption>
+        <div class="pc-ctrl"><div class="seg seg-sm" id="seg-jn-ind"></div><div class="seg seg-sm" id="seg-jn-ramo"></div></div>
+        <div class="graf" id="g-cruz" data-alto="360"></div>
+        <p class="pc-fonte" id="nota-cruz"></p>
+      </figure>
+      <figure class="card pc-fig">
+        <figcaption><h3>O acervo ficou mais novo</h3><p>Tempo médio do acervo pendente, mediana dos tribunais (dias), 2015–2025.</p></figcaption>
+        <div class="pc-ctrl"><div class="seg seg-sm" id="seg-tend"></div></div>
+        <div class="graf" id="g-tend" data-alto="300"></div>
+        <p class="pc-fonte" id="nota-tend">Na Estadual, a mediana caiu de 1.417 dias (2019) para 966 (2025), −32%. Faixa: edições do Prêmio. Fonte: CNJ, Justiça em Números (base de 23/06/2026).</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- políticas -->
+  <section class="secao papel" id="politicas">
+    <h2>As políticas públicas fomentadas pelo CNJ</h2>
+    <p class="sec-desc">O Prêmio é, antes de tudo, um instrumento de indução: cada requisito traduz uma resolução do CNJ em pontos. Seguindo cada
+      requisito pelas edições (a série histórica liga os itens de 2019 a 2027), dá para ver a curva de adoção de cada política.
+      Linha cheia: cumprimento médio. Tracejada: tribunais com a nota máxima.</p>
+    <div class="pc-ctrl pc-chips" id="chips-tema"></div>
+    <div class="pc-pequenos" id="pequenos"></div>
+    <div class="pc-grade-2">
+      <figure class="card pc-fig">
+        <figcaption><h3>Os sub-prêmios também sobem</h3><p>Média dos tribunais nos índices que alimentam o Prêmio (0–100), 2022–2026.</p></figcaption>
+        <div class="graf" id="g-sub" data-alto="300"></div>
+        <p class="pc-fonte">iGov-TIC-JUD: +11,6 em quatro edições. Iper: +23,5 em duas. O IDS mudou de método em 2023 e 2025: compare com cautela. Fonte: CNJ.</p>
+      </figure>
+      <article class="card pc-destaque">
+        <span class="pc-rotulo">Ponto de atenção</span>
+        <h3>A política que não converge: priorização do 1º grau</h3>
+        <p>Em sete edições, o requisito da Res. CNJ 219/2016 ficou entre 44% e 56% de cumprimento, e quase nenhum tribunal obteve a nota máxima
+          (de 0% a 2%). No Justiça em Números, a distância mediana entre a parcela de servidores e a parcela de casos novos do 1º grau caiu de
+          3,6 p.p. (2019) para 2,4 p.p. (2025): a política anda, mas devagar, e a regra de tolerância de 1 p.p. quase não premia quem se aproxima.</p>
+        <div class="graf" id="g-res219" data-alto="190"></div>
+      </article>
+    </div>
+  </section>
+
+
+  <!-- certames -->
+  <section class="secao areia" id="certames">
+    <h2>Os certames que compõem o Prêmio</h2>
+    <p class="sec-desc">O Prêmio é também um agregador: 16 certames, índices e bases de dados alimentam os seus requisitos. Em 9 dos 16, o
+      tribunal não consegue gerir plenamente a própria nota durante o ciclo: índices relativos, resultados divulgados depois do
+      período, regras anuais publicadas no meio do ciclo e degraus de tudo ou nada.</p>
+    <div class="pc-ctrl pc-chips" id="chips-gest"></div>
+    <div class="pc-certames" id="certames-lista"></div>
+  </section>
+
+  <!-- o instrumento -->
+  <section class="secao papel" id="instrumento">
+    <h2>O Prêmio como instrumento de medida</h2>
+    <p class="sec-desc">Um prêmio é um modelo de avaliação multicritério aditivo: os pontos de cada requisito são <b>taxas de compensação</b>
+      implícitas, e a soma permite que um bom resultado compense outro ruim. Lido com as ferramentas da teoria da medida, o
+      Prêmio de 2026 é confiável (α de Cronbach 0,93 na Estadual), mas concentra a decisão em poucos requisitos e tem
+      selos sensíveis a pequenas mudanças de peso.</p>
+    <div class="pc-grade-2 pc-grade-7-5">
+      <figure class="card pc-fig">
+        <figcaption><h3>Mapa dos requisitos de 2026</h3><p>Dificuldade (cumprimento médio) × discriminação (correlação do requisito com o restante da nota). Tamanho: pontos na Estadual.</p></figcaption>
+        <div class="graf" id="g-itens" data-alto="440"></div>
+        <p class="pc-fonte">Discriminação: correlação item-total corrigida, calculada em cada ramo (Estadual, Trabalho e Eleitoral) e combinada pela transformação z de Fisher.</p>
+      </figure>
+      <figure class="card pc-fig">
+        <figcaption><h3>Quem decide o Prêmio</h3><p>Barra cinza: peso do eixo na pontuação máxima. Barra colorida: parcela da variação das notas entre tribunais que o eixo explica.</p></figcaption>
+        <div class="pc-ctrl"><div class="seg seg-sm" id="seg-var"></div></div>
+        <div class="graf" id="g-var" data-alto="380"></div>
+        <p class="pc-fonte" id="nota-var"></p>
+      </figure>
+    </div>
+    <div class="pc-grade-2 pc-grade-7-5">
+      <figure class="card pc-fig">
+        <figcaption><h3>Selos que dependem do peso</h3><p>Chance de o tribunal mudar de selo quando os pesos variam ±20% ao acaso (4.000 cenários, regra do art. 14 reproduzida).</p></figcaption>
+        <div class="graf" id="g-rob" data-alto="420"></div>
+        <p class="pc-fonte">A regra reproduz os 89 selos oficiais de 2026. O número de Diamantes fica entre 29 e 32 em 90% dos cenários: o total é estável, mas quem os recebe não é.</p>
+      </figure>
+      <div class="pc-stats" id="stats-instr"></div>
+    </div>
+  </section>
+
+
+  <!-- propostas -->
+  <section class="secao areia" id="propostas">
+    <h2>O que a gestão acertou e o que propor para o próximo ciclo</h2>
+    <p class="sec-desc">As propostas são de desenho do instrumento: não pedem mais esforço dos tribunais, pedem que o esforço conte do jeito
+      certo e que a gestão do CNJ preserve, no selo, as prioridades que quer induzir.</p>
+    <div class="pc-grade-2 pc-grade-5-7">
+      <article class="card pc-acertos">
+        <h3>O que a gestão acertou</h3>
+        <ol id="acertos"></ol>
+      </article>
+      <article class="card pc-recs">
+        <h3>Oito propostas</h3>
+        <ol id="recs"></ol>
+      </article>
+    </div>
+  </section>
+
+  <!-- tribunais -->
+  <section class="secao papel" id="tribunais">
+    <h2>Explore os tribunais</h2>
+    <p class="sec-desc">Nota, selo e decomposição da variação de cada tribunal. Clique numa linha para ver a série e os eixos.</p>
+    <div class="card">
+      <div class="pc-ctrl pc-ctrl-tab">
+        <input type="search" id="busca" class="input input-busca" placeholder="Buscar tribunal (ex.: TJSC, TRT4)" autocomplete="off" aria-label="Buscar tribunal">
+        <div class="seg seg-sm" id="seg-tab-ramo"></div>
+      </div>
+      <div class="pc-tab-wrap"><table class="pc-tab" id="tab"></table></div>
+      <div class="pc-detalhe" id="detalhe" hidden>
+        <div class="pc-detalhe-cab"><h3 id="det-titulo"></h3><button class="btn btn-xs" id="det-fechar">Fechar</button></div>
+        <div class="pc-grade-2"><div class="graf" id="g-det-serie" data-alto="260"></div><div class="graf" id="g-det-eixos" data-alto="260"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- método -->
+  <section class="secao areia" id="metodo">
+    <h2>Método e fontes</h2>
+    <div class="pc-metodo">
+      <div>
+        <h3>Dados</h3>
+        <ul>
+          <li><b>Resultados oficiais</b> do Prêmio, 2020–2026: fichas avaliativas do CNJ (2025 e 2026) e planilhas consolidadas (2020–2024), 21.992 notas por tribunal e requisito; selos conferidos com as listas oficiais de premiados.</li>
+          <li><b>Regulamentos</b> de 2019 a 2027, com cada requisito ligado ao equivalente da edição anterior (série histórica).</li>
+          <li><b>Justiça em Números</b> (CNJ, base de 23/06/2026, anos-base 2009–2025) e camadas de contexto por UF (SISDEPEN, FBSP, CNMP, IBGE, PNUD), lidos do banco do justicaemdados.org; resultados publicados dos sub-prêmios (IDS, iGov-TIC-JUD, Ranking da Transparência e Iper).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Métodos</h3>
+        <ul>
+          <li><b>Decomposição 2025 → 2026</b>: nota no núcleo de requisitos comuns às duas edições × efeito das regras novas.</li>
+          <li><b>Análise de itens</b> (teoria clássica dos testes): dificuldade, discriminação (correlação item-total corrigida), α de Cronbach e contribuição de cada eixo para a variância da nota.</li>
+          <li><b>Robustez dos selos</b>: a regra do art. 14 da Portaria 471/2025 reproduzida (89/89) e 4.000 cenários de Monte Carlo com pesos de eixos e requisitos variando ±20%.</li>
+          <li><b>Cruzamento com o JN</b>: correlação de postos de Spearman, controlada pelo porte e por carga de trabalho, escala e despesa por habitante (banco completo do justicaemdados.org).</li>
+          <li><b>Painel</b>: edições 2020–2026 × JN do ano-base anterior, com efeitos fixos de tribunal e de ano; IC 95% por reamostragem de tribunais (300 réplicas).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Limites</h3>
+        <ul>
+          <li>O TSE não consta das fichas; o TRT16 não consta em 2026. Recursos deferidos depois da divulgação podem não estar nas planilhas de 2020–2022.</li>
+          <li>Correlação não é causalidade: as associações com o JN mostram coerência entre medidas, não efeito do Prêmio.</li>
+          <li>A classificação dos requisitos em temas é do autor. Os códigos e cálculos estão em <code>scripts/premio/</code>. Versão para impressão: <a href="/relatorio/relatorio-premio-cnj-qualidade-2026.pdf">relatório em PDF</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape"><div class="rodape-in">
+  <a class="marca" href="https://justicaemdados.org"><span class="logo" data-simbolo="noite"></span><span class="marca-nome">Justiça <i>em</i> Dados</span></a>
+  <p>Análise independente de Filipe Ivo Rosa sobre dados públicos do Conselho Nacional de Justiça. Não é publicação oficial do CNJ.</p>
+  <p>Dados públicos, lidos com cuidado. Correlação não é causalidade.</p>
+  <a class="rodape-autor" href="https://filipeivo.com.br" target="_blank" rel="noopener"><img src="/relatorio/img/filipeivo.png" alt="Filipe Ivo" width="28" height="28" loading="lazy"><span>filipeivo.com.br</span></a>
+</div></footer>
+
+</body>
+</html>
