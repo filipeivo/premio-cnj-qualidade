@@ -425,3 +425,17 @@ set role authenticated; set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000
 \echo '--- admin: todos os tribunais do repo têm série (esperado: t)'
 select count(distinct tribunal_id) = (select count(*) from tribunais) as todos from jn_series;
 reset role;
+
+-- 045 · e-mail ainda não confirmado (a tela de Usuários avisa o gestor)
+update auth.users set email_confirmed_at = now() where id in ('aaaaaaaa-0000-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-000000000001');
+set role authenticated; set request.jwt.claim.sub = 'bbbbbbbb-0000-0000-0000-000000000001';
+\echo '--- gestor SC: só perfis do TJSC sem e-mail confirmado (esperado: sem g1 e sem o TJSP)'
+select p.email from emails_nao_confirmados() e join perfis p on p.id = e order by 1;
+reset role;
+set role authenticated; set request.jwt.claim.sub = 'aaaaaaaa-0000-0000-0000-000000000001';
+\echo '--- admin: inclui o gestor SP (esperado: t)'
+select 'bbbbbbbb-0000-0000-0000-000000000002'::uuid in (select emails_nao_confirmados()) as ve_sp;
+reset role; set role anon; reset request.jwt.claim.sub;
+\echo '--- anônimo chama a função (deve falhar: sem permissão)'
+select emails_nao_confirmados();
+reset role;

@@ -296,6 +296,14 @@ Os links de confirmação de cadastro, de convite e de redefinição de senha ap
 os filtros de segurança de e-mail dos tribunais abrem os links automaticamente e, com o link padrão do Supabase
 (`{{ .ConfirmationURL }}`), gastariam o link de uso único antes da pessoa.
 
+Confirmar o e-mail e ter o cadastro aprovado são travas independentes: aprovar não confirma o e-mail, e quem ainda não abriu
+o link não entra (a tela de login avisa). No e-mail institucional o link pode levar de minutos a mais de uma hora para chegar
+(filtros e quarentena dos tribunais) e vale por 1 hora (Supabase › Authentication › Emails › expiração). Por isso a tela de
+login e a de cadastro feito têm **Reenviar e-mail de confirmação** (o link novo invalida o anterior), e a tela de Usuários
+marca **e-mail não confirmado** ao lado do nome (`045_email_nao_confirmado.sql`, função `emails_nao_confirmados()`: o
+gestor vê o próprio tribunal; o admin, todos). Aplique a 045 antes ou depois do front: sem ela, a tela só não mostra o aviso.
+Para o atraso em si, peça à TI do tribunal que libere o remetente do sistema no filtro de e-mail.
+
 ## Rodando localmente
 ```bash
 cp .env.example .env.local   # preencha URL e chave anon do Supabase
