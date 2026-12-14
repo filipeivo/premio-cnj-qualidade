@@ -11,7 +11,7 @@ sub-prêmios, painéis gráficos e página pública opcional.
 - **Página de entrada:** three.js (WebGL2) com alternativa Canvas 2D para navegadores sem WebGL2; respeita `prefers-reduced-motion`.
 - **Back-end:** Supabase (Postgres + Auth). Toda a segurança está no banco (RLS + funções `security definer`).
 - **Hospedagem:** Vercel (estático, `vercel.json` com rewrites de SPA e cache de assets).
-- **Relatório público (`/relatorio`):** página estática do relatório *Prêmio CNJ de Qualidade 2026/2027* (análise independente de Filipe Ivo Rosa), em `public/relatorio/`, gerada no repositório justica-em-dados por `node scripts/premio/exportar-premiocnj.mjs <este repositório>`. Não passa pelo Preact nem pelo Supabase; segue a mesma CSP (sem script ou estilo embutido, fontes servidas pelo próprio site).
+- **Relatório público (`/relatorio`):** cópia da página estática do relatório *Prêmio CNJ de Qualidade 2026/2027* (análise independente de Filipe Ivo Rosa), cujo endereço oficial é justicaemdados.org/premio (canonical e og:url apontam para lá), em `public/relatorio/`, gerada no repositório justica-em-dados por `node scripts/premio/exportar-premiocnj.mjs <este repositório>`. Não passa pelo Preact nem pelo Supabase; segue a mesma CSP (sem script ou estilo embutido, fontes servidas pelo próprio site).
 
 ## Perfis e regras
 | Perfil | Pode |
