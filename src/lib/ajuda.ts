@@ -350,7 +350,7 @@ export const AJUDA: Record<string, TopicoAjuda> = {
   },
   'criterio.responsaveis': {
     tela: T.criterio, titulo: 'Responsáveis e histórico',
-    oque: 'Unidade do critério, unidade da informação, unidade de medida, pontuação informada do ano anterior e as notas oficiais das edições anteriores do mesmo item.',
+    oque: 'Unidade do critério e seu Ponto Focal, unidade da informação, unidade de medida, pontuação informada do ano anterior e as notas oficiais das edições anteriores do mesmo item.',
   },
   'criterio.alteracoes': {
     tela: T.criterio, titulo: 'Histórico de alterações', so: 'gestor',

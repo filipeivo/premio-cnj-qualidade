@@ -52,13 +52,19 @@ export default function CriterioDetalhe() {
   }, [tribunal?.id, id, isGestor]);
 
   // todas as unidades do tribunal (sigla e nome): stakeholders podem ser de qualquer unidade
+  // pontos focais ativos do tribunal (RLS: o gestor vê todos; o ponto focal, só o próprio perfil)
+  const focais = useAsync(async () => {
+    if (!tribunal) return [] as { nome: string; unidade_id: string | null }[];
+    const { data } = await sb.from('perfis').select('nome, unidade_id').eq('tribunal_id', tribunal.id).eq('papel', 'usuario').eq('status', 'ativo');
+    return (data ?? []) as { nome: string; unidade_id: string | null }[];
+  }, [tribunal?.id]);
   const listaUni = useAsync(async () => (tribunal ? getUnidadesTribunal(tribunal.id).catch(() => []) : []), [tribunal?.id]);
 
   const [editAcomp, setEditAcomp] = useState(false);
   const [validando, setValidando] = useState(false);
   const [editMed, setEditMed] = useState<Partial<Medicao> | null>(null);
   const anosHist = (() => {
-    const anos = [...(hist.data?.itens ?? []), ...(hist.data?.requisitos ?? [])].map((h) => h.ano);
+    const anos = (hist.data?.itens ?? []).map((h) => h.ano);
     return anos.length ? `histórico ${Math.min(...anos)}–${Math.max(...anos)}` : '';
   })();
 
@@ -303,16 +309,19 @@ export default function CriterioDetalhe() {
         <div class="grid g2">
           <dl class="dl">
             <dt>Unidade do critério</dt><dd>{r.unidadeCriterio ? `${uni.get(r.unidadeCriterio)?.sigla} — ${uni.get(r.unidadeCriterio)?.nome}` : <span class="faint">não definida</span>}</dd>
+            <dt>Ponto Focal</dt><dd>{(() => {
+              const nomes = (focais.data ?? []).filter((f) => r.unidadeCriterio && f.unidade_id === r.unidadeCriterio).map((f) => f.nome).filter(Boolean);
+              return nomes.length ? nomes.join(', ') : <span class="faint">{r.unidadeCriterio ? 'sem ponto focal ativo' : '—'}</span>;
+            })()}</dd>
             <dt>Unidade da informação</dt><dd>{r.unidadeInformacao ? `${uni.get(r.unidadeInformacao)?.sigla} — ${uni.get(r.unidadeInformacao)?.nome}` : <span class="faint">não definida</span>}</dd>
             <dt>Unidade de medida</dt><dd>{c.unidade_medida}</dd>
             <dt>Ano anterior (informado)</dt><dd>{acomp?.pontuacao_ano_anterior != null ? num(acomp.pontuacao_ano_anterior) + ' pts' : <span class="faint">—</span>}</dd>
             {c.codigo_anterior && <><dt>ID no ano anterior</dt><dd class="num">{c.codigo_anterior}</dd></>}
             {acomp && <><dt>Atualizado em</dt><dd>{dataHoraBR(acomp.updated_at)}</dd></>}
           </dl>
-          {(hist.data?.itens?.length || hist.data?.requisitos?.length) ? (
+          {hist.data?.itens?.length ? (
             <dl class="dl">
               {(hist.data?.itens ?? []).map((h) => <><dt>Item · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo}</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
-              {(hist.data?.requisitos ?? []).filter((h) => h.codigo !== r.requisito?.codigo).map((h) => <><dt>Requisito · {h.ano}{h.oficial && <span class="badge" style={{ marginLeft: 6 }}>final CNJ</span>}</dt><dd>{h.pontuacao != null ? `${num(h.pontuacao)} / ${num(h.maximo)} pts` : `— / ${num(h.maximo)} pts`}<span class="sub faint">{h.codigo} · {h.itens} item(ns)</span>{h.comentario && <details><summary class="small muted">comentário do CNJ</summary><p class="prose small" style={{ whiteSpace: 'pre-wrap' }}>{h.comentario}</p></details>}</dd></>)}
             </dl>
           ) : <p class="small faint">Sem histórico de edições anteriores.</p>}
         </div>
